@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/taifuu-shikumi/">
+<title>台風のしくみシミュレーター｜うずは反時計回り・台風の目・進む向きの右側で風が強いわけ・月ごとの進路（小5・中2理科）｜シミュラボ</title>
+<meta name="description" content="台風を上から見た雲のうず（反時計回り）と台風の目、断面（海の水蒸気→上昇気流→積乱雲のかべ）、月ごとの主な進路、町の風と雨の変わり方を、アニメーションで確かめられるシミュレーター。強さ・大きさの階級は気象庁の区分。進む向きの右側で風が強いわけ、風向の変わり方もわかる。小5「天気の変化」・中2「日本の気象」向け。">
+<meta property="og:title" content="台風のしくみと進路シミュレーター｜うずの向き・台風の目・風の強い側・月ごとの進路">
+<meta property="og:description" content="台風の雲は反時計回りにうずをまき、中心に目がある。あたたかい海の水蒸気がエネルギー。進む向きの右側は風が強い。月ごとの進路や、町の風向の変わり方をアニメで確かめられる。">
+<meta property="og:type" content="website">
+    <meta property="og:image" content="https://shimulabo.com/ogp/taifuu-shikumi.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/taifuu-shikumi.png">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/taifuu-shikumi/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebApplication", "LearningResource"], "name": "台風のしくみと進路シミュレーター（うずの向き・台風の目・風の強い側・月ごとの進路）", "url": "https://shimulabo.com/sims/taifuu-shikumi/", "description": "台風の雲は反時計回りにうずをまき、中心に目がある。あたたかい海の水蒸気がエネルギー。進む向きの右側は風が強い。月ごとの進路や、町の風向の変わり方をアニメで確かめられる。", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "educationalLevel": "小学5年、中学2年", "learningResourceType": "シミュレーション", "teaches": "小5 天気の変化（台風）／中2 日本の気象・気象災害", "educationalUse": ["授業", "自習"], "audience": {"@type": "EducationalAudience", "educationalRole": ["teacher", "student"]}, "educationalAlignment": {"@type": "AlignmentObject", "alignmentType": "educationalSubject", "educationalFramework": "学習指導要領（平成29・30年告示）", "targetName": "小学校 第5学年 B（4）天気の変化（内容の取扱い：台風の進路による天気の変化、台風と降雨）／中学校 第2分野（4）気象とその変化 ア（ｳ）日本の気象・（ｴ）自然の恵みと気象災害"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "理科の授業向け", "item": "https://shimulabo.com/rika/"}, {"@type": "ListItem", "position": 3, "name": "台風のしくみと進路シミュレーター（うずの向き・台風の目・風の強い側・月ごとの進路）", "item": "https://shimulabo.com/sims/taifuu-shikumi/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "台風とは何ですか？熱帯低気圧とのちがいは？", "acceptedAnswer": {"@type": "Answer", "text": "熱帯の海上で発生する低気圧を熱帯低気圧といいます。このうち、北西太平洋または南シナ海にあって、最大風速（10分間平均）がおよそ17 m/s（風力8）以上になったものを台風とよびます。台風の風が弱まって最大風速がおよそ17 m/s未満になると、また熱帯低気圧とよばれます。"}}, {"@type": "Question", "name": "台風の風は、どちら向きに回っていますか？", "acceptedAnswer": {"@type": "Answer", "text": "北半球では、地上の近くで、上から見て反時計回りに風が中心へふきこんでいます。中心の気圧が低いので風はまわりから中心に向かいますが、地球が自転しているために進む向きの右へそれていき、反時計回りのうずになります。"}}, {"@type": "Question", "name": "台風の進む向きの右側で風が強いのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "右側では、反時計回りにふく台風自身の風と、台風を移動させるまわりの風が同じ向きになるからです。左側では2つの風の向きが逆になるので、右側にくらべると風速がいくぶん小さくなります。ただし、左側でも強い風がふくので注意が必要です。"}}, {"@type": "Question", "name": "台風の目とは何ですか？目に入ると台風は終わりですか？", "acceptedAnswer": {"@type": "Answer", "text": "台風の中心付近で、風が弱く雲が少ない部分を台風の目（眼）といいます。目のまわりは、積乱雲がかべのように取りまいていて、いちばん風と雨が強いところです。目に入ると風が急に弱まり、青空が見えることもありますが、目が通りすぎると反対向きの強い風がふき返します。台風が去ったわけではありません。"}}, {"@type": "Question", "name": "台風はなぜ日本の近くで北東に向きを変えるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "台風は、東風がふく低緯度では西へ進み、太平洋高気圧のまわりを回るように北上します。日本の近くの中・高緯度まで来ると、上空の強い西風（偏西風）に流されて、速い速度で北東へ進むようになるからです。太平洋高気圧のひろがりは季節で変わるので、台風の主な進路も月によって変わります。"}}, {"@type": "Question", "name": "台風が上陸すると弱まるのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "台風は、あたたかい海面から出た水蒸気が雲のつぶになるときに出す熱をエネルギーにしています。上陸すると水蒸気の補給がとだえ、さらに陸地とのまさつでエネルギーが失われるので、急におとろえます。海面水温の低い海の上に進んだときも、水蒸気が少なくなっておとろえます。"}}, {"@type": "Question", "name": "「大型で強い台風」とは、どのくらいの台風ですか？", "acceptedAnswer": {"@type": "Answer", "text": "「大型」は風速15 m/s以上の強風域の半径が500 km以上800 km未満、「強い」は最大風速が33 m/s以上44 m/s未満の台風です。大きさは強風域の半径、強さは最大風速で決めます。半径800 km以上は「超大型」、最大風速44 m/s以上は「非常に強い」、54 m/s以上は「猛烈な」といいます。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+<style>
+.lab-ctl{width:100%;max-width:640px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 18px;}
+.lab-ctl .field{margin-bottom:6px;}
+.lab-ctl>*,.lab-stats>*{min-width:0;}
+.lab-ctl .slider-head{display:flex;justify-content:space-between;align-items:center;}
+.lab-ctl .slider-head label{margin:0;font-size:13px;}
+.lab-ctl .val{font-weight:800;color:var(--teal-d);font-size:13px;}
+.lab-ctl input[type=range]{width:100%;}
+.lab-ctl select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff;}
+.lab-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px;}
+.lab-btns .btn{padding:11px 18px;font-size:14px;width:auto;}
+.lab-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;width:100%;max-width:640px;margin-top:4px;}
+.lab-stats .stat{background:var(--teal-l);border-radius:10px;padding:10px 12px;text-align:center;}
+.lab-stats .k{font-size:11px;color:var(--ink-2);}
+.lab-stats .v{font-size:20px;font-weight:800;color:var(--ink);font-feature-settings:"tnum";}
+.lab-stats .v.accent{color:var(--accent);}
+.lab-legend{text-align:center;color:var(--ink-2);font-size:13px;margin-top:12px;}
+.lab-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px;background:rgba(44,107,134,.10);color:var(--teal-d);margin-bottom:8px;}
+canvas.lab{width:100%;max-width:640px;height:auto;border:1px solid var(--line);border-radius:12px;background:#0b1020;touch-action:none;}
+canvas.lab.light{background:#fff;}
+.panel:fullscreen,.panel:-webkit-full-screen{overflow:auto;padding:24px;background:var(--bg,#faf8f3);}
+.panel:fullscreen canvas.lab{max-width:min(96vw,1100px);}
+.panel:fullscreen .lab-ctl,.panel:fullscreen .lab-stats{max-width:min(96vw,1100px);}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../rika/">🔬 理科の授業向け</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span><a href="../../rika/">理科の授業向け</a><span>›</span><span class="cur">台風のしくみと進路シミュレーター（うずの向き・台風の目・風の強い側・月ごとの進路）</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">理科の授業向け</div>
+    <h1>台風のしくみと進路シミュレーター（うずの向き・台風の目・風の強い側・月ごとの進路）</h1>
+    <p class="lead">「① 上から見る」では、台風の雲が反時計回りにうずをまき、風が中心へふきこむようすを見られます。強さ（最大風速）と大きさ（強風域の半径）を変えると、気象庁の階級（「大型で強い台風」など）が変わります。「② 断面」では海からの水蒸気と上昇気流、「③ 月ごとの進路」では太平洋高気圧と偏西風に流される進み方、「④ 町の風と雨」では町の点を動かして、風の強さと風向の変わり方をくらべられます。</p>
+  </div>
+
+  <section class="panel">
+    <div style="display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:14px;">
+      <span class="lab-badge">🔬 小5 天気の変化（台風）／中2 日本の気象・気象災害</span>
+      
+<style>
+.tf-tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%;max-width:640px;}
+.tf-tabs button{flex:1 1 132px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 8px;font:inherit;font-size:13.5px;font-weight:800;color:var(--ink-2);cursor:pointer;}
+.tf-tabs button.on{background:#0e7490;border-color:#0e7490;color:#fff;}
+#gr{cursor:pointer;}
+</style>
+<div class="tf-tabs" role="tablist">
+  <button type="button" data-m="top" class="on">① 上から見る</button>
+  <button type="button" data-m="sec">② 断面を見る</button>
+  <button type="button" data-m="path">③ 月ごとの進路</button>
+  <button type="button" data-m="town">④ 町の風と雨</button>
+</div>
+<canvas id="cv" class="lab" width="640" height="460" aria-label="台風のようす。上から見た雲のうず、断面、月ごとの進路、町の風と雨を切りかえて見られます（④では町の点をドラッグで動かせます）"></canvas>
+<canvas id="gr" class="lab light" width="640" height="160" aria-label="風の強さや雨の強さのグラフ"></canvas>
+
+      <div class="lab-ctl"><div class="lab-ctl"><div class="field"><div class="slider-head"><label for="vm">強さ（最大風速）</label><span class="val" id="vmL"></span></div><input type="range" id="vm" min="17" max="62" value="40" step="1" data-fmt="{v} m/s"></div><div class="field"><div class="slider-head"><label for="r15">大きさ（強風域の半径）</label><span class="val" id="r15L"></span></div><input type="range" id="r15" min="150" max="1000" value="500" step="50" data-fmt="{v} km"></div><div class="field"><div class="slider-head"><label for="mon">月</label></div><select id="mon"><option value="9" selected>9月</option><option value="6">6月</option><option value="7">7月</option><option value="8">8月</option><option value="10">10月</option><option value="11">11月</option><option value="12">12月</option><option value="all">6〜12月を重ねる</option></select></div><div class="field"><div class="slider-head"><label for="sst">海面水温</label><span class="val" id="sstL"></span></div><input type="range" id="sst" min="22" max="30" value="28" step="1" data-fmt="{v}℃"></div><div class="field"><div class="slider-head"><label for="plc">台風のいる場所</label></div><select id="plc"><option value="sea" selected>海の上</option><option value="land">陸に上がった</option></select></div><div class="field"><div class="slider-head"><label for="spd">台風の進む速さ</label><span class="val" id="spdL"></span></div><input type="range" id="spd" min="10" max="80" value="40" step="5" data-fmt="時速{v} km"></div><div class="field"><div class="slider-head"><label for="hd">台風の進む向き</label></div><select id="hd"><option value="45" selected>北東へ</option><option value="0">北へ</option></select></div></div></div>
+      <div class="lab-btns"><button class="btn btn-primary" id="b1">■ 止める</button><button class="btn btn-ghost" id="b2">⟲ はじめの台風にもどす</button><button class="btn btn-ghost" id="b3">町を進路の反対側へ</button></div>
+      <div class="lab-stats"><div class="stat"><div class="k">台風の階級</div><div class="v accent" id="s1">—</div></div><div class="stat"><div class="k">最大風速</div><div class="v" id="s2">—</div></div><div class="stat"><div class="k">中心気圧のめやす</div><div class="v" id="s3">—</div></div><div class="stat"><div class="k">強風域の半径（15m/s以上）</div><div class="v" id="s4">—</div></div><div class="stat"><div class="k">暴風域の半径（この図のモデル）</div><div class="v" id="s5">—</div></div><div class="stat"><div class="k">風の回り方（北半球）</div><div class="v" id="s6">—</div></div></div>
+    </div>
+    <p class="lab-legend">黄色の円＝強風域（風速15m/s以上）、赤い円＝暴風域（25m/s以上）。地図・雲のうず・風の分布は単純化したモデルで、実際の台風は1つ1つちがいます。進路の線は気象庁「台風の月別の主な経路」を写したものです。④のグラフは、指でなぞると時刻を動かせます。</p>
+    <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+    <div class="share-row">
+      <button class="btn btn-ghost" id="fsBtn" hidden>⛶ 全画面で表示</button>
+      <button class="btn btn-x" id="shareBtn">𝕏 で結果をシェア</button>
+      <button class="btn btn-ghost" id="copyBtn">結果をコピー</button>
+    </div>
+  </section>
+
+  <article class="article">
+
+<h2>このシミュレーションでわかること</h2>
+<p>台風は、あたたかい海の上でできた<b>熱帯低気圧</b>のうち、北西太平洋または南シナ海にあって、最大風速がおよそ17 m/s以上になったものです。地上の近くでは、上から見て<b>反時計回り</b>に強い風が中心に向かってふきこみ、中心には風が弱く雲の少ない<b>台風の目</b>があります。台風の<b>進む向きの右側</b>は、台風自身の風と、台風をはこぶまわりの風が同じ向きになるので、風が強くなります。</p>
+<p>夏から秋にかけて、台風は<b>太平洋高気圧のふち</b>を回るように北上し、日本の近くで<b>偏西風</b>に流されて北東へ向きを変えます。月によって主な進路が変わるようすも確かめられます。</p>
+<p>単元：小学校 第5学年「天気の変化」（台風の進路による天気の変化、台風と降雨、自然災害）／中学校 第2分野（4）気象とその変化「日本の気象」「自然の恵みと気象災害」（中学2年）。</p>
+
+<h2>授業での使い方</h2>
+<ul>
+<li><b>導入</b>：「① 上から見る」を電子黒板にうつし、気象衛星の雲画像とくらべます。「雲はどちら向きに回っているかな」「中心の穴は何だろう」と問いかけます。強さと大きさのスライダーを動かして、ニュースで聞く「大型で強い台風」の意味を確かめます。</li>
+<li><b>展開</b>：「④ 町の風と雨」で、町の点を台風の進路の右側・左側に置きかえ、風の強さと風向の変わり方をグラフでくらべます。「③ 月ごとの進路」で、月を変えて進路のちがいを調べます（小5では「天気は西から東へ変わるが、台風の進み方はこのきまりに当てはまらない」ことの確認に使えます）。</li>
+<li><b>まとめ・発展</b>：「② 断面を見る」で、海面水温を下げたり陸に上げたりして、台風が弱まるわけを説明させます（中2）。防災の学習では、台風の目に入っても安心できないわけを話し合います。</li>
+</ul>
+<p>問いの例：</p>
+<ol>
+<li>台風が自分の町の西側を通るときと東側を通るときで、風向の変わり方はどうちがうでしょう。風が強くなるのはどちらでしょう。</li>
+<li>7月・8月と9月・10月では、台風の進路はどうちがうでしょう。太平洋高気圧のひろがりとくらべて考えよう。</li>
+<li>台風が陸に上がると弱まるのはなぜでしょう。台風のエネルギーのもとは何でしょう。</li>
+</ol>
+
+<h2>しくみ・解説</h2>
+<h3>台風とは（気象庁の決め方）</h3>
+<p>熱帯の海上で発生する低気圧を熱帯低気圧といいます。このうち、北西太平洋（赤道より北で東経180度より西）または南シナ海にあって、低気圧の中の<b>最大風速（10分間平均）がおよそ17 m/s（34ノット、風力8）以上</b>のものが台風です。風力8は、気象庁の風力階級表で17.2 m/s以上20.8 m/s未満の風です。</p>
+<p>気象庁は、台風のおおよその勢力を「大きさ」と「強さ」で表します。大きさは<b>強風域</b>（風速15 m/s以上の風がふいているか、ふく可能性がある範囲）の半径で、強さは最大風速で決めます。風速25 m/s以上の範囲は<b>暴風域</b>です。</p>
+<div class="tbl-scroll"><table class="seo-table"><tr><th>強さの階級</th><th>最大風速</th></tr><tr><td>強い</td><td>33 m/s以上 44 m/s未満</td></tr><tr><td>非常に強い</td><td>44 m/s以上 54 m/s未満</td></tr><tr><td>猛烈な</td><td>54 m/s以上</td></tr></table></div><div class="tbl-scroll"><table class="seo-table"><tr><th>大きさの階級</th><th>風速15 m/s以上の半径</th></tr><tr><td>大型（大きい）</td><td>500 km以上 800 km未満</td></tr><tr><td>超大型（非常に大きい）</td><td>800 km以上</td></tr></table></div>
+<p>この2つを組み合わせて「大型で強い台風」のようによびます。強風域の半径が500 km未満のときは大きさを、最大風速が33 m/s未満のときは強さを表現しません。</p>
+<h3>うずの向きと台風の目</h3>
+<p>台風は巨大な空気のうずまきで、地上の近くでは、上から見て反時計回りに強い風が中心に向かってふきこんでいます（北半球の場合）。中心のごく近くは「目（眼）」とよばれ、風が弱く雲の少ない部分です。目のまわりは、いちばん風の強いところです。</p>
+<h3>断面：台風のエネルギーのもと</h3>
+<p>台風は、あたたかい海面から出た<b>水蒸気</b>が、上昇して雲のつぶ（水てき）になるときに出す熱をエネルギーにして発達します。目のまわりには、垂直に発達した<b>積乱雲</b>がかべのように取りまいていて（目のかべ）、もうれつな暴風雨になっています。上昇した空気は上空で外側へふき出します。目の中は下降気流で、雲が少なくなります（中学2年）。</p>
+<p>台風は、進むあいだ海面や地面とのまさつでたえずエネルギーを失っています。海面水温が熱帯より低い日本付近に来ると、海からの水蒸気が少なくなっておとろえ、温帯低気圧や熱帯低気圧に変わります。上陸した台風が急におとろえるのは、水蒸気の補給がとだえ、陸地のまさつでエネルギーが失われるからです。台風は、海面水温がおよそ26℃以上の海で発生するといわれています。</p>
+<h3>月ごとの進路</h3>
+<p>台風は、ふつう東風がふいている低緯度では西へ進み、太平洋高気圧のまわりを北上して、中・高緯度に来ると上空の強い西風（偏西風）によって速い速度で北東へ進みます。春先は低緯度で発生して西へ進みフィリピン方面に向かいますが、夏になると発生する緯度が高くなり、太平洋高気圧のまわりを回って日本に向かって北上する台風が多くなります。8月は発生数が年間でいちばん多い月ですが、台風を流す上空の風がまだ弱いので、不安定な経路をとることが多くなります。9月以降は、南の海上から放物線をえがくように日本付近を通るようになります。</p>
+<p>30年間（1991〜2020年）の平均では、1年に約25個の台風が発生し、約12個が日本から300 km以内に接近し、約3個が日本に上陸しています。発生・接近・上陸とも7月から10月にかけて多くなります。</p>
+<h3>進む向きの右側で風が強いわけ／風向の変わり方</h3>
+<p>進む向きに向かって右の半円では、台風自身の風と、台風を移動させるまわりの風が同じ向きにふくので風が強くなります。左の半円では向きが逆になるので、右の半円にくらべると風速がいくぶん小さくなります。</p>
+<div class="tbl-scroll"><table class="seo-table"><tr><th>台風の通り方</th><th>町の風向の変わり方</th><th>回り方</th></tr><tr><td>町の西側または北側を、台風の中心が通る</td><td>東→南→西</td><td>時計回り</td></tr><tr><td>町の東側または南側を、台風の中心が通る</td><td>東→北→西</td><td>反時計回り</td></tr><tr><td>町の真上を、台風の中心が通る</td><td>風向はほとんど変わらないまま強くなる→目に入ると急に弱まる→反対向きの強い風（ふき返し）</td><td>—</td></tr></table></div>
+<h3>台風の雨</h3>
+<p>目のかべのすぐ外では、はげしい雨が連続してふります。さらに外側の200〜600 kmのところには帯のような雨の区域があり、断続的にはげしい雨がふります。日本付近に前線が停滞していると、台風から流れこむあたたかくしめった空気が前線の活動を活発にして、台風がはなれていても大雨になることがあります。</p>
+<div class="note" style="border-left:4px solid var(--teal)"><strong>ポイント</strong>：台風の目に入ったときの静けさは「つかの間の平穏」で、台風が去ったわけではありません。目が通りすぎると、反対向きの強い風がふき返します。台風が熱帯低気圧や温帯低気圧に変わっても、強い雨や風になることがあります。台風が近づくときは、気象庁の台風情報や警報・注意報、自治体からの避難の情報を確かめてください。</div>
+<div class="note">この図で単純化している点：①地図は、海岸線のおよその位置をなめらかな線でつないだ単純な形です（小さな島や入り江は省いたり、点で表したりしています）。月ごとの進路は、気象庁の図「台風の月別の主な経路」の線をなめらかに写したもので、実際の台風は1つ1つちがう進み方をします（発生する場所も線の出発点とはかぎりません）。太平洋高気圧のひろがりと偏西風の位置はイメージです。②雲のうず・目の大きさ・風の分布は決まった形のモデルでかいています（最大風速と強風域の半径に合うように風速を決め、暴風域の半径はそこから計算しています）。実際の台風は形も風の分布も1つ1つちがいます。③中心気圧は、気象庁が衛星画像から台風の強さを見積もるときに使う換算表（最大風速と中心気圧の対応）から内そうした「めやす」です。④「町の風」は、台風自身の風に、進む速さの3割を足し引きして左右の差を表しています（気象庁の資料にある過去の台風の左右の差に近い大きさにしました）。地形や建物のえいきょう、陸に上がって弱まる変化は入れていません。⑤雨の強さは単位のない「めやす」です。</div>
+<h2>参考</h2>
+<ul class="seo-refs">
+<li><a href="https://www.jma.go.jp/jma/kishou/know/typhoon/1-1.html" target="_blank" rel="noopener">気象庁「台風とは」</a>／<a href="https://www.jma.go.jp/jma/kishou/know/typhoon/1-2.html" target="_blank" rel="noopener">「台風の一生」</a>／<a href="https://www.jma.go.jp/jma/kishou/know/typhoon/1-3.html" target="_blank" rel="noopener">「台風の大きさと強さ」</a>／<a href="https://www.jma.go.jp/jma/kishou/know/typhoon/1-4.html" target="_blank" rel="noopener">「台風の発生、接近、上陸、経路」</a>（図「台風の月別の主な経路」）</li>
+<li><a href="https://www.jma.go.jp/jma/kishou/know/typhoon/2-1.html" target="_blank" rel="noopener">気象庁「台風に伴う風の特性」</a>／<a href="https://www.jma.go.jp/jma/kishou/know/typhoon/3-1.html" target="_blank" rel="noopener">「台風に伴う雨の特性」</a></li>
+<li><a href="https://www.jma.go.jp/jma/kishou/know/yougo_hp/haichi2.html" target="_blank" rel="noopener">気象庁「予報用語 台風に関する用語」</a>／<a href="https://www.jma.go.jp/jma/kishou/know/yougo_hp/kazehyo.html" target="_blank" rel="noopener">「風の強さと吹き方」</a>／<a href="https://www.jma.go.jp/jma/kishou/know/yougo_hp/kaze.html" target="_blank" rel="noopener">「予報用語 風」（気象庁風力階級表）</a></li>
+<li>気象庁研究時報 67巻（2018）第1表「ドボラック法のCI数と最大風速及び中心気圧との関係」（中心気圧のめやすに使用）／気象庁予報部「台風と海洋貯熱量」（海面水温と台風の発生）</li>
+<li><a href="https://www.mext.go.jp/a_menu/shotou/new-cs/1387014.htm" target="_blank" rel="noopener">文部科学省「小学校学習指導要領（平成29年告示）解説 理科編」</a> 第5学年 B（4）天気の変化／<a href="https://www.mext.go.jp/a_menu/shotou/new-cs/1387016.htm" target="_blank" rel="noopener">「中学校学習指導要領（平成29年告示）解説 理科編」</a> 第2分野（4）気象とその変化</li>
+<li>小学校理科の教科書（5年）「台風と天気の変化」、中学校理科の教科書（2年）「日本の気象」の章</li>
+</ul>
+
+    <h2>引用・転載について</h2>
+    <p>本ページのシミュレーション結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業や社内資料への引用を歓迎します。事前連絡は不要です。</p>
+    <div class="note">推奨クレジット表記：<code>出典：シミュラボ「台風のしくみと進路シミュレーター（うずの向き・台風の目・風の強い側・月ごとの進路）」 https://shimulabo.com/sims/taifuu-shikumi/</code></div>
+    <h2>よくある質問</h2><dl class="faq"><dt>台風とは何ですか？熱帯低気圧とのちがいは？</dt><dd>熱帯の海上で発生する低気圧を熱帯低気圧といいます。このうち、北西太平洋または南シナ海にあって、最大風速（10分間平均）がおよそ17 m/s（風力8）以上になったものを台風とよびます。台風の風が弱まって最大風速がおよそ17 m/s未満になると、また熱帯低気圧とよばれます。</dd><dt>台風の風は、どちら向きに回っていますか？</dt><dd>北半球では、地上の近くで、上から見て反時計回りに風が中心へふきこんでいます。中心の気圧が低いので風はまわりから中心に向かいますが、地球が自転しているために進む向きの右へそれていき、反時計回りのうずになります。</dd><dt>台風の進む向きの右側で風が強いのはなぜですか？</dt><dd>右側では、反時計回りにふく台風自身の風と、台風を移動させるまわりの風が同じ向きになるからです。左側では2つの風の向きが逆になるので、右側にくらべると風速がいくぶん小さくなります。ただし、左側でも強い風がふくので注意が必要です。</dd><dt>台風の目とは何ですか？目に入ると台風は終わりですか？</dt><dd>台風の中心付近で、風が弱く雲が少ない部分を台風の目（眼）といいます。目のまわりは、積乱雲がかべのように取りまいていて、いちばん風と雨が強いところです。目に入ると風が急に弱まり、青空が見えることもありますが、目が通りすぎると反対向きの強い風がふき返します。台風が去ったわけではありません。</dd><dt>台風はなぜ日本の近くで北東に向きを変えるのですか？</dt><dd>台風は、東風がふく低緯度では西へ進み、太平洋高気圧のまわりを回るように北上します。日本の近くの中・高緯度まで来ると、上空の強い西風（偏西風）に流されて、速い速度で北東へ進むようになるからです。太平洋高気圧のひろがりは季節で変わるので、台風の主な進路も月によって変わります。</dd><dt>台風が上陸すると弱まるのはなぜですか？</dt><dd>台風は、あたたかい海面から出た水蒸気が雲のつぶになるときに出す熱をエネルギーにしています。上陸すると水蒸気の補給がとだえ、さらに陸地とのまさつでエネルギーが失われるので、急におとろえます。海面水温の低い海の上に進んだときも、水蒸気が少なくなっておとろえます。</dd><dt>「大型で強い台風」とは、どのくらいの台風ですか？</dt><dd>「大型」は風速15 m/s以上の強風域の半径が500 km以上800 km未満、「強い」は最大風速が33 m/s以上44 m/s未満の台風です。大きさは強風域の半径、強さは最大風速で決めます。半径800 km以上は「超大型」、最大風速44 m/s以上は「非常に強い」、54 m/s以上は「猛烈な」といいます。</dd></dl>
+  </article>
+
+  <nav class="related" aria-label="related">
+    <h2>ほかのシミュレーション</h2>
+    <div class="related-grid"><a class="related-card" href="../zensen-tenki/"><span class="e">🌦️</span><span>前線と天気の変化シミュレーター（寒冷前線・温暖前線）</span></a><a class="related-card" href="../kumo-dekikata/"><span class="e">☁️</span><span>雲のでき方シミュレーター（上昇気流・断熱膨張・露点・フェーン現象・ペットボトル実験）</span></a><a class="related-card" href="../coriolis-henseifu/"><span class="e">🌀</span><span>コリオリの力と大気の大循環シミュレーター（偏西風・貿易風）</span></a><a class="related-card" href="../tenki-kion/"><span class="e">🌡️</span><span>天気と1日の気温のシミュレーター</span></a><a class="related-card" href="../amagumo-now/"><span class="e">🌧️</span><span>いまの雨雲マップ</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュも見てみたい？</h2>
+    <p>あなたの「これ数字で見たい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+    <div style="margin-top:12px;"><a href="../../board/" style="font-size:13px;font-weight:800;">📋 みんなのリクエストと進み具合を見る →</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a>　<a href="../../rika/">🔬 理科の授業向けシミュレーター</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const num = (n) => Math.round(n).toLocaleString('ja-JP');
+  const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+  const rnd = (a,b) => a + Math.random()*(b-a);
+  const randn = () => { let u=0,v=0; while(!u)u=Math.random(); while(!v)v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); };
+  let SHARE = '';
+  function setShare(t){ SHARE = t; }
+  function syncSliders(){ document.querySelectorAll('input[type=range]').forEach(s=>{ const l=$(s.id+'L'); if(l){ const u=()=>{ l.textContent = (s.dataset.fmt ? s.dataset.fmt.replace('{v}', s.value) : s.value); }; s.addEventListener('input',u); u(); } }); }
+  function cpos(cv,e){ const r=cv.getBoundingClientRect(); const t=(e.touches&&e.touches[0])?e.touches[0]:e; return [(t.clientX-r.left)*cv.width/r.width,(t.clientY-r.top)*cv.height/r.height]; }
+  function setStat(id, v){ const e=$(id); if(e) e.textContent = v; }
+  try {
+    syncSliders();
+
+const cv=$('cv'), gr=$('gr');
+function setup(c){ const dpr=Math.min(2,window.devicePixelRatio||1); const W=c.width,H=c.height; c.width=W*dpr; c.height=H*dpr; const x=c.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); return {x:x,W:W,H:H,dpr:dpr}; }
+const A1=setup(cv), A2=setup(gr), ctx=A1.x, W=A1.W, H=A1.H, g=A2.x, GW=A2.W, GH=A2.H, dpr=A1.dpr;
+const TAU=Math.PI*2, D2R=Math.PI/180;
+const FONT='"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif';
+function txt(c,s,x,y,sz,col,al,w){ c.font=(w||700)+' '+sz+'px '+FONT; c.fillStyle=col; c.textAlign=al||'left'; c.fillText(s,x,y); c.textAlign='left'; }
+function rr(c,x,y,w,h,r){ c.beginPath(); if(c.roundRect) c.roundRect(x,y,w,h,r); else c.rect(x,y,w,h); }
+function pane(c,x,y,w,h,col){ c.fillStyle=col||'rgba(8,20,40,.76)'; rr(c,x,y,w,h,8); c.fill(); }
+function tag(c,s,x,y,sz,col,al,bg){ c.font='800 '+sz+'px '+FONT; const w=c.measureText(s).width; let x0=al==='center'?x-w/2:al==='right'?x-w:x; x0=clamp(x0,7,W-w-7); c.fillStyle=bg||'rgba(8,20,40,.74)'; rr(c,x0-5,y-sz-1,w+10,sz+8,5); c.fill(); txt(c,s,x0,y+1,sz,col,'left',800); }
+function arrow(c,x1,y1,x2,y2,col,lw,hs){ const dx=x2-x1, dy=y2-y1, l=Math.hypot(dx,dy); if(l<1) return; const ux=dx/l, uy=dy/l; c.strokeStyle=col; c.fillStyle=col; c.lineWidth=lw; c.lineCap='round'; c.beginPath(); c.moveTo(x1,y1); c.lineTo(x2-ux*hs*0.9,y2-uy*hs*0.9); c.stroke(); c.lineCap='butt'; c.beginPath(); c.moveTo(x2,y2); c.lineTo(x2-ux*hs*1.7-uy*hs*0.8,y2-uy*hs*1.7+ux*hs*0.8); c.lineTo(x2-ux*hs*1.7+uy*hs*0.8,y2-uy*hs*1.7-ux*hs*0.8); c.closePath(); c.fill(); }
+function tri(x,y,ang,sz,col,al){ ctx.save(); ctx.translate(x,y); ctx.rotate(ang); ctx.globalAlpha=al; ctx.fillStyle=col; ctx.strokeStyle='rgba(15,23,42,.55)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(sz,0); ctx.lineTo(-sz*0.7,sz*0.62); ctx.lineTo(-sz*0.35,0); ctx.lineTo(-sz*0.7,-sz*0.62); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
+function mix(a,b,t){ return 'rgb('+Math.round(a[0]+(b[0]-a[0])*t)+','+Math.round(a[1]+(b[1]-a[1])*t)+','+Math.round(a[2]+(b[2]-a[2])*t)+')'; }
+function fr(v){ return v-Math.floor(v); }
+function mkSprite(r,gc,b){ const c=document.createElement('canvas'); c.width=c.height=64; const x=c.getContext('2d'); const gg=x.createRadialGradient(32,32,2,32,32,32); gg.addColorStop(0,'rgba('+r+','+gc+','+b+',.95)'); gg.addColorStop(.55,'rgba('+r+','+gc+','+b+',.5)'); gg.addColorStop(1,'rgba('+r+','+gc+','+b+',0)'); x.fillStyle=gg; x.fillRect(0,0,64,64); return c; }
+function mkHard(){ const c=document.createElement('canvas'); c.width=c.height=64; const x=c.getContext('2d'); const gg=x.createRadialGradient(32,32,2,32,32,32); gg.addColorStop(0,'rgba(255,255,255,1)'); gg.addColorStop(.62,'rgba(255,255,255,.96)'); gg.addColorStop(.86,'rgba(255,255,255,.4)'); gg.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=gg; x.fillRect(0,0,64,64); return c; }
+const SPW=mkSprite(255,255,255), SPG=mkSprite(120,134,158), SPH=mkHard();
+let CA=1;
+function blob(x,y,r,a,gray){ a*=CA; if(a<=0.01||r<=0.5) return; ctx.globalAlpha=Math.min(1,a); ctx.drawImage(gray===2?SPH:gray?SPG:SPW,x-r,y-r,r*2,r*2); ctx.globalAlpha=1; }
+
+// ---------- 状態 ----------
+let mode='top', tt=0, playing=true, last=0;
+let VM=40, R15=500, MONTH='9', SST=28, LAND=false, SPD=40, HEAD=45;
+let pw=0.6, ps=0, ms=0, uSign=1, drag=false, scrub=false, moved=false;
+const TL=950, P0LON=134.9, P0LAT=34.9, TURNS=2.2;
+const town={x:81,y:-81};
+
+// ---------- 台風のモデル ----------
+// 気象庁が衛星画像から強さを見積もるときの換算表（木場ほか1990＝K90。最大風速ノット→中心気圧hPa）
+const K90=[[22,1005],[29,1002],[36,998],[43,993],[50,987],[57,981],[64,973],[71,965],[78,956],[85,947],[93,937],[100,926],[107,914],[115,901],[122,888]];
+function presOf(v){ const kt=v/0.5144; if(kt<=K90[0][0]) return K90[0][1]; for(let i=1;i<K90.length;i++){ if(kt<=K90[i][0]){ const a=K90[i-1], b=K90[i]; return a[1]+(b[1]-a[1])*(kt-a[0])/(b[0]-a[0]); } } return K90[K90.length-1][1]; }
+function clsStrength(v){ return v>=54?'猛烈な':v>=44?'非常に強い':v>=33?'強い':''; }
+function clsSize(r){ return r>=800?'超大型':r>=500?'大型':''; }
+function clsName(){ const a=clsSize(R15), b=clsStrength(VM); return (a&&b)?a+'で'+b+'台風':a?a+'の台風':b?b+'台風':'台風'; }
+function rmOf(){ return 30+R15*0.04; }                 // いちばん風が強いところ（図の決めごと）
+function cloudR(){ return Math.max(R15*0.95,170); }
+function prof(r){ const RM=rmOf(); if(r<RM) return VM*Math.pow(r/RM,1.5); const a=Math.log(VM/15)/Math.log(R15/RM); if(r<=R15) return VM*Math.pow(RM/r,a); return 15*Math.pow(R15/r,Math.max(a,0.9)); }
+function r25(){ if(VM<25) return 0; const RM=rmOf(), a=Math.log(VM/15)/Math.log(R15/RM); return RM*Math.pow(VM/25,1/a); }
+function inflow(r){ const RM=rmOf(); return 0.24*clamp((r-RM*0.9)/(RM*1.2),0,1)*(1-0.35*clamp((r-R15)/R15,0,1)); }   // 中心へふきこむ角度（図の決めごと。約14°まで）
+// 中心から (dx,dy) km（東・北が正）の地点の風 [東向き, 北向き] m/s。mv＝進む速さの分を入れる
+function windAt(dx,dy,mv){ const r=Math.hypot(dx,dy)||1e-6, RM=rmOf(); const A0=mv?0.3*SPD/3.6:0, A=A0*Math.exp(-0.7*(r/R15)*(r/R15));
+  let vs=r<RM?prof(r)*(1-A0/VM):prof(r)-A*clamp((R15-r)/(R15-RM),0,1); vs=Math.max(0,vs);
+  const al=inflow(r), ca=Math.cos(al), sa=Math.sin(al), h=HEAD*D2R;
+  return [vs*(ca*(-dy/r)+sa*(-dx/r))+A*Math.sin(h), vs*(ca*(dx/r)+sa*(-dy/r))+A*Math.cos(h)]; }
+const NARM=3, BW=2.4;
+function rainAt(r,th,phi){ const RM=rmOf(), Rc=cloudR(); if(r>Rc) return 0; if(r<RM*0.55) return 0.04;
+  const wall=Math.exp(-Math.pow((r-RM)/(RM*0.42),2)), inner=r>RM?0.62*Math.exp(-(r-RM)/(RM*3.2)):0;
+  const d=Math.cos((th-(phi-BW*Math.log(Math.max(r,RM)/RM)))*NARM);
+  const band=r>RM*1.6?(0.08+0.6*Math.pow(Math.max(0,d),2.5))*Math.sqrt(clamp(1-r/Rc,0,1))*clamp((r-RM*1.6)/(RM*1.5),0,1):0;
+  return clamp(Math.max(wall,inner,band+inner*0.5),0,1); }
+function rainZone(r,rain){ const RM=rmOf(), Rc=cloudR(); if(r<RM*0.55) return '目の中：雨が弱まる'; if(r<RM*1.6) return '目のかべ：もうれつな雨'; if(r<RM*4) return '内側の雨の帯：はげしい雨がつづく'; if(r<Rc) return rain>0.3?'外側の雨の帯：はげしい雨':'外側の雨の帯：ふったりやんだり'; return '雨雲の外'; }
+function windWord(v){ return v>=30?'猛烈な風':v>=20?'非常に強い風':v>=15?'強い風':v>=10?'やや強い風':'（用語なし）'; }
+const D16=['北','北北東','北東','東北東','東','東南東','南東','南南東','南','南南西','南西','西南西','西','西北西','北西','北北西'];
+const D8=['北','北東','東','南東','南','南西','西','北西'];
+function d16(b){ return D16[Math.round(b/22.5)%16]; }
+function d8(b){ return D8[Math.round(b/45)%8]; }
+function wcol(v){ return v>=25?'#fb7185':v>=15?'#fde047':'rgba(255,255,255,.9)'; }
+
+// ---------- 地図（海岸線のおよその経度・緯度の点の列。点と点の中間を通るなめらかな曲線でつなぐ。[[東経,北緯],…]） ----------
+const LANDS=[
+ [[140.2,41.4],[140.43,41.53],[140.55,41.7],[140.68,41.82],[140.72,41.75],[140.97,41.71],[141.19,41.81],[141.12,41.93],[140.85,42.03],[140.58,42.1],[140.3,42.24],[140.35,42.5],[140.7,42.58],[140.88,42.46],[141,42.3],[141.12,42.41],[141.35,42.55],[141.62,42.63],[141.93,42.56],[142.1,42.47],[142.38,42.32],[142.78,42.15],[143,42.08],[143.25,41.93],[143.33,42.28],[143.45,42.52],[143.68,42.7],[144.05,42.94],[144.38,42.98],[144.85,43.03],[145.13,43.07],[145.52,43.17],[145.82,43.39],[145.55,43.34],[145.3,43.32],[145.27,43.45],[145.25,43.62],[145.12,43.68],[145.18,44],[145.33,44.34],[145,44.07],[144.67,43.92],[144.3,44.02],[144.25,44.1],[143.9,44.15],[143.6,44.24],[143.36,44.36],[143.12,44.48],[142.96,44.59],[142.58,44.93],[142.36,45.13],[142.11,45.33],[141.94,45.52],[141.75,45.4],[141.64,45.45],[141.63,45.25],[141.73,44.9],[141.79,44.7],[141.7,44.38],[141.64,43.95],[141.5,43.85],[141.33,43.72],[141.4,43.55],[141.38,43.3],[141.28,43.17],[141.02,43.22],[140.78,43.2],[140.5,43.37],[140.34,43.33],[140.42,43.15],[140.52,42.98],[140.25,42.8],[140.03,42.68],[139.85,42.45],[139.78,42.25],[139.98,42.12],[140.13,42],[140.12,41.85],[140.02,41.62],[140.1,41.43]],   // 北海道
+ [[140.91,41.55],[141.16,41.41],[141.46,41.43],[141.43,41.2],[141.4,40.95],[141.42,40.68],[141.55,40.53],[141.72,40.4],[141.82,40.19],[141.93,40],[141.97,39.8],[142.06,39.55],[141.95,39.42],[141.92,39.25],[141.8,39.03],[141.65,38.88],[141.5,38.68],[141.5,38.45],[141.57,38.28],[141.38,38.38],[141.25,38.42],[141.08,38.37],[141,38.25],[140.93,38.03],[140.96,37.83],[141.03,37.5],[141.03,37.3],[140.98,37],[140.85,36.9],[140.75,36.78],[140.65,36.58],[140.6,36.32],[140.62,36.1],[140.72,35.9],[140.87,35.71],[140.65,35.69],[140.48,35.55],[140.39,35.37],[140.4,35.25],[140.3,35.13],[140.1,35.08],[139.96,34.95],[139.87,34.9],[139.77,34.97],[139.85,35.03],[139.83,35.15],[139.8,35.31],[139.92,35.4],[140.05,35.55],[140.03,35.65],[139.9,35.67],[139.78,35.6],[139.72,35.5],[139.65,35.4],[139.7,35.27],[139.68,35.14],[139.62,35.14],[139.58,35.27],[139.48,35.31],[139.3,35.31],[139.16,35.25],[139.15,35.13],[139.08,35.05],[139.13,34.93],[139.05,34.78],[138.95,34.66],[138.85,34.6],[138.76,34.72],[138.78,34.9],[138.78,35.02],[138.87,35.09],[138.7,35.13],[138.55,35.05],[138.5,34.98],[138.38,34.92],[138.32,34.83],[138.23,34.6],[138.05,34.63],[137.8,34.65],[137.55,34.67],[137.25,34.61],[137.02,34.58],[137.15,34.66],[137.3,34.7],[137.32,34.77],[137.22,34.82],[137.05,34.78],[136.98,34.88],[136.97,34.7],[136.83,34.88],[136.85,35.05],[136.72,35.03],[136.65,34.95],[136.53,34.72],[136.57,34.6],[136.75,34.52],[136.9,34.48],[136.9,34.28],[136.75,34.27],[136.55,34.25],[136.33,34.2],[136.22,34.07],[136.1,33.88],[136,33.72],[135.95,33.62],[135.76,33.44],[135.62,33.5],[135.48,33.55],[135.34,33.68],[135.38,33.74],[135.25,33.8],[135.07,33.88],[135.12,34],[135.1,34.1],[135.15,34.22],[135.07,34.27],[135.2,34.33],[135.33,34.43],[135.43,34.57],[135.42,34.67],[135.33,34.71],[135.18,34.68],[134.98,34.64],[134.82,34.72],[134.65,34.77],[134.47,34.75],[134.38,34.73],[134.27,34.72],[134.15,34.62],[133.98,34.58],[133.85,34.45],[133.72,34.5],[133.5,34.47],[133.38,34.43],[133.2,34.4],[133.08,34.37],[132.92,34.32],[132.8,34.3],[132.57,34.22],[132.47,34.36],[132.32,34.33],[132.23,34.22],[132.23,34.1],[132.13,33.95],[132.1,33.83],[131.93,33.95],[131.8,34.03],[131.57,34.02],[131.4,34],[131.25,33.93],[131.15,33.97],[131.02,34.02],[130.93,33.95],[130.87,34.1],[130.87,34.35],[131,34.44],[131.18,34.38],[131.4,34.43],[131.6,34.64],[131.83,34.69],[132.08,34.9],[132.22,35.02],[132.48,35.21],[132.66,35.38],[132.63,35.44],[132.8,35.5],[133.05,35.57],[133.32,35.57],[133.25,35.5],[133.35,35.46],[133.55,35.53],[133.85,35.52],[134.23,35.54],[134.45,35.63],[134.63,35.66],[134.85,35.67],[135.05,35.72],[135.22,35.78],[135.3,35.68],[135.2,35.55],[135.38,35.5],[135.55,35.52],[135.75,35.5],[135.85,35.62],[135.98,35.62],[136.07,35.66],[136,35.78],[135.97,35.98],[136.13,36.22],[136.32,36.35],[136.58,36.6],[136.7,36.8],[136.75,36.92],[136.7,37.13],[136.73,37.32],[136.9,37.4],[137.1,37.48],[137.33,37.53],[137.28,37.42],[137.18,37.3],[137.02,37.22],[136.92,37.2],[137.03,37.13],[136.98,37.05],[137,36.86],[137.07,36.8],[137.22,36.77],[137.4,36.83],[137.45,36.93],[137.6,36.98],[137.87,37.04],[138.1,37.13],[138.25,37.18],[138.55,37.37],[138.7,37.54],[138.82,37.8],[139.06,37.95],[139.28,38.07],[139.45,38.23],[139.53,38.47],[139.6,38.62],[139.73,38.75],[139.83,38.92],[139.9,39.21],[140.03,39.38],[140.05,39.72],[139.97,39.85],[139.85,39.87],[139.72,39.88],[139.7,40],[139.87,39.98],[140,40.03],[140,40.22],[139.93,40.38],[139.85,40.6],[139.93,40.65],[140.2,40.78],[140.28,41],[140.3,41.13],[140.35,41.26],[140.48,41.2],[140.55,41.23],[140.65,41.15],[140.65,41.03],[140.7,40.9],[140.75,40.83],[140.87,40.9],[140.87,41],[140.97,40.93],[141.13,40.87],[141.25,40.95],[141.25,41.1],[141.2,41.28],[141.05,41.2],[140.82,41.13],[140.78,41.22],[140.8,41.33],[140.85,41.47]],   // 本州
+ [[132.02,33.34],[132.22,33.43],[132.42,33.52],[132.5,33.63],[132.68,33.75],[132.7,33.87],[132.78,33.98],[132.92,34.12],[133.02,34.06],[133.17,33.93],[133.3,33.97],[133.55,34],[133.65,34.12],[133.58,34.25],[133.75,34.28],[133.87,34.33],[134.05,34.35],[134.15,34.39],[134.2,34.32],[134.37,34.25],[134.55,34.22],[134.65,34.23],[134.6,34.08],[134.62,33.98],[134.7,33.9],[134.75,33.83],[134.55,33.73],[134.4,33.66],[134.3,33.55],[134.22,33.4],[134.18,33.25],[134.05,33.4],[133.9,33.5],[133.72,33.53],[133.55,33.5],[133.4,33.45],[133.28,33.37],[133.22,33.2],[133.1,33.08],[132.97,32.92],[132.97,32.78],[133.02,32.72],[132.87,32.77],[132.65,32.77],[132.72,32.92],[132.55,32.97],[132.48,33.1],[132.55,33.22],[132.43,33.33],[132.43,33.45],[132.22,33.38]],   // 四国
+ [[130.97,33.95],[131,33.8],[131.05,33.7],[131.18,33.61],[131.35,33.57],[131.5,33.62],[131.62,33.68],[131.73,33.58],[131.68,33.45],[131.52,33.35],[131.5,33.27],[131.65,33.25],[131.9,33.26],[131.82,33.12],[131.9,33.03],[131.93,32.95],[132.08,32.93],[131.92,32.8],[131.75,32.65],[131.68,32.55],[131.63,32.4],[131.57,32.22],[131.5,32.03],[131.45,31.88],[131.45,31.75],[131.4,31.6],[131.35,31.37],[131.2,31.42],[131.1,31.47],[131.05,31.35],[131.08,31.25],[130.9,31.1],[130.67,31],[130.78,31.2],[130.8,31.38],[130.72,31.52],[130.75,31.68],[130.62,31.72],[130.55,31.58],[130.57,31.4],[130.63,31.23],[130.57,31.16],[130.43,31.25],[130.28,31.27],[130.12,31.42],[130.3,31.55],[130.27,31.72],[130.2,31.85],[130.18,32.03],[130.35,32.12],[130.42,32.25],[130.52,32.4],[130.6,32.52],[130.5,32.62],[130.62,32.7],[130.58,32.82],[130.48,32.95],[130.42,33.03],[130.35,33.13],[130.25,33.17],[130.15,33.1],[130.22,32.97],[130.12,32.87],[130.28,32.87],[130.37,32.77],[130.3,32.65],[130.18,32.6],[130.18,32.73],[130.05,32.76],[129.92,32.7],[129.75,32.57],[129.8,32.72],[129.72,32.82],[129.63,32.95],[129.68,33.1],[129.58,33.22],[129.57,33.37],[129.75,33.37],[129.87,33.55],[129.97,33.47],[130.1,33.6],[130.22,33.6],[130.38,33.6],[130.38,33.68],[130.52,33.87],[130.68,33.9],[130.82,33.94]],   // 九州
+ [[130,32.55],[130.2,32.52],[130.43,32.56],[130.35,32.4],[130.2,32.3],[130.03,32.2],[129.98,32.35]],   // 天草
+ [[138.51,38.33],[138.5,38.15],[138.45,38.07],[138.57,38.05],[138.53,37.9],[138.3,37.8],[138.2,37.83],[138.32,37.97],[138.22,38.03],[138.28,38.2]],   // 佐渡
+ [[135.02,34.61],[134.95,34.42],[134.93,34.27],[134.75,34.19],[134.66,34.22],[134.72,34.35],[134.8,34.47],[134.93,34.58]],   // 淡路島
+ [[129.47,34.7],[129.42,34.4],[129.33,34.15],[129.2,34.12],[129.2,34.35],[129.3,34.62]],   // 対馬
+ [[131.07,30.83],[131.05,30.55],[130.95,30.35],[130.87,30.4],[130.97,30.7]],   // 種子島
+ [[129.72,28.52],[129.68,28.33],[129.42,28.15],[129.25,28.07],[129.15,28.25],[129.35,28.38],[129.55,28.48]],   // 奄美大島
+ [[128.26,26.87],[128.28,26.65],[128.05,26.52],[127.93,26.45],[127.95,26.3],[127.82,26.25],[127.83,26.17],[127.67,26.08],[127.65,26.22],[127.72,26.44],[127.85,26.5],[127.97,26.59],[127.88,26.71],[127.98,26.7],[128.15,26.78]],   // 沖縄本島
+ [[145.45,43.78],[145.6,43.72],[145.85,43.95],[146.15,44.15],[146.45,44.33],[146.58,44.5],[146.35,44.45],[146,44.35],[145.75,44.2],[145.55,44]],   // 国後島
+ [[146.87,44.43],[147.2,44.6],[147.6,44.75],[148,45],[148.5,45.25],[148.88,45.5],[148.6,45.5],[148.1,45.3],[147.7,45.15],[147.3,44.95],[147,44.75]],   // 択捉島
+ [[126.15,33.3],[126.3,33.2],[126.6,33.23],[126.9,33.38],[126.9,33.52],[126.6,33.55],[126.3,33.47]],   // 済州島
+ [[142.1,50.6],[142.15,49],[142,48],[142.05,47.5],[141.85,46.9],[141.9,46.3],[142.08,45.9],[142.3,46.15],[142.5,46.6],[142.8,46.68],[143.2,46.6],[143.4,46.3],[143.42,46.03],[143.58,46.3],[143.5,46.8],[143.2,47.3],[142.75,47.4],[142.6,48],[142.9,48.8],[143.3,49.3],[144.3,49],[144.7,48.65],[144.5,49.1],[143.9,49.6],[143.6,50.6],[143.3,52],[143.2,54],[142.6,54.3],[142,53.5],[141.7,52.3],[142,51.5]],   // サハリン
+ [[96,56],[141.5,56],[140.5,54.2],[141.2,53.2],[141.4,52.2],[140.8,51.5],[140.5,50.5],[140.55,49.5],[140.2,48.6],[139.5,48],[139,47.3],[138.25,46.5],[137.7,45.8],[136.8,45],[136.2,44.5],[135.6,44],[135,43.5],[134.2,43.1],[133.2,42.75],[132.9,42.8],[132.4,43.15],[132.05,43.1],[131.75,43.3],[131.5,42.9],[130.85,42.6],[130.7,42.3],[130.3,42.2],[130,41.9],[129.8,41.5],[129.75,40.9],[129.3,40.65],[128.6,40.2],[127.9,39.9],[127.55,39.75],[127.45,39.3],[127.6,39.1],[128.1,38.8],[128.45,38.45],[128.75,38],[129.1,37.6],[129.4,37.1],[129.45,36.6],[129.4,36.1],[129.57,36.05],[129.45,35.6],[129.25,35.25],[129,35.08],[128.6,35.05],[128.4,34.85],[127.9,34.85],[127.7,34.65],[127.3,34.55],[126.9,34.4],[126.5,34.3],[126.2,34.5],[126.35,34.85],[126.4,35.3],[126.55,35.7],[126.6,36],[126.45,36.3],[126.15,36.75],[126.5,36.95],[126.8,37],[126.6,37.4],[126.2,37.75],[125.7,37.95],[125.2,37.85],[124.7,38.1],[125,38.55],[125.2,38.75],[125.1,39.2],[124.7,39.55],[124.3,39.85],[123.6,39.75],[123,39.55],[122.3,39.2],[121.7,38.95],[121.2,38.75],[121.1,39],[121.4,39.4],[121.6,39.8],[122,40.3],[122.2,40.65],[121.8,40.9],[121.2,40.92],[120.9,40.65],[120.4,40.3],[119.7,39.95],[119.3,39.5],[118.9,39.15],[118.3,39.02],[117.75,39.1],[117.6,38.7],[117.85,38.3],[118.4,38.08],[118.95,37.95],[119.2,37.7],[119,37.35],[119.35,37.12],[119.9,37.38],[120.3,37.65],[120.7,37.75],[121.4,37.55],[122.1,37.5],[122.7,37.4],[122.5,37],[122.2,36.9],[121.6,36.75],[120.9,36.5],[120.4,36.1],[119.5,35.5],[119.3,35.1],[119.25,34.75],[119.75,34.45],[120.25,34.2],[120.6,33.6],[120.85,33],[121,32.6],[121.4,32.25],[121.6,32],[121.9,31.7],[121.9,31.2],[121.95,30.9],[121.5,30.7],[120.8,30.5],[121.3,30.2],[121.9,29.9],[121.95,29.3],[121.6,28.8],[121.6,28.3],[121.1,27.9],[120.6,27.4],[120.2,26.9],[119.7,26.3],[119.6,25.9],[119.6,25.45],[119.1,25.2],[118.9,24.9],[118.6,24.6],[118.1,24.45],[117.8,24],[117.3,23.6],[116.7,23.3],[116.2,22.9],[115.5,22.7],[114.9,22.6],[114.3,22.3],[113.9,22.45],[113.6,22.75],[113.55,22.2],[113,21.95],[112.3,21.7],[111.6,21.5],[110.9,21.4],[110.5,21.15],[110.5,20.6],[110.3,20.3],[109.95,20.3],[109.8,20.9],[109.75,21.4],[109.2,21.6],[108.5,21.65],[108,21.5],[107.4,21.25],[107,20.85],[106.7,20.4],[106.55,19.9],[105.9,19.3],[105.7,18.8],[106.1,18.2],[106.5,17.6],[107.1,16.9],[107.8,16.35],[108.3,16.05],[108.9,15.3],[109.25,14],[109.3,13],[109.2,11.9],[109,11.4],[108.3,11],[107.6,10.5],[107.1,10.35],[106.8,9.9],[106.5,9.5],[105.8,9.2],[105.1,8.6],[104.8,8.7],[104.85,9.3],[105.1,10],[104.5,10.4],[103.6,10.6],[103,11.3],[102.9,11.8],[102.2,12.2],[101.5,12.65],[100.95,12.7],[100.9,13.4],[100.5,13.5],[100,13.3],[99.95,12.6],[99.8,11.7],[99.5,10.9],[99.2,10.2],[99.3,9.3],[99.9,9.2],[100.1,8.5],[100.3,7.9],[96,7]],   // 大陸（沿海州〜朝鮮半島〜中国〜インドシナ）
+ [[108.65,19.3],[109,19.75],[109.5,19.95],[110.1,20.05],[110.65,20.1],[111,19.75],[110.6,19.1],[110.4,18.7],[110,18.4],[109.5,18.2],[108.95,18.35],[108.65,18.6],[108.6,19]],   // 海南島
+ [[121.55,25.3],[121.95,25],[121.85,24.6],[121.6,24],[121.4,23.3],[121.1,22.7],[120.85,21.92],[120.7,22.1],[120.6,22.4],[120.3,22.6],[120.15,23],[120.1,23.6],[120.35,24.1],[120.7,24.6],[121,25.05],[121.3,25.15]],   // 台湾
+ [[120.6,18.5],[121,18.62],[121.6,18.4],[122.2,18.45],[122.3,17.8],[122.4,17.2],[122.2,16.5],[121.6,15.95],[121.55,15.3],[121.75,14.7],[121.6,14.2],[122.2,13.95],[122.7,14.3],[123.1,14],[123.3,13.85],[123.9,13.75],[123.75,13.2],[124.15,12.9],[124.1,12.55],[123.85,12.75],[123.3,13],[123,13.45],[122.8,13.6],[122.65,13.2],[122.5,13.5],[122.3,13.85],[121.75,13.9],[121.3,13.62],[120.65,13.8],[120.6,14.3],[120.4,14.5],[120.05,14.8],[119.9,15.4],[119.8,16.1],[120.1,16.1],[120.35,16.2],[120.3,16.6],[120.4,17.5],[120.55,18.1]],   // ルソン島
+ [[120.35,13.45],[120.95,13.5],[121.5,13.15],[121.5,12.6],[121.2,12.25],[120.9,12.3],[120.75,12.9]],   // ミンドロ島
+ [[124.3,12.55],[125,12.6],[125.5,12.2],[125.75,11.2],[125.4,11.1],[125.2,10.3],[125,10.05],[124.75,10.15],[124.75,10.8],[124.4,11.4],[124.45,11.9]],   // サマール島・レイテ島
+ [[121.9,11.9],[122.5,11.6],[123.1,11.55],[123,11],[122.7,10.75],[122.2,10.45],[121.95,10.5],[122,11.2]],   // パナイ島
+ [[122.9,10.9],[123.5,10.9],[123.3,10.2],[123.3,9.5],[123.1,9.05],[122.6,9.4],[122.4,9.75],[122.85,10.1]],   // ネグロス島
+ [[124.05,11.25],[124,10.6],[123.6,9.9],[123.35,9.45],[123.4,9.9],[123.75,10.6],[123.95,11.2]],   // セブ島
+ [[125.45,9.8],[125.95,9.3],[126.3,8.9],[126.45,8],[126.6,7.3],[126.2,6.3],[125.95,6.9],[125.65,7.2],[125.4,6.6],[125.5,5.9],[125.3,5.6],[124.9,5.9],[124.2,6.2],[124,6.8],[124.2,7.35],[123.5,7.6],[123.3,7.45],[122.8,7.5],[122.1,6.95],[121.95,7.2],[122.2,7.95],[122.6,8.1],[123.3,8.6],[123.75,8.6],[123.85,8.15],[124.3,8.55],[124.75,8.5],[124.8,9],[125.2,8.95],[125.5,9.05]],   // ミンダナオ島
+ [[119.55,11.35],[119.7,10.6],[119.3,10.2],[118.75,9.7],[118.2,9.1],[117.6,8.6],[117.2,8.35],[117.3,8.75],[118,9.5],[118.9,10.4],[119.3,11]]   // パラワン島
+];
+// 小さな島（点で表す）: [東経, 北緯, 点の大きさ]
+const ISLES=[[141.24,45.18,2.4],[141.03,45.4,1.7],[139.47,42.15,2],[146.75,43.8,2],[146.15,43.5,1.2],[133.33,36.25,2.3],[133.05,36.08,1.7],[129.72,33.78,2],[128.75,32.7,2.4],[129.05,32.95,2],[129.85,31.8,1.4],[130.52,30.34,2.7],[130.2,30.46,1.1],[129.92,29.97,1.1],[129.87,29.85,1.2],[129.71,29.64,1.2],[129.6,29.46,1],[129.2,29.15,1],[129.97,28.32,1.5],[128.95,27.78,2.4],[128.62,27.37,1.7],[128.43,27.04,1.2],[127.95,27.03,1.1],[126.8,26.35,1.7],[127.33,26.2,1.1],[139.4,34.74,1.8],[139.26,34.37,1.1],[139.14,34.21,1.1],[139.52,34.08,1.4],[139.6,33.87,1],[139.79,33.11,1.5],[139.77,32.46,0.9],[140.3,30.48,0.9],[142.2,27.08,1.3],[142.15,26.65,1.1],[130.87,37.5,1.3],[131.25,25.85,1.1],[125.3,24.8,2],[124.2,24.4,2],[123.8,24.33,1.9],[123,24.45,1],[124.2,9.85,5],[123.6,12.2,4.5],[122.1,30.05,1.6]];
+const VIEWS={ top:{lon0:136.5,lat0:36.3,S:0.23,cx:W/2,cy:H/2}, path:{lon0:133,lat0:27,S:0.098,cx:W/2,cy:253}, town:{lon0:136.5,lat0:35.5,S:0.27,cx:W/2,cy:H/2} };
+function pj(v,lon,lat){ return [v.cx+(lon-v.lon0)*111.2*Math.cos(v.lat0*D2R)*v.S, v.cy-(lat-v.lat0)*111.2*v.S]; }
+function sea(a,b){ const gg=ctx.createLinearGradient(0,0,0,H); gg.addColorStop(0,a); gg.addColorStop(1,b); ctx.fillStyle=gg; ctx.fillRect(0,0,W,H); }
+// 陸の形は画面（①③④）ごとに1回だけ作っておく
+const LCACHE=[];
+function landShapes(v){ for(let i=0;i<LCACHE.length;i++){ if(LCACHE[i][0]===v) return LCACHE[i][1]; }
+  const A=LANDS.map(function(Pg){ const Q=Pg.map(function(q){ return pj(v,q[0],q[1]); }), n=Q.length, ph=new Path2D();
+    ph.moveTo((Q[n-1][0]+Q[0][0])/2,(Q[n-1][1]+Q[0][1])/2);
+    for(let i=0;i<n;i++){ const b=Q[(i+1)%n]; ph.quadraticCurveTo(Q[i][0],Q[i][1],(Q[i][0]+b[0])/2,(Q[i][1]+b[1])/2); }
+    ph.closePath(); return ph; });
+  LCACHE.push([v,A]); return A; }
+function drawLand(v,fill,stroke){ ctx.fillStyle=fill; ctx.strokeStyle=stroke; ctx.lineWidth=v.S<0.15?0.7:1; ctx.lineJoin='round';
+  landShapes(v).forEach(function(ph){ ctx.fill(ph); ctx.stroke(ph); });
+  ISLES.forEach(function(I){ const q=pj(v,I[0],I[1]); ctx.beginPath(); ctx.arc(q[0],q[1],Math.max(0.8,I[2]*v.S/0.2),0,TAU); ctx.fill(); }); }
+function scaleBar(v,km){ const w=km*v.S, x=W-14-w, y=H-16; ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x,y-5); ctx.lineTo(x,y); ctx.lineTo(x+w,y); ctx.lineTo(x+w,y-5); ctx.stroke(); txt(ctx,km+' km',x+w/2,y-6,11.5,'#fff','center',800);
+  arrow(ctx,W-22,H-36,W-22,H-62,'#fff',2,5); txt(ctx,'北',W-22,H-66,11.5,'#fff','center',800); }
+
+// ---------- 雲のうず・風の矢印 ----------
+function drawTyphoon(cx,cy,S,phi){ const RM=rmOf(), Rc=cloudR();
+  let gg=ctx.createRadialGradient(cx,cy,RM*S,cx,cy,Rc*S*1.05); gg.addColorStop(0,'rgba(255,255,255,'+(0.9*CA).toFixed(2)+')'); gg.addColorStop(.5,'rgba(255,255,255,'+(0.5*CA).toFixed(2)+')'); gg.addColorStop(.85,'rgba(255,255,255,'+(0.16*CA).toFixed(2)+')'); gg.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=gg; ctx.beginPath(); ctx.arc(cx,cy,Rc*S*1.05,0,TAU); ctx.fill();
+  const M=42;
+  for(let k=0;k<NARM;k++) for(let j=0;j<M;j++){ const u=fr(j/M-tt*0.03), r=RM*1.3+(Rc-RM*1.3)*Math.pow(u,1.15);
+    const a=phi-BW*Math.log(r/RM)+k*TAU/NARM+Math.sin(j*7.3+k)*0.09, x=cx+Math.cos(a)*r*S, y=cy-Math.sin(a)*r*S;
+    const br=(0.2*Rc*(1-0.5*u))*S+5, ba=Math.min(1,u*9)*Math.pow(1-u,0.55); blob(x+br*0.16,y+br*0.16,br,ba*0.5,1); blob(x,y,br,ba); blob(x,y,br*0.6,ba*0.8); }
+  const cd=Math.max(RM*3,Rc*0.42)*S; gg=ctx.createRadialGradient(cx,cy,RM*S*0.6,cx,cy,cd); gg.addColorStop(0,'rgba(255,255,255,'+(0.98*CA).toFixed(2)+')'); gg.addColorStop(.6,'rgba(255,255,255,'+(0.85*CA).toFixed(2)+')'); gg.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=gg; ctx.beginPath(); ctx.arc(cx,cy,cd,0,TAU); ctx.fill();
+  ctx.strokeStyle='rgba(110,125,152,.42)'; ctx.lineWidth=Math.max(1.1,S*5);
+  for(let k=0;k<6;k++){ ctx.beginPath(); for(let i=0;i<=14;i++){ const r=RM*(1.02+i*0.17), a=phi+k*TAU/6-BW*Math.log(r/RM), x=cx+Math.cos(a)*r*S, y=cy-Math.sin(a)*r*S; if(i) ctx.lineTo(x,y); else ctx.moveTo(x,y); } ctx.stroke(); }
+  const clr=clamp((VM-20)/22,0.12,1), er=Math.max(RM*0.62*S,3.5); gg=ctx.createRadialGradient(cx,cy,0,cx,cy,er*1.35); gg.addColorStop(0,'rgba(9,40,74,'+clr.toFixed(2)+')'); gg.addColorStop(.7,'rgba(9,40,74,'+(clr*0.85).toFixed(2)+')'); gg.addColorStop(1,'rgba(9,40,74,0)'); ctx.fillStyle=gg; ctx.beginPath(); ctx.arc(cx,cy,er*1.35,0,TAU); ctx.fill(); }
+const WP=[]; for(let i=0;i<170;i++) WP.push({r:100,a:0,age:0,life:1});
+function spawn(p,any){ const RM=rmOf(); p.r=RM*0.95+Math.pow(Math.random(),0.8)*(Math.max(R15*1.3,cloudR())-RM*0.95); p.a=Math.random()*TAU; p.life=1.6+Math.random()*3; p.age=any?Math.random()*p.life:0; }
+function stepWind(dt){ const RM=rmOf(), K=2.2; WP.forEach(function(p){ const v=prof(p.r), inf=inflow(p.r); p.a+=v*K*Math.cos(inf)/Math.max(p.r,20)*dt; p.r-=v*K*Math.sin(inf)*dt; p.age+=dt; if(p.age>p.life||p.r<RM*0.8) spawn(p); }); }
+function drawWind(cx,cy,S,mv,zoom){ const RM=rmOf(); WP.forEach(function(p){ if(zoom&&p.r>RM*3.5) return; const ca=Math.cos(p.a), sa=Math.sin(p.a), x=cx+ca*p.r*S, y=cy-sa*p.r*S; if(x<-20||x>W+20||y<-20||y>H+20) return;
+  const wv=windAt(ca*p.r,sa*p.r,mv), sp=Math.hypot(wv[0],wv[1]); if(sp<1) return; const ux=wv[0]/sp, uy=-wv[1]/sp, L=clamp(sp*(zoom?0.7:0.5),5,zoom?30:24), al=Math.sin(Math.PI*clamp(p.age/p.life,0,1));
+  ctx.globalAlpha=0.2+0.8*al; arrow(ctx,x-ux*L/2,y-uy*L/2,x+ux*L/2,y+uy*L/2,wcol(sp),zoom?2.2:1.7,zoom?4.6:3.6); }); ctx.globalAlpha=1; }
+function ring(cx,cy,r,col){ ctx.strokeStyle=col; ctx.lineWidth=2.2; ctx.beginPath(); ctx.arc(cx,cy,r,0,TAU); ctx.stroke(); }
+
+// ---------- ① 上から見る ----------
+function drawTop(){ const v=VIEWS.top, S=v.S, cx=v.cx, cy=v.cy, RM=rmOf();
+  sea('#0a2c52','#0d3f70'); drawLand(v,'rgba(86,140,100,.92)','rgba(220,240,220,.45)');
+  const phi=tt*(0.16+VM/62*0.5);
+  CA=0.93; drawTyphoon(cx,cy,S,phi); CA=1; drawWind(cx,cy,S,false,false);
+  const R25=r25(); ring(cx,cy,R15*S,'#fde047'); if(R25>0) ring(cx,cy,R25*S,'#f87171');
+  if(R15*S>cy-34) tag(ctx,'強風域（15m/s以上）',cx-Math.min(R15*S,W/2)+12,cy+70,12,'#fde047','left'); else tag(ctx,'強風域（風速15m/s以上）半径'+R15+'km',cx,cy+R15*S+19,12,'#fde047','center');
+  if(R25>0) tag(ctx,'暴風域（25m/s以上）',cx,cy-R25*S-8,12,'#fecaca','center'); else tag(ctx,'暴風域（25m/s以上）はなし',cx,cy-RM*S-22,12,'#fecaca','center');
+  // 中心の拡大
+  const ix=W-88, iy=92, ir=78, S2=ir/(RM*3.3);
+  ctx.strokeStyle='rgba(255,255,255,.5)'; ctx.lineWidth=1; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(ix-ir*0.72,iy+ir*0.72); ctx.stroke(); ctx.setLineDash([]);
+  ctx.save(); ctx.beginPath(); ctx.arc(ix,iy,ir,0,TAU); ctx.clip(); ctx.fillStyle='#0b3a6b'; ctx.fillRect(ix-ir,iy-ir,ir*2,ir*2); drawTyphoon(ix,iy,S2,phi); drawWind(ix,iy,S2,false,true); ctx.restore();
+  ctx.strokeStyle='#fff'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(ix,iy,ir,0,TAU); ctx.stroke();
+  tag(ctx,'目',ix,iy+5,13,'#fff','center','rgba(8,20,40,.55)'); tag(ctx,'目のかべ（風がいちばん強い）',ix,iy+ir+18,11.5,'#fff','center'); txt(ctx,'中心のあたり（拡大）',ix,iy-ir-5,11,'#e2e8f0','center',800);
+  // 情報
+  pane(ctx,8,8,268,82); txt(ctx,clsName(),18,30,16.5,'#fde68a','left',900);
+  txt(ctx,'最大風速 '+VM+' m/s ・ 中心気圧のめやす 約'+Math.round(presOf(VM))+' hPa',18,50,11.8,'#fff','left',700);
+  txt(ctx,'強風域の半径 '+R15+' km ・ 風は反時計回りに中心へ',18,68,11.8,'#fff','left',700);
+  txt(ctx,'（うしろの緑は日本列島。大きさをくらべるため）',18,83,10,'#cbd5e1','left',600);
+  pane(ctx,8,H-58,214,50); txt(ctx,'風の矢印の色',16,H-41,10.5,'#cbd5e1','left',700);
+  arrow(ctx,16,H-24,36,H-24,'rgba(255,255,255,.9)',1.8,3.6); txt(ctx,'15未満',40,H-20,10.5,'#fff','left',700); arrow(ctx,84,H-24,104,H-24,'#fde047',1.8,3.6); txt(ctx,'15以上',108,H-20,10.5,'#fde047','left',700); arrow(ctx,152,H-24,172,H-24,'#fb7185',1.8,3.6); txt(ctx,'25以上',176,H-20,10.5,'#fecaca','left',700);
+  scaleBar(v,500); }
+
+// ---------- ② 断面 ----------
+const GY=384, CXS=W/2, EYE=24, WALLW=38, TOPY=118, BASE=GY-46;
+const TOW=[[45,23,1.0,-1],[82,19,0.86,-1],[106,21,0.79,-1],[132,21,0.71,-1],[158,21,0.64,-1],[181,17,0.5,-1],[226,19,0.55,0],[245,17,0.46,0],[286,18,0.42,2.1],[303,15,0.33,2.1]];   // 中心からの位置・半幅・高さ・断続の位相（-1＝ずっと）
+const FP=[]; for(let i=0;i<64;i++) FP.push({q:Math.random(),lane:Math.random(),sd:i%2?1:-1});
+function hsOf(){ return 0.42+0.58*pw; }
+function towerTop(hf){ return BASE-(BASE-TOPY)*hf*hsOf(); }
+function pulse(ph){ return ph<0?1:clamp(Math.sin(tt*0.7+ph)*1.6+0.5,0,1); }
+function secProfile(ax){ if(ax<EYE) return 0.12+0.3*Math.pow(ax/EYE,2); const xw=EYE+WALLW*0.45; if(ax<xw) return 0.42+0.58*(ax-EYE)/(xw-EYE); return 0.25+0.75*Math.pow(xw/ax,0.62); }
+function secRain(ax,sd){ let v; if(ax<EYE) v=0.03; else if(ax<EYE+WALLW+6) v=1; else if(ax<190) v=0.62-0.2*(ax-70)/120; else if(ax>=212&&ax<=252) v=0.6*pulse(sd); else if(ax>=274&&ax<=310) v=0.5*pulse(2.1+sd); else v=0.03; return v*clamp(pw*1.3,0,1); }
+function secTarget(){ if(LAND) return 0.15; return SST>26?clamp(0.6+(SST-26)*0.133,0,1):clamp(0.45-(26-SST)*0.08,0.15,1); }
+function secState(){ const tg=secTarget(); return Math.abs(tg-pw)<0.035?(tg<0.5?'弱まった':'勢力を保っている'):tg>pw?'発達している':'弱まっている'; }
+function flowPos(q,lane,sd){ const xw=EYE+WALLW*0.5, top=towerTop(1)+10+lane*12, yb=GY-8-lane*26; let x,y;
+  if(q<0.34){ const f=Math.pow(q/0.34,1.25); x=306-(306-xw)*f; y=yb; }
+  else if(q<0.6){ const f=(q-0.34)/0.26; x=xw+f*16+(lane-0.5)*14*Math.sin(Math.PI*f); y=yb-(yb-top)*f; }
+  else { const f=(q-0.6)/0.4; x=xw+16+f*(296-xw)*hsOf(); y=top-4+f*f*26; }
+  return [CXS+sd*x,y]; }
+function drawSection(){
+  let gg=ctx.createLinearGradient(0,0,0,GY); gg.addColorStop(0,'#0b1d45'); gg.addColorStop(.55,'#1d4ed8'); gg.addColorStop(1,'#7cb7f5'); ctx.fillStyle=gg; ctx.fillRect(0,0,W,GY);
+  const hs=hsOf(), ca=0.45+0.55*pw, wt=towerTop(1);
+  [-1,1].forEach(function(sd){ for(let i=0;i<18;i++){ const x=CXS+sd*(EYE+18+i*15.5*(0.55+0.45*hs)); blob(x,wt+10+i*0.7,25-i*0.7,(0.95-i*0.045)*ca); blob(x+sd*7,wt+2+i*0.5,17-i*0.5,(0.8-i*0.04)*ca,2); } });
+  [-1,1].forEach(function(sd){ for(let i=0;i<9;i++){ const x=CXS+sd*(64+i*15); blob(x,BASE-6-6*Math.sin(i*1.7),24,0.8*ca,true); blob(x,BASE-22-8*Math.sin(i*1.7),22,0.8*ca); } });
+  [-1,1].forEach(function(sd){ TOW.forEach(function(t,k){ const top=towerTop(t[2]), pu=t[3]<0?1:0.5+0.5*pulse(t[3]+sd); let j=0, lean=0;
+    for(let y=BASE;y>=top;y-=11,j++){ lean=(k===0?(BASE-y)*0.10:0); const rr2=t[1]*(1.0+0.2*Math.sin(j*1.9+k*2.3))*(0.85+0.15*hs)*1.22; blob(CXS+sd*(t[0]+lean),y,rr2,(j<2?0.95:1)*ca*pu,j<2?1:2); }
+    blob(CXS+sd*(t[0]+lean-4),top+2,t[1]*1.05,ca*pu,2); blob(CXS+sd*(t[0]+lean+6),top+5,t[1]*0.9,ca*pu,2); }); });
+  if(pw<0.4){ for(let y=BASE;y>=towerTop(0.6);y-=16) blob(CXS,y,28,(0.4-pw)*2.2); }
+  // 雨
+  const RZ=[[EYE,EYE+WALLW+6,24,13,1.0,-1],[EYE+WALLW+6,190,30,9,0.62,-1],[212,252,9,8,0.6,0],[274,310,8,8,0.5,2.1]];
+  [-1,1].forEach(function(sd){ RZ.forEach(function(z,zi){ const pu=z[5]<0?1:pulse(z[5]+sd), al=z[4]*pu*clamp(pw*1.3,0,1); if(al<0.03) return; ctx.strokeStyle='rgba(224,238,255,'+al.toFixed(2)+')'; ctx.lineWidth=zi===0?1.8:1.25; ctx.beginPath();
+    for(let i=0;i<z[2];i++){ const x=CXS+sd*(z[0]+fr(i*0.618+zi*0.3)*(z[1]-z[0])), y=BASE+4+fr(tt*(1.5+zi*0.1)+i*0.37)*(GY-BASE-8); ctx.moveTo(x,y); ctx.lineTo(x-sd*2.5,y+z[3]); } ctx.stroke(); }); });
+  // 海 or 陸
+  const t=clamp((SST-22)/8,0,1), seaC=mix([23,64,150],[10,116,150],t);
+  if(!LAND){ ctx.fillStyle=seaC; ctx.fillRect(0,GY,W,H-GY);
+    gg=ctx.createLinearGradient(0,GY,0,GY+24); gg.addColorStop(0,'rgba(251,146,60,'+(0.6*t).toFixed(2)+')'); gg.addColorStop(1,'rgba(251,146,60,0)'); ctx.fillStyle=gg; ctx.fillRect(0,GY,W,24);
+    ctx.fillStyle=seaC; ctx.strokeStyle='rgba(255,255,255,.75)'; ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(0,GY+7);
+    for(let x=0;x<=W;x+=4){ const a=1.2+6*pw*secProfile(Math.abs(x-CXS)); ctx.lineTo(x,GY-a*(0.5+0.5*Math.sin(x*0.13+(x<CXS?-1:1)*tt*3.4))); } ctx.lineTo(W,GY+7); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); for(let x=0;x<=W;x+=4){ const a=1.2+6*pw*secProfile(Math.abs(x-CXS)), y=GY-a*(0.5+0.5*Math.sin(x*0.13+(x<CXS?-1:1)*tt*3.4)); if(x) ctx.lineTo(x,y); else ctx.moveTo(x,y); } ctx.stroke();
+  } else { ctx.fillStyle='#6f8f3f'; ctx.fillRect(0,GY,W,H-GY); ctx.fillStyle='#4d6b2a'; ctx.fillRect(0,GY,W,5);
+    [-286,-196,-112,118,204,290].forEach(function(dx,i){ const x=CXS+dx, k=pw*secProfile(Math.abs(dx)), sd=dx<0?1:-1, bend=sd*(k*9+Math.sin(tt*(4+k*5)+i)*k*3);
+      ctx.strokeStyle='#5b3a1a'; ctx.lineWidth=3; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(x,GY+2); ctx.quadraticCurveTo(x,GY-10,x+bend,GY-20); ctx.stroke(); ctx.lineCap='butt'; ctx.fillStyle='#166534'; ctx.beginPath(); ctx.arc(x+bend*1.15,GY-25,9,0,TAU); ctx.fill(); });
+    [-240,-150,160,248].forEach(function(dx){ const x=CXS+dx; ctx.fillStyle='#fef3c7'; ctx.fillRect(x-9,GY-11,18,12); ctx.fillStyle='#b45309'; ctx.beginPath(); ctx.moveTo(x-12,GY-11); ctx.lineTo(x,GY-21); ctx.lineTo(x+12,GY-11); ctx.closePath(); ctx.fill(); }); }
+  // 水蒸気
+  const sup=LAND?0.06:clamp((SST-23)/6,0.08,1), nv=Math.round(76*sup);
+  for(let i=0;i<nv;i++){ const ph=fr(tt*0.22+i*0.137), x0=fr(i*0.618)*W, ax=Math.abs(x0-CXS); if(ax<EYE+8) continue; const x=x0+(CXS-x0)/ax*ph*26+Math.sin(tt*2+i)*2.5, y=GY-2-ph*38; ctx.fillStyle='rgba(186,230,253,'+(0.95*Math.sin(Math.PI*ph)).toFixed(2)+')'; ctx.beginPath(); ctx.arc(x,y,2.2,0,TAU); ctx.fill(); }
+  // 空気の流れ
+  FP.forEach(function(p){ const a=flowPos(p.q,p.lane,p.sd), b=flowPos(Math.min(1,p.q+0.012),p.lane,p.sd), an=Math.atan2(b[1]-a[1],b[0]-a[0]); const col=p.q<0.34?'#67e8f9':p.q<0.6?'#f59e0b':'#f8fafc'; const al=clamp(p.q*25,0,1)*clamp((1-p.q)*9,0,1)*(0.35+0.65*pw); tri(a[0],a[1],an,7.4,col,al); });
+  [-1,1].forEach(function(sd){ TOW.forEach(function(tw,k){ if(k===0||k%2) return; const top=towerTop(tw[2]), pu=tw[3]<0?1:pulse(tw[3]+sd); for(let i=0;i<3;i++){ const f=fr(tt*0.16*(0.5+pw)+i/3+k*0.21); tri(CXS+sd*(tw[0]+(i-1)*6),BASE-f*(BASE-top),-Math.PI/2,5.4,'#f59e0b',Math.sin(Math.PI*f)*0.8*pu*(0.3+0.7*pw)); } }); });
+  if(pw>=0.3){ for(let i=0;i<5;i++){ const f=fr(tt*0.09+i/5); tri(CXS+(fr(i*0.618)-0.5)*EYE*1.1,wt+26+f*(GY-34-wt-26),Math.PI/2,5,'#bfdbfe',Math.sin(Math.PI*f)*0.95); } }
+  // ラベル
+  ctx.strokeStyle='rgba(255,255,255,.6)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(CXS,46); ctx.lineTo(CXS,wt+18); ctx.stroke();
+  tag(ctx,pw>=0.4?'目：下降気流で雲が少ない':'目がはっきりしなくなる',CXS,38,12.5,'#fff','center');
+  arrow(ctx,CXS+110,wt-8,CXS+178,wt-8,'#f8fafc',2,5); arrow(ctx,CXS-110,wt-8,CXS-178,wt-8,'#f8fafc',2,5); txt(ctx,'上空でふき出す',CXS+186,wt-4,11.5,'#f8fafc','left',800); txt(ctx,'上空でふき出す',CXS-186,wt-4,11.5,'#f8fafc','right',800);
+  const ly=GY+21; txt(ctx,'目',CXS,ly,12,'#fff','center',900);
+  [-1,1].forEach(function(sd){ txt(ctx,'目のかべ',CXS+sd*62,ly,11.5,'#fde68a','center',900); txt(ctx,'内側の雨の帯',CXS+sd*148,ly,11.5,'#fff','center',800); txt(ctx,'外側の雨の帯',CXS+sd*262,ly,11.5,'#fff','center',800); });
+  const why=LAND?'陸の上：水蒸気の補給がとだえ、地面とのまさつも大きい → 急におとろえる':SST>26?'あたたかい海（海面水温 '+SST+'℃）：水蒸気がたくさん補給される':'海面水温が低い（'+SST+'℃）：水蒸気が少なく、おとろえていく';
+  txt(ctx,why,CXS,GY+44,12.5,'#fff','center',800);
+  txt(ctx,'目のかべ＝積乱雲のかべ。雨と風がいちばん強い ／ 外側の雨の帯は、中心から200〜600kmあたり',CXS,GY+64,10.5,'#e2e8f0','center',600);
+  pane(ctx,8,8,236,96); const LG=[['#67e8f9','しめった空気が中心へふきこむ'],['#f59e0b','上昇気流：雲ができ、熱が出る'],['#f8fafc','上空で外へふき出す'],['#bfdbfe','目の中は下降気流']];
+  LG.forEach(function(q,i){ tri(22,24+i*18,i===1?-Math.PI/2:i===3?Math.PI/2:0,5.5,q[0],1); txt(ctx,q[1],34,28+i*18,11.5,'#fff','left',700); });
+  ctx.fillStyle='rgba(186,230,253,.95)'; ctx.beginPath(); ctx.arc(22,95,2.6,0,TAU); ctx.fill(); txt(ctx,LAND?'水蒸気（陸ではほとんど出ない）':'海から出る水蒸気',34,99,11.5,'#fff','left',700);
+  pane(ctx,W-204,8,196,58); txt(ctx,'台風の勢力',W-194,27,11.5,'#cbd5e1','left',700); const st=secState(); txt(ctx,st,W-18,27,12.5,st==='発達している'?'#fca5a5':(st==='弱まっている'||st==='弱まった')?'#93c5fd':'#fde68a','right',900);
+  ctx.fillStyle='rgba(255,255,255,.2)'; rr(ctx,W-194,36,176,12,6); ctx.fill(); ctx.fillStyle=mix([147,197,253],[248,113,113],pw); rr(ctx,W-194,36,Math.max(8,176*pw),12,6); ctx.fill(); txt(ctx,'弱い',W-194,61,9.5,'#cbd5e1','left',600); txt(ctx,'強い',W-18,61,9.5,'#cbd5e1','right',600); }
+
+// ---------- ③ 月ごとの進路（気象庁「台風の月別の主な経路」を写したもの。d:0＝主な経路、1＝それに準ずる経路） ----------
+const PATHS={
+ '6':[{d:0,p:[[152,9],[140,13],[130,17],[122,20.5],[114,21.3]]},{d:1,p:[[152,9],[138,14.5],[128,19],[124,22.5],[126,26.5],[131,30],[135.5,32.3],[141,35.3],[149.5,37.5]]}],
+ '7':[{d:0,p:[[152,9],[140,14],[130,19.5],[124.5,24.5],[123,29],[123.5,34],[125.5,38.5],[128.5,42],[131.5,44]]}],
+ '8':[{d:0,p:[[152,9],[142,13.5],[134,18.5],[129.6,24],[129,29.5],[130.5,33],[132.7,35],[136.3,38.2],[140.2,42],[144.5,45]]}],
+ '9':[{d:0,p:[[152,9],[143,13],[136,18],[132.2,23.5],[131.9,27.5],[133.5,31.5],[136.6,34.4],[141.8,38.3],[147.5,41.5],[152,43]]}],
+ '10':[{d:0,p:[[152,9],[145,12.5],[138.5,17],[134.8,22],[135,26.5],[137.5,30],[142,32.3],[148.8,33.3]]},{d:1,p:[[152,9],[140,13.5],[130,17.5],[121,20.5],[114.5,22.8]]}],
+ '11':[{d:0,p:[[152,9],[140,12.5],[130,15.5],[122,17.5],[114,19]]},{d:1,p:[[152,9],[145,11.5],[140,15],[137.6,19.5],[139.5,23.5],[143.8,26.2],[148.5,27.8]]}],
+ '12':[{d:0,p:[[152,9],[140,11],[130,13],[122,14.8],[113,16.5]]}] };
+const MCOL={'6':'#6ee7b7','7':'#fde047','8':'#fdba74','9':'#fca5a5','10':'#c4b5fd','11':'#93c5fd','12':'#f1f5f9'};
+const HIGHS={'6':[152,25,20,7.5],'7':[150,29,24,8],'8':[153,31,22,8],'9':[156,29,22,8],'10':[158,25,21,7],'11':[160,21,19,6],'12':[162,19,17,5]};   // イメージ（中心の東経・北緯、東西・南北の半径°）
+const WEST={'6':[33,40,1],'7':[38,45,0.6],'8':[39,46,0.45],'9':[35,43,1],'10':[31,40,1.15],'11':[28,38,1.2],'12':[26,36,1.2]};   // イメージ（北緯の帯・強さ）
+const MDESC={'6':['低緯度を西へ進み、フィリピンや南シナ海の方へ。','破線：日本の南で北東に向きを変えるものもある。'],
+ '7':['太平洋高気圧のふちを回って北上する台風がふえる。','東シナ海から朝鮮半島の方へ進むものが多い。'],
+ '8':['発生数が1年でいちばん多い月。台風を流す上空の風が','まだ弱く、不安定な進み方をすることが多い。'],
+ '9':['南の海上から放物線をえがくように日本付近を通る。','秋雨前線の活動を活発にして大雨になることがある。'],
+ '10':['日本の南で向きを変え、南の海上を北東へ進む。','破線：低緯度を西へ進むものもある。'],
+ '11':['低緯度を西へ進み、フィリピンの方へ向かう。','破線：日本のはるか南で北東に向きを変えるものもある。'],
+ '12':['低緯度を西へ進み、フィリピンの方へ向かう。','日本に近づく台風は少ない。'],
+ 'all':['6月〜12月の主な経路を重ねた図。夏から秋にかけて、','向きを変える場所が東へ・南へうつっていく。']};
+function spline(Pt,n){ const out=[]; for(let i=0;i<Pt.length-1;i++){ const p0=Pt[Math.max(0,i-1)], p1=Pt[i], p2=Pt[i+1], p3=Pt[Math.min(Pt.length-1,i+2)];
+  for(let k=0;k<n;k++){ const t=k/n, t2=t*t, t3=t2*t, o=[0,0]; for(let c=0;c<2;c++) o[c]=0.5*((2*p1[c])+(-p0[c]+p2[c])*t+(2*p0[c]-5*p1[c]+4*p2[c]-p3[c])*t2+(-p0[c]+3*p1[c]-3*p2[c]+p3[c])*t3); out.push(o); } }
+  out.push(Pt[Pt.length-1]); return out; }
+Object.keys(PATHS).forEach(function(m){ PATHS[m].forEach(function(q){ const pts=spline(q.p,24), tm=[0]; for(let i=1;i<pts.length;i++){ const a=pts[i-1], b=pts[i], dx=(b[0]-a[0])*Math.cos(a[1]*D2R), dy=b[1]-a[1]; tm.push(tm[i-1]+Math.hypot(dx,dy)/((dx>0&&a[1]>26)?2:1)); } q.pts=pts; q.tm=tm; }); });
+function pathAt(q,f){ const Tm=q.tm[q.tm.length-1]*clamp(f,0,1); let i=1; while(i<q.tm.length-1&&q.tm[i]<Tm) i++; const a=q.pts[i-1], b=q.pts[i], w=(Tm-q.tm[i-1])/Math.max(1e-9,q.tm[i]-q.tm[i-1]), dx=(b[0]-a[0])*Math.cos(a[1]*D2R), dy=b[1]-a[1];
+  return {lon:a[0]+(b[0]-a[0])*w, lat:a[1]+(b[1]-a[1])*w, brg:(Math.atan2(dx,dy)/D2R+360)%360, i:i, w:w}; }
+function steer(brg,lat){ if(brg>=205&&brg<=318) return ['低緯度の東風（貿易風）','東風に流されて西へ']; if(brg>318||brg<25) return ['太平洋高気圧のふちの風','高気圧のふちを回って北へ']; return lat>26?['偏西風（上空の西風）','偏西風に流されて北東へ（速くなる）']:['太平洋高気圧のふちの風','向きを北東に変える']; }
+const CYC=11.5, MOVE=10;
+function pathF(){ return clamp(fr(ms/CYC)*CYC/MOVE,0,1); }
+function icon(x,y,R,col){ ctx.save(); ctx.translate(x,y); ctx.rotate(-tt*3.2); ctx.strokeStyle=col; ctx.lineWidth=R*0.34; ctx.lineCap='round';
+  for(let k=0;k<2;k++){ ctx.beginPath(); for(let i=0;i<=8;i++){ const r=R*0.4+R*0.75*i/8, a=k*Math.PI+i*0.26; if(i) ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r); else ctx.moveTo(Math.cos(a)*r,Math.sin(a)*r); } ctx.stroke(); }
+  ctx.lineCap='butt'; ctx.fillStyle=col; ctx.beginPath(); ctx.arc(0,0,R*0.52,0,TAU); ctx.fill(); ctx.fillStyle='#0b2a4d'; ctx.beginPath(); ctx.arc(0,0,R*0.2,0,TAU); ctx.fill(); ctx.restore(); }
+function drawPath(){ const v=VIEWS.path, all=MONTH==='all'; sea('#0a2c52','#0e4a7c');
+  ctx.strokeStyle='rgba(255,255,255,.13)'; ctx.lineWidth=1;
+  for(let lo=110;lo<=160;lo+=10){ const a=pj(v,lo,0); ctx.beginPath(); ctx.moveTo(a[0],0); ctx.lineTo(a[0],H); ctx.stroke(); }
+  for(let la=10;la<=40;la+=10){ const a=pj(v,0,la); ctx.beginPath(); ctx.moveTo(0,a[1]); ctx.lineTo(W,a[1]); ctx.stroke(); }
+  drawLand(v,'#4f8a5f','rgba(255,255,255,.3)');
+  for(let lo=120;lo<=150;lo+=10){ const a=pj(v,lo,0); txt(ctx,'東経'+lo+'°',a[0]+3,H-5,9.5,'rgba(255,255,255,.6)','left',600); }
+  for(let la=20;la<=40;la+=10){ const a=pj(v,0,la); txt(ctx,'北緯'+la+'°',W-4,a[1]-3,9.5,'rgba(255,255,255,.6)','right',600); }
+  [['日本',138.3,36.4],['中国',113,30],['朝鮮半島',127.6,37.2],['台湾',121,23.7],['フィリピン',121.4,16.6]].forEach(function(q){ const a=pj(v,q[1],q[2]); txt(ctx,q[0],a[0],a[1],10.5,'rgba(255,255,255,.85)','center',800); });
+  if(!all){ const wp=WEST[MONTH], hp=HIGHS[MONTH];
+    // 偏西風
+    for(let i=0;i<24;i++){ const f=fr(i*0.618+tt*0.04*wp[2]*(0.8+0.4*fr(i*0.37))), lon=98+f*68, ph=i*1.7, lat=wp[0]+(wp[1]-wp[0])*fr(i*0.377)+Math.sin(lon*0.11+ph)*1.1, dl=0.9+1.5*wp[2], a=pj(v,lon,lat), b=pj(v,lon+dl,wp[0]+(wp[1]-wp[0])*fr(i*0.377)+Math.sin((lon+dl)*0.11+ph)*1.1);
+      ctx.globalAlpha=Math.sin(Math.PI*f)*0.9; arrow(ctx,a[0],a[1],b[0],b[1],'#7dd3fc',1.8,3.8); } ctx.globalAlpha=1;
+    const wy=pj(v,0,(wp[0]+wp[1])/2)[1]; tag(ctx,'偏西風（上空の西風）'+(wp[2]<0.7?'：まだ弱い':''),12,clamp(wy+4,66,H-70),11.5,'#bae6fd','left');
+    // 低緯度の東風
+    for(let i=0;i<14;i++){ const f=fr(i*0.618+tt*0.03*(0.8+0.4*fr(i*0.37))), lon=164-f*62, lat=9+7.5*fr(i*0.377), a=pj(v,lon,lat), b=pj(v,lon-1.9,lat+0.25); ctx.globalAlpha=Math.sin(Math.PI*f)*0.8; arrow(ctx,a[0],a[1],b[0],b[1],'#a7f3d0',1.6,3.6); } ctx.globalAlpha=1;
+    tag(ctx,'低緯度の東風（貿易風）',W-10,pj(v,0,11.8)[1],11.5,'#a7f3d0','right');
+    // 太平洋高気圧
+    const c=pj(v,hp[0],hp[1]), rx=hp[2]*111.2*Math.cos(v.lat0*D2R)*v.S, ry=hp[3]*111.2*v.S;
+    ctx.fillStyle='rgba(251,191,36,.15)'; ctx.strokeStyle='rgba(253,230,138,.8)'; ctx.setLineDash([7,5]); ctx.lineWidth=1.5; ctx.beginPath(); ctx.ellipse(c[0],c[1],rx,ry,0,0,TAU); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+    for(let k=0;k<10;k++){ const psi=-(tt*0.22)+k*TAU/10, x=c[0]+Math.cos(psi)*rx*0.86, y=c[1]-Math.sin(psi)*ry*0.86, dx=Math.sin(psi)*rx, dy=Math.cos(psi)*ry, l=Math.hypot(dx,dy)||1; if(x>W+10) continue; arrow(ctx,x-dx/l*8,y-dy/l*8,x+dx/l*8,y+dy/l*8,'rgba(253,230,138,.95)',1.8,4); }
+    const hx=Math.min(c[0],W-84); ctx.fillStyle='#f59e0b'; ctx.beginPath(); ctx.arc(hx,c[1]-8,13,0,TAU); ctx.fill(); txt(ctx,'高',hx,c[1]-3,14,'#fff','center',900); txt(ctx,'太平洋高気圧',hx,c[1]+20,11.5,'#fde68a','center',800); txt(ctx,'（ひろがりはイメージ）',hx,c[1]+34,9.5,'#fde68a','center',600); }
+  const f=pathF(); let lead=null;
+  (all?Object.keys(PATHS):[MONTH]).forEach(function(m){ PATHS[m].forEach(function(q){ const col=MCOL[m], n=q.pts.length;
+    ctx.strokeStyle=col; ctx.globalAlpha=all?0.8:0.55; ctx.lineWidth=all?2:2.6; if(q.d) ctx.setLineDash([7,6]); ctx.beginPath(); q.pts.forEach(function(p,i){ const a=pj(v,p[0],p[1]); if(i) ctx.lineTo(a[0],a[1]); else ctx.moveTo(a[0],a[1]); }); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
+    const e1=pj(v,q.pts[n-4][0],q.pts[n-4][1]), e2=pj(v,q.pts[n-1][0],q.pts[n-1][1]); arrow(ctx,e1[0],e1[1],e2[0],e2[1],col,all?2:2.6,6);
+    txt(ctx,m+'月'+(q.d&&!all?'（破線）':''),clamp(e2[0]+(e2[0]<W/2?4:8),4,W-58),clamp(e2[1]-8,60,H-6),12,col,'left',900);
+    const cur=pathAt(q,f), cp=pj(v,cur.lon,cur.lat);
+    if(!all){ ctx.strokeStyle=col; ctx.lineWidth=q.d?3:4.2; ctx.globalAlpha=q.d?0.7:1; ctx.beginPath(); for(let i=0;i<cur.i;i++){ const a=pj(v,q.pts[i][0],q.pts[i][1]); if(i) ctx.lineTo(a[0],a[1]); else ctx.moveTo(a[0],a[1]); } ctx.lineTo(cp[0],cp[1]); ctx.stroke(); ctx.globalAlpha=1; }
+    ctx.globalAlpha=q.d?0.75:1; icon(cp[0],cp[1],all?8:(q.d?10:13),'#fff'); ctx.globalAlpha=1;
+    if(!all&&!q.d) lead={cur:cur,cp:cp}; }); });
+  if(lead){ const sv=steer(lead.cur.brg,lead.cur.lat); if(lead.cp[0]>W*0.56) tag(ctx,sv[1],lead.cp[0]-20,clamp(lead.cp[1]+26,66,H-34),12,'#fff','right','rgba(190,24,93,.9)'); else tag(ctx,sv[1],lead.cp[0]+20,clamp(lead.cp[1]-18,66,H-34),12,'#fff','left','rgba(190,24,93,.9)'); }
+  ctx.fillStyle='rgba(8,20,40,.86)'; ctx.fillRect(0,0,W,44); const ttl=(all?'6〜12月':MONTH+'月')+'の主な経路'; txt(ctx,ttl,12,28,15.5,all?'#fde68a':MCOL[MONTH],'left',900); const dx0=26+ctx.measureText(ttl).width;
+  txt(ctx,MDESC[MONTH][0],dx0,18,11.6,'#fff','left',700); txt(ctx,MDESC[MONTH][1],dx0,35,11.6,'#fff','left',700);
+  tag(ctx,'実線＝主な経路　破線＝それに準ずる経路（気象庁の図を写した線）',10,H-22,10.5,'#e2e8f0','left'); }
+
+// ---------- ④ 町の風と雨 ----------
+let SER=[], C15=[], C25=[], TURN={kind:'',seq:'',dmin:0,side:0};
+function centerAt(s){ const d=-TL+2*TL*s, h=HEAD*D2R; return [Math.sin(h)*d,Math.cos(h)*d]; }
+function kmPx(v,x,y){ const p=pj(v,P0LON,P0LAT); return [p[0]+x*v.S,p[1]-y*v.S]; }
+function sample(s){ const c=centerAt(s), dx=town.x-c[0], dy=town.y-c[1], r=Math.hypot(dx,dy), wv=windAt(dx,dy,true), sp=Math.hypot(wv[0],wv[1]), h=HEAD*D2R, dT=town.x*Math.sin(h)+town.y*Math.cos(h);
+  return {s:s,r:r,sp:sp,u:wv[0],v:wv[1],dir:(Math.atan2(-wv[0],-wv[1])/D2R+360)%360,rain:rainAt(r,Math.atan2(dy,dx),s*TAU*TURNS),h:((-TL+2*TL*s)-dT)/SPD}; }
+function recalc(){ C15=[]; C25=[];
+  for(let k=0;k<72;k++){ const th=k*TAU/72; let a=0, b=0; for(let r=1500;r>=0;r-=8){ const wv=windAt(Math.cos(th)*r,Math.sin(th)*r,true), sp=Math.hypot(wv[0],wv[1]); if(!a&&sp>=15) a=r; if(sp>=25){ b=r; break; } } C15.push(a); C25.push(b); }
+  SER=[]; const Nn=200; let iMin=0, dMin=1e9; for(let i=0;i<=Nn;i++){ const q=sample(i/Nn); SER.push(q); if(q.r<dMin){ dMin=q.r; iMin=i; } }
+  let prev=null, tot=0; SER.forEach(function(q){ if(prev!==null){ tot+=((q.dir-prev+540)%360)-180; } prev=q.dir; });
+  const h=HEAD*D2R, sd=town.x*Math.cos(h)-town.y*Math.sin(h); TURN.dmin=dMin; TURN.side=Math.abs(sd)<rmOf()*0.5?0:(sd>0?1:-1); TURN.iMin=iMin;
+  if(TURN.side===0){ TURN.seq=d8(SER[0].dir)+'→（目）→'+d8(SER[Nn].dir); TURN.kind='目で弱まり、ふき返す'; }
+  else { TURN.seq=d8(SER[0].dir)+'→'+d8(SER[iMin].dir)+'→'+d8(SER[Nn].dir); TURN.kind=tot>25?'時計回り':tot<-25?'反時計回り':'ほとんど変わらない'; } }
+function drawScene(x,y,w,h,q,cover){ ctx.save(); rr(ctx,x,y,w,h,8); ctx.clip();
+  const gg=ctx.createLinearGradient(0,y,0,y+h); gg.addColorStop(0,mix([125,211,252],[61,72,92],cover)); gg.addColorStop(1,mix([224,242,254],[140,152,170],cover)); ctx.fillStyle=gg; ctx.fillRect(x,y,w,h);
+  const gy=y+h-20; ctx.fillStyle='#4d7c0f'; ctx.fillRect(x,gy,w,20);
+  if(Math.abs(q.u)>Math.max(1.5,q.sp*0.3)) uSign=q.u>0?1:-1;
+  const k=clamp(q.sp/40,0,1), sw=Math.sin(tt*(3+k*7))*k*5+Math.sin(tt*1.3)*1.2;
+  const hx=x+w*0.2, hw=42, hh=28; ctx.fillStyle='#fef3c7'; ctx.fillRect(hx-hw/2,gy-hh,hw,hh); ctx.fillStyle='#b45309'; ctx.beginPath(); ctx.moveTo(hx-hw/2-6,gy-hh); ctx.lineTo(hx,gy-hh-18); ctx.lineTo(hx+hw/2+6,gy-hh); ctx.closePath(); ctx.fill(); ctx.fillStyle='#7c2d12'; ctx.fillRect(hx-6,gy-17,11,17); ctx.fillStyle='#bae6fd'; ctx.fillRect(hx+8,gy-22,9,8);
+  const tx0=x+w*0.55, th=50, bend=uSign*(k*24+sw);
+  ctx.strokeStyle='#78350f'; ctx.lineWidth=5; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(tx0,gy+2); ctx.quadraticCurveTo(tx0,gy-th*0.6,tx0+bend,gy-th); ctx.stroke(); ctx.lineCap='butt';
+  ctx.fillStyle='#15803d'; [[0,0,16],[-12,8,12],[12,8,12],[0,-11,11]].forEach(function(c){ ctx.beginPath(); ctx.arc(tx0+bend*1.12+c[0]+uSign*k*6,gy-th+c[1],c[2],0,TAU); ctx.fill(); });
+  const fx=x+w*0.84, ft=gy-62; ctx.strokeStyle='#f1f5f9'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(fx,gy); ctx.lineTo(fx,ft-2); ctx.stroke();
+  const ext=clamp(q.sp/14,0.12,1), wf=6+k*10, am=(1.5+k*3)*ext; ctx.fillStyle='#ef4444'; ctx.beginPath(); ctx.moveTo(fx,ft);
+  for(let i=1;i<=8;i++) ctx.lineTo(fx+uSign*i*4.2*ext,ft+(1-ext)*i*2.6+Math.sin(tt*wf-i*0.9)*am);
+  for(let i=8;i>=0;i--) ctx.lineTo(fx+uSign*i*4.2*ext,ft+13+(1-ext)*i*2.6+Math.sin(tt*wf-i*0.9+0.5)*am);
+  ctx.closePath(); ctx.fill();
+  if(q.sp>=15){ ctx.fillStyle='#65a30d'; for(let i=0;i<8;i++){ const ph=fr(tt*(0.6+k)+i*0.137), lx=uSign>0?x+ph*w:x+w-ph*w, ly=gy-18-((i*29)%48)+Math.sin(ph*9+i)*6; ctx.fillRect(lx,ly,4,2.2); } }
+  const n=Math.round(q.rain*48), sl=uSign*clamp(q.sp/9,0,3.2); ctx.strokeStyle='rgba(226,238,255,.92)'; ctx.lineWidth=1.3; ctx.beginPath();
+  for(let i=0;i<n;i++){ const ry=y+fr(tt*2.1+i*0.37)*h, xx=x+fr(i*0.618+(ry-y)*sl*0.004)*w; ctx.moveTo(xx,ry); ctx.lineTo(xx+sl*3.4,ry+9); } ctx.stroke();
+  ctx.restore(); ctx.strokeStyle='rgba(255,255,255,.85)'; ctx.lineWidth=1.5; rr(ctx,x,y,w,h,8); ctx.stroke();
+  txt(ctx,'町のようす（北を向いて見た図）',x+7,y+14,10,cover>0.5?'#fff':'#0f172a','left',800); }
+function contour(cp,S,C,col){ if(!C.some(function(r){ return r>0; })) return; ctx.strokeStyle=col; ctx.lineWidth=2.2; ctx.beginPath(); for(let k=0;k<=72;k++){ const th=k*TAU/72, r=C[k%72], x=cp[0]+Math.cos(th)*r*S, y=cp[1]-Math.sin(th)*r*S; if(k) ctx.lineTo(x,y); else ctx.moveTo(x,y); } ctx.stroke(); }
+function drawTown(){ const v=VIEWS.town, S=v.S; sea('#0a2c52','#0d3f70'); drawLand(v,'#4f8a5f','rgba(255,255,255,.35)');
+  const c=centerAt(ps), cp=kmPx(v,c[0],c[1]), c0=centerAt(0), c1=centerAt(1), a=kmPx(v,c0[0],c0[1]), b=kmPx(v,c1[0],c1[1]), h=HEAD*D2R;
+  ctx.setLineDash([8,6]); ctx.strokeStyle='rgba(255,255,255,.8)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke(); ctx.setLineDash([]);
+  arrow(ctx,b[0]-Math.sin(h)*30,b[1]+Math.cos(h)*30,b[0],b[1],'#fff',2.4,7);
+  CA=0.8; drawTyphoon(cp[0],cp[1],S,ps*TAU*TURNS); CA=1; contour(cp,S,C15,'#fde047'); contour(cp,S,C25,'#f87171'); drawWind(cp[0],cp[1],S,true,false);
+  const nx=Math.cos(h), ny=-Math.sin(h), dd=Math.max(R15*0.72,rmOf()*2+60), pr=kmPx(v,c[0]+nx*dd,c[1]+ny*dd), pl=kmPx(v,c[0]-nx*dd,c[1]-ny*dd);
+  tag(ctx,'右側：風が強い',pr[0],pr[1],11.5,'#fecaca','center','rgba(127,29,29,.82)'); tag(ctx,'左側',pl[0],pl[1],11.5,'#bfdbfe','center','rgba(30,58,138,.82)');
+  tag(ctx,'台風の進む向き',clamp(b[0]-60,70,W-70),clamp(b[1]+26,110,H-140),11,'#fff','center');
+  // 町
+  const q=sample(ps), tp=kmPx(v,town.x,town.y);
+  const up=q.sp>=1&&-q.v/q.sp<-0.25;
+  tag(ctx,moved?'町':'町（指で動かせます）',tp[0],up?tp[1]+27:tp[1]-15,11,'#fff','center','rgba(220,38,38,.92)');
+  if(q.sp>=1){ const L=clamp(q.sp*1.9,14,90), ux=q.u/q.sp, uy=-q.v/q.sp; arrow(ctx,tp[0],tp[1],tp[0]+ux*L,tp[1]+uy*L,'#0f172a',7.5,9.5); arrow(ctx,tp[0],tp[1],tp[0]+ux*(L-1.5),tp[1]+uy*(L-1.5),wcol(q.sp),4,7.6); }
+  ctx.fillStyle='#fff'; ctx.strokeStyle='#dc2626'; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(tp[0],tp[1],7.5,0,TAU); ctx.fill(); ctx.stroke();
+  // 情報
+  pane(ctx,8,8,316,80); const ww=windWord(q.sp);
+  txt(ctx,'町の風：'+d16(q.dir)+'の風 '+Math.round(q.sp)+' m/s'+(q.sp>=10?'（'+ww+'）':''),18,28,13.5,wcol(q.sp)==='#fb7185'?'#fecaca':q.sp>=15?'#fde047':'#fff','left',900);
+  txt(ctx,'雨：'+rainZone(q.r,q.rain),18,46,11.8,'#bae6fd','left',800);
+  txt(ctx,'中心まで '+Math.round(q.r/10)*10+' km ・ 町は進む向きの'+(TURN.side>0?'右側':TURN.side<0?'左側':'ほぼ真上'),18,63,11.8,'#fff','left',700);
+  txt(ctx,Math.abs(q.h)<0.5?'いま、台風がいちばん近い':q.h<0?'いちばん近づく '+Math.round(-q.h)+' 時間前':'いちばん近づいてから '+Math.round(q.h)+' 時間後',18,80,11.8,'#fde68a','left',800);
+  drawScene(8,H-128,198,120,q,clamp(q.r<cloudR()?0.35+q.rain:0,0,1)); scaleBar(v,300); }
+
+// ---------- グラフ ----------
+function gBase(){ g.clearRect(0,0,GW,GH); g.fillStyle='#fff'; g.fillRect(0,0,GW,GH); }
+function drawGraphTop(){ gBase(); const L={x0:46,x1:GW-14,y0:GH-26,y1:26}, RX=1000, VX=65, X=function(r){ return L.x0+r/RX*(L.x1-L.x0); }, Y=function(s){ return L.y0-s/VX*(L.y0-L.y1); }, R25=r25();
+  g.fillStyle='rgba(253,224,71,.28)'; g.fillRect(X(0),L.y1,X(Math.min(R15,RX))-X(0),L.y0-L.y1); if(R25>0){ g.fillStyle='rgba(248,113,113,.3)'; g.fillRect(X(0),L.y1,X(Math.min(R25,RX))-X(0),L.y0-L.y1); }
+  g.strokeStyle='#e2e8f0'; g.lineWidth=1; for(let s=0;s<=60;s+=20){ g.beginPath(); g.moveTo(L.x0,Y(s)); g.lineTo(L.x1,Y(s)); g.stroke(); txt(g,s+'',L.x0-5,Y(s)+4,10.5,'#64748b','right',600); }
+  for(let r=0;r<=RX;r+=200){ txt(g,r+(r===RX?'km':''),X(r)-(r===RX?8:0),L.y0+14,10.5,'#64748b','center',600); }
+  txt(g,'中心からのきょり(km)と風の強さ(m/s)　※この図のモデル',L.x0,15,11.5,'#334155','left',800);
+  [[15,'#ca8a04','15m/s'],[25,'#dc2626','25m/s']].forEach(function(q){ g.save(); g.setLineDash([5,4]); g.strokeStyle=q[1]; g.lineWidth=1.3; g.beginPath(); g.moveTo(L.x0,Y(q[0])); g.lineTo(L.x1,Y(q[0])); g.stroke(); g.restore(); txt(g,q[2],L.x1-2,Y(q[0])-3,10.5,q[1],'right',800); });
+  g.strokeStyle='#0e7490'; g.lineWidth=2.8; g.beginPath(); for(let r=0;r<=RX;r+=4){ if(r) g.lineTo(X(r),Y(prof(r))); else g.moveTo(X(r),Y(prof(r))); } g.stroke();
+  const RM=rmOf(); g.fillStyle='#0e7490'; g.beginPath(); g.arc(X(RM),Y(VM),4.5,0,TAU); g.fill(); txt(g,'最大 '+VM+'m/s（目のかべ）',X(RM)+9,Math.max(Y(VM)+4,L.y1+10),11,'#0e7490','left',800); txt(g,'目',X(0)+3,L.y0-5,10.5,'#334155','left',800);
+  if(R15<=RX-90) txt(g,'← 強風域',X(R15)-4,L.y0-6,10.5,'#a16207','right',800); }
+function drawGraphSec(){ gBase(); const y1=74, y2=146, hh=46;
+  txt(g,'地上の風の強さ（めやす）',8,16,11.5,'#b91c1c','left',800); txt(g,'雨の強さ（めやす）',8,94,11.5,'#1d4ed8','left',800);
+  g.strokeStyle='#e2e8f0'; g.lineWidth=1; [y1,y2].forEach(function(y){ g.beginPath(); g.moveTo(0,y); g.lineTo(GW,y); g.stroke(); });
+  g.fillStyle='rgba(248,113,113,.25)'; g.strokeStyle='#dc2626'; g.lineWidth=2.4; g.beginPath(); g.moveTo(0,y1); for(let x=0;x<=GW;x+=3){ g.lineTo(x,y1-secProfile(Math.abs(x-CXS))*pw*hh); } g.lineTo(GW,y1); g.closePath(); g.fill();
+  g.beginPath(); for(let x=0;x<=GW;x+=3){ const y=y1-secProfile(Math.abs(x-CXS))*pw*hh; if(x) g.lineTo(x,y); else g.moveTo(x,y); } g.stroke();
+  g.fillStyle='rgba(37,99,235,.75)'; for(let x=2;x<GW;x+=6){ const rv=secRain(Math.abs(x+2-CXS),x<CXS?-1:1); g.fillRect(x,y2-rv*hh,4,rv*hh); }
+  g.save(); g.setLineDash([3,3]); g.strokeStyle='#94a3b8'; [CXS-EYE,CXS+EYE].forEach(function(x){ g.beginPath(); g.moveTo(x,20); g.lineTo(x,y2); g.stroke(); }); g.restore();
+  txt(g,'目',CXS,32,11,'#334155','center',800); txt(g,'目のかべ',CXS+EYE+24,26,10.5,'#b45309','left',800); txt(g,'目のかべ',CXS-EYE-24,26,10.5,'#b45309','right',800); }
+function drawGraphTown(){ gBase(); const L={x0:44,x1:GW-12,y0:GH-24,y1:44}, mx=Math.max(30,Math.ceil(Math.max.apply(null,SER.map(function(q){ return q.sp; }))/10)*10), X=function(s){ return L.x0+s*(L.x1-L.x0); }, Y=function(v){ return L.y0-v/mx*(L.y0-L.y1); };
+  g.fillStyle='rgba(59,130,246,.5)'; SER.forEach(function(q,i){ if(i%2) return; g.fillRect(X(q.s)-1.2,L.y0-q.rain*(L.y0-L.y1),2.6,q.rain*(L.y0-L.y1)); });
+  g.strokeStyle='#e2e8f0'; g.lineWidth=1; for(let s=0;s<=mx;s+=10){ g.beginPath(); g.moveTo(L.x0,Y(s)); g.lineTo(L.x1,Y(s)); g.stroke(); txt(g,s+'',L.x0-5,Y(s)+4,10.5,'#64748b','right',600); }
+  [[15,'#ca8a04'],[25,'#dc2626']].forEach(function(q){ if(q[0]>mx) return; g.save(); g.setLineDash([5,4]); g.strokeStyle=q[1]; g.lineWidth=1.2; g.beginPath(); g.moveTo(L.x0,Y(q[0])); g.lineTo(L.x1,Y(q[0])); g.stroke(); g.restore(); });
+  g.strokeStyle='#dc2626'; g.lineWidth=2.6; g.beginPath(); SER.forEach(function(q,i){ if(i) g.lineTo(X(q.s),Y(q.sp)); else g.moveTo(X(q.s),Y(q.sp)); }); g.stroke();
+  // 時刻の目もり（町にいちばん近づく時刻＝0）
+  const h0=SER[0].h, h1=SER[SER.length-1].h, span=h1-h0, st=[1,2,3,6,12,24].filter(function(k){ return span/k<=9; })[0]||24;
+  for(let hh=Math.ceil(h0/st)*st;hh<=h1;hh+=st){ const x=X((hh-h0)/span); g.strokeStyle='#cbd5e1'; g.beginPath(); g.moveTo(x,L.y0); g.lineTo(x,L.y0+4); g.stroke(); txt(g,hh===0?'いちばん近い':(hh>0?'+':'')+hh+'時間',x,L.y0+16,10,hh===0?'#b91c1c':'#64748b','center',hh===0?800:600); }
+  // 風向の矢印
+  txt(g,'風向',6,33,10.5,'#334155','left',800);
+  for(let k=0;k<15;k++){ const q=SER[Math.round((k+0.5)/15*200)]; if(q.sp<3) continue; const x=X(q.s), y=30, ux=q.u/q.sp, uy=-q.v/q.sp; arrow(g,x-ux*8,y-uy*8,x+ux*8,y+uy*8,q.sp>=25?'#dc2626':q.sp>=15?'#ca8a04':'#475569',2,4.2); }
+  txt(g,'━ 町の風速(m/s)',L.x0+2,14,11,'#dc2626','left',800); txt(g,'▮ 雨の強さ（めやす）',L.x0+118,14,11,'#2563eb','left',800);
+  txt(g,'風向：'+(TURN.seq?TURN.seq+'（'+TURN.kind+'）':TURN.kind),L.x1,14,11.5,'#0f172a','right',900);
+  const xc=X(ps); g.strokeStyle='#0f172a'; g.lineWidth=1.6; g.beginPath(); g.moveTo(xc,20); g.lineTo(xc,L.y0); g.stroke(); const q=sample(ps); g.fillStyle='#0f172a'; g.beginPath(); g.arc(xc,Y(q.sp),4.5,0,TAU); g.fill(); }
+
+// ---------- 統計・シェア ----------
+function setK(id,k){ const el=$(id); if(el&&el.parentNode){ const kk=el.parentNode.querySelector('.k'); if(kk) kk.textContent=k; } }
+function setV(id,s){ const el=$(id); if(!el) return; el.textContent=s; el.style.fontSize=s.length<=7?'20px':s.length<=11?'15px':'12.5px'; el.style.lineHeight='1.35'; }
+function pathNow(){ const q=PATHS[MONTH==='all'?'9':MONTH][0], cur=pathAt(q,pathF()); return {cur:cur,sv:steer(cur.brg,cur.lat)}; }
+function updStats(){
+  if(mode==='top'){ const R25=r25(); ['台風の階級','最大風速','中心気圧のめやす','強風域の半径（15m/s以上）','暴風域の半径（この図のモデル）','風の回り方（北半球）'].forEach(function(k,i){ setK('s'+(i+1),k); });
+    setV('s1',clsName()); setV('s2',VM+' m/s'); setV('s3','約'+Math.round(presOf(VM))+' hPa'); setV('s4',R15+' km'); setV('s5',R25>0?'約'+Math.round(R25/10)*10+' km':'なし'); setV('s6','反時計回り'); }
+  else if(mode==='sec'){ ['場所','海面水温','水蒸気の補給','台風の勢力','雨と風がいちばん強い所','目の中'].forEach(function(k,i){ setK('s'+(i+1),k); });
+    setV('s1',LAND?'陸の上':'海の上'); setV('s2',LAND?'（陸の上）':SST+'℃'); setV('s3',LAND?'ほとんどない':SST>26?'多い':'少ない'); setV('s4',secState()); setV('s5','目のかべ'); setV('s6',pw>=0.4?'下降気流・雲が少ない':'はっきりしない'); }
+  else if(mode==='path'){ const pn=pathNow(); ['月','いまの位置（実線の台風）','進む向き','台風を流している風','線の意味','もとの図'].forEach(function(k,i){ setK('s'+(i+1),k); });
+    setV('s1',MONTH==='all'?'6〜12月':MONTH+'月'); setV('s2','北緯'+Math.round(pn.cur.lat)+'°・東経'+Math.round(pn.cur.lon)+'°'); setV('s3',d8(pn.cur.brg)); setV('s4',pn.sv[0]); setV('s5','実線＝主な経路／破線＝それに準ずる経路'); setV('s6','気象庁「台風の月別の主な経路」'); }
+  else { const q=sample(ps); ['町の風向','町の風速','風の強さ（気象庁の用語）','雨','中心までのきょり','風向の変わり方'].forEach(function(k,i){ setK('s'+(i+1),k); });
+    setV('s1',d16(q.dir)); setV('s2',Math.round(q.sp)+' m/s'); setV('s3',windWord(q.sp)); setV('s4',rainZone(q.r,q.rain)); setV('s5',Math.round(q.r/10)*10+' km'); setV('s6',TURN.seq?TURN.kind+'（'+TURN.seq+'）':TURN.kind); } }
+function share(){
+  if(mode==='top') setShare('【台風のしくみ】最大風速'+VM+'m/s・強風域の半径'+R15+'kmは「'+clsName()+'」。風は反時計回りに中心へふきこむ｜シミュラボ');
+  else if(mode==='sec') setShare('【台風の断面】あたたかい海の水蒸気が上昇して雲になるときの熱が台風のエネルギー。'+(LAND?'陸に上がると水蒸気がとだえて弱まる':SST>26?'海面水温'+SST+'℃で発達':'海面水温'+SST+'℃では弱まる')+'｜シミュラボ');
+  else if(mode==='path') setShare('【台風の進路】'+(MONTH==='all'?'6〜12月':MONTH+'月')+'の主な経路：'+MDESC[MONTH][0]+'｜シミュラボ');
+  else { const mxv=Math.max.apply(null,SER.map(function(q){ return q.sp; })); setShare('【台風と町の風】台風の進む向きの'+(TURN.side>0?'右側':TURN.side<0?'左側':'真上')+'の町：風は最大'+Math.round(mxv)+'m/s、風向は'+(TURN.seq||'—')+'（'+TURN.kind+'）に変わる｜シミュラボ'); } }
+
+// ---------- 進行・描画 ----------
+function advance(dt,force){ const run=playing||force;
+  if(mode==='top'){ if(run){ tt+=dt; stepWind(dt); } }
+  else if(mode==='sec'){ if(run){ tt+=dt; const tg=secTarget(); pw+=(tg-pw)*Math.min(1,dt*(LAND?0.22:0.12)); FP.forEach(function(p){ const sp=(p.q<0.34?0.09+0.2*(p.q/0.34):p.q<0.6?0.2:0.13)*(0.35+0.85*pw); p.q+=sp*dt; if(p.q>=1){ p.q=0; p.lane=Math.random(); } }); } }
+  else if(mode==='path'){ tt+=dt; if(run) ms+=dt; }
+  else { tt+=dt; stepWind(dt); if(run){ ps+=dt/26; if(ps>=1){ ps=1; playing=false; $('b1').textContent='▶ もう一度'; } } } }
+let statT=0;
+function render(){
+  if(mode==='top'){ drawTop(); drawGraphTop(); }
+  else if(mode==='sec'){ drawSection(); drawGraphSec(); }
+  else if(mode==='path'){ drawPath(); }
+  else { drawTown(); drawGraphTown(); }
+  if(mode!=='top'&&tt-statT>0.2||tt<statT){ statT=tt; updStats(); } }
+function refresh(){ WP.forEach(function(p){ spawn(p,true); }); if(mode==='town') recalc(); updStats(); share(); }
+function readUI(){ VM=+$('vm').value; R15=+$('r15').value; MONTH=$('mon').value; SST=+$('sst').value; LAND=$('plc').value==='land'; SPD=+$('spd').value; HEAD=+$('hd').value; }
+function setMode(m){ mode=m; playing=true; ps=0; ms=0;
+  document.querySelectorAll('.tf-tabs button').forEach(function(b){ b.classList.toggle('on',b.dataset.m===m); });
+  const show=function(id,on){ const el=$(id).closest('.field'); if(el) el.style.display=on?'':'none'; };
+  show('vm',m==='top'||m==='town'); show('r15',m==='top'||m==='town'); show('mon',m==='path'); show('sst',m==='sec'); show('plc',m==='sec'); show('spd',m==='town'); show('hd',m==='town');
+  $('b3').style.display=m==='town'?'':'none'; gr.style.display=m==='path'?'none':'';
+  $('b1').textContent='■ 止める'; $('b2').textContent=m==='top'?'⟲ はじめの台風にもどす':m==='sec'?'⟲ できたての台風にもどす':'⟲ はじめから';
+  if(m==='sec') pw=0.45; refresh(); }
+document.querySelectorAll('.tf-tabs button').forEach(function(b){ b.addEventListener('click',function(){ setMode(b.dataset.m); }); });
+['vm','r15','mon','sst','plc','spd','hd'].forEach(function(id){ const f=function(){ readUI(); if(id==='mon') ms=0; refresh(); }; $(id).addEventListener('input',f); $(id).addEventListener('change',f); });
+function setInput(id,v){ const el=$(id); el.value=v; el.dispatchEvent(new Event('input')); }
+$('b1').addEventListener('click',function(){ if(mode==='town'&&ps>=1){ ps=0; playing=true; } else playing=!playing; $('b1').textContent=playing?'■ 止める':'▶ 動かす'; });
+$('b2').addEventListener('click',function(){ if(mode==='top'){ setInput('vm',40); setInput('r15',500); } else if(mode==='sec'){ pw=0.45; } else { ps=0; ms=0; } playing=true; $('b1').textContent='■ 止める'; refresh(); });
+$('b3').addEventListener('click',function(){ const h=HEAD*D2R, nx=Math.cos(h), ny=-Math.sin(h), d=town.x*nx+town.y*ny; town.x-=2*d*nx; town.y-=2*d*ny; ps=0; playing=true; $('b1').textContent='■ 止める'; refresh(); });
+function moveTown(e){ const p=cpos(cv,e), v=VIEWS.town, o=pj(v,P0LON,P0LAT); town.x=clamp((p[0]/dpr-o[0])/v.S,-1100,1100); town.y=clamp((o[1]-p[1]/dpr)/v.S,-800,800); recalc(); updStats(); share(); }
+cv.addEventListener('pointerdown',function(e){ if(mode!=='town') return; drag=true; moved=true; moveTown(e); try{ cv.setPointerCapture(e.pointerId); }catch(_){} });
+cv.addEventListener('pointermove',function(e){ if(drag) moveTown(e); });
+cv.addEventListener('pointerup',function(){ drag=false; }); cv.addEventListener('pointercancel',function(){ drag=false; });
+function scrubTo(e){ const p=cpos(gr,e); ps=clamp((p[0]/dpr-44)/(GW-12-44),0,1); playing=false; $('b1').textContent='▶ 動かす'; updStats(); }
+gr.addEventListener('pointerdown',function(e){ if(mode!=='town') return; scrub=true; scrubTo(e); try{ gr.setPointerCapture(e.pointerId); }catch(_){} });
+gr.addEventListener('pointermove',function(e){ if(scrub) scrubTo(e); });
+gr.addEventListener('pointerup',function(){ scrub=false; }); gr.addEventListener('pointercancel',function(){ scrub=false; });
+function loop(now){ const dt=Math.min(0.05,(now-last)/1000||0); last=now; advance(dt,false); render(); requestAnimationFrame(loop); }
+readUI(); setMode('top'); render(); requestAnimationFrame(loop);
+// 確認用：step＝内部時間を sec 秒進めて描き直す／set＝表示や設定の変更／s＝現在の状態
+window.__t={
+  step:function(sec){ let rem=+sec||0; while(rem>1e-9){ const d=Math.min(1/30,rem); advance(d,true); rem-=d; } updStats(); render(); },
+  set:function(o){ o=o||{}; const map={vmax:'vm',r15:'r15',month:'mon',sst:'sst',spd:'spd',head:'hd'};
+    if(o.mode&&['top','sec','path','town'].indexOf(o.mode)>=0) setMode(o.mode);   // 知らない mode は無視
+    Object.keys(map).forEach(function(k){ if(o[k]!==undefined) $(map[k]).value=o[k]; }); if(o.land!==undefined) $('plc').value=o.land?'land':'sea';
+    readUI(); if(o.town){ town.x=+o.town[0]; town.y=+o.town[1]; } if(o.side){ const h=HEAD*D2R, nx=Math.cos(h), ny=-Math.sin(h), d=town.x*nx+town.y*ny, want=o.side==='left'?-1:1; if(d*want<0){ town.x-=2*d*nx; town.y-=2*d*ny; } }
+    if(o.p!==undefined) ps=clamp(+o.p,0,1); if(o.pw!==undefined) pw=clamp(+o.pw,0,1); if(o.ms!==undefined) ms=+o.ms; if(o.playing!==undefined) playing=!!o.playing;
+    document.querySelectorAll('input[type=range]').forEach(function(el){ el.dispatchEvent(new Event('input')); }); refresh(); render(); },
+  get s(){ const q=sample(ps), pn=pathNow(); return {mode:mode,t:tt,playing:playing,vmax:VM,r15:R15,r25:r25(),rm:rmOf(),pres:presOf(VM),cls:clsName(),month:MONTH,sst:SST,land:LAND,pw:pw,state:secState(),spd:SPD,head:HEAD,p:ps,town:{x:town.x,y:town.y},
+    wind:{sp:q.sp,dir:q.dir,name:d16(q.dir),word:windWord(q.sp)},rain:q.rain,zone:rainZone(q.r,q.rain),dist:q.r,hours:q.h,turn:{kind:TURN.kind,seq:TURN.seq,side:TURN.side,dmin:TURN.dmin},
+    maxWind:SER.length?Math.max.apply(null,SER.map(function(z){ return z.sp; })):0,track:{lat:pn.cur.lat,lon:pn.cur.lon,brg:pn.cur.brg,steer:pn.sv[0]}}; },
+  prof:prof, windAt:windAt, presOf:presOf };
+
+  } catch(e) { console.error(e); }
+  (function(){ const fs=$('fsBtn'), panel=document.querySelector('.panel');
+    const req = panel && (panel.requestFullscreen || panel.webkitRequestFullscreen);
+    if (fs && req) { fs.hidden = false; fs.addEventListener('click', () => {
+      const cur = document.fullscreenElement || document.webkitFullscreenElement;
+      if (cur) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+      else { req.call(panel); } }); }
+  })();
+  $('shareBtn').addEventListener('click', () => window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(SHARE || document.title)+'&url='+encodeURIComponent(location.href)+'&hashtags='+encodeURIComponent('シミュラボ'),'_blank','noopener'));
+  $('copyBtn').addEventListener('click', async () => { try{ await navigator.clipboard.writeText((SHARE||document.title)+'\n'+location.href); $('copyBtn').textContent='コピーしました ✓'; setTimeout(()=>$('copyBtn').textContent='結果をコピー',1600);}catch{alert(SHARE);} });
+})();
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'taifuu-shikumi', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>
