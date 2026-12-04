@@ -26,7 +26,8 @@ MODULES = ["sims_tenmon", "sims_denki_hikari", "sims_kishou_jishin", "sims_chika
            "sims_shokumotsu_rensa", "sims_hannoushiki", "sims_daniel_denchi", "sims_kumo_dekikata",
            "sims_kou_seibutsu_kouso", "sims_kou_seibutsu_shikkatsu", "sims_kou_seibutsu_kaimen", "sims_kou_seibutsu_virus", "sims_kou_seibutsu_shibousan", "sims_kou_seibutsu_pcr", "sims_kou_seibutsu_tensha",
            "sims_plate_ugoki", "sims_denki_bunkai", "sims_seidenki", "sims_medaka", "sims_taifuu",
-           "sims_hana_jufun", "sims_hito_tanjou", "sims_jouryuu", "sims_kitai_atsumekata", "sims_chikara_gousei", "sims_hangenki", "sims_boyle_charles", "sims_kagaku_heikou", "sims_katsudou_deni", "sims_hoshi_isshou"]   # 2026-11-18 リッチ化5本   # 2026-11-18 さわれる周期表   # リクエスト（高校生物：膜輸送・リン脂質）
+           "sims_hana_jufun", "sims_hito_tanjou", "sims_jouryuu", "sims_kitai_atsumekata", "sims_chikara_gousei", "sims_hangenki", "sims_boyle_charles", "sims_kagaku_heikou", "sims_katsudou_deni", "sims_hoshi_isshou",
+           "sims_denki_riyou", "sims_mitsudo", "sims_denryoku_netsuryou", "sims_houbutsu_undou", "sims_meneki"]   # 2026-11-18 リッチ化5本   # 2026-11-18 さわれる周期表   # リクエスト（高校生物：膜輸送・リン脂質）
 REQUIRED = ["slug", "cat", "title", "title_tag", "meta_desc", "og_title", "og_desc", "lead", "model", "level", "unit",
             "emoji", "card_desc", "score", "article", "faqs", "rel", "js"]
 
