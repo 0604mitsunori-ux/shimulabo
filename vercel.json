@@ -1,7 +1,695 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/:path*/index.html", "destination": "/:path*/", "permanent": true }
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*/index.html",
+      "destination": "/:path*/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/aisho-16type",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/aisho-16type/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/aura-color",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/aura-color/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/blog-shippitsu",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/blog-shippitsu/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/chat-jitan",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/chat-jitan/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/chochiku-mokuhyo",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/chochiku-mokuhyo/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/cpa-keisan",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/cpa-keisan/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/credit-bunkatsu",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/credit-bunkatsu/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/cvr-keisan",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/cvr-keisan/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/en-menseki",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/en-menseki/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/enbun-chomiryo",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/enbun-chomiryo/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/enshutsu-type",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/enshutsu-type/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/flick-voice",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/flick-voice/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/gasolinedai",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/gasolinedai/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/gijiroku-jitan",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/gijiroku-jitan/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/hada-nenrei",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/hada-nenrei/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/haigusha-koujo",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/haigusha-koujo/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/hayasa-keisan",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/hayasa-keisan/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/jidousha-zei",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/jidousha-zei/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/kaji-jikan",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/kaji-jikan/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/kariire-kanou",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/kariire-kanou/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/kenshouen",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/kenshouen/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/kichoumen-zubora",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/kichoumen-zubora/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/kid-eigo-itsukara",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/kid-eigo-itsukara/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/kid-gakushu-jikan",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/kid-gakushu-jikan/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/kid-yaruki",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/kid-yaruki/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/kinenbi",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/kinenbi/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/koubaisu-yakusu",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/koubaisu-yakusu/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/koutsuhi-hikazei",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/koutsuhi-hikazei/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/kuriage",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/kuriage/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/kuruma-hoyuu",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/kuruma-hoyuu/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/mail-jitan",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/mail-jitan/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/memo-jitan",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/memo-jitan/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/menseki-keisan",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/menseki-keisan/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/mizu-body",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/mizu-body/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/nenrei-keisan",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/nenrei-keisan/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/nenshu-keisan",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/nenshu-keisan/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/niau-megane",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/niau-megane/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/ninzu-bunryo",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/ninzu-bunryo/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/okozukai",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/okozukai/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/ondo-henkan",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/ondo-henkan/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/onsu-gram",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/onsu-gram/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/oven-ondo",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/oven-ondo/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/pet-taiju",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/pet-taiju/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/ronbun-voice",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/ronbun-voice/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/root-keisan",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/root-keisan/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/saishushoku-teate",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/saishushoku-teate/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/seo-kachi",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/seo-kachi/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/shijukunichi",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/shijukunichi/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/shinrai-do",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/shinrai-do/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/shorui-jitan",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/shorui-jitan/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/shouhizei",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/shouhizei/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/shouko-check",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/shouko-check/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/shoushin-sa",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/shoushin-sa/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/shussan-yotei",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/shussan-yotei/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/soulmate",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/soulmate/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/sumaho-input",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/sumaho-input/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/taishokukin-zei",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/taishokukin-zei/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/tanpaku",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/tanpaku/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/theme-park",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/theme-park/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/voice-memo",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/voice-memo/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/wedding-style",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/wedding-style/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/yakubun-keisan",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/yakubun-keisan/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/youbi-keisan",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/youbi-keisan/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/youtube-moji",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/youtube-moji/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/yukyu-fuyo",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/yukyu-fuyo/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/zaisan-bunyo",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/zaisan-bunyo/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/zeikomi-keisan",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/zeikomi-keisan/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/zenkaku-hankaku",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sims/zenkaku-hankaku/",
+      "destination": "/",
+      "permanent": true
+    }
   ]
 }
