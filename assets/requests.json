@@ -2,6 +2,10 @@
  "note": "トップの「みんなで作るシミュラボ」とリクエストボードに出す一覧。新しい順。status は 受付／制作中／公開済み。メールアドレスは絶対に入れない。from: teacher=先生から, board=はじめのボード案",
  "updated": "2026-12-09",
  "items": [
+  {"id": "89637af9e5", "e": "🏠", "idea": "地震の揺れ", "at": "2026-12-09", "status": "公開済み", "done": "2026-12-09", "url": "/sims/jishin-yure-shindo/", "name": "地震のゆれシミュレーター"},
+  {"id": "391a3a7f0c", "e": "🧪", "idea": "中学生理科一問一答", "at": "2026-12-09", "status": "公開済み", "done": "2026-12-09", "url": "/sims/rika-ichimon-ittou/", "name": "中学理科 一問一答"},
+  {"id": "d63802ffda", "e": "📜", "idea": "中学生社会歴史一問一答", "at": "2026-12-09", "status": "公開済み", "done": "2026-12-09", "url": "/sims/rekishi-ichimon-ittou/", "name": "中学歴史 一問一答"},
+  {"id": "30c00250e5", "e": "📜", "idea": "社会歴史の一問一答", "at": "2026-12-09", "status": "公開済み", "done": "2026-12-09", "url": "/sims/rekishi-ichimon-ittou/", "name": "中学歴史 一問一答"},
   {"id": "26ce49ef8d", "e": "🌳", "idea": "名前を記入してご先祖様を知る", "at": "2026-12-09", "status": "公開済み", "done": "2026-12-09", "url": "/sims/gosenzo-tadoru/", "name": "ご先祖様をたどるシミュレーター"},
   {"id": "37e98548e3", "e": "⚽", "idea": "サッカーゲーム作って", "at": "2026-12-08", "status": "公開済み", "done": "2026-12-09", "url": "/sims/soccer-free-kick/", "name": "曲がるフリーキック シミュレーター"},
   {"id": "f35ab5c86d", "e": "🎒", "idea": "学校", "at": "2026-12-08", "status": "公開済み", "done": "2026-12-09", "url": "/sims/gakkou-jikan-okane/", "name": "学校の時間とお金シミュレーター"},
