@@ -311,7 +311,7 @@
 - [銀河衝突シミュレーター](https://shimulabo.com/sims/galaxy-collision/): 4,000個の星が重力で踊る。潮汐で伸びる星の尾を数十億年分早送りで。
 - [ブラックホール 光の曲がり](https://shimulabo.com/sims/black-hole/): 光の束がねじ曲がり、巻き付き、吸い込まれる。指で狙って撃てる。
 - [粉と水のサンドボックス](https://shimulabo.com/sims/element-sandbox/): 砂・水・火・草を指で描くと、物理法則で動き出す落下砂の箱庭。
-- [進化シミュレーター](https://shimulabo.com/sims/shinka-sim/): 食べて、増えて、突然変異。生き物の「速さ」が勝手に進化していく。
+- [進化シミュレーター](https://shimulabo.com/sims/shinka-sim/): 自然選択の箱庭シミュレーター。生き物がエサを食べて分裂し、突然変異で速さ・大きさ・視野が少しずつ変わる。エサの量とかたより・寒さ・天敵・突然変異を変えると、残る形質が変わる。個体数と家系の広がり、形質の平均と分布のグラフ、予想→実験→比較の実験カード5枚。自然選択・突然変異・適応・遺伝的浮動、よくある誤解、フィンチと工業暗化の研究例を解説。中3理科「生物の種類の多様性と進化」対応。
 - [群衆避難シミュレーター](https://shimulabo.com/sims/hinan-crowd/): 焦るほど遅くなる？130人の避難タイムを実測して確かめる実験室。
 - [日本はいまも揺れている](https://shimulabo.com/sims/jishin-live/): 直近24時間に日本で起きた地震をリアルタイム集計。思ったより多くて驚くやつ。
 - [ISSはいまどこ？](https://shimulabo.com/sims/iss-doko/): 国際宇宙ステーションは、いまあなたから何km？時速2.8万kmで動く位置をライブ表示。
@@ -601,7 +601,7 @@
 - [ジェットコースターとエネルギー](https://shimulabo.com/sims/coaster-energy/): 線路の形を変えてコースターを走らせよう。位置エネルギーと運動エネルギーが入れかわり、まさつで熱に変わるようすがグラフでわかる。
 - [自分だけの植物を育てる](https://shimulabo.com/sims/jibun-shokubutsu/): 葉の形や花の色を決めたタネを、日当たり・水・肥料を変えて育てる。花が咲いたらタネをとって、かけ合わせも。
 - [振り子の波](https://shimulabo.com/sims/pendulum-wave/): 波→らせん→整列をくり返す催眠演出。
-- [太陽系シミュレーター](https://shimulabo.com/sims/solar-system/): 8惑星がそれぞれの速さで公転。
+- [太陽系シミュレーター](https://shimulabo.com/sims/solar-system/): 太陽系の8惑星の公転を、JPLの軌道要素で計算した日付ごとの位置（1600〜2999年）で表示。距離と大きさを本当の比に切りかえ可能。惑星カード（NASA Planetary Fact Sheet）、他の惑星での年齢と体重、ケプラーの第3法則の競走とグラフ、火星の逆行、太陽光の到達時間、惑星が集まる日の検索、3D表示つき。中3理科「太陽系と恒星」対応。
 - [重力シミュレーター](https://shimulabo.com/sims/gravity/): クリックで星を放つと軌道が生まれる。
 - [花火シミュレーター](https://shimulabo.com/sims/fireworks/): タップで打ち上がる花火。音は出ない。
 - [フラクタルの木](https://shimulabo.com/sims/fractal-tree/): 角度を変えて自分だけの木を育てる。
@@ -616,7 +616,7 @@
 - [波紋シミュレーター](https://shimulabo.com/sims/ripple/): 水面をタップ。波の干渉が見える。
 - [万華鏡シミュレーター](https://shimulabo.com/sims/kaleido/): なぞるだけで万華鏡のような対称模様が描ける。
 - [エイム的当てゲーム](https://shimulabo.com/sims/aim-trainer/): 30秒で的を何個タップできるか挑戦。スコアをシェア。
-- [色当てゲーム](https://shimulabo.com/sims/color-test/): 1つだけ違う色を探すゲーム。何レベルまでいける？
+- [色当てゲーム](https://shimulabo.com/sims/color-test/): 1つだけ違う色のタイルを探すゲーム。クラシック・タイムアタック（60秒）・色あわせ・グラデーション並べの4モード。見分けた最小の色差を CIEDE2000 の ΔE で表示し、色の向き別の得意・にがてを図と結果画像で出す。色の三属性、光の三原色（RGB）、同時対比、夜間モードの影響を動かして学べる。遊び用で検査ではない。
 - [ソートアルゴリズム可視化](https://shimulabo.com/sims/sort-visualizer/): バブル・クイック等の並べ替えを棒グラフで動かして比較。
 - [ボロノイ図ジェネレーター](https://shimulabo.com/sims/voronoi/): 母点に一番近い領域で平面を分割。動かすとセルが踊る。
 - [パーリンノイズ・フローフィールド](https://shimulabo.com/sims/flow-field/): ノイズが作る見えない流れに沿って粒子が線を描く生成アート。
