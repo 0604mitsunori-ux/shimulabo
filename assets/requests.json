@@ -2,6 +2,10 @@
  "note": "トップの「みんなで作るシミュラボ」とリクエストボードに出す一覧。新しい順。status は 受付／制作中／公開済み。メールアドレスは絶対に入れない。from: teacher=先生から, board=はじめのボード案",
  "updated": "2026-12-09",
  "items": [
+  {"id": "cfbc929b2c", "e": "🍋", "idea": "果実でどれだけ電気が生まれる？", "at": "2026-12-10", "status": "公開済み", "done": "2026-12-10", "url": "/sims/kajitsu-denchi/", "name": "果物電池シミュレーター"},
+  {"id": "fa2fafd1a0", "e": "🚒", "idea": "火事", "at": "2026-12-10", "status": "公開済み", "done": "2026-12-10", "url": "/sims/kaji-moehirogari/", "name": "家の火事シミュレーター"},
+  {"id": "c3359dc05c", "e": "🌊", "idea": "津波の強さ", "at": "2026-12-10", "status": "公開済み", "done": "2026-12-10", "url": "/sims/tsunami-tsuyosa/", "name": "津波の強さシミュレーター"},
+  {"id": "2ac0846519", "e": "🧬", "idea": "進化", "at": "2026-12-07", "status": "公開済み", "done": "2026-12-10", "url": "/sims/shinka-sim/", "name": "進化シミュレーター"},
   {"id": "89637af9e5", "e": "🏠", "idea": "地震の揺れ", "at": "2026-12-09", "status": "公開済み", "done": "2026-12-09", "url": "/sims/jishin-yure-shindo/", "name": "地震のゆれシミュレーター"},
   {"id": "391a3a7f0c", "e": "🧪", "idea": "中学生理科一問一答", "at": "2026-12-09", "status": "公開済み", "done": "2026-12-09", "url": "/sims/rika-ichimon-ittou/", "name": "中学理科 一問一答"},
   {"id": "d63802ffda", "e": "📜", "idea": "中学生社会歴史一問一答", "at": "2026-12-09", "status": "公開済み", "done": "2026-12-09", "url": "/sims/rekishi-ichimon-ittou/", "name": "中学歴史 一問一答"},
