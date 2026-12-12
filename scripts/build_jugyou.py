@@ -16,7 +16,7 @@ import pages_3d_jugyou as P  # noqa: E402
 
 BASE = "https://shimulabo.com"
 TODAY = date.today().isoformat()
-PIYO = ""  # 例: https://piyopiyo-teacher.com/xxxx/
+PIYO = "https://piyopiyo-teacher.com/jugyou-3d-kyozai/"  # 例: https://piyopiyo-teacher.com/xxxx/
 
 
 def rd(p): return io.open(p, encoding="utf-8").read()
@@ -33,11 +33,11 @@ UNIT = {
     "kaitentai-3d": "中1 数学「空間図形（回転体）」",
     "toueizu-3d": "中1 数学「投影図」／中学 技術「製図」",
     "taiseki-kurabe-3d": "中1 数学「立体の体積と表面積」",
-    "toukousen-3d": "中学 地理「地形図の読み取り」／小4 社会",
+    "toukousen-3d": "中学 地理「地域調査の手法（地形図の読図）」",
     "jisa-chikyugi-3d": "中学 地理「世界各地との時差」",
-    "chizu-zuhou-3d": "中学 地理「地球儀と世界地図」／高校 地理総合",
+    "chizu-zuhou-3d": "中学 地理「世界と日本の地域構成」／高校 地理総合",
     "kofun-ookisa-3d": "小6 社会・中学 歴史「古墳と大和政権」",
-    "heya-hiatari-3d": "小5・6 家庭／中学 家庭分野「快適な住まい方」",
+    "heya-hiatari-3d": "小5・6 家庭「快適な住まい方」／中学 家庭分野",
     "eigo-zenchishi-3d": "小5・6 外国語／中1 英語「場所を表す前置詞」",
 }
 assert set(UNIT) == {p["slug"] for p in P.PAGES}

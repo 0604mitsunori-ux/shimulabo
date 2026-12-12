@@ -20,6 +20,7 @@ HUB = ('  <aside class="jugyou-hub" aria-label="先生向けの案内" style="ma
        '    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・家庭・英語）</div>\n'
        '    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>\n'
        '    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>\n'
+       '    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2);">🐣 先生向け：授業の流れと発問の例は、教員向けブログ「ひよっこ教員向上委員会」の <a href="https://piyopiyo-teacher.com/jugyou-3d-kyozai/" target="_blank" rel="noopener" style="font-weight:800;">授業で使える3D教材10本と授業の流れ</a> にまとめています。</p>\n'
        '  </aside>\n\n')
 
 if __name__ == "__main__":
