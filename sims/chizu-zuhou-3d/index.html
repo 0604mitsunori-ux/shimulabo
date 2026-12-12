@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/chizu-zuhou-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/chizu-zuhou-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/chizu-zuhou-3d.png">
+<title>地球儀と世界地図 3D｜地球儀が開いてメルカトル図法の地図になる・最短コース（大圏航路）とのちがい｜シミュラボ</title>
+<meta name="description" content="3Dの地球儀が開いてメルカトル図法の世界地図になる様子を見られる無料シミュレーター。東京から世界の都市への最短コース（大圏コース）と、地図でまっすぐなコース（等角コース）のきょりをくらべられる。高緯度ほど面積が大きくなる理由も分かる。中学社会 地理「地球儀と世界地図」の授業に。">
+<meta property="og:title" content="地球儀と世界地図 3D｜地球儀が開いてメルカトル図法の地図になる・最短コース（大圏航路）とのちがい">
+<meta property="og:description" content="東京からニューヨークへの最短コースは、地図では北へ曲がる。地球儀を開いて確かめる3D。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/chizu-zuhou-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "地球儀と世界地図 3D（メルカトル図法）", "url": "https://shimulabo.com/sims/chizu-zuhou-3d/", "description": "3Dの地球儀が開いてメルカトル図法の世界地図になる様子を見られる無料シミュレーター。東京から世界の都市への最短コース（大圏コース）と、地図でまっすぐなコース（等角コース）のきょりをくらべられる。高緯度ほど面積が大きくなる理由も分かる。中学社会 地理「地球儀と世界地図」の授業に。", "applicationCategory": "EducationalApplication", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "地球儀と世界地図 3D（メルカトル図法）", "item": "https://shimulabo.com/sims/chizu-zuhou-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "メルカトル図法の特ちょうは？", "acceptedAnswer": {"@type": "Answer", "text": "経線と緯線が直角に交わり、2つの地点をむすぶ直線と経線の角度が正しく表されます。航海に便利ですが、高緯度ほど面積が大きく表されます。"}}, {"@type": "Question", "name": "東京からニューヨークへの最短コースは、なぜ北へ曲がって見えるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "地球儀の上でいちばん短いコース（大圏コース）は、アラスカの近くを通ります。メルカトル図法では高緯度が引きのばされるので、地図の上では北へふくらんだ曲線になります。"}}, {"@type": "Question", "name": "面積が正しい地図はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "あります。モルワイデ図法やサンソン図法などは面積が正しい図法です。かわりに、はしの方で形がゆがみます。"}}, {"@type": "Question", "name": "地図のはしが緯度80°までなのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "メルカトル図法では、北極と南極は無限に遠くなってしまい、かくことができないためです。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>社会の授業向け<span>›</span><span class="cur">地球儀と世界地図 3D（メルカトル図法）</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">社会の授業向け ／ 3D</div>
+    <h1>地球儀と世界地図 3D（メルカトル図法）</h1>
+    <p class="lead">丸い地球を平らな地図にすると、きょり・面積・方位のどれかが正しくなくなります。地球儀が開いて世界地図になる様子と、最短コースが地図の上で曲がって見える理由を確かめましょう。</p>
+  </div>
+
+  <section class="panel">
+    <h2>🧊 3Dで見る（ドラッグで回転）</h2>
+    
+    <div class="view3d" id="view">
+      <div class="load">3D模型を読み込み中…</div>
+      
+    </div>
+    <div class="cam-row" id="camRow"><button data-v="front" class="on">正面から</button><button data-v="north">北から</button><button data-v="west">ななめから</button></div>
+    <div class="play-row"><button class="btn btn-primary" id="playBtn">▶ 地図にひらく</button><input type="range" id="k" min="0" max="100" value="0" aria-label="地球儀から地図へ"><span class="val" id="kL" style="min-width:5em;text-align:right;font-weight:800"></span></div>
+  </section>
+
+  <section class="panel">
+    <h2>✈️ 東京からの行き先</h2>
+    <div class="field"><label for="dest">行き先の都市</label><select id="dest" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:6px;font-size:15px"></select></div><p class="hint" style="margin:0"><span style="color:#d6352b;font-weight:800">赤い線</span>＝地球儀の上でいちばん短いコース、<span style="color:#2c6b86;font-weight:800">青い線</span>＝メルカトル図法の地図でまっすぐに引いたコース。</p>
+  </section>
+
+  <section class="panel" id="resultPanel">
+    <div class="result">
+      <div class="label" id="resLabel">最短コースのきょりは</div>
+      <div class="big"><span id="big">—</span><span class="unit" id="bigUnit">km</span></div>
+      <div class="sub" id="sub">—</div>
+      <div class="statline"><div class="stat"><div class="k">地図でまっすぐなコース</div><div class="v" id="sR">—</div></div><div class="stat"><div class="k">最短コースとの差</div><div class="v" id="sO">—</div></div><div class="stat"><div class="k">地図の引きのばし</div><div class="v accent" id="sM">—</div></div></div>
+      <div class="note" id="resNote" style="margin-top:14px;text-align:left;"></div>
+      <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+      <div class="share-row">
+        <button class="btn btn-x" id="shareBtn">𝕏 で結果をシェア</button>
+        <button class="btn btn-ghost" id="copyBtn">結果をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <article class="article">
+    <h2>この計算について</h2>
+    <p>地球を半径6,371kmの球として、2つの都市の緯度・経度から、球の上でいちばん短いコース（大圏コース）のきょりを計算しています。青い線は、メルカトル図法の地図でまっすぐになるコース（いつも同じ方位に進む等角コース）です。地図は南北とも緯度80°までを表示し、経度150°を中心にしています。実さいの飛行機は、風や空の交通のきまりに合わせて飛ぶので、このコースのとおりとはかぎりません。</p>
+    <h2>世界地図のいろいろな図法</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>図法</th><th>正しく表せるもの</th><th>主な使い道</th></tr>
+    <tr><td>メルカトル図法</td><td>角度（2地点をむすぶ直線と経線の角度）</td><td>海図・航海</td></tr>
+    <tr><td>正距方位図法</td><td>中心からのきょりと方位</td><td>航空図</td></tr>
+    <tr><td>モルワイデ図法など</td><td>面積</td><td>分布図</td></tr>
+    <tr><td>地球儀</td><td>きょり・面積・形・方位すべて</td><td>—（持ち運びにくい）</td></tr></table></div>
+    <h2>メルカトル図法で高緯度が大きくなる理由</h2>
+    <p>地球儀では、経線は北極と南極に集まります。メルカトル図法では、経線をすべて平行にかくので、高緯度ほど東西に引きのばされます。形をくずさないように南北にも同じ割合で引きのばすため、緯度60°では長さが2倍（面積は4倍）になります。</p>
+    <p>そのため、グリーンランド（約217万km²）がアフリカ大陸（約3,037万km²）と同じくらいの大きさに見えますが、実さいは約14分の1です。</p>
+    <h2>授業での使い方（例）</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>学年・教科</th><th>単元・内容</th></tr><tr><td>中学 社会（地理的分野）</td><td>世界と日本の地域構成（地球儀と世界地図の比較）</td></tr><tr><td>高校 地理総合</td><td>地図や地理情報システムと現代世界（地図の図法）</td></tr><tr><td>小学5年 社会</td><td>世界の中の国土（地球儀の特ちょう）</td></tr></table></div>
+    <p><b>流れの例</b></p><ol><li>世界地図（メルカトル図法）を見せ、「東京からニューヨークへ、いちばん短いコースは？」と線を引かせる。</li><li>「▶ 地図にひらく」で地球儀から地図に変え、赤い線（最短コース）が地図では北へ曲がることを確かめる。</li><li>グリーンランドとアフリカの大きさを、地球儀と地図で見くらべる。</li></ol>
+
+    <h2>引用・転載について</h2>
+    <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業資料への引用を歓迎します。</p>
+    <div class="note">推奨クレジット表記：<code>出典：シミュラボ「地球儀と世界地図 3D（メルカトル図法）」 https://shimulabo.com/sims/chizu-zuhou-3d/</code><br>地図：Natural Earth（world-atlas）。面積：グリーンランド 約217万km²、アフリカ大陸 約3,037万km²（広く使われている値）。</div>
+    <h2>よくある質問</h2><dl class="faq"><dt>メルカトル図法の特ちょうは？</dt><dd>経線と緯線が直角に交わり、2つの地点をむすぶ直線と経線の角度が正しく表されます。航海に便利ですが、高緯度ほど面積が大きく表されます。</dd><dt>東京からニューヨークへの最短コースは、なぜ北へ曲がって見えるのですか？</dt><dd>地球儀の上でいちばん短いコース（大圏コース）は、アラスカの近くを通ります。メルカトル図法では高緯度が引きのばされるので、地図の上では北へふくらんだ曲線になります。</dd><dt>面積が正しい地図はありますか？</dt><dd>あります。モルワイデ図法やサンソン図法などは面積が正しい図法です。かわりに、はしの方で形がゆがみます。</dd><dt>地図のはしが緯度80°までなのはなぜですか？</dt><dd>メルカトル図法では、北極と南極は無限に遠くなってしまい、かくことができないためです。</dd></dl>
+  </article>
+
+  <aside class="jugyou-hub" aria-label="先生向けの案内" style="margin:28px 0;background:var(--teal-l);border-left:2px solid var(--teal);padding:16px 18px;">
+    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・家庭・英語）</div>
+    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>
+    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>
+  </aside>
+
+  <section class="series3d" aria-label="3Dシリーズ">
+    <h2>🧊 3Dで触れるシリーズ</h2>
+    <div class="related-grid"><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🧊</span><span>立方体の切断 3D</span></a><a class="related-card" href="../kaitentai-3d/"><span class="e">🌀</span><span>回転体 3D</span></a><a class="related-card" href="../toueizu-3d/"><span class="e">🧱</span><span>投影図・第三角法 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">💧</span><span>すい体と球の体積くらべ 3D</span></a><a class="related-card" href="../toukousen-3d/"><span class="e">⛰️</span><span>等高線と地形 3D</span></a><a class="related-card" href="../jisa-chikyugi-3d/"><span class="e">🌏</span><span>時差と地球儀 3D</span></a><a class="related-card" href="../kofun-ookisa-3d/"><span class="e">🗝️</span><span>古墳の大きさ 3D（大仙古墳とピラミッド）</span></a><a class="related-card" href="../heya-hiatari-3d/"><span class="e">🏠</span><span>部屋の日当たり 3D</span></a><a class="related-card" href="../eigo-zenchishi-3d/"><span class="e">🐈</span><span>英語の前置詞 3D（in・on・under）</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../chikyu-hiruyoru-3d/"><span class="e">🌍</span><span>昼と夜の地球 3D</span></a></div>
+  </section>
+
+  <nav class="related" aria-label="related">
+    <h2>ほかのシミュレーション</h2>
+    <div class="related-grid"><a class="related-card" href="../jisa-chikyugi-3d/"><span class="e">🌏</span><span>時差と地球儀 3D</span></a><a class="related-card" href="../chikyu-hiruyoru-3d/"><span class="e">🌍</span><span>昼と夜の地球 3D</span></a><a class="related-card" href="../sekai-jisa/"><span class="e">🕐</span><span>世界の時差・いま何時？</span></a><a class="related-card" href="../tsuki-kyori-3d/"><span class="e">🌕</span><span>地球と月の距離 3D</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュも見てみたい？</h2>
+    <p>あなたの「これ数字で見たい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+    <div style="margin-top:12px;"><a href="../../board/" style="font-size:13px;font-weight:800;">📋 みんなのリクエストと進み具合を見る →</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script>
+window.SHARE = '';
+document.getElementById('shareBtn').addEventListener('click', () => window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(window.SHARE) + '&url=' + encodeURIComponent(location.href) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'));
+document.getElementById('copyBtn').addEventListener('click', async () => { const b = document.getElementById('copyBtn'); try { await navigator.clipboard.writeText(window.SHARE + '\n' + location.href); b.textContent = 'コピーしました ✓'; setTimeout(() => b.textContent = '結果をコピー', 1600); } catch { alert(window.SHARE); } });
+</script>
+<script type="module">
+import { THREE, createView, earthTexture } from '../../assets/three/sim3d.js';
+const $ = id => document.getElementById(id);
+const R = 4, DEG = Math.PI / 180, LON0 = 150, LATMAX = 80, NX = 180, NY = 80, EARTH = 6371;
+const v = createView($('view'), {
+  views: { front: { tgt: [0, 0, 0], dist: 24, th: 0, ph: 0.12 }, north: { tgt: [0, 0, 0], dist: 24, th: 0, ph: 1.2 }, west: { tgt: [0, 0, 0], dist: 24, th: -1.2, ph: 0.3 } },
+  camRow: '#camRow', bg: 0xeef1f3, shadows: false, minDist: 8, maxDist: 70,
+});
+const { scene } = v; v.hemi.intensity = 1.6; v.sun.intensity = 0.35;
+const mercY = la => Math.log(Math.tan(Math.PI / 4 + la * DEG / 2));
+let K = 0, PROJ = 'merc';
+// 球の点と地図の点を、k（0＝地球儀、1＝地図）でつなぐ。地図は経度150°を中心にする
+function pos(lon, lat, k, r = R) {
+  let dl = ((lon - LON0 + 540) % 360) - 180; const a = lat * DEG, b = dl * DEG;
+  const sx = r * Math.cos(a) * Math.sin(b), sy = r * Math.sin(a), sz = r * Math.cos(a) * Math.cos(b);
+  const fx = R * b, fy = R * (PROJ === 'merc' ? mercY(Math.max(-LATMAX, Math.min(LATMAX, lat))) : a), fz = (r - R);
+  // 途中は、円筒に広げてから平らにする
+  const k1 = Math.min(1, k * 2), k2 = Math.max(0, k * 2 - 1);
+  const cx = R * Math.sin(b), cz = R * Math.cos(b), cyl = [cx * (r / R), fy, cz * (r / R)];
+  const m1 = [sx + (cyl[0] - sx) * k1, sy + (cyl[1] - sy) * k1, sz + (cyl[2] - sz) * k1];
+  if (k2 <= 0) return m1;
+  const bb = b * (1 - k2); const rad = k2 >= 0.999 ? 0 : R / (1 - k2);   // 円筒を開く
+  const ux = k2 >= 0.999 ? fx : rad * Math.sin(bb), uz = k2 >= 0.999 ? R : rad * Math.cos(bb) - rad + R;
+  return [ux, fy, uz + fz - R * k2];
+}
+const geo = new THREE.BufferGeometry(); { const p = [], uv = [], idx = [];
+  for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) { const lon = LON0 - 180 + 360 * i / NX, lat = -LATMAX + 2 * LATMAX * j / NY; p.push(0, 0, 0); uv.push((lon + 180) / 360, (lat + 90) / 180); }
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const a = j * (NX + 1) + i, b = a + 1, c = a + NX + 1, d = c + 1; idx.push(a, b, c, b, d, c); }
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); }
+const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })); scene.add(mesh);
+const core = new THREE.Mesh(new THREE.SphereGeometry(R * 0.985, 48, 32), new THREE.MeshBasicMaterial({ color: 0xcfe3f2 })); scene.add(core);
+earthTexture({ grid: true }).then(t => { t.wrapS = THREE.RepeatWrapping; mesh.material.map = t; mesh.material.needsUpdate = true; });
+const CITY = { tokyo: ['東京', 139.7, 35.7], london: ['ロンドン', -0.1, 51.5], ny: ['ニューヨーク', -74.0, 40.7], sf: ['サンフランシスコ', -122.4, 37.8], sydney: ['シドニー', 151.2, -33.9], sp: ['サンパウロ', -46.6, -23.6], cairo: ['カイロ', 31.2, 30.0], anc: ['アンカレジ', -149.9, 61.2] };
+$('dest').innerHTML = Object.entries(CITY).filter(([k]) => k !== 'tokyo').map(([k, c]) => '<option value="' + k + '">' + c[0] + '</option>').join(''); $('dest').value = 'ny';
+const mkLine = (col, w) => { const l = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: col })); scene.add(l); return l; };
+const gc = mkLine(0xd6352b), rh = mkLine(0x2c6b86);
+const lT = v.label('東京', [0, 0, 0], { accent: true }), lD = v.label('', [0, 0, 0], { accent: true }), lG = v.label('グリーンランド', [0, 0, 0], { sub: true }), lAf = v.label('アフリカ', [0, 0, 0], { sub: true });
+const dT = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 8), new THREE.MeshBasicMaterial({ color: 0x22262b })), dD = dT.clone(); scene.add(dT, dD);
+const vec = (lo, la) => { const a = la * DEG, b = lo * DEG; return new THREE.Vector3(Math.cos(a) * Math.cos(b), Math.cos(a) * Math.sin(b), Math.sin(a)); };
+function paths(A, B) {
+  const a = vec(A[1], A[2]), b = vec(B[1], B[2]), om = Math.acos(Math.max(-1, Math.min(1, a.dot(b)))), G = [], RH = [], n = 96;
+  for (let i = 0; i <= n; i++) { const t = i / n, p = a.clone().multiplyScalar(Math.sin((1 - t) * om) / Math.sin(om)).add(b.clone().multiplyScalar(Math.sin(t * om) / Math.sin(om))); G.push([Math.atan2(p.y, p.x) / DEG, Math.asin(p.z) / DEG]); }
+  // 等角航路（メルカトル図法の地図でまっすぐな線）。経度150°中心の地図の上で、東京から短い方向へ
+  let dlo = ((B[1] - A[1] + 540) % 360) - 180; const xa = ((A[1] - LON0 + 540) % 360) - 180; if (xa + dlo > 180) dlo -= 360; if (xa + dlo < -180) dlo += 360;
+  const ya = mercY(A[2]), yb = mercY(B[2]);
+  for (let i = 0; i <= n; i++) { const t = i / n, y = ya + (yb - ya) * t; RH.push([A[1] + dlo * t, (2 * Math.atan(Math.exp(y)) - Math.PI / 2) / DEG]); }
+  const dq = Math.abs(yb - ya) < 1e-9 ? Math.cos(A[2] * DEG) : (B[2] - A[2]) * DEG / (yb - ya);
+  return { G, RH, dG: om * EARTH, dR: Math.hypot((B[2] - A[2]) * DEG, dq * dlo * DEG) * EARTH };
+}
+function update() {
+  K = +$('k').value / 100; $('kL').textContent = K < 0.03 ? '地球儀' : K > 0.97 ? '世界地図' : Math.round(K * 100) + '%';
+  const p = geo.attributes.position.array; let n = 0;
+  for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) { const q = pos(LON0 - 180 + 360 * i / NX - (i === NX ? 1e-6 : 0) + (i === 0 ? 1e-6 : 0), -LATMAX + 2 * LATMAX * j / NY, K); p[n++] = q[0]; p[n++] = q[1]; p[n++] = q[2]; }
+  geo.attributes.position.needsUpdate = true; geo.computeBoundingSphere(); core.visible = K < 0.02;
+  const A = CITY.tokyo, B = CITY[$('dest').value], P = paths(A, B);
+  const toLine = (arr, l) => { l.geometry.dispose(); const pts = []; let prev = null; for (const [lo, la] of arr) { const q = pos(lo, la, K, R * 1.012); const vq = new THREE.Vector3(q[0], q[1], q[2] + (K > 0.97 ? 0.03 : 0)); if (prev && K > 0.5 && Math.abs(vq.x - prev.x) > R * 2) { pts.push(prev.clone(), prev.clone()); } pts.push(vq); prev = vq; } l.geometry = new THREE.BufferGeometry().setFromPoints(pts); };
+  toLine(P.G, gc); toLine(P.RH, rh);
+  v.goal.dist = v.cam.dist = 24 + 13 * K;
+  const at = (c, l, d) => { const q = pos(c[1], c[2], K, R * 1.015); l.at(q[0], q[1], q[2] + 0.05); if (d) d.position.set(q[0], q[1], q[2] + 0.03); };
+  at(A, lT, dT); at(B, lD, dD); lD.set(B[0]); at(['', -42, 72], lG); at(['', 20, 5], lAf);
+  const over = (P.dR / P.dG - 1) * 100;
+  $('big').textContent = Math.round(P.dG).toLocaleString(); $('sub').textContent = '東京 → ' + B[0] + ' の最短コース（赤い線・大圏コース）';
+  $('sR').textContent = Math.round(P.dR).toLocaleString() + ' km（青い線）'; $('sO').textContent = '＋' + Math.round(P.dR - P.dG).toLocaleString() + ' km（' + over.toFixed(1) + '%長い）'; $('sM').textContent = '緯度60°で2倍・緯度' + LATMAX + '°で約' + (1 / Math.cos(LATMAX * DEG)).toFixed(1) + '倍';
+  $('resNote').innerHTML = '<strong>地図でまっすぐな線は、最短コースとはかぎらない。</strong><br>丸い地球を平らな地図にすると、きょり・面積・形・方位のどれかが正しくなくなります。メルカトル図法は<b>角度（方位）が正しい</b>かわりに、緯度が高いほど大きく引きのばされます。<br>赤い線は地球儀の上でいちばん短いコース、青い線はメルカトル図法の地図でまっすぐに引いたコースです。「地球儀 ⇔ 地図」を動かすと、地図では曲がって見える赤い線が、地球儀の上ではまっすぐ（いちばん短い）だと分かります。<br>グリーンランド（約217万km²）は、地図ではアフリカ（約3,037万km²）と同じくらいに見えますが、本当は約14分の1です。';
+  window.SHARE = '東京→' + B[0] + 'の最短コースは' + Math.round(P.dG).toLocaleString() + 'km✈️ 地図でまっすぐ進むと' + Math.round(P.dR - P.dG).toLocaleString() + 'km遠回り\n地球儀が世界地図に開く3D👇';
+}
+// 地球儀のあいだは、うら側にあるラベルをかくす
+const _c = new THREE.Vector3();
+v.onFrame(() => { for (const l of [lT, lD, lG, lAf]) l.show = K > 0.5 || l.p.dot(_c.copy(v.camera.position)) > 0; });
+let playing = false, dir = 1;
+$('playBtn').onclick = () => { playing = !playing; dir = K >= 0.99 ? -1 : 1; $('playBtn').textContent = playing ? '❚❚ 止める' : '▶ 地図にひらく'; };
+v.onFrame((t, dt) => { if (!playing) return; let k = K + dir * dt / 4; if (k >= 1 || k <= 0) { k = Math.max(0, Math.min(1, k)); playing = false; $('playBtn').textContent = k >= 1 ? '▶ 地球儀にもどす' : '▶ 地図にひらく'; } $('k').value = k * 100; update(); });
+$('k').addEventListener('input', () => { playing = false; update(); }); $('dest').addEventListener('input', update);
+update();
+
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'chizu-zuhou-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/result-fx.js?v=4"></script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>

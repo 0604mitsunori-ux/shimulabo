@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/rippoutai-setsudan-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/rippoutai-setsudan-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/rippoutai-setsudan-3d.png">
+<title>立方体の切断 3Dシミュレーター｜切り口が正三角形・ひし形・五角形・正六角形になる切り方｜シミュラボ</title>
+<meta name="description" content="立方体を1つの平面で切ったときの切り口の形を、3Dで回しながら確かめられる無料シミュレーター。正三角形・長方形・ひし形・台形・五角形・正六角形の切り方をボタン1つで表示。切り口の面積と周の長さも計算。中学数学の空間図形・中学入試の立体の切断の学習に。">
+<meta property="og:title" content="立方体の切断 3Dシミュレーター｜切り口が正三角形・ひし形・五角形・正六角形になる切り方">
+<meta property="og:description" content="立方体を切ると、切り口は三角形から六角形まで。なぜ七角形はできない？3Dで回して確かめる。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/rippoutai-setsudan-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "立方体の切断 3Dシミュレーター", "url": "https://shimulabo.com/sims/rippoutai-setsudan-3d/", "description": "立方体を1つの平面で切ったときの切り口の形を、3Dで回しながら確かめられる無料シミュレーター。正三角形・長方形・ひし形・台形・五角形・正六角形の切り方をボタン1つで表示。切り口の面積と周の長さも計算。中学数学の空間図形・中学入試の立体の切断の学習に。", "applicationCategory": "EducationalApplication", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "立方体の切断 3Dシミュレーター", "item": "https://shimulabo.com/sims/rippoutai-setsudan-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "立方体の切り口が正六角形になるのは、どんな切り方ですか？", "acceptedAnswer": {"@type": "Answer", "text": "立方体の中心を通り、対角線（向かい合う頂点をむすぶ線）に垂直な平面で切ったときです。切り口は6本の辺のちょうど真ん中を通ります。"}}, {"@type": "Question", "name": "立方体の切り口が正五角形になることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。五角形の切り口では、向かい合う面にできる辺が平行になるため、平行な辺が2組できます。正五角形には平行な辺がないので、正五角形にはなりません。"}}, {"@type": "Question", "name": "切り口の面積がいちばん大きくなるのはどんなときですか？", "acceptedAnswer": {"@type": "Answer", "text": "向かい合う2本の辺をふくむ平面で切ったときの長方形です。1辺がaの立方体なら、たてa・横√2aで、面積は√2a²（約1.41a²）です。正六角形の切り口は約1.30a²です。"}}, {"@type": "Question", "name": "授業で使ってもいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "どうぞお使いください。電子黒板に映して、生徒に予想させてからボタンをおす使い方がおすすめです。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+<style>#big{font-size:clamp(24px,6vw,42px);line-height:1.3}</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>算数・数学の授業向け<span>›</span><span class="cur">立方体の切断 3Dシミュレーター</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">算数・数学の授業向け ／ 3D</div>
+    <h1>立方体の切断 3Dシミュレーター</h1>
+    <p class="lead">立方体を1つの平面で切ると、切り口はどんな形になるでしょうか。平面のかたむきと位置を動かして、三角形から六角形まで変わっていく様子を、回しながら確かめられます。</p>
+  </div>
+
+  <section class="panel">
+    <h2>🧊 3Dで見る（ドラッグで回転）</h2>
+    
+    <div class="view3d" id="view">
+      <div class="load">3D模型を読み込み中…</div>
+      
+    </div>
+    <div class="cam-row" id="camRow"><button data-v="persp" class="on">ななめから</button><button data-v="top">真上から</button><button data-v="face">正面から</button></div>
+    
+  </section>
+
+  <section class="panel">
+    <h2>🔪 切り方をえらぶ</h2>
+    <div class="pick-row" id="pres"></div><div class="field"><div class="slider-head"><label for="th">平面のかたむき</label><span class="val" id="thL"></span></div><input type="range" id="th" min="0" max="90" step="0.5" value="55"></div><div class="field"><div class="slider-head"><label for="ph">平面の向き</label><span class="val" id="phL"></span></div><input type="range" id="ph" min="-180" max="180" step="0.5" value="45"></div><div class="field"><div class="slider-head"><label for="ds">切る位置（中心が0）</label><span class="val" id="dsL"></span></div><input type="range" id="ds" min="-100" max="100" step="1" value="0"></div><div class="field"><div class="slider-head"><label for="len">立方体の1辺</label><span class="val" id="lenL"></span></div><input type="range" id="len" min="2" max="12" step="1" value="6"></div><div class="chk-row"><label><input type="checkbox" id="cut"> 切った上の部分を取りのぞく</label></div>
+  </section>
+
+  <section class="panel" id="resultPanel">
+    <div class="result">
+      <div class="label" id="resLabel">切り口の形は</div>
+      <div class="big"><span id="big">—</span><span class="unit" id="bigUnit"></span></div>
+      <div class="sub" id="sub">—</div>
+      <div class="statline"><div class="stat"><div class="k">頂点の数</div><div class="v" id="sN">—</div></div><div class="stat"><div class="k">切り口の面積</div><div class="v" id="sA">—</div></div><div class="stat"><div class="k">切り口の周の長さ</div><div class="v accent" id="sL">—</div></div></div>
+      <div class="note" id="resNote" style="margin-top:14px;text-align:left;"></div>
+      <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+      <div class="share-row">
+        <button class="btn btn-x" id="shareBtn">𝕏 で結果をシェア</button>
+        <button class="btn btn-ghost" id="copyBtn">結果をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <article class="article">
+    <h2>この計算について</h2>
+    <p>立方体の12本の辺のうち、平面と交わる辺をすべて調べ、交わった点を順につないで切り口の多角形を作っています。形の名前は、辺の長さ・平行な辺の組・直角かどうかから判定しています。面積と周の長さは、入力した1辺の長さで計算しています。</p>
+    <h2>立方体の切り口にできる形・できない形</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>切り口</th><th>できる形</th><th>できない形</th></tr>
+    <tr><td>三角形</td><td>正三角形・二等辺三角形・3辺がちがう三角形</td><td>直角三角形・鈍角三角形</td></tr>
+    <tr><td>四角形</td><td>正方形・長方形・ひし形・平行四辺形・台形</td><td>平行な辺が1組もない四角形</td></tr>
+    <tr><td>五角形</td><td>平行な辺が2組ある五角形</td><td>正五角形</td></tr>
+    <tr><td>六角形</td><td>正六角形・向かい合う辺が平行な六角形</td><td>—</td></tr>
+    <tr><td>七角形より多い形</td><td>—</td><td>できない（面が6つしかないため）</td></tr></table></div>
+    <h2>切り口をかくときの3つのきまり</h2>
+    <ul><li>同じ面の上にある2点は、まっすぐむすぶ。</li><li>向かい合う面（平行な面）にできる切り口の線は、平行になる。</li><li>線が面の外へ出るときは、辺をのばして交わる点を見つける。</li></ul>
+    <p>切り口の辺は、立方体の面1つにつき1本までです。立方体の面は6つなので、切り口は多くても六角形になります。</p>
+    <h2>授業での使い方（例）</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>学年・教科</th><th>単元・内容</th></tr><tr><td>中学1年 数学</td><td>空間図形（空間における平面と立体の関係の発展的な課題として）</td></tr><tr><td>高校 数学A</td><td>図形の性質（空間図形）</td></tr><tr><td>中学入試の算数</td><td>立体の切断</td></tr></table></div>
+    <p><b>流れの例</b></p><ol><li>「立方体を包丁でスパッと切ると、切り口は何角形になる？」と予想させる（三角形と四角形はすぐ出る。五角形・六角形はできるか？）。</li><li>「五角形」「正六角形」のボタンをおし、カメラを回して、どの辺のどこを通っているかを確かめる。</li><li>「切った上の部分を取りのぞく」に切りかえ、ノートの見取図に切り口をかき入れる。</li></ol>
+    <p>学習指導要領では、立体を平面で切る学習は中学1年の必須の内容ではありません。空間図形のまとめや、探究の課題として使うのに向いています。</p>
+
+    <h2>引用・転載について</h2>
+    <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業資料への引用を歓迎します。</p>
+    <div class="note">推奨クレジット表記：<code>出典：シミュラボ「立方体の切断 3Dシミュレーター」 https://shimulabo.com/sims/rippoutai-setsudan-3d/</code></div>
+    <h2>よくある質問</h2><dl class="faq"><dt>立方体の切り口が正六角形になるのは、どんな切り方ですか？</dt><dd>立方体の中心を通り、対角線（向かい合う頂点をむすぶ線）に垂直な平面で切ったときです。切り口は6本の辺のちょうど真ん中を通ります。</dd><dt>立方体の切り口が正五角形になることはありますか？</dt><dd>ありません。五角形の切り口では、向かい合う面にできる辺が平行になるため、平行な辺が2組できます。正五角形には平行な辺がないので、正五角形にはなりません。</dd><dt>切り口の面積がいちばん大きくなるのはどんなときですか？</dt><dd>向かい合う2本の辺をふくむ平面で切ったときの長方形です。1辺がaの立方体なら、たてa・横√2aで、面積は√2a²（約1.41a²）です。正六角形の切り口は約1.30a²です。</dd><dt>授業で使ってもいいですか？</dt><dd>どうぞお使いください。電子黒板に映して、生徒に予想させてからボタンをおす使い方がおすすめです。</dd></dl>
+  </article>
+
+  <aside class="jugyou-hub" aria-label="先生向けの案内" style="margin:28px 0;background:var(--teal-l);border-left:2px solid var(--teal);padding:16px 18px;">
+    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・家庭・英語）</div>
+    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>
+    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>
+  </aside>
+
+  <section class="series3d" aria-label="3Dシリーズ">
+    <h2>🧊 3Dで触れるシリーズ</h2>
+    <div class="related-grid"><a class="related-card" href="../kaitentai-3d/"><span class="e">🌀</span><span>回転体 3D</span></a><a class="related-card" href="../toueizu-3d/"><span class="e">🧱</span><span>投影図・第三角法 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">💧</span><span>すい体と球の体積くらべ 3D</span></a><a class="related-card" href="../toukousen-3d/"><span class="e">⛰️</span><span>等高線と地形 3D</span></a><a class="related-card" href="../jisa-chikyugi-3d/"><span class="e">🌏</span><span>時差と地球儀 3D</span></a><a class="related-card" href="../chizu-zuhou-3d/"><span class="e">🗺️</span><span>地球儀と世界地図 3D（メルカトル図法）</span></a><a class="related-card" href="../kofun-ookisa-3d/"><span class="e">🗝️</span><span>古墳の大きさ 3D（大仙古墳とピラミッド）</span></a><a class="related-card" href="../heya-hiatari-3d/"><span class="e">🏠</span><span>部屋の日当たり 3D</span></a><a class="related-card" href="../eigo-zenchishi-3d/"><span class="e">🐈</span><span>英語の前置詞 3D（in・on・under）</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../chikyu-hiruyoru-3d/"><span class="e">🌍</span><span>昼と夜の地球 3D</span></a></div>
+  </section>
+
+  <nav class="related" aria-label="related">
+    <h2>ほかのシミュレーション</h2>
+    <div class="related-grid"><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../taiseki-keisan/"><span class="e">🧮</span><span>体積計算機</span></a><a class="related-card" href="../kaleido/"><span class="e">🔮</span><span>万華鏡シミュレーター</span></a><a class="related-card" href="../montecarlo-pi/"><span class="e">🎯</span><span>モンテカルロ法で円周率</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュも見てみたい？</h2>
+    <p>あなたの「これ数字で見たい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+    <div style="margin-top:12px;"><a href="../../board/" style="font-size:13px;font-weight:800;">📋 みんなのリクエストと進み具合を見る →</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script>
+window.SHARE = '';
+document.getElementById('shareBtn').addEventListener('click', () => window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(window.SHARE) + '&url=' + encodeURIComponent(location.href) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'));
+document.getElementById('copyBtn').addEventListener('click', async () => { const b = document.getElementById('copyBtn'); try { await navigator.clipboard.writeText(window.SHARE + '\n' + location.href); b.textContent = 'コピーしました ✓'; setTimeout(() => b.textContent = '結果をコピー', 1600); } catch { alert(window.SHARE); } });
+</script>
+<script type="module">
+import { THREE, createView } from '../../assets/three/sim3d.js';
+const $ = id => document.getElementById(id);
+const DEG = Math.PI / 180, S = 2.2;   // 立方体は ±S
+const v = createView($('view'), {
+  views: { persp: { tgt: [0, 0, 0], dist: 13, th: 0.65, ph: 0.45 }, top: { tgt: [0, 0, 0], dist: 13, th: 0, ph: 1.45 }, face: { tgt: [0, 0, 0], dist: 13, th: 0, ph: 0 } },
+  camRow: '#camRow', bg: 0xf3f1ea, minDist: 6, maxDist: 30, shadows: false,
+});
+const { scene } = v;
+const plane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
+const box = new THREE.BoxGeometry(2 * S, 2 * S, 2 * S);
+const cubeMat = new THREE.MeshStandardMaterial({ color: 0x8ec5e8, roughness: 0.8, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false });
+const cube = new THREE.Mesh(box, cubeMat); scene.add(cube);
+const solidMat = new THREE.MeshStandardMaterial({ color: 0x8ec5e8, roughness: 0.8, side: THREE.DoubleSide, clippingPlanes: [plane] });
+const solid = new THREE.Mesh(box, solidMat); solid.visible = false; scene.add(solid);
+scene.add(new THREE.LineSegments(new THREE.EdgesGeometry(box), new THREE.LineBasicMaterial({ color: 0x4a4f55 })));
+const secMat = new THREE.MeshBasicMaterial({ color: 0xd6352b, side: THREE.DoubleSide, transparent: true, opacity: 0.85, polygonOffset: true, polygonOffsetFactor: -2 });
+let sec = null, secLine = null; const dots = [];
+const NAMES = 'ABCDEFGH'; // 頂点の名前（上の面 ABCD・下の面 EFGH）
+[[-1, 1, 1, 'A'], [1, 1, 1, 'B'], [1, 1, -1, 'C'], [-1, 1, -1, 'D'], [-1, -1, 1, 'E'], [1, -1, 1, 'F'], [1, -1, -1, 'G'], [-1, -1, -1, 'H']].forEach(([x, y, z, n]) => v.label(n, [x * S * 1.08, y * S * 1.08, z * S * 1.08], { sub: true }));
+
+const PRE = [   // 法線の向き n と、原点からのずれ c（n·x = c）
+  ['正三角形', [1, 1, 1], 2.0], ['二等辺三角形', [1, 2, 1], 3.0], ['正方形', [0, 1, 0], 0], ['長方形', [1, 0, 1], 0],
+  ['ひし形', [1, 1, -2], 0], ['台形', [2, 2, 1], 2], ['五角形', [3, 2, 1], 1], ['正六角形', [1, 1, 1], 0],
+];
+$('pres').innerHTML = PRE.map(([n], i) => '<button data-i="' + i + '">' + n + '</button>').join('');
+let N = new THREE.Vector3(1, 1, 1).normalize(), Dv = 0;
+function fromSliders() { const th = +$('th').value * DEG, ph = +$('ph').value * DEG; N.set(Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph)); Dv = +$('ds').value / 100 * Math.sqrt(3); }
+function setPreset(i) {
+  const [, n, c] = PRE[i]; N.set(...n); const len = N.length(); N.normalize(); Dv = c / len;
+  $('th').value = Math.acos(N.y) / DEG; $('ph').value = Math.atan2(N.z, N.x) / DEG; $('ds').value = Dv / Math.sqrt(3) * 100;
+  $('pres').querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === i));
+}
+const EDGES = []; { const V = []; for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) V.push([x, y, z]);
+  for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) { let d = 0; for (let k = 0; k < 3; k++) if (V[i][k] !== V[j][k]) d++; if (d === 1) EDGES.push([V[i], V[j]]); } }
+function section() {   // 単位立方体（±1）で切り口の頂点を求める
+  const n = [N.x, N.y, N.z], pts = [];
+  for (const [a, b] of EDGES) {
+    const fa = n[0] * a[0] + n[1] * a[1] + n[2] * a[2] - Dv, fb = n[0] * b[0] + n[1] * b[1] + n[2] * b[2] - Dv;
+    if (Math.abs(fa) < 1e-9 && Math.abs(fb) < 1e-9) { pts.push(a.slice(), b.slice()); continue; }
+    if (fa * fb > 1e-12) continue;
+    const t = fa / (fa - fb); if (t < -1e-9 || t > 1 + 1e-9) continue;
+    pts.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]);
+  }
+  const uniq = []; for (const p of pts) if (!uniq.some(q => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < 1e-6)) uniq.push(p);
+  if (uniq.length < 3) return [];
+  const c = uniq.reduce((s, p) => [s[0] + p[0], s[1] + p[1], s[2] + p[2]], [0, 0, 0]).map(x => x / uniq.length);
+  const u = new THREE.Vector3(1, 0, 0); if (Math.abs(N.x) > 0.9) u.set(0, 1, 0); u.sub(N.clone().multiplyScalar(u.dot(N))).normalize(); const w = new THREE.Vector3().crossVectors(N, u);
+  uniq.sort((p, q) => Math.atan2((p[0] - c[0]) * w.x + (p[1] - c[1]) * w.y + (p[2] - c[2]) * w.z, (p[0] - c[0]) * u.x + (p[1] - c[1]) * u.y + (p[2] - c[2]) * u.z) - Math.atan2((q[0] - c[0]) * w.x + (q[1] - c[1]) * w.y + (q[2] - c[2]) * w.z, (q[0] - c[0]) * u.x + (q[1] - c[1]) * u.y + (q[2] - c[2]) * u.z));
+  return uniq;
+}
+const eq = (a, b) => Math.abs(a - b) < 1e-4 * Math.max(1, a, b);
+function classify(P) {
+  const n = P.length, side = [], vec = [];
+  for (let i = 0; i < n; i++) { const a = P[i], b = P[(i + 1) % n]; const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; vec.push(d); side.push(Math.hypot(...d)); }
+  const par = (i, j) => { const a = vec[i], b = vec[j]; const cx = a[1] * b[2] - a[2] * b[1], cy = a[2] * b[0] - a[0] * b[2], cz = a[0] * b[1] - a[1] * b[0]; return Math.hypot(cx, cy, cz) < 1e-4 * side[i] * side[j] + 1e-9; };
+  const right = (i, j) => Math.abs(vec[i][0] * vec[j][0] + vec[i][1] * vec[j][1] + vec[i][2] * vec[j][2]) < 1e-4;
+  if (n === 3) return eq(side[0], side[1]) && eq(side[1], side[2]) ? '正三角形' : (eq(side[0], side[1]) || eq(side[1], side[2]) || eq(side[0], side[2])) ? '二等辺三角形' : '三角形';
+  if (n === 4) { const p1 = par(0, 2), p2 = par(1, 3);
+    if (p1 && p2) { const allEq = eq(side[0], side[1]); return right(0, 1) ? (allEq ? '正方形' : '長方形') : (allEq ? 'ひし形' : '平行四辺形'); }
+    const legs = p1 ? [1, 3] : [0, 2]; return eq(side[legs[0]], side[legs[1]]) ? '等脚台形' : '台形'; }
+  if (n === 5) return '五角形';
+  if (n === 6) return side.every(s => eq(s, side[0])) ? '正六角形' : '六角形';
+  return n + '角形';
+}
+const WHY = {
+  '正三角形': '<strong>3つの面を、同じ角度でななめに切ると正三角形。</strong><br>1つの頂点から同じ長さだけはなれた3点を通る平面です。3辺はどれも正方形の面の上の「ななめの線」で、長さが等しくなります。',
+  '二等辺三角形': '<strong>切り口が3つの面を通ると三角形になる。</strong><br>頂点からのきょりが2つだけ同じなら二等辺三角形、3つともちがえばふつうの三角形です。切り口の三角形は、どうやっても直角三角形や鈍角三角形にはなりません。',
+  '三角形': '<strong>切り口が3つの面を通ると三角形になる。</strong><br>立方体の切り口の三角形は、かならず3つの角が90°より小さい三角形（鋭角三角形）になります。',
+  '正方形': '<strong>面に平行に切ると、切り口は面と同じ正方形。</strong><br>どの高さで切っても同じ大きさです。',
+  '長方形': '<strong>向かい合う2本の辺をふくむ平面で切ると長方形。</strong><br>たての長さは1辺、横の長さは面の対角線（1辺×√2）です。面積がいちばん大きい切り口はこの長方形です。',
+  'ひし形': '<strong>向かい合う頂点2つと、辺の真ん中2つを通るとひし形。</strong><br>4辺の長さは同じですが、角は直角ではありません。',
+  '平行四辺形': '<strong>向かい合う面は平行なので、そこにできる切り口の辺も平行。</strong><br>4つの面を2組の平行な面として通ると、平行四辺形になります。',
+  '等脚台形': '<strong>平行な2つの面を通るので、1組の辺が平行になる。</strong><br>上の面と下の面（または向かい合う面）にできる辺は、かならず平行です。',
+  '台形': '<strong>平行な2つの面を通るので、1組の辺が平行になる。</strong><br>向かい合う面にできる切り口の辺は、かならず平行です。',
+  '五角形': '<strong>5つの面を通ると五角形。</strong><br>向かい合う面にできる辺は平行なので、平行な辺が2組あります。そのため、正五角形にはなりません。',
+  '正六角形': '<strong>6本の辺の真ん中を通ると正六角形。</strong><br>立方体の対角線に垂直で、立方体の中心を通る平面です。6つの面すべてを通ります。',
+  '六角形': '<strong>6つの面すべてを通ると六角形。</strong><br>向かい合う辺は3組とも平行です。立方体の面は6つなので、七角形より多い切り口はできません。',
+};
+function update() {
+  const a = +$('len').value; $('lenL').textContent = a + ' cm';
+  $('thL').textContent = (+$('th').value).toFixed(0) + '°'; $('phL').textContent = (+$('ph').value).toFixed(0) + '°'; $('dsL').textContent = (+$('ds').value).toFixed(0);
+  const P = section();
+  if (sec) { scene.remove(sec); sec.geometry.dispose(); scene.remove(secLine); secLine.geometry.dispose(); sec = secLine = null; }
+  dots.forEach(d => scene.remove(d)); dots.length = 0;
+  plane.normal.copy(N).negate(); plane.constant = Dv * S;   // n·x > D の側を消す
+  const cut = $('cut').checked; solid.visible = cut; cube.visible = !cut || true; cubeMat.opacity = cut ? 0.08 : 0.28;
+  if (P.length < 3) { $('big').textContent = '切れていません'; $('sub').textContent = '平面が立方体の外にあります。「切る位置」を動かしてください。'; ['sN', 'sA', 'sL'].forEach(i => $(i).textContent = '—'); $('resNote').innerHTML = ''; return; }
+  const pos = [], idx = []; P.forEach(p => pos.push(p[0] * S, p[1] * S, p[2] * S)); for (let i = 1; i < P.length - 1; i++) idx.push(0, i, i + 1);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+  sec = new THREE.Mesh(g, secMat); scene.add(sec);
+  secLine = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(P.map(p => new THREE.Vector3(p[0] * S, p[1] * S, p[2] * S))), new THREE.LineBasicMaterial({ color: 0x8a1410 })); scene.add(secLine);
+  P.forEach(p => { const d = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 8), new THREE.MeshBasicMaterial({ color: 0x8a1410 })); d.position.set(p[0] * S, p[1] * S, p[2] * S); scene.add(d); dots.push(d); });
+  const name = classify(P), k = a / 2;   // ±1 の立方体 → 1辺 a cm
+  let area = 0, per = 0; const c = new THREE.Vector3();
+  for (let i = 0; i < P.length; i++) { const p = new THREE.Vector3(...P[i]), q = new THREE.Vector3(...P[(i + 1) % P.length]); c.add(new THREE.Vector3().crossVectors(p, q)); per += p.distanceTo(q); }
+  area = Math.abs(c.dot(N)) / 2 * k * k; per *= k;
+  $('big').textContent = name; $('sub').textContent = '1辺 ' + a + 'cm の立方体を、1つの平面で切ったときの切り口';
+  $('sN').textContent = P.length + ' 個'; $('sA').textContent = area.toFixed(2) + ' cm²'; $('sL').textContent = per.toFixed(2) + ' cm';
+  $('resNote').innerHTML = WHY[name] || '';
+  window.SHARE = '立方体を平面で切ったら、切り口は「' + name + '」（面積' + area.toFixed(1) + 'cm²）🧊\n三角形から六角形まで、3Dで回して確かめられる👇';
+}
+['th', 'ph', 'ds'].forEach(id => $(id).addEventListener('input', () => { fromSliders(); $('pres').querySelectorAll('button').forEach(b => b.classList.remove('on')); update(); }));
+$('len').addEventListener('input', update); $('cut').addEventListener('change', update);
+$('pres').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; setPreset(+b.dataset.i); update(); });
+setPreset(7); update();
+
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'rippoutai-setsudan-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/result-fx.js?v=4"></script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>

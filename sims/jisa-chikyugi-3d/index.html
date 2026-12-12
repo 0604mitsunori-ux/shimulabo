@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/jisa-chikyugi-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/jisa-chikyugi-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/jisa-chikyugi-3d.png">
+<title>時差と地球儀 3Dシミュレーター｜時差の計算のしかた（経度の差÷15）を地球儀で確かめる｜シミュラボ</title>
+<meta name="description" content="2つの都市をえらぶと、標準時子午線の経度の差から時差を計算し、3Dの地球儀の上に表示する無料シミュレーター。東経と西経にまたがるときの計算、日付変更線、日付が変わる場合も分かる。中学社会 地理「世界と日本の地域構成（時差）」の授業に。">
+<meta property="og:title" content="時差と地球儀 3Dシミュレーター｜時差の計算のしかた（経度の差÷15）を地球儀で確かめる">
+<meta property="og:description" content="東京が正午のとき、ニューヨークは前の日の22時。経度15°で1時間を、地球儀で確かめる。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/jisa-chikyugi-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "時差と地球儀 3Dシミュレーター", "url": "https://shimulabo.com/sims/jisa-chikyugi-3d/", "description": "2つの都市をえらぶと、標準時子午線の経度の差から時差を計算し、3Dの地球儀の上に表示する無料シミュレーター。東経と西経にまたがるときの計算、日付変更線、日付が変わる場合も分かる。中学社会 地理「世界と日本の地域構成（時差）」の授業に。", "applicationCategory": "EducationalApplication", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "時差と地球儀 3Dシミュレーター", "item": "https://shimulabo.com/sims/jisa-chikyugi-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "時差の計算のしかたは？", "acceptedAnswer": {"@type": "Answer", "text": "2つの地点の標準時子午線の経度の差を、15でわります。東経どうし・西経どうしなら引き算、東経と西経なら足し算で経度の差を出します。"}}, {"@type": "Question", "name": "日本とニューヨークの時差は何時間ですか？", "acceptedAnswer": {"@type": "Answer", "text": "14時間です（サマータイムの期間は13時間）。日本の方が進んでいるので、日本が正午のとき、ニューヨークは前の日の午後10時です。"}}, {"@type": "Question", "name": "なぜ経度15°で1時間なのですか？", "acceptedAnswer": {"@type": "Answer", "text": "地球は24時間で1回転（360°）するので、360÷24＝15で、1時間に15°回るからです。"}}, {"@type": "Question", "name": "サマータイムは入っていますか？", "acceptedAnswer": {"@type": "Answer", "text": "入っていません。アメリカやヨーロッパなどでは、夏の間だけ時刻を1時間進める国や地域があります。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>社会の授業向け<span>›</span><span class="cur">時差と地球儀 3Dシミュレーター</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">社会の授業向け ／ 3D</div>
+    <h1>時差と地球儀 3Dシミュレーター</h1>
+    <p class="lead">地球は24時間で1回転するので、経度が15°ちがうと1時間の時差ができます。2つの都市をえらんで、地球儀の上で経度の差と時差を確かめましょう。</p>
+  </div>
+
+  <section class="panel">
+    <h2>🧊 3Dで見る（ドラッグで回転）</h2>
+    
+    <div class="view3d" id="view">
+      <div class="load">3D模型を読み込み中…</div>
+      
+    </div>
+    <div class="cam-row" id="camRow"><button data-v="japan" class="on">日本の上から</button><button data-v="north">北極の上から</button><button data-v="line">日付変更線</button></div>
+    
+  </section>
+
+  <section class="panel">
+    <h2>🕐 都市と時刻をえらぶ</h2>
+    <div class="ctl-grid"><div class="field"><label for="ca">都市A（赤）</label><select id="ca" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:6px;font-size:15px"></select></div><div class="field"><label for="cb">都市B（青）</label><select id="cb" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:6px;font-size:15px"></select></div></div><div class="field"><div class="slider-head"><label for="tm">都市Aの時刻</label><span class="val" id="tmL"></span></div><input type="range" id="tm" min="0" max="23.5" step="0.5" value="12"></div>
+  </section>
+
+  <section class="panel" id="resultPanel">
+    <div class="result">
+      <div class="label" id="resLabel">2つの都市の時差は</div>
+      <div class="big"><span id="big">—</span><span class="unit" id="bigUnit">時間</span></div>
+      <div class="sub" id="sub">—</div>
+      <div class="statline"><div class="stat"><div class="k">標準時子午線の経度の差</div><div class="v" id="sD">—</div></div><div class="stat"><div class="k">都市Bの時刻</div><div class="v" id="sT">—</div></div><div class="stat"><div class="k">計算</div><div class="v accent" id="sF">—</div></div></div>
+      <div class="note" id="resNote" style="margin-top:14px;text-align:left;"></div>
+      <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+      <div class="share-row">
+        <button class="btn btn-x" id="shareBtn">𝕏 で結果をシェア</button>
+        <button class="btn btn-ghost" id="copyBtn">結果をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <article class="article">
+    <h2>この計算について</h2>
+    <p>それぞれの都市の標準時（協定世界時との差）から、標準時子午線の経度（差×15°）を求め、その経度の差を15でわって時差を出しています。地球儀の灰色の線は経度15°ごとの経線で、となりの線までがちょうど1時間分です。サマータイムは入れていません。</p>
+    <h2>時差の計算のしかた</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>2つの地点</th><th>経度の差</th><th>例</th></tr>
+    <tr><td>東経どうし・西経どうし</td><td>大きい方 − 小さい方</td><td>東京（東経135°）とカイロ（東経30°）→105°÷15＝7時間</td></tr>
+    <tr><td>東経と西経</td><td>2つをたす</td><td>東京（東経135°）とニューヨーク（西経75°）→210°÷15＝14時間</td></tr></table></div>
+    <ul><li>日本の標準時子午線は、兵庫県明石市を通る<b>東経135°</b>です。</li><li>時刻は、<b>東にある地点ほど進んで</b>います（日付変更線をまたがないで考えます）。</li><li>ほぼ経度180°に沿って引かれた<b>日付変更線</b>を、西から東へこえるときは日付を1日おくらせ、東から西へこえるときは1日進めます。</li></ul>
+    <h2>授業での使い方（例）</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>学年・教科</th><th>単元・内容</th></tr><tr><td>中学 社会（地理的分野）</td><td>世界と日本の地域構成（日本の地域構成：国土の位置、世界各地との時差）</td></tr><tr><td>高校 地理総合</td><td>地図や地理情報システムと現代世界</td></tr><tr><td>小学5年 社会</td><td>世界の中の国土（地球儀・緯度と経度）</td></tr></table></div>
+    <p><b>流れの例</b></p><ol><li>「東京が正午のとき、ニューヨークは何時？」と聞き、経度の差÷15で計算させる。</li><li>都市をえらんで答え合わせをし、「北極の上から」で、2本の標準時子午線の間に経線が何本あるか数える。</li><li>「都市Aの時刻」を動かし、日付が変わる場合（次の日・前の日）を確かめる。</li></ol>
+
+    <h2>引用・転載について</h2>
+    <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業資料への引用を歓迎します。</p>
+    <div class="note">推奨クレジット表記：<code>出典：シミュラボ「時差と地球儀 3Dシミュレーター」 https://shimulabo.com/sims/jisa-chikyugi-3d/</code><br>地図：Natural Earth（world-atlas）。</div>
+    <h2>よくある質問</h2><dl class="faq"><dt>時差の計算のしかたは？</dt><dd>2つの地点の標準時子午線の経度の差を、15でわります。東経どうし・西経どうしなら引き算、東経と西経なら足し算で経度の差を出します。</dd><dt>日本とニューヨークの時差は何時間ですか？</dt><dd>14時間です（サマータイムの期間は13時間）。日本の方が進んでいるので、日本が正午のとき、ニューヨークは前の日の午後10時です。</dd><dt>なぜ経度15°で1時間なのですか？</dt><dd>地球は24時間で1回転（360°）するので、360÷24＝15で、1時間に15°回るからです。</dd><dt>サマータイムは入っていますか？</dt><dd>入っていません。アメリカやヨーロッパなどでは、夏の間だけ時刻を1時間進める国や地域があります。</dd></dl>
+  </article>
+
+  <aside class="jugyou-hub" aria-label="先生向けの案内" style="margin:28px 0;background:var(--teal-l);border-left:2px solid var(--teal);padding:16px 18px;">
+    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・家庭・英語）</div>
+    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>
+    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>
+  </aside>
+
+  <section class="series3d" aria-label="3Dシリーズ">
+    <h2>🧊 3Dで触れるシリーズ</h2>
+    <div class="related-grid"><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🧊</span><span>立方体の切断 3D</span></a><a class="related-card" href="../kaitentai-3d/"><span class="e">🌀</span><span>回転体 3D</span></a><a class="related-card" href="../toueizu-3d/"><span class="e">🧱</span><span>投影図・第三角法 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">💧</span><span>すい体と球の体積くらべ 3D</span></a><a class="related-card" href="../toukousen-3d/"><span class="e">⛰️</span><span>等高線と地形 3D</span></a><a class="related-card" href="../chizu-zuhou-3d/"><span class="e">🗺️</span><span>地球儀と世界地図 3D（メルカトル図法）</span></a><a class="related-card" href="../kofun-ookisa-3d/"><span class="e">🗝️</span><span>古墳の大きさ 3D（大仙古墳とピラミッド）</span></a><a class="related-card" href="../heya-hiatari-3d/"><span class="e">🏠</span><span>部屋の日当たり 3D</span></a><a class="related-card" href="../eigo-zenchishi-3d/"><span class="e">🐈</span><span>英語の前置詞 3D（in・on・under）</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../chikyu-hiruyoru-3d/"><span class="e">🌍</span><span>昼と夜の地球 3D</span></a></div>
+  </section>
+
+  <nav class="related" aria-label="related">
+    <h2>ほかのシミュレーション</h2>
+    <div class="related-grid"><a class="related-card" href="../sekai-jisa/"><span class="e">🕐</span><span>世界の時差・いま何時？</span></a><a class="related-card" href="../chikyu-hiruyoru-3d/"><span class="e">🌍</span><span>昼と夜の地球 3D</span></a><a class="related-card" href="../chizu-zuhou-3d/"><span class="e">🗺️</span><span>地球儀と世界地図 3D</span></a><a class="related-card" href="../hiruma-nagasa/"><span class="e">☀️</span><span>日照時間</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュも見てみたい？</h2>
+    <p>あなたの「これ数字で見たい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+    <div style="margin-top:12px;"><a href="../../board/" style="font-size:13px;font-weight:800;">📋 みんなのリクエストと進み具合を見る →</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script>
+window.SHARE = '';
+document.getElementById('shareBtn').addEventListener('click', () => window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(window.SHARE) + '&url=' + encodeURIComponent(location.href) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'));
+document.getElementById('copyBtn').addEventListener('click', async () => { const b = document.getElementById('copyBtn'); try { await navigator.clipboard.writeText(window.SHARE + '\n' + location.href); b.textContent = 'コピーしました ✓'; setTimeout(() => b.textContent = '結果をコピー', 1600); } catch { alert(window.SHARE); } });
+</script>
+<script type="module">
+import { THREE, createView, earthTexture, lonlat, EARTH_ROT_Y } from '../../assets/three/sim3d.js';
+const $ = id => document.getElementById(id);
+const R = 5, DEG = Math.PI / 180;
+const v = createView($('view'), {
+  views: { japan: { tgt: [0, 0, 0], dist: 21, th: 135 * DEG, ph: 0.45 }, north: { tgt: [0, 0, 0], dist: 23, th: 135 * DEG, ph: 1.45 }, line: { tgt: [0, 0, 0], dist: 21, th: 180 * DEG, ph: 0.3 } },
+  camRow: '#camRow', bg: 0xeef1f3, shadows: false, occlude: R, minDist: 8, maxDist: 60,
+});
+const { scene } = v;
+v.hemi.intensity = 1.5; v.sun.intensity = 0.5;
+const globe = new THREE.Mesh(new THREE.SphereGeometry(R, 96, 64), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+globe.rotation.y = EARTH_ROT_Y; scene.add(globe);
+earthTexture({ grid: false }).then(t => { globe.material.map = t; globe.material.needsUpdate = true; });
+// 経線（15°ごと＝1時間ごと）と赤道
+const mer = lon => { const p = []; for (let la = -90; la <= 90; la += 3) p.push(lonlat(lon, la, R * 1.003)); return p; };
+for (let lo = -180; lo < 180; lo += 15) scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(mer(lo)), new THREE.LineBasicMaterial({ color: lo === 0 ? 0x22262b : 0x8b98a5, transparent: true, opacity: lo === 0 ? 0.9 : 0.55 })));
+{ const p = []; for (let lo = 0; lo <= 360; lo += 3) p.push(lonlat(lo, 0, R * 1.003)); scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(p), new THREE.LineBasicMaterial({ color: 0x8b98a5 }))); }
+{ const p = mer(180).map(q => q.multiplyScalar(1.004)); const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(p), new THREE.LineDashedMaterial({ color: 0xd6352b, dashSize: 0.25, gapSize: 0.15 })); l.computeLineDistances(); scene.add(l); }
+v.label('経度0°（本初子午線）', [...lonlat(0, -20, R * 1.02).toArray()], { sub: true }); v.label('日付変更線（ほぼ経度180°）', [...lonlat(180, -15, R * 1.02).toArray()], { sub: true });
+for (let lo = -165; lo <= 180; lo += 30) { const q = lonlat(lo, 2, R * 1.02); v.label((lo === 180 ? '180°' : lo > 0 ? '東経' + lo + '°' : '西経' + (-lo) + '°'), [q.x, q.y, q.z], { sub: true }); }
+// 都市：名前、経度、緯度、標準時（UTCとの差）。標準時子午線＝差×15°
+const C = [['東京（日本）', 139.7, 35.7, 9], ['ロンドン（イギリス）', -0.1, 51.5, 0], ['ニューヨーク（アメリカ）', -74.0, 40.7, -5], ['ロサンゼルス（アメリカ）', -118.2, 34.1, -8], ['ホノルル（ハワイ）', -157.9, 21.3, -10],
+  ['シドニー（オーストラリア）', 151.2, -33.9, 10], ['ペキン（中国）', 116.4, 39.9, 8], ['バンコク（タイ）', 100.5, 13.8, 7], ['ドバイ（アラブ首長国連邦）', 55.3, 25.2, 4], ['カイロ（エジプト）', 31.2, 30.0, 2],
+  ['パリ（フランス）', 2.35, 48.9, 1], ['モスクワ（ロシア）', 37.6, 55.8, 3], ['リオデジャネイロ（ブラジル）', -43.2, -22.9, -3], ['ウェリントン（ニュージーランド）', 174.8, -41.3, 12]];
+const opt = C.map((c, i) => '<option value="' + i + '">' + c[0] + '</option>').join('');
+$('ca').innerHTML = opt; $('cb').innerHTML = opt; $('ca').value = 0; $('cb').value = 2;
+const dot = col => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), new THREE.MeshBasicMaterial({ color: col })); scene.add(m); return m; };
+const dA = dot(0xd6352b), dB = dot(0x2c6b86), lA = v.label('', [0, 0, 0], { accent: true }), lB = v.label('', [0, 0, 0], { accent: true });
+const mk = col => { const l = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: col })); scene.add(l); return l; };
+const mA = mk(0xd6352b), mB = mk(0x2c6b86);
+const arcG = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xf0a020 })); scene.add(arcG);
+const mLon = off => off * 15, lonS = lo => lo === 0 ? '経度0°' : Math.abs(lo) === 180 ? '経度180°' : (lo > 0 ? '東経' : '西経') + Math.abs(lo) + '°';
+const hm = h => { const m = Math.round(h * 60); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); };
+function update() {
+  const a = C[+$('ca').value], b = C[+$('cb').value], t = +$('tm').value;
+  [[a, dA, lA, mA], [b, dB, lB, mB]].forEach(([c, d, l, m]) => { const p = lonlat(c[1], c[2], R * 1.01); d.position.copy(p); l.at(p.x, p.y, p.z);
+    m.geometry.dispose(); m.geometry = new THREE.BufferGeometry().setFromPoints(mer(mLon(c[3])).map(q => q.multiplyScalar(1.004))); });
+  const diff = b[3] - a[3], la = mLon(a[3]), lb = mLon(b[3]);     // B は A より diff 時間 進んでいる（マイナスなら遅れている）
+  { const p = [], n = 48; for (let i = 0; i <= n; i++) p.push(lonlat(la + (lb - la) * i / n, 0, R * 1.012)); arcG.geometry.dispose(); arcG.geometry = new THREE.BufferGeometry().setFromPoints(p); }
+  let tb = t + diff, day = 0; if (tb >= 24) { tb -= 24; day = 1; } if (tb < 0) { tb += 24; day = -1; }
+  lA.set(a[0].replace(/（.*/, '') + ' ' + hm(t)); lB.set(b[0].replace(/（.*/, '') + ' ' + hm(tb) + (day ? (day > 0 ? '（次の日）' : '（前の日）') : ''));
+  $('tmL').textContent = hm(t);
+  const same = a[1] > 0 === b[1] > 0 || la === 0 || lb === 0, dl = Math.abs(lb - la);
+  $('big').textContent = Math.abs(diff); $('sub').textContent = diff === 0 ? '2つの都市は同じ時刻です' : b[0].replace(/（.*/, '') + 'は、' + a[0].replace(/（.*/, '') + 'より ' + Math.abs(diff) + ' 時間 ' + (diff > 0 ? '進んでいる' : 'おくれている');
+  $('sD').textContent = dl + '°（' + lonS(la) + ' と ' + lonS(lb) + '）'; $('sT').textContent = hm(tb) + (day ? (day > 0 ? '（次の日）' : '（前の日）') : '（同じ日）'); $('sF').textContent = dl + '° ÷ 15° ＝ ' + Math.abs(diff) + ' 時間';
+  $('resNote').innerHTML = '<strong>時差＝標準時子午線の経度の差 ÷ 15°。</strong><br>地球は24時間で1回転（360°）するので、経度15°で1時間の時差になります。' + (la * lb < 0 ? '東経と西経にまたがるときは、2つの経度を<b>たして</b>から15でわります（' + Math.abs(la) + '°＋' + Math.abs(lb) + '°＝' + dl + '°）。' : '同じ東経どうし・西経どうしなら、経度を<b>ひいて</b>から15でわります。') + '<br>東にある都市ほど時刻が進んでいます。' + a[0].replace(/（.*/, '') + 'が ' + hm(t) + ' のとき、' + b[0].replace(/（.*/, '') + 'は ' + hm(tb) + (day ? (day > 0 ? '（次の日）' : '（前の日）') : '') + ' です。<br><span style="font-size:12.5px">※ 標準時は国や地域が決めているので、実さいの経度とぴったり合わない所もあります。サマータイムは入れていません。</span>';
+  window.SHARE = a[0].replace(/（.*/, '') + 'と' + b[0].replace(/（.*/, '') + 'の時差は' + Math.abs(diff) + '時間🌏（経度の差' + dl + '°÷15°）\n地球儀を回して時差を確かめる3D👇';
+}
+['ca', 'cb', 'tm'].forEach(id => $(id).addEventListener('input', update));
+$('ca').addEventListener('change', () => { const c = C[+$('ca').value]; v.goal.th = c[1] * DEG; v.goal.ph = Math.max(-0.2, Math.min(0.9, c[2] * DEG)); });
+$('cb').addEventListener('change', () => { const c = C[+$('cb').value]; v.goal.th = c[1] * DEG; v.goal.ph = Math.max(-0.2, Math.min(0.9, c[2] * DEG)); });
+update();
+
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'jisa-chikyugi-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/result-fx.js?v=4"></script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>

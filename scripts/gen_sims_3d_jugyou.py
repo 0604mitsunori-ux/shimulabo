@@ -1,0 +1,43 @@
+# -*- coding: utf-8 -*-
+"""授業向け3D（理科以外）のページを書き出す（2026-12-12）
+   中身は pages_3d_jugyou.py（＋_a・_b）、3DのJSは scripts/3d_pages/<slug>.js。枠は gen_sims_3d10.py の page() をそのまま使う。
+   使い方: python -I scripts/gen_sims_3d_jugyou.py [slug ...]   … sims/<slug>/index.html を書き出す
+           そのあと python -I scripts/_patch_index_3d.py scripts/3d_lists/03_jugyou.json（トップ・OGP・サイトマップ）
+           python -I scripts/build_jugyou.py（入口ページ /jugyou/）
+"""
+import io, json, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.stdout.reconfigure(encoding="utf-8")
+import gen_sims_3d10 as G  # noqa: E402
+import pages_3d_jugyou as P  # noqa: E402
+
+ROOT = G.ROOT
+# どのページにも載せる「3Dで触れるシリーズ」は、授業向けの10本＋算数・社会で使える既存の2本にする
+G.SERIES = [(p["slug"], p["emoji"], p["name"].replace(" 3Dシミュレーター", " 3D").replace("シミュレーター", "")) for p in P.PAGES] + [("tenkaizu-3d", "📦", "立体の展開図 3D"), ("chikyu-hiruyoru-3d", "🌍", "昼と夜の地球 3D")]
+HUB = ('  <aside class="jugyou-hub" aria-label="先生向けの案内" style="margin:28px 0;background:var(--teal-l);border-left:2px solid var(--teal);padding:16px 18px;">\n'
+       '    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・家庭・英語）</div>\n'
+       '    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>\n'
+       '    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>\n'
+       '  </aside>\n\n')
+
+if __name__ == "__main__":
+    only = sys.argv[1:]
+    for p in P.PAGES:
+        if only and p["slug"] not in only:
+            continue
+        for r in p["related"]:
+            assert os.path.isdir(os.path.join(ROOT, "sims", r[0])) or r[0] in [q["slug"] for q in P.PAGES], (p["slug"], r[0])
+        html = G.page(p)
+        mark = '  <section class="series3d" aria-label="3Dシリーズ">'
+        assert html.count(mark) == 1
+        html = html.replace(mark, HUB + mark).replace('"applicationCategory": "EducationalApplication"', '"applicationCategory": "EducationalApplication", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}')
+        d = os.path.join(ROOT, "sims", p["slug"]); os.makedirs(d, exist_ok=True)
+        io.open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n").write(html)
+        print("wrote", p["slug"])
+    # トップ・OGP・サイトマップ用のリスト
+    lst = [{"slug": p["slug"], "emoji": p["emoji"], "title": p["name"], "desc": p["card"], "cat": "study", "catname": p["catname"], "score": 62,
+            "ogp_title": p["name"], "ogp_cat": "3D・" + p["catname"]} for p in P.PAGES]
+    io.open(os.path.join(HERE, "3d_lists", "03_jugyou.json"), "w", encoding="utf-8", newline="\n").write(json.dumps(lst, ensure_ascii=False, indent=1))
+    print("list: 3d_lists/03_jugyou.json", len(lst))

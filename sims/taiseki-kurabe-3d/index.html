@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/taiseki-kurabe-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/taiseki-kurabe-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/taiseki-kurabe-3d.png">
+<title>すい体と球の体積くらべ 3D｜円すいは円柱の3分の1・球は3分の2を、水をそそいで確かめる｜シミュラボ</title>
+<meta name="description" content="円すい・角すいの体積が、同じ底面・同じ高さの円柱・角柱の3分の1になることを、水をそそぐ3Dの実験で確かめられる無料シミュレーター。球が円柱の3分の2になることも表示。半径と高さを変えて体積を計算。中学1年 数学「立体の体積」の授業に。">
+<meta property="og:title" content="すい体と球の体積くらべ 3D｜円すいは円柱の3分の1・球は3分の2を、水をそそいで確かめる">
+<meta property="og:description" content="円すいで水を3ばいそそぐと、円柱がちょうど満ぱいに。「÷3」の理由を目で見る。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/taiseki-kurabe-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "すい体と球の体積くらべ 3D", "url": "https://shimulabo.com/sims/taiseki-kurabe-3d/", "description": "円すい・角すいの体積が、同じ底面・同じ高さの円柱・角柱の3分の1になることを、水をそそぐ3Dの実験で確かめられる無料シミュレーター。球が円柱の3分の2になることも表示。半径と高さを変えて体積を計算。中学1年 数学「立体の体積」の授業に。", "applicationCategory": "EducationalApplication", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "すい体と球の体積くらべ 3D", "item": "https://shimulabo.com/sims/taiseki-kurabe-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "円すいの体積は、なぜ円柱の3分の1なのですか？", "acceptedAnswer": {"@type": "Answer", "text": "同じ底面・同じ高さの円柱に、円すいの入れ物で水をそそぐと、ちょうど3ばいで満ぱいになることで確かめられます。正確な説明には高校で学ぶ積分を使います。"}}, {"@type": "Question", "name": "球の体積の公式は？", "acceptedAnswer": {"@type": "Answer", "text": "体積＝4/3×π×半径³です。球がぴったり入る円柱（底面の半径r・高さ2r）の体積2πr³の、3分の2にあたります。"}}, {"@type": "Question", "name": "三角すいでも3分の1になりますか？", "acceptedAnswer": {"@type": "Answer", "text": "なります。底面の形に関係なく、すい体の体積は「底面積×高さ÷3」です。"}}, {"@type": "Question", "name": "授業で使ってもいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "どうぞお使いください。予想させてから1ぱいずつそそぐと、もり上がります。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+<style>#big{font-size:clamp(24px,6vw,42px);line-height:1.3}</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>算数・数学の授業向け<span>›</span><span class="cur">すい体と球の体積くらべ 3D</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">算数・数学の授業向け ／ 3D</div>
+    <h1>すい体と球の体積くらべ 3D</h1>
+    <p class="lead">円すいの体積の公式には、なぜ「÷3」が付くのでしょうか。円すいの形の入れ物で、同じ底面・同じ高さの円柱に水をそそいで確かめます。球と円柱もくらべられます。</p>
+  </div>
+
+  <section class="panel">
+    <h2>🧊 3Dで見る（ドラッグで回転）</h2>
+    
+    <div class="view3d" id="view">
+      <div class="load">3D模型を読み込み中…</div>
+      
+    </div>
+    <div class="cam-row" id="camRow"><button data-v="persp" class="on">ななめから</button><button data-v="side">横から</button><button data-v="top">上から</button></div>
+    <div class="play-row"><button class="btn btn-primary" id="pour">💧 水をそそぐ</button><button class="btn btn-ghost" id="reset" style="width:auto">空にする</button></div>
+  </section>
+
+  <section class="panel">
+    <h2>📐 くらべる立体と長さ</h2>
+    <div class="pick-row" id="pairs"></div><div class="ctl-grid"><div class="field"><div class="slider-head"><label for="r">底面の半径（角すいは1辺の半分）</label><span class="val" id="rL"></span></div><input type="range" id="r" min="1" max="6" step="0.5" value="3"></div><div class="field"><div class="slider-head"><label for="h">高さ</label><span class="val" id="hL"></span></div><input type="range" id="h" min="1" max="12" step="0.5" value="6"></div></div>
+  </section>
+
+  <section class="panel" id="resultPanel">
+    <div class="result">
+      <div class="label" id="resLabel">そそぐ立体の体積は、入れ物の</div>
+      <div class="big"><span id="big">—</span><span class="unit" id="bigUnit"></span></div>
+      <div class="sub" id="sub">—</div>
+      <div class="statline"><div class="stat"><div class="k">そそぐ立体の体積</div><div class="v" id="sC">—</div></div><div class="stat"><div class="k">入れ物（柱体）の体積</div><div class="v" id="sP">—</div></div><div class="stat"><div class="k">何ばいで満ぱい？</div><div class="v accent" id="sN">—</div></div></div>
+      <div class="note" id="resNote" style="margin-top:14px;text-align:left;"></div>
+      <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+      <div class="share-row">
+        <button class="btn btn-x" id="shareBtn">𝕏 で結果をシェア</button>
+        <button class="btn btn-ghost" id="copyBtn">結果をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <article class="article">
+    <h2>この計算について</h2>
+    <p>左の立体（円すい・四角すい・球・半球）にいっぱい入れた水を、右の柱体にそそいだときの水面の高さを、体積の公式から計算して表示しています。円周率は計算機の値（3.14159…）です。</p>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>立体</th><th>体積の公式</th><th>柱体とくらべると</th></tr>
+    <tr><td>円柱</td><td>底面積×高さ＝πr²h</td><td>—</td></tr>
+    <tr><td>円すい</td><td>底面積×高さ÷3＝πr²h÷3</td><td>同じ底面・高さの円柱の 1/3</td></tr>
+    <tr><td>角すい</td><td>底面積×高さ÷3</td><td>同じ底面・高さの角柱の 1/3</td></tr>
+    <tr><td>球</td><td>4/3×πr³</td><td>ぴったり入る円柱（高さ2r）の 2/3</td></tr></table></div>
+    <h2>円すい・球・円柱の体積の比は 1：2：3</h2>
+    <p>半径r・高さ2rの円柱と、その中にぴったり入る球、同じ底面・同じ高さの円すいの体積の比は、<b>円すい：球：円柱＝1：2：3</b>になります。古代ギリシャのアルキメデスが見つけた関係です。</p>
+    <p>球の表面積（4πr²）も、ぴったり入る円柱の側面積（2πr×2r＝4πr²）と同じになります。</p>
+    <h2>授業での使い方（例）</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>学年・教科</th><th>単元・内容</th></tr><tr><td>中学1年 数学</td><td>空間図形（柱体・すい体・球の表面積と体積）</td></tr><tr><td>小学6年 算数</td><td>角柱・円柱の体積（すい体は発展）</td></tr></table></div>
+    <p><b>流れの例</b></p><ol><li>「円すいの入れ物で円柱に水を入れると、何ばいで満ぱいになる？」と予想させる（2はいと答える生徒が多い）。</li><li>「💧 水をそそぐ」を1回ずつおし、3ばいで満ぱいになることを確かめて、公式の「÷3」とむすびつける。</li><li>「球 → 円柱」に切りかえ、球1個分で円柱の3分の2になることから、球の体積の公式をみちびく。</li></ol>
+    <p>実物の容器と水（または砂）で実験するのがいちばんですが、容器がないとき、半径や高さを変えても同じ結果になることを見せたいときに使えます。</p>
+
+    <h2>引用・転載について</h2>
+    <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業資料への引用を歓迎します。</p>
+    <div class="note">推奨クレジット表記：<code>出典：シミュラボ「すい体と球の体積くらべ 3D」 https://shimulabo.com/sims/taiseki-kurabe-3d/</code></div>
+    <h2>よくある質問</h2><dl class="faq"><dt>円すいの体積は、なぜ円柱の3分の1なのですか？</dt><dd>同じ底面・同じ高さの円柱に、円すいの入れ物で水をそそぐと、ちょうど3ばいで満ぱいになることで確かめられます。正確な説明には高校で学ぶ積分を使います。</dd><dt>球の体積の公式は？</dt><dd>体積＝4/3×π×半径³です。球がぴったり入る円柱（底面の半径r・高さ2r）の体積2πr³の、3分の2にあたります。</dd><dt>三角すいでも3分の1になりますか？</dt><dd>なります。底面の形に関係なく、すい体の体積は「底面積×高さ÷3」です。</dd><dt>授業で使ってもいいですか？</dt><dd>どうぞお使いください。予想させてから1ぱいずつそそぐと、もり上がります。</dd></dl>
+  </article>
+
+  <aside class="jugyou-hub" aria-label="先生向けの案内" style="margin:28px 0;background:var(--teal-l);border-left:2px solid var(--teal);padding:16px 18px;">
+    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・家庭・英語）</div>
+    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>
+    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>
+  </aside>
+
+  <section class="series3d" aria-label="3Dシリーズ">
+    <h2>🧊 3Dで触れるシリーズ</h2>
+    <div class="related-grid"><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🧊</span><span>立方体の切断 3D</span></a><a class="related-card" href="../kaitentai-3d/"><span class="e">🌀</span><span>回転体 3D</span></a><a class="related-card" href="../toueizu-3d/"><span class="e">🧱</span><span>投影図・第三角法 3D</span></a><a class="related-card" href="../toukousen-3d/"><span class="e">⛰️</span><span>等高線と地形 3D</span></a><a class="related-card" href="../jisa-chikyugi-3d/"><span class="e">🌏</span><span>時差と地球儀 3D</span></a><a class="related-card" href="../chizu-zuhou-3d/"><span class="e">🗺️</span><span>地球儀と世界地図 3D（メルカトル図法）</span></a><a class="related-card" href="../kofun-ookisa-3d/"><span class="e">🗝️</span><span>古墳の大きさ 3D（大仙古墳とピラミッド）</span></a><a class="related-card" href="../heya-hiatari-3d/"><span class="e">🏠</span><span>部屋の日当たり 3D</span></a><a class="related-card" href="../eigo-zenchishi-3d/"><span class="e">🐈</span><span>英語の前置詞 3D（in・on・under）</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../chikyu-hiruyoru-3d/"><span class="e">🌍</span><span>昼と夜の地球 3D</span></a></div>
+  </section>
+
+  <nav class="related" aria-label="related">
+    <h2>ほかのシミュレーション</h2>
+    <div class="related-grid"><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../taiseki-keisan/"><span class="e">🧮</span><span>体積計算機</span></a><a class="related-card" href="../mitsudo/"><span class="e">⚖️</span><span>密度のシミュレーター</span></a><a class="related-card" href="../tani-henkan/"><span class="e">📏</span><span>単位変換ツール</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュも見てみたい？</h2>
+    <p>あなたの「これ数字で見たい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+    <div style="margin-top:12px;"><a href="../../board/" style="font-size:13px;font-weight:800;">📋 みんなのリクエストと進み具合を見る →</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script>
+window.SHARE = '';
+document.getElementById('shareBtn').addEventListener('click', () => window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(window.SHARE) + '&url=' + encodeURIComponent(location.href) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'));
+document.getElementById('copyBtn').addEventListener('click', async () => { const b = document.getElementById('copyBtn'); try { await navigator.clipboard.writeText(window.SHARE + '\n' + location.href); b.textContent = 'コピーしました ✓'; setTimeout(() => b.textContent = '結果をコピー', 1600); } catch { alert(window.SHARE); } });
+</script>
+<script type="module">
+import { THREE, createView, water } from '../../assets/three/sim3d.js';
+const $ = id => document.getElementById(id);
+const PI = Math.PI;
+const v = createView($('view'), {
+  views: { persp: { tgt: [0, 2.2, 0], dist: 16, th: 0.35, ph: 0.3 }, side: { tgt: [0, 2.2, 0], dist: 15, th: 0, ph: 0.03 }, top: { tgt: [0, 1, 0], dist: 16, th: 0, ph: 1.3 } },
+  camRow: '#camRow', bg: 0xf3f1ea, minDist: 6, maxDist: 40,
+});
+const { scene } = v;
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0.12 })); ground.rotation.x = -PI / 2; ground.position.y = -0.01; ground.receiveShadow = true; scene.add(ground);
+const grid = new THREE.GridHelper(30, 30, 0xd8d3c6, 0xe6e2d8); grid.position.y = -0.005; scene.add(grid);
+const glass = () => new THREE.MeshStandardMaterial({ color: 0xbfd9ea, transparent: true, opacity: 0.22, roughness: 0.2, side: THREE.DoubleSide, depthWrite: false });
+const line = g => new THREE.LineSegments(new THREE.EdgesGeometry(g, 30), new THREE.LineBasicMaterial({ color: 0x4a4f55 }));
+const PAIR = {
+  cone: { name: '円すい → 円柱', cup: '円すい', pot: '円柱', frac: 1 / 3, step: 1 },
+  pyr: { name: '四角すい → 四角柱', cup: '四角すい', pot: '四角柱', frac: 1 / 3, step: 1 },
+  sph: { name: '球 → 円柱', cup: '球', pot: '円柱', frac: 2 / 3, step: 0.5 },
+  hemi: { name: '半球 → 円柱', cup: '半球', pot: '円柱（高さ＝半径）', frac: 2 / 3, step: 1 },
+};
+$('pairs').innerHTML = Object.entries(PAIR).map(([k, p], i) => '<button data-p="' + k + '"' + (i === 0 ? ' class="on"' : '') + '>' + p.name + '</button>').join('');
+let cur = 'cone', grp = null, wat = null, cupW = null, cups = 0, level = 0, S = 1, rr = 1, hh = 1, pourT = 0;
+const lbCup = v.label('', [-3, 5, 0]), lbPot = v.label('', [3, 5, 0], { accent: true });
+function dims() { const r = +$('r').value; let h = +$('h').value; if (cur === 'sph') h = 2 * r; if (cur === 'hemi') h = r; return [r, h]; }
+function build() {
+  if (grp) scene.remove(grp); grp = new THREE.Group(); scene.add(grp);
+  const [r, h] = dims(); S = 3.6 / Math.max(2 * r, h); rr = r * S; hh = h * S;
+  $('h').disabled = cur === 'sph' || cur === 'hemi'; $('rL').textContent = r + ' cm'; $('hL').textContent = h + ' cm' + (cur === 'sph' ? '（＝直径）' : cur === 'hemi' ? '（＝半径）' : '');
+  const sq = cur === 'pyr';
+  // 入れ物（右）
+  const potG = sq ? new THREE.BoxGeometry(2 * rr, hh, 2 * rr) : new THREE.CylinderGeometry(rr, rr, hh, 64, 1, true);
+  const pot = new THREE.Mesh(potG, glass()); pot.position.set(3, hh / 2, 0); grp.add(pot); const pl = line(sq ? potG : new THREE.CylinderGeometry(rr, rr, hh, 64)); pl.position.copy(pot.position); grp.add(pl);
+  wat = new THREE.Mesh(sq ? new THREE.BoxGeometry(2 * rr * 0.985, 1, 2 * rr * 0.985) : new THREE.CylinderGeometry(rr * 0.985, rr * 0.985, 1, 64), water(0.75)); wat.position.set(3, 0, 0); grp.add(wat);
+  // そそぐ形（左）。中に水が入っているように見せる
+  let cg;
+  if (cur === 'cone') cg = new THREE.ConeGeometry(rr, hh, 64);
+  if (cur === 'pyr') { cg = new THREE.ConeGeometry(rr * Math.SQRT2, hh, 4); cg.rotateY(PI / 4); }
+  if (cur === 'sph') cg = new THREE.SphereGeometry(rr, 48, 32);
+  if (cur === 'hemi') cg = new THREE.SphereGeometry(rr, 48, 24, 0, 2 * PI, PI / 2, PI / 2);
+  if (cur === 'cone' || cur === 'pyr') cg.rotateX(PI);          // とがった方を下に（コップのように）
+  const cup = new THREE.Mesh(cg, glass()); const cy = cur === 'sph' ? rr : cur === 'hemi' ? rr : hh / 2; cup.position.set(-3, cy, 0); grp.add(cup);
+  cupW = new THREE.Mesh(cg, water(0.7)); cupW.position.copy(cup.position); cupW.scale.setScalar(0.97); grp.add(cupW);
+  const cl = line(cg); cl.position.copy(cup.position); grp.add(cl);
+  lbCup.at(-3, Math.max(hh, cur === 'sph' ? 2 * rr : rr) + 0.5, 0); lbPot.at(3, hh + 0.5, 0);
+  cups = 0; level = 0; show();
+}
+function show() {
+  const p = PAIR[cur], [r, h] = dims();
+  const base = cur === 'pyr' ? (2 * r) ** 2 : PI * r * r, Vpot = base * h, Vcup = Vpot * p.frac;
+  const fill = Math.min(1, cups * p.frac);
+  lbCup.set(p.cup + ' ' + Vcup.toFixed(1) + 'cm³'); lbPot.set(p.pot + ' ' + Vpot.toFixed(1) + 'cm³');
+  $('big').textContent = (p.frac === 1 / 3 ? '3分の1' : '3分の2'); $('sub').textContent = p.cup + 'の体積は、' + (cur === 'sph' ? 'ぴったり入る' : cur === 'hemi' ? '半径と高さが同じ' : '底面と高さが同じ') + p.pot.replace(/（.*/, '') + 'の ' + (p.frac === 1 / 3 ? '1/3' : '2/3') + '（いま ' + cups + ' はい分 そそいだ → ' + Math.round(fill * 100) + '%）';
+  $('sC').textContent = Vcup.toFixed(2) + ' cm³'; $('sP').textContent = Vpot.toFixed(2) + ' cm³'; $('sN').textContent = (1 / p.frac).toFixed(1).replace('.0', '') + ' はいで満ぱい';
+  $('resNote').innerHTML = {
+    cone: '<strong>円すいの体積＝底面積×高さ÷3。</strong><br>同じ底面・同じ高さの円柱に、円すいの入れ物で水をそそぐと、ちょうど3ばいで満ぱいになります。',
+    pyr: '<strong>角すいの体積＝底面積×高さ÷3。</strong><br>底面が四角形でも三角形でも、すい体の体積は同じ底面・同じ高さの柱体の3分の1です。',
+    sph: '<strong>球の体積＝4/3×π×半径³。</strong><br>球がぴったり入る円柱（高さ＝直径）とくらべると、球はその3分の2です。球1個分の水では、円柱の3分の2までしか入りません。',
+    hemi: '<strong>半球は、同じ半径・高さが半径の円柱の3分の2。</strong><br>半球3ばいで、円柱2はい分です。ここから球の体積の公式 4/3×π×半径³ が出てきます。',
+  }[cur];
+  window.SHARE = p.cup + 'の体積は、同じ底面・高さの' + p.pot.replace(/（.*/, '') + 'の' + (p.frac === 1 / 3 ? '3分の1' : '3分の2') + '💧\n水をそそいで確かめる3D👇';
+}
+$('pour').onclick = () => { const p = PAIR[cur]; if (cups * p.frac >= 1 - 1e-9) return; cups = Math.min(1 / p.frac, cups + p.step); pourT = 1; show(); };
+$('reset').onclick = () => { cups = 0; show(); };
+v.onFrame((t, dt) => { if (!wat) return; const tgt = Math.min(1, cups * PAIR[cur].frac); level += (tgt - level) * Math.min(1, dt * 3); const y = Math.max(0.001, level * hh); wat.scale.y = y; wat.position.y = y / 2; wat.visible = level > 0.002;
+  pourT = Math.max(0, pourT - dt * 1.2); if (cupW) { cupW.material.opacity = 0.7 * (1 - pourT); } });
+$('pairs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.p; $('pairs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); build(); });
+['r', 'h'].forEach(id => $(id).addEventListener('input', build));
+build();
+
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'taiseki-kurabe-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/result-fx.js?v=4"></script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>

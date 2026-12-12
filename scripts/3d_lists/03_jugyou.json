@@ -1,0 +1,112 @@
+[
+ {
+  "slug": "rippoutai-setsudan-3d",
+  "emoji": "🧊",
+  "title": "立方体の切断 3Dシミュレーター",
+  "desc": "立方体を平面で切ると、切り口は三角形？六角形？回して確かめる。",
+  "cat": "study",
+  "catname": "算数・数学の授業向け",
+  "score": 62,
+  "ogp_title": "立方体の切断 3Dシミュレーター",
+  "ogp_cat": "3D・算数・数学の授業向け"
+ },
+ {
+  "slug": "kaitentai-3d",
+  "emoji": "🌀",
+  "title": "回転体 3Dシミュレーター",
+  "desc": "長方形・三角形・半円を軸のまわりに回すと、どんな立体になる？",
+  "cat": "study",
+  "catname": "算数・数学の授業向け",
+  "score": 62,
+  "ogp_title": "回転体 3Dシミュレーター",
+  "ogp_cat": "3D・算数・数学の授業向け"
+ },
+ {
+  "slug": "toueizu-3d",
+  "emoji": "🧱",
+  "title": "投影図・第三角法 3Dシミュレーター",
+  "desc": "積み木をつんで、正面・真上・横から見た図をその場でかく。",
+  "cat": "study",
+  "catname": "算数・数学の授業向け",
+  "score": 62,
+  "ogp_title": "投影図・第三角法 3Dシミュレーター",
+  "ogp_cat": "3D・算数・数学の授業向け"
+ },
+ {
+  "slug": "taiseki-kurabe-3d",
+  "emoji": "💧",
+  "title": "すい体と球の体積くらべ 3D",
+  "desc": "円すいの水を円柱にそそぐと何ばいで満ぱい？3分の1を水で確かめる。",
+  "cat": "study",
+  "catname": "算数・数学の授業向け",
+  "score": 62,
+  "ogp_title": "すい体と球の体積くらべ 3D",
+  "ogp_cat": "3D・算数・数学の授業向け"
+ },
+ {
+  "slug": "toukousen-3d",
+  "emoji": "⛰️",
+  "title": "等高線と地形 3Dシミュレーター",
+  "desc": "等高線の地図が、立体の山にふくらむ。断面図もその場でかける。",
+  "cat": "study",
+  "catname": "社会の授業向け",
+  "score": 62,
+  "ogp_title": "等高線と地形 3Dシミュレーター",
+  "ogp_cat": "3D・社会の授業向け"
+ },
+ {
+  "slug": "jisa-chikyugi-3d",
+  "emoji": "🌏",
+  "title": "時差と地球儀 3Dシミュレーター",
+  "desc": "経度15°で1時間。2つの都市をえらんで、地球儀の上で時差を計算する。",
+  "cat": "study",
+  "catname": "社会の授業向け",
+  "score": 62,
+  "ogp_title": "時差と地球儀 3Dシミュレーター",
+  "ogp_cat": "3D・社会の授業向け"
+ },
+ {
+  "slug": "chizu-zuhou-3d",
+  "emoji": "🗺️",
+  "title": "地球儀と世界地図 3D（メルカトル図法）",
+  "desc": "地球儀がぱかっと開いて世界地図に。まっすぐな線は最短コース？",
+  "cat": "study",
+  "catname": "社会の授業向け",
+  "score": 62,
+  "ogp_title": "地球儀と世界地図 3D（メルカトル図法）",
+  "ogp_cat": "3D・社会の授業向け"
+ },
+ {
+  "slug": "kofun-ookisa-3d",
+  "emoji": "🗝️",
+  "title": "古墳の大きさ 3D（大仙古墳とピラミッド）",
+  "desc": "大仙古墳の長さは486m。ピラミッドやサッカーコートとならべてみる。",
+  "cat": "study",
+  "catname": "社会の授業向け",
+  "score": 62,
+  "ogp_title": "古墳の大きさ 3D（大仙古墳とピラミッド）",
+  "ogp_cat": "3D・社会の授業向け"
+ },
+ {
+  "slug": "heya-hiatari-3d",
+  "emoji": "🏠",
+  "title": "部屋の日当たり 3Dシミュレーター",
+  "desc": "夏と冬、南向きと西向き。日ざしは部屋のどこまでとどく？",
+  "cat": "study",
+  "catname": "家庭科の授業向け",
+  "score": 62,
+  "ogp_title": "部屋の日当たり 3Dシミュレーター",
+  "ogp_cat": "3D・家庭科の授業向け"
+ },
+ {
+  "slug": "eigo-zenchishi-3d",
+  "emoji": "🐈",
+  "title": "英語の前置詞 3D（in・on・under）",
+  "desc": "in・on・under・by・behind…ボールやねこの場所を3Dで見ておぼえる。",
+  "cat": "study",
+  "catname": "英語の授業向け",
+  "score": 62,
+  "ogp_title": "英語の前置詞 3D（in・on・under）",
+  "ogp_cat": "3D・英語の授業向け"
+ }
+]

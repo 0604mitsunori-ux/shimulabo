@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/toueizu-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/toueizu-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/toueizu-3d.png">
+<title>投影図・第三角法 3Dシミュレーター｜積み木の立体を正面・真上・右から見た図にする（立面図・平面図）｜シミュラボ</title>
+<meta name="description" content="積み木をつんだ立体を、正面から見た図（立面図・正面図）、真上から見た図（平面図）、右から見た図（右側面図）にその場で表す無料3Dシミュレーター。3Dをかくして図から立体を想像する練習もできる。中学1年 数学の投影図、中学 技術の製図（第三角法）の授業に。">
+<meta property="og:title" content="投影図・第三角法 3Dシミュレーター｜積み木の立体を正面・真上・右から見た図にする（立面図・平面図）">
+<meta property="og:description" content="積み木をつむと、正面・真上・横から見た図がその場で変わる。図から立体を当てる練習にも。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/toueizu-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "投影図・第三角法 3Dシミュレーター", "url": "https://shimulabo.com/sims/toueizu-3d/", "description": "積み木をつんだ立体を、正面から見た図（立面図・正面図）、真上から見た図（平面図）、右から見た図（右側面図）にその場で表す無料3Dシミュレーター。3Dをかくして図から立体を想像する練習もできる。中学1年 数学の投影図、中学 技術の製図（第三角法）の授業に。", "applicationCategory": "EducationalApplication", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "投影図・第三角法 3Dシミュレーター", "item": "https://shimulabo.com/sims/toueizu-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "立面図と平面図のちがいは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "立面図は立体を正面から見た図、平面図は真上から見た図です。2つを合わせたものを投影図といいます。"}}, {"@type": "Question", "name": "第三角法とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "立体を正面・上・右などから見た図を、正面図の上に平面図、右に右側面図というように、見た側に置いてかく製図の方法です。日本の製図では第三角法を使います。"}}, {"@type": "Question", "name": "3つの図から、積み木の個数は1つに決まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "決まらないことがあります。ほかの積み木のかげになる所は図に出ないので、そこに積み木を足したり取ったりしても、3つの図は変わりません。"}}, {"@type": "Question", "name": "授業で使ってもいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "どうぞお使いください。3Dをかくす機能を使うと、図から立体を想像する問題をその場で作れます。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+<style>.tz-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.tz-wrap figure{margin:0;text-align:center;font-size:13px;font-weight:800}.tz-wrap canvas{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}#pad{display:grid;grid-template-columns:repeat(3,56px);gap:6px;margin:8px 0}#pad button{height:56px;font-size:20px;font-weight:900;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;color:var(--ink)}#pad button.on{background:#f2b880}.tz-pad{display:flex;gap:18px;align-items:center;flex-wrap:wrap}</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>算数・数学の授業向け<span>›</span><span class="cur">投影図・第三角法 3Dシミュレーター</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">算数・数学の授業向け ／ 3D</div>
+    <h1>投影図・第三角法 3Dシミュレーター</h1>
+    <p class="lead">マスをおして積み木をつむと、正面・真上・右から見た図がその場で変わります。3Dをかくして、3つの図だけから立体の形を想像する練習もできます。</p>
+  </div>
+
+  <section class="panel">
+    <h2>🧊 3Dで見る（ドラッグで回転）</h2>
+    
+    <div class="view3d" id="view">
+      <div class="load">3D模型を読み込み中…</div>
+      
+    </div>
+    <div class="cam-row" id="camRow"><button data-v="persp" class="on">ななめから</button><button data-v="front">正面から</button><button data-v="top">真上から</button><button data-v="right">右から</button></div>
+    <div class="tz-wrap"><figure><canvas id="cvF" width="240" height="260"></canvas>正面から（立面図・正面図）</figure><figure><canvas id="cvT" width="240" height="260"></canvas>真上から（平面図）</figure><figure><canvas id="cvR" width="240" height="260"></canvas>右から（右側面図）</figure></div>
+  </section>
+
+  <section class="panel">
+    <h2>🧱 積み木をつむ</h2>
+    <div class="pick-row" id="pres"></div><div class="tz-pad"><div><div class="hint" style="margin:0">↑ 奥</div><div id="pad"></div><div class="hint" style="margin:0">↓ 手前（正面）</div></div><p class="hint" style="margin:0;flex:1;min-width:200px">マスをおすたびに、積み木が1個ずつ高くなります（4個の次は0個にもどります）。数字はそのマスの積み木の数です。</p></div><div class="chk-row"><label><input type="checkbox" id="hide"> 3Dの積み木をかくす（図から想像する）</label><button class="btn btn-ghost" id="clr" style="width:auto;padding:6px 14px">全部消す</button></div>
+  </section>
+
+  <section class="panel" id="resultPanel">
+    <div class="result">
+      <div class="label" id="resLabel">積み木の数は</div>
+      <div class="big"><span id="big">—</span><span class="unit" id="bigUnit">個</span></div>
+      <div class="sub" id="sub">—</div>
+      <div class="statline"><div class="stat"><div class="k">体積</div><div class="v" id="sV">—</div></div><div class="stat"><div class="k">表面積</div><div class="v" id="sS">—</div></div><div class="stat"><div class="k">同じ図になる最大の個数</div><div class="v accent" id="sM">—</div></div></div>
+      <div class="note" id="resNote" style="margin-top:14px;text-align:left;"></div>
+      <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+      <div class="share-row">
+        <button class="btn btn-x" id="shareBtn">𝕏 で結果をシェア</button>
+        <button class="btn btn-ghost" id="copyBtn">結果をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <article class="article">
+    <h2>この計算について</h2>
+    <p>3×3のマスに、1辺1cmの立方体の積み木を0〜4個ずつつんだ立体を表示しています。正面から見た図は「それぞれの列でいちばん高い所」、右から見た図は「それぞれの行でいちばん高い所」、真上から見た図は「積み木があるマス」をぬっています。表面積は、外から見える面（底の面もふくむ）の数を数えています。</p>
+    <h2>投影図と第三角法</h2>
+    <p>立体を、正面から見た図と真上から見た図で表したものを<b>投影図</b>といいます。正面から見た図を<b>立面図</b>、真上から見た図を<b>平面図</b>といいます。</p>
+    <p>技術の製図では、正面図を中心に、その上に平面図、右に右側面図をならべてかきます。このかき方を<b>第三角法</b>といいます。立体の全体の形をななめから表す等角図とちがい、長さや形を正しく伝えられるのがよい所です。</p>
+    <h2>3つの図だけでは、立体が1つに決まらないことがある</h2>
+    <p>高い積み木のかげになる所は、どの図にも出てきません。そのため、同じ3つの図になる積み方が何通りもあることがあります。「見えない積み木」のボタンで確かめられます。中学入試の「積み木の最も多い個数・最も少ない個数」の問題は、この考え方を使います。</p>
+    <h2>授業での使い方（例）</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>学年・教科</th><th>単元・内容</th></tr><tr><td>中学1年 数学</td><td>空間図形（見取図・展開図・投影図）</td></tr><tr><td>中学 技術・家庭（技術分野）</td><td>材料と加工の技術（製作図：等角図・第三角法による正投影図）</td></tr><tr><td>小学校 算数（発展）</td><td>立方体の積み木を使った立体の見方</td></tr></table></div>
+    <p><b>流れの例</b></p><ol><li>「かいだん」の立体を映し、正面・真上・右から見た図を方眼にかかせてから、下の3つの図で答え合わせをする。</li><li>「3Dの積み木をかくす」にチェックを入れ、先生がマスをおして作った図を見せて、積み木で立体を再現させる。</li><li>「見えない積み木」で、同じ図になる積み方が1つではないことに気づかせる。</li></ol>
+
+    <h2>引用・転載について</h2>
+    <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業資料への引用を歓迎します。</p>
+    <div class="note">推奨クレジット表記：<code>出典：シミュラボ「投影図・第三角法 3Dシミュレーター」 https://shimulabo.com/sims/toueizu-3d/</code></div>
+    <h2>よくある質問</h2><dl class="faq"><dt>立面図と平面図のちがいは何ですか？</dt><dd>立面図は立体を正面から見た図、平面図は真上から見た図です。2つを合わせたものを投影図といいます。</dd><dt>第三角法とは何ですか？</dt><dd>立体を正面・上・右などから見た図を、正面図の上に平面図、右に右側面図というように、見た側に置いてかく製図の方法です。日本の製図では第三角法を使います。</dd><dt>3つの図から、積み木の個数は1つに決まりますか？</dt><dd>決まらないことがあります。ほかの積み木のかげになる所は図に出ないので、そこに積み木を足したり取ったりしても、3つの図は変わりません。</dd><dt>授業で使ってもいいですか？</dt><dd>どうぞお使いください。3Dをかくす機能を使うと、図から立体を想像する問題をその場で作れます。</dd></dl>
+  </article>
+
+  <aside class="jugyou-hub" aria-label="先生向けの案内" style="margin:28px 0;background:var(--teal-l);border-left:2px solid var(--teal);padding:16px 18px;">
+    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・家庭・英語）</div>
+    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>
+    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>
+  </aside>
+
+  <section class="series3d" aria-label="3Dシリーズ">
+    <h2>🧊 3Dで触れるシリーズ</h2>
+    <div class="related-grid"><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🧊</span><span>立方体の切断 3D</span></a><a class="related-card" href="../kaitentai-3d/"><span class="e">🌀</span><span>回転体 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">💧</span><span>すい体と球の体積くらべ 3D</span></a><a class="related-card" href="../toukousen-3d/"><span class="e">⛰️</span><span>等高線と地形 3D</span></a><a class="related-card" href="../jisa-chikyugi-3d/"><span class="e">🌏</span><span>時差と地球儀 3D</span></a><a class="related-card" href="../chizu-zuhou-3d/"><span class="e">🗺️</span><span>地球儀と世界地図 3D（メルカトル図法）</span></a><a class="related-card" href="../kofun-ookisa-3d/"><span class="e">🗝️</span><span>古墳の大きさ 3D（大仙古墳とピラミッド）</span></a><a class="related-card" href="../heya-hiatari-3d/"><span class="e">🏠</span><span>部屋の日当たり 3D</span></a><a class="related-card" href="../eigo-zenchishi-3d/"><span class="e">🐈</span><span>英語の前置詞 3D（in・on・under）</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../chikyu-hiruyoru-3d/"><span class="e">🌍</span><span>昼と夜の地球 3D</span></a></div>
+  </section>
+
+  <nav class="related" aria-label="related">
+    <h2>ほかのシミュレーション</h2>
+    <div class="related-grid"><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../taiseki-keisan/"><span class="e">🧮</span><span>体積計算機</span></a><a class="related-card" href="../gears/"><span class="e">⚙️</span><span>歯車シミュレーター</span></a><a class="related-card" href="../kaleido/"><span class="e">🔮</span><span>万華鏡シミュレーター</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュも見てみたい？</h2>
+    <p>あなたの「これ数字で見たい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+    <div style="margin-top:12px;"><a href="../../board/" style="font-size:13px;font-weight:800;">📋 みんなのリクエストと進み具合を見る →</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script>
+window.SHARE = '';
+document.getElementById('shareBtn').addEventListener('click', () => window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(window.SHARE) + '&url=' + encodeURIComponent(location.href) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'));
+document.getElementById('copyBtn').addEventListener('click', async () => { const b = document.getElementById('copyBtn'); try { await navigator.clipboard.writeText(window.SHARE + '\n' + location.href); b.textContent = 'コピーしました ✓'; setTimeout(() => b.textContent = '結果をコピー', 1600); } catch { alert(window.SHARE); } });
+</script>
+<script type="module">
+import { THREE, createView } from '../../assets/three/sim3d.js';
+const $ = id => document.getElementById(id);
+const PI = Math.PI, N = 3, MAXH = 4;
+const v = createView($('view'), {
+  views: { persp: { tgt: [0, 1.2, 0], dist: 13, th: 0.6, ph: 0.5 }, front: { tgt: [0, 1.5, 0], dist: 13, th: 0, ph: 0 }, top: { tgt: [0, 0, 0], dist: 13, th: 0, ph: 1.45 }, right: { tgt: [0, 1.5, 0], dist: 13, th: PI / 2, ph: 0 } },
+  camRow: '#camRow', bg: 0xf3f1ea, minDist: 5, maxDist: 34,
+});
+const { scene } = v;
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0.14 })); ground.rotation.x = -PI / 2; ground.position.y = -0.01; ground.receiveShadow = true; scene.add(ground);
+const grid = new THREE.GridHelper(3, 3, 0xb9b3a4, 0xb9b3a4); grid.position.y = 0.002; scene.add(grid);
+v.label('正面', [0, 0, 2.6], { accent: true }); v.label('右', [2.6, 0, 0], { sub: true }); v.label('左', [-2.6, 0, 0], { sub: true });
+const cg = new THREE.BoxGeometry(1, 1, 1), eg = new THREE.EdgesGeometry(cg);
+const cmat = new THREE.MeshStandardMaterial({ color: 0xf2b880, roughness: 0.75 }), lmat = new THREE.LineBasicMaterial({ color: 0x4a4f55 });
+let H = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];   // H[奥→手前][左→右]
+const PRE = { stairs: ['かいだん', [[3, 3, 3], [2, 2, 2], [1, 1, 1]]], L: ['L字', [[3, 0, 0], [1, 0, 0], [1, 1, 1]]], tower: ['とう', [[1, 1, 1], [1, 4, 1], [1, 1, 1]]], trick: ['見えない積み木', [[2, 1, 3], [1, 0, 1], [3, 1, 2]]], one: ['1個', [[0, 0, 0], [0, 1, 0], [0, 0, 0]]] };
+$('pres').innerHTML = Object.entries(PRE).map(([k, p]) => '<button data-p="' + k + '">' + p[0] + '</button>').join('') + '<button data-p="rand">おまかせ</button>';
+let grp = null;
+function build() {
+  if (grp) scene.remove(grp); grp = new THREE.Group(); scene.add(grp); grp.visible = !$('hide').checked;
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) for (let h = 0; h < H[r][c]; h++) {
+    const m = new THREE.Mesh(cg, cmat); m.position.set(c - 1, h + 0.5, r - 1); m.castShadow = m.receiveShadow = true; grp.add(m);
+    const e = new THREE.LineSegments(eg, lmat); e.position.copy(m.position); grp.add(e);
+  }
+}
+function pad() {
+  $('pad').innerHTML = H.map((row, r) => row.map((h, c) => '<button data-r="' + r + '" data-c="' + c + '" class="' + (h ? 'on' : '') + '">' + h + '</button>').join('')).join('');
+}
+function drawView(id, cols, rows, cell) {   // cell(i,j) = ぬるかどうか（i 横・j 下から）
+  const cv = $(id), g = cv.getContext('2d'), W = cv.width, Hh = cv.height, s = Math.min((W - 16) / cols, (Hh - 16) / rows), ox = (W - s * cols) / 2, oy = (Hh + s * rows) / 2;
+  g.clearRect(0, 0, W, Hh); g.fillStyle = '#fff'; g.fillRect(0, 0, W, Hh);
+  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { const on = cell(i, j); g.fillStyle = on ? '#f2b880' : '#fafaf7'; g.strokeStyle = on ? '#4a4f55' : '#dedbd2'; g.lineWidth = on ? 2 : 1; g.fillRect(ox + i * s, oy - (j + 1) * s, s, s); g.strokeRect(ox + i * s, oy - (j + 1) * s, s, s); }
+}
+function update() {
+  build(); pad();
+  const colMax = c => Math.max(H[0][c], H[1][c], H[2][c]), rowMax = r => Math.max(...H[r]);
+  drawView('cvF', N, MAXH, (i, j) => colMax(i) > j);                       // 正面図（立面図）
+  drawView('cvT', N, N, (i, j) => H[N - 1 - j][i] > 0);                     // 平面図（上が奥）
+  drawView('cvR', N, MAXH, (i, j) => rowMax(N - 1 - i) > j);                // 右側面図（左が手前）
+  let n = 0, surf = 0, maxN = 0;
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { const h = H[r][c]; n += h; if (h) surf += 2;
+    for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const o = (H[r + dr] || [])[c + dc] || 0; surf += Math.max(0, h - o); }
+    if (h) { maxN += Math.min(colMax(c), rowMax(r)); } }
+  $('big').textContent = n; $('sub').textContent = n ? '1辺1cmの立方体を ' + n + ' 個つんだ立体（真上から見ると ' + H.flat().filter(Boolean).length + ' マス）' : '下のマスをおして、積み木をつんでください';
+  $('sV').textContent = n + ' cm³'; $('sS').textContent = surf + ' cm²（底もふくむ）'; $('sM').textContent = n ? maxN + ' 個' : '—';
+  $('resNote').innerHTML = n ? '<strong>正面・真上・右の3つの図で、立体の形を表す。</strong><br>数学では正面から見た図を「立面図」、真上から見た図を「平面図」といい、合わせて投影図といいます。技術の製図では、正面図・平面図・右側面図の3つでかく方法を「第三角法」といいます。<br>' + (maxN > n ? 'かげになる所に、あと<b>' + (maxN - n) + '個</b>まで積み木を足しても、3つの図は変わりません（最大' + maxN + '個）。3つの図だけでは、立体が1つに決まらないことがあります。' : 'これ以上積み木を足すと、3つの図のどれかが変わります。') : '';
+  window.SHARE = '積み木' + n + '個の立体を、正面・真上・横から見た図にしてみた🧱\n投影図から立体を想像する練習に👇';
+}
+$('pad').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const r = +b.dataset.r, c = +b.dataset.c; H[r][c] = (H[r][c] + 1) % (MAXH + 1); update(); });
+$('pres').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.p;
+  H = k === 'rand' ? [0, 1, 2].map(() => [0, 1, 2].map(() => Math.random() < 0.25 ? 0 : 1 + Math.floor(Math.random() * 3))) : PRE[k][1].map(r => r.slice()); update(); });
+$('hide').addEventListener('change', () => { grp.visible = !$('hide').checked; });
+$('clr').onclick = () => { H = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; update(); };
+H = PRE.stairs[1].map(r => r.slice()); update();
+
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'toueizu-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/result-fx.js?v=4"></script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>
