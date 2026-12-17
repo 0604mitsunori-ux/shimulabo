@@ -59,6 +59,23 @@
     return head + '\n' + tail + '\n' + TAG + '\n' + page;
   }
 
+  /* シェアした投稿のURLかどうかを見る。よければ ''、だめなら理由の文を返す。
+     2026-12-17：それまでは https なら何でも通り、このサイトのURLを貼った報告ばかりだったため。 */
+  var SNS_HOSTS = ['x.com', 'twitter.com', 'threads.net', 'threads.com', 'instagram.com', 'facebook.com', 'fb.com', 'tiktok.com', 'bsky.app', 'note.com', 'youtube.com', 'youtu.be', 'mixi.social', 'misskey.io', 'mastodon.social', 'mstdn.jp', 'linkedin.com', 'pinterest.com', 'pinterest.jp', 'reddit.com', 'hatena.ne.jp', 'lin.ee', 'line.me'];
+  function checkShareUrl(u) {
+    u = String(u || '').trim();
+    if (!/^https:\/\/[^\s]{8,300}$/.test(u)) return 'https:// から始まる投稿のURLを入れてください。';
+    var m = /^https:\/\/([^\/?#:]+)([^?#]*)/.exec(u);
+    var host = m ? m[1].toLowerCase().replace(/^(www|m|mobile|vt|vm)\./, '') : '';
+    var path = m ? m[2].replace(/\/+$/, '') : '';
+    if (/(^|\.)shimulabo\.com$/.test(host)) return 'これはシミュラボのページのURLです。X などに投稿したあと、その「投稿」のURLをはってください。';
+    var ok = false;
+    for (var i = 0; i < SNS_HOSTS.length; i++) { if (host === SNS_HOSTS[i] || host.slice(-SNS_HOSTS[i].length - 1) === '.' + SNS_HOSTS[i]) { ok = true; break; } }
+    if (!ok) return 'X・Threads・Instagram などに投稿した、その投稿のURLをはってください。';
+    if (path.length < 2 || /^\/(home|explore|login|i\/flow\/login|intent\/tweet|share)$/.test(path)) return 'トップページではなく、シェアした「投稿そのもの」のURLをはってください。';
+    return '';
+  }
+
   function mount(root, o) {
     if (!root || !o || !o.id) return;
     css();
@@ -103,7 +120,8 @@
     bs.addEventListener('click', function () {
       if (busy) return;
       var u = inp.value.trim();
-      if (!/^https:\/\/[^\s]{8,300}$/.test(u)) { msg.className = 'rb-msg ng'; msg.textContent = '⚠️ https:// から始まる投稿のURLを入れてください。'; inp.focus(); return; }
+      var bad = checkShareUrl(u);
+      if (bad) { msg.className = 'rb-msg ng'; msg.textContent = '⚠️ ' + bad; inp.focus(); ev('url_ng'); return; }
       if (!window.ReqAPI) { msg.className = 'rb-msg ng'; msg.textContent = '⚠️ うまく送れませんでした。少し時間をおいてお試しください。'; return; }
       busy = true; bs.disabled = true; bs.textContent = '送信中…'; msg.textContent = '';
       var idea = String(o.idea || '').replace(/\s+/g, ' ').slice(0, 60);
@@ -136,5 +154,5 @@
     root.appendChild(box);
   }
 
-  window.ReqBoost = { mount: mount, text: shareText };
+  window.ReqBoost = { mount: mount, text: shareText, check: checkShareUrl };
 })();
