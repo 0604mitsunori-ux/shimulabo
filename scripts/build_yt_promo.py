@@ -20,7 +20,7 @@ from add_youtube_videos import EPISODES, ENABLED  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # 理科の授業向けページ（パンくずに rika/ があるページ）では出さない動画（題に「死刑」など、授業で映すのに向かない言葉があるもの）
-SCHOOL_SKIP = {"y62ExHjqXfs"}
+SCHOOL_SKIP = {"y62ExHjqXfs", "to_-bW6STMw", "r5te_WV3hKk"}
 
 # ---------- 小さいサムネ ----------
 from PIL import Image  # noqa: E402
