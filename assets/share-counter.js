@@ -128,7 +128,7 @@
     var me = document.currentScript || document.querySelector('script[src*="assets/share-counter.js"]');
     if (!me || !me.src) return;
     var s = document.createElement('script');
-    s.src = me.src.replace(/share-counter\.js.*$/, 'yt-promo.js?v=2'); s.async = true;
+    s.src = me.src.replace(/share-counter\.js.*$/, 'yt-promo.js?v=3'); s.async = true;
     document.head.appendChild(s);
     // YouTube へのクリックを数える（assets/yt-track.js）
     var t = document.createElement('script');

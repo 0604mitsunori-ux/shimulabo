@@ -143,8 +143,12 @@ JS = r"""/* =========================================================
     var x = el('button', 'ytB-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'この案内をかくす（30日間）');
     x.addEventListener('click', function () { try { localStorage.setItem(HIDE, String(Date.now())); } catch (er) {} sec.remove(); var t = document.querySelector('.ytp'); if (t) t.remove(); try { gtag('event', 'yt_promo_hide', { item_id: slug, pos: 'big' }); } catch (er) {} });
     sec.appendChild(x);
+    // タイトルのすぐ下に出す（長澤の指示 12/18）。タイトルが無いページだけ、解説の前へ
+    var hd = document.querySelector('.sim-head');
     var before = main.querySelector('article.article') || main.querySelector('nav.related');
-    if (before && before.parentNode) before.parentNode.insertBefore(sec, before); else main.appendChild(sec);
+    if (hd && hd.parentNode) hd.parentNode.insertBefore(sec, hd.nextSibling);
+    else if (document.querySelector('section.hero')) main.insertBefore(sec, main.firstChild);   // トップページ：タイトルのすぐ下（mainの先頭）
+    else if (before && before.parentNode) before.parentNode.insertBefore(sec, before); else main.appendChild(sec);
 
     /* 力のつぶ（Canvas）：ふちから「力をくれ！！！」の文字へ集まる。見えているときだけ動かす */
     var cx = cv.getContext && cv.getContext('2d'); if (!cx) return;
@@ -193,12 +197,13 @@ JS = r"""/* =========================================================
   function run() {
     try {
       var head = document.querySelector('.sim-head');
-      if (!head || document.querySelector('.ytp') || document.querySelector('.yt-video')) return;   // 動画をうめこんであるページには出さない
+      var isTop = !head && !!document.querySelector('section.hero') && /^\/(index\.html)?$/.test(location.pathname);
+      if ((!head && !isTop) || document.querySelector('.ytp') || document.querySelector('.yt-video')) return;   // 動画をうめこんであるページには出さない
       var hid = 0; try { hid = parseInt(localStorage.getItem(HIDE), 10) || 0; } catch (e) {}
       if (hid && Date.now() - hid < DAYS * 864e5) return;
       var me = document.querySelector('script[src*="assets/share-counter.js"]');
       var base = me ? me.getAttribute('src').replace(/assets\/share-counter\.js.*$/, '') : '../../';
-      var slug = (location.pathname.match(/\/sims\/([^\/]+)/) || [0, ''])[1], h = 0;
+      var slug = isTop ? 'top' : (location.pathname.match(/\/sims\/([^\/]+)/) || [0, ''])[1], h = 0;
       for (var i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0;
       var list = EP;
       if (document.querySelector('.breadcrumb a[href$="rika/"]')) list = EP.filter(function (e) { return !e.x; });   // 理科の授業向けページ
@@ -243,7 +248,7 @@ JS = r"""/* =========================================================
       x.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); try { localStorage.setItem(HIDE, String(Date.now())); } catch (er) {} a.remove(); var bb = document.querySelector('.ytB'); if (bb) bb.remove(); try { gtag('event', 'yt_promo_hide', { item_id: slug }); } catch (er) {} });
       a.addEventListener('click', function () { try { sessionStorage.setItem('simulab:ytfrom', slug); } catch (er) {} try { gtag('event', 'yt_promo_click', { item_id: slug, video_id: ep.v, transport_type: 'beacon' }); } catch (er) {} });
       a.appendChild(th); a.appendChild(tx); a.appendChild(x);
-      head.appendChild(a);
+      // 小さい1行の案内は出さない（大きいバナーをタイトル下に出すので、二重になるため）
       big(base, list, slug, h);
     } catch (e) {}
   }
