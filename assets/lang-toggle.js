@@ -4,7 +4,7 @@
 (function () {
   // 英語版(/en/sims/<id>/)が存在するシミュID
   var EN_SIMS = [
-    'input-jitan', 'gijiroku-jitan', 'mail-jitan', 'blog-shippitsu', 'moji-okoshi',
+    'gijiroku-jitan', 'mail-jitan', 'blog-shippitsu', 
     'shorui-jitan', 'chat-jitan', 'memo-jitan', 'shogai-typing', 'kenshouen'
   ];
 

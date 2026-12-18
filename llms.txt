@@ -2,7 +2,7 @@
 
 > 身近な疑問や理科の現象を、数字を入れるだけで計算・アニメーションで確かめられる無料のWebシミュレーター集。ログイン不要・ブラウザだけで動き、入力した内容はサーバーに送らない。理科の授業（小学校〜高校）、日々の計算、気象庁などの公開データを使ったライブ表示（地震・潮・天気・星空など）を扱う。
 
-- 掲載しているシミュ: 710本（42カテゴリ）
+- 掲載しているシミュ: 656本（42カテゴリ）
 - 引用: 出典「シミュラボ」とページのURLを書けば、記事・授業資料・SNSへの引用は自由（事前連絡不要）
 - サイトマップ: https://shimulabo.com/sitemap.xml
 
@@ -132,7 +132,6 @@
 - [脈拍・心拍数 平均チェック](https://shimulabo.com/sims/myakuhaku-heikin/): 中2 動物の体のつくりと働き（血液の循環）。脈拍の測り方と、心臓の拍動の回数を年齢別の目安と比べる。
 - [気圧ジェットコースター指数](https://shimulabo.com/sims/kiatsu-jet/): 中2 気象観測・天気の変化。これから24時間の気圧の変化を表示（ライブ）。気圧と天気の関係を考える。
 - [洗濯物 乾く時間メーター](https://shimulabo.com/sims/sentaku-kawaku/): 中2 気象観測（湿度）。気温・湿度・風で、水が蒸発する（乾く）速さがどう変わるか（ライブ）。
-- [今日の雷ゴロゴロ度](https://shimulabo.com/sims/kaminari-alert/): 中2 天気の変化（積乱雲）。大気の不安定さ（CAPE）から、今日の雷・夕立の起こりやすさを判定（ライブ）。
 - [いまの雨雲マップ](https://shimulabo.com/sims/amagumo-now/): 中2 天気の変化（前線）。いまの雨雲の分布と動きを、天気図と見比べる（ライブ）。
 - [週間予報、どこまで信じる？](https://shimulabo.com/sims/yohou-shinrai/): 中2 日本の気象。週間予報の信頼度（A/B/C）から、天気予報の不確かさを考える（ライブ）。
 - [血液型 遺伝 判定](https://shimulabo.com/sims/ketsueki-iden/): 中3 遺伝の規則性と遺伝子（発展）。両親の血液型から、子に現れる可能性のある血液型を判定。遺伝子の組み合わせの考え方に。
@@ -241,7 +240,7 @@
 - [ブラックホール 光の曲がり](https://shimulabo.com/sims/black-hole/): 地学 宇宙の構造（発展）。強い重力で光の進路が曲がる様子（重力レンズ）。
 
 ## カテゴリ別の全シミュ
-### お金・時間（21本）
+### お金・時間（16本）
 - [会議コストシミュレーター](https://shimulabo.com/sims/kaigi-cost/): その会議、いくら燃えてる？参加人数と年収から、1分ごとに溶けていくお金をリアルタイム表示。
 - [サブスク墓場シミュレーター](https://shimulabo.com/sims/subsc/): 使ってないサブスク、1年・10年でいくら捨ててる？解約で取り戻せる額を可視化。
 - [学校の時間とお金シミュレーター](https://shimulabo.com/sims/gakkou-jikan-okane/): 小1から高3までの授業は全部で何時間？授業1コマにはいくら使われている？12年の道を歩いて、時間とお金を積み上げます。
@@ -251,30 +250,25 @@
 - [塵も積もれば](https://shimulabo.com/sims/chiritsumo/): 毎日の小さな出費が10年でいくらに？もし運用してたら…の差も。
 - [物価2倍まで何年？](https://shimulabo.com/sims/infure/): インフレでお金が目減り。今の100万円が何年で実質半分になる？
 - [FIRE達成シミュレーター](https://shimulabo.com/sims/fire/): 毎月の投資と利回りから、経済的自由まであと何年かを試算。
-- [あと何回給料日](https://shimulabo.com/sims/kyuryobi/): 定年まで受け取る給料日の残り回数。働く時間の有限さを実感。
 - [ガチャ天井シミュレーター](https://shimulabo.com/sims/gacha/): 推しを引くのに平均いくら？期待課金額と天井までの最大額を試算。
 - [ゲーセンをやめたら貯まるお金](https://shimulabo.com/sims/gecen-chokin/): クレーンゲーム・メダル・音ゲーの金額と回数から、やめた・半分にしたときの1年・10年の貯金額と浮く時間。
 - [ATM手数料 生涯コストシミュレーター](https://shimulabo.com/sims/atm-tesuuryo/): ATM手数料の回数から、生涯の手数料総額を計算。
-- [つみたて複利シミュレーター](https://shimulabo.com/sims/tsumitate-fukuri/): 毎月の積立と利回りから、複利の将来額を計算。
-- [割引計算機](https://shimulabo.com/sims/waribiki/): 元の価格と割引率から割引後価格・節約額・税込を計算。
 - [家計の黄金比 計算シミュレーター](https://shimulabo.com/sims/kakeibo-wari/): 手取りから理想の家計バランス(各費目の目安額)を計算。
-- [ボーナス平均 比較シミュレーター](https://shimulabo.com/sims/bonus-heikin/): 年間ボーナスを年代別・企業規模別の平均と比較して自分の位置を判定。
 - [もしビットコイン買ってたら](https://shimulabo.com/sims/btc-tara/): 1年前にビットコインを買ってたら、いまいくら？実際の価格データでタラレバを清算。
-- [暗号資産、ぜんぶでいくら？](https://shimulabo.com/sims/crypto-zenbu/): 世界の暗号資産を全部売ったらいくら？時価総額を日本の国家予算と比べてみる。
 - [18金 相場 1g 今日（金・プラチナ・銀の価格）](https://shimulabo.com/sims/kin-souba/): 今日の金1gはいくら？国際スポット価格と為替からK24・K22・K18・K14・プラチナ・銀の1g価格をライブ換算。手持ちの金の価値も。
 - [札束 3Dシミュレーター（1億円は何kg？）](https://shimulabo.com/sims/satsutaba-3d/): 1億円は約10kg。金額を入れると1万円札の札束が3Dで積み上がる。
 
 ### ふしぎ・現象（86本）
-- [魚の群れシミュレーター](https://shimulabo.com/sims/sakana-mure/): 魚の群れシミュレーター。たくさんの小さな魚が、ボイドのモデル（Reynolds 1987）の3つのきまり「近すぎたらはなれる・となりと向きをそろえる・仲間のほうへよる」だけで群れになって泳ぐ。エサをまく、大きな魚（天敵の役）を動かす、きまりの強さ・見える範囲・魚の数を変える、きまりを1つ消してくらべる、ができ、向きのそろい方（0〜1）を数字とグラフで表示。魚が群れる理由、側線・えら・うきぶくろを出典つきで解説。速さや力の数字は設定（めやす）。
-- [もしも火事が無くなったら？シミュレーター](https://shimulabo.com/sims/kaji-nakunattara/): もしも日本から火事が無くなったら1年で何が変わるかを、町のCanvasアニメでくらべる。令和7年の出火40,887件・死者1,436人・負傷6,047人・焼損31,659棟・損害1,152億5,287万円（消防庁の確定値）を、人口1万〜100万人の町に当てはめて表示。消防の出動・出向のうち火災は0.6%、救急は67.6%（令和7年版 消防白書）。火災保険、防火の決まり、自然の中の火の役目、出火原因トップ10、今日できる4つの習慣も出典つきで解説。
-- [日本の全員が全員の名前を知るには？](https://shimulabo.com/sims/zenin-namae-shiru/): 日本の全員（総務省人口推計 1億2243万人）が全員の名前を知るのに必要な時間と量を計算するシミュレーター。1人が全員の名前を読む時間、自己紹介の組数 n(n−1)÷2 と所要時間、人が知っている顔の数（研究の平均 約5,000）との比較、名簿のページ数・データ量、出生・死亡（人口動態統計）があっても追いつけるかを、人数をクラス・小学校・市・日本と変えて確かめられる。
-- [同じ名字の戦国武将しらべ](https://shimulabo.com/sims/myouji-busho/): 名字を入れる（または18の名字からえらぶ）と、同じ名字の戦国武将、家のルーツ（源氏・藤原氏など）、名字のもとの地名を、辞典で確かめた範囲で表示する。名字を変えた・もらった・ついだ例、明治の苗字の義務化、「名字の線は2のn乗分の1」という計算から、同じ名字でも血縁とはかぎらないことを説明。武将の時代が何代前か、計算上のご先祖の数と当時の人口の比較もできる。先祖の断定はしない。
-- [銀河を作ろう（回転とガスで形が変わる）](https://shimulabo.com/sims/ginga-tsukuru/): 星の数・回転の強さ・バルジ・ガス・うでの本数・棒・ダークマターの量を決めると、ガスの雲がちぢんで円盤になり、うずまきのうでができるまでを早送りで見られるシミュレーター。できた銀河がハッブル分類（E0〜E7・S0・Sa〜Sc・SBa〜SBc・Irr）のどれに近いかを表示。密度波（巻きつき問題）と回転曲線（ダークマターの証拠）を図で学べ、天の川銀河（直径約10万光年・太陽は中心から約2万5800光年・秒速約227km）とくらべられる。
-- [電車の混み具合シミュレーター](https://shimulabo.com/sims/densha-komiguai/): 架空の6駅の路線で朝6〜10時の電車を走らせ、駅ごと・時間ごと・車両ごとの混雑率を国土交通省のめやす（100・150・180・200%）の色で表示するシミュレーター。運転間隔・車両数・階段の位置・空いた車両へ歩く人の割合・電車のおくれ（だんご運転）を変えられ、乗る時刻と号車を選んで「早く出る・見送る・遠い車両へ」を比べられる。
-- [名前ペンのインクがなくなるまで](https://shimulabo.com/sims/namae-pen-ink/): 名前ペン（油性マーカー）1本で名前を何回書けるかを、JIS S 6037の筆記距離の基準300m ÷ 名前1回ぶんの線の長さで計算するシミュレーター。ペンの断面と毛細管現象、持ち物に書いて何個目で切れるか、鉛筆・シャープしん・ボールペンとの比較、油性と水性のちがい、キャップをしめ忘れると書けなくなるわけを学べる。
-- [家の火事シミュレーター](https://shimulabo.com/sims/kaji-moehirogari/): 2階建ての家の断面で、こんろ・ストーブ・コンセント・たばこから出た火と煙の広がりを、t²火災成長モデルと2層ゾーンモデルで時間つきで見るシミュレーター。ドア・窓・住宅用火災警報器・消火器・燃えやすい物の量の効果、燃焼の3要素の実験、煙の中のにげ方、消防庁の火災統計（出火原因・逃げおくれ・住警器の効果）を出典つきで解説。小3社会・小6理科「燃焼の仕組み」対応。
-- [津波の強さシミュレーター](https://shimulabo.com/sims/tsunami-tsuyosa/): 陸に上がった津波の強さを学ぶシミュレーター。浸水の深さと流れの速さを変えると、人が立っていられなくなる・車が流される・木造家屋が部分破壊（1m）・全面破壊（2m）の順に起きるようすを町の断面で表示。抗力の式で人にかかる力を計算。ふつうの波と津波の波長・周期の比較、高台や津波避難ビルへの避難が間に合うかの計算、津波警報の区分と津波フラッグも解説。気象庁・内閣府・国土交通省の資料にもとづく。
 - [渋滞は勝手に生まれる](https://shimulabo.com/sims/jutai/): 事故ゼロでも渋滞の波が発生する様子をリング道路で。混雑度を上げると赤い波が走り出す。
+- [魚の群れシミュレーター](https://shimulabo.com/sims/sakana-mure/): 小さな魚が「はなれる・そろえる・よる」の3つのきまりだけで群れになる。エサをまいたり、大きな魚でよけさせたり、きまりを消したりして、向きのそろい方を数字とグラフで見よう。
+- [もしも火事が無くなったら？シミュレーター](https://shimulabo.com/sims/kaji-nakunattara/): 町の1年を早送りして「いま」と「火事が無い1年」をくらべる。助かる命、焼けずにすむ建物と損害額、それでも残る救急の仕事を消防庁の数字で見る。
+- [日本の全員が全員の名前を知るには？](https://shimulabo.com/sims/zenin-namae-shiru/): 名前を読むだけで何年？全員が自己紹介したら何組？クラス30人→学校→市→日本と人数を変えて、点と線がつながるアニメで確かめよう。
+- [同じ名字の戦国武将しらべ](https://shimulabo.com/sims/myouji-busho/): 名字を入れると、同じ名字の戦国武将と名字のルーツがわかる。でも血はつながっている？ 広がる家系図と、ご先祖の人数の計算でたしかめよう。
+- [銀河を作ろう（回転とガスで形が変わる）](https://shimulabo.com/sims/ginga-tsukuru/): 星の数・回転・ガス・ダークマターを決めて銀河を育てよう。回転が弱いと楕円銀河、強いと渦巻銀河。横からも見られます。
+- [電車の混み具合シミュレーター](https://shimulabo.com/sims/densha-komiguai/): 朝6〜10時の電車を走らせ、駅・時間・車両ごとの混雑率を色で見る。本数や階段の位置、おくれも変えられます。
+- [名前ペンのインクがなくなるまで](https://shimulabo.com/sims/namae-pen-ink/): 名前ペン1本で自分の名前は何回書ける？中綿のインクがへるようすと、毛細管現象のしくみをアニメで見られます。
+- [家の火事シミュレーター](https://shimulabo.com/sims/kaji-moehirogari/): 出火場所をえらぶと、炎が広がり、煙が天井にたまって階段を上がる。ドアや警報器で何が変わるかをたしかめ、にげ方を学ぶ。
+- [津波の強さシミュレーター](https://shimulabo.com/sims/tsunami-tsuyosa/): 深さ30cm・50cm・1m・2mで人・車・家はどうなる？水が押す力を計算し、高い所へ逃げる時間もたしかめられます。
 - [地震のゆれシミュレーター](https://shimulabo.com/sims/jishin-yure-shindo/): 震度0〜7をえらんで部屋をゆらそう。照明・食器だな・本だな・テレビはどうなる？家具を固定したときとのちがいも比べられます。
 - [ご先祖様をたどるシミュレーター](https://shimulabo.com/sims/gosenzo-tadoru/): 名前と生まれた年を入れると、家系図の木が上へのびる。10代前は1,024人。何時代のご先祖か、そのころの人口とくらべられます。
 - [雪の結晶はどうやってできる？](https://shimulabo.com/sims/yuki-kesshou-dekikata/): 雲の中のちりから六角形の結晶が育つまでを追いかけよう。気温と水蒸気の量を変えると、針・角板・樹枝状など形が変わります。
@@ -320,7 +314,7 @@
 - [銀河衝突シミュレーター](https://shimulabo.com/sims/galaxy-collision/): 4,000個の星が重力で踊る。潮汐で伸びる星の尾を数十億年分早送りで。
 - [ブラックホール 光の曲がり](https://shimulabo.com/sims/black-hole/): 光の束がねじ曲がり、巻き付き、吸い込まれる。指で狙って撃てる。
 - [粉と水のサンドボックス](https://shimulabo.com/sims/element-sandbox/): 砂・水・火・草を指で描くと、物理法則で動き出す落下砂の箱庭。
-- [進化シミュレーター](https://shimulabo.com/sims/shinka-sim/): 自然選択の箱庭シミュレーター。生き物がエサを食べて分裂し、突然変異で速さ・大きさ・視野が少しずつ変わる。エサの量とかたより・寒さ・天敵・突然変異を変えると、残る形質が変わる。個体数と家系の広がり、形質の平均と分布のグラフ、予想→実験→比較の実験カード5枚。自然選択・突然変異・適応・遺伝的浮動、よくある誤解、フィンチと工業暗化の研究例を解説。中3理科「生物の種類の多様性と進化」対応。
+- [進化シミュレーター](https://shimulabo.com/sims/shinka-sim/): 食べて、増えて、突然変異。エサ・天敵・寒さを変えると、残る「速さ・大きさ・視野」が変わる。グラフと実験カードつき。
 - [群衆避難シミュレーター](https://shimulabo.com/sims/hinan-crowd/): 焦るほど遅くなる？130人の避難タイムを実測して確かめる実験室。
 - [日本はいまも揺れている](https://shimulabo.com/sims/jishin-live/): 直近24時間に日本で起きた地震をリアルタイム集計。思ったより多くて驚くやつ。
 - [ISSはいまどこ？](https://shimulabo.com/sims/iss-doko/): 国際宇宙ステーションは、いまあなたから何km？時速2.8万kmで動く位置をライブ表示。
@@ -352,16 +346,14 @@
 - [高さ比べ 3D（スカイツリー・東京タワー・世界の塔）](https://shimulabo.com/sims/takasa-kurabe-3d/): スカイツリー・東京タワー・世界の塔を3Dで並べて高さ比べ。
 - [地球と月の本当の距離 3D](https://shimulabo.com/sims/tsuki-kyori-3d/): 地球と月の間に地球が30個。惑星を全部並べても入る本当の距離。
 
-### 人生・自分ごと（21本）
+### 人生・自分ごと（18本）
 - [スクロール距離メーター](https://shimulabo.com/sims/scroll-distance/): 今年あなたの親指が登る高さ＝エベレスト何個分？スマホ時間から距離を計算。
 - [人生の「待ち時間」](https://shimulabo.com/sims/machi-jikan/): レジ・信号・ロード画面…生涯で何日を「待つ」だけに使うか年齢から計算。
 - [あと何回、親に会えるか](https://shimulabo.com/sims/oyako/): 親に会える残り回数を計算。当たり前に思える時間にも、限りがあります。
 - [睡眠負債シミュレーター](https://shimulabo.com/sims/sleep-debt/): 平日の寝不足が、借金のように1年でどれだけ積み上がるかを可視化。
 - [カフェイン残量メーター](https://shimulabo.com/sims/caffeine/): 寝るとき体内に残るカフェインは何mg？眠れない原因を半減期でチェック。
-- [二度寝損失メーター](https://shimulabo.com/sims/nidone/): 今年あなたが二度寝に溶かす時間は、映画にして何本分？
 - [精神年齢診断](https://shimulabo.com/sims/mental-age/): 5つの質問で、あなたの精神年齢と「おじさん・おばさん度」を診断。
 - [異世界転生チート度診断](https://shimulabo.com/sims/isekai/): 現代スキルを異世界戦闘力に換算。あなたはどれだけ無双できる？
-- [半年後の体重シミュレーター](https://shimulabo.com/sims/taiju/): 今のカロリー収支のままだと、半年後・1年後に何kgになる？
 - [酔いがさめるまで](https://shimulabo.com/sims/yoi/): 飲んだお酒が体から抜けるまでの時間を、量と体重から概算。
 - [人生カレンダーシミュレーター](https://shimulabo.com/sims/jinsei-calendar/): 年齢と寿命から、人生の消化率と残り日数を可視化。
 - [一生で寝てる時間シミュレーター](https://shimulabo.com/sims/seimei-suimin/): 1日の睡眠時間から、一生で眠る時間を計算。
@@ -371,28 +363,24 @@
 - [若者度（Z世代度）診断](https://shimulabo.com/sims/wakamono-do/): 10のイマドキ行動チェックで若者度（Z世代度）を％診断。
 - [アラサー・アラフォー 判定](https://shimulabo.com/sims/arasa-hantei/): アラサー/アラフォー/アラフィフを年齢から判定。諸説の範囲も解説。
 - [人生に残された週末カウンター](https://shimulabo.com/sims/shuumatsu-nokori/): 「また今度の週末でいいか」——その週末、人生にあと何回ある？
-- [あなたの誕生日、何が起きた日？](https://shimulabo.com/sims/tanjobi-jiken/): 誕生日を入れると、その日に歴史が何回動いたかをWikipediaから集計。
 - [生まれた日の天気](https://shimulabo.com/sims/umareta-hi-tenki/): あなたが生まれた日、空はどうだった？1940年からの気象アーカイブで答え合わせ。
 - [満員電車 混雑率シミュレーター](https://shimulabo.com/sims/manin-densha/): 混雑率150%と200%、実際どれくらい違う？車両の中に人を並べて、密度と圧力を可視化。
 
-### マーケティング（15本）
+### マーケティング（12本）
 - [うさんくさいキャッチコピー製造機](https://shimulabo.com/sims/catchcopy/): 商品名を入れるだけで「99%が知らない…」系のうさんくさい広告コピーを量産。
 - [インフルエンサー皮算用](https://shimulabo.com/sims/influencer-soroban/): フォロワー数を入れると、脳内の月収とインフルエンサーランクを皮算用（※案件が来れば）。
 - [もしあなたが会社だったら](https://shimulabo.com/sims/if-company/): 年収・支出からあなたの「時価総額」と格付けを査定（半分ネタ）。
 - [バズ偏差値メーター](https://shimulabo.com/sims/buzz/): いいね・保存とフォロワー数から、その投稿の「バズ偏差値」を判定。
 - [松竹梅の法則シミュレーター](https://shimulabo.com/sims/kakaku-matsu/): 3段階価格にすると真ん中はどれだけ選ばれる？平均客単価も試算。
-- [検索順位別クリック率シミュレーター](https://shimulabo.com/sims/seo-ctr/): 検索順位を上げると流入はどれだけ増える？順位別CTRで試算。
 - [AI被引用ポテンシャル診断](https://shimulabo.com/sims/ai-inyou/): あなたのコンテンツ、AIに引用される？5観点でLLMOを点数化。
 - [フォロワーの資産価値シミュレーター](https://shimulabo.com/sims/follower-kachi/): フォロワー数とPR単価から、SNSの収益価値を試算。
-- [メルマガ効果シミュレーター](https://shimulabo.com/sims/email-cv/): 配信数と開封・クリック・成約率から、メルマガ売上を試算。
 - [解約率(チャーンレート)計算機](https://shimulabo.com/sims/churn-keisan/): 継続率・平均継続月数も。サブスクに。
 - [客単価計算機](https://shimulabo.com/sims/kyakutanka-keisan/): 売上と客数から客単価を計算（目標逆算も）。
-- [リスティング広告 費用シミュ](https://shimulabo.com/sims/listing-hiyou/): 月額予算とCV数・CPAの目安を試算。
 - [集客ファネル試算](https://shimulabo.com/sims/funnel-cv/): アクセス→CV→売上とCVR改善の効果。
 - [その言葉、まだ流行ってる？](https://shimulabo.com/sims/kotoba-trend/): 話題のあの言葉、実は下火かも。半年分の閲覧数データでトレンドの生死を判定。
 - [流行はなぜ急に終わる？ 普及曲線シミュレーター](https://shimulabo.com/sims/ryukou-curve/): 広告で知る人・口コミで知る人・飽きる人。3つの流れで流行の山と急な終わりを再現。
 
-### 恋愛・婚活（16本）
+### 恋愛・婚活（11本）
 - [運命の人に出会う確率](https://shimulabo.com/sims/unmei/): あなたの「運命の人」候補は街に何人？ドレイク方程式の恋愛版で試算。
 - [婚活マッチ診断](https://shimulabo.com/sims/konkatsu-match/): 年齢と条件から、釣り合いやすい相手像と向いてる出会い方を試算（点数化はしません）。
 - [婚活 相性タイプ診断](https://shimulabo.com/sims/konkatsu-type/): 5つの質問で、あなたの価値観タイプと相性の良い相手・婚活法を診断。
@@ -400,97 +388,85 @@
 - [名前で相性占い](https://shimulabo.com/sims/aisho-name/): 二人の名前を入れるだけ。学校でもSNSでも盛り上がる定番の相性占い。
 - [好きな人と同じクラスになる確率](https://shimulabo.com/sims/same-class/): クラスの数から、好きな人と同じクラスになれる確率を計算（中高生向け）。
 - [モテ期はいつ来る？診断](https://shimulabo.com/sims/moteki/): 年齢と最近の調子から、次のモテ期がいつ来るかを占う。
-- [誕生日で相性占い](https://shimulabo.com/sims/birthday-aishou/): ふたりの誕生日から、相性とアドバイスを占う。
 - [モテタイプ診断](https://shimulabo.com/sims/mote-type/): 質問に答えてモテタイプを診断。
 - [ツンデレ診断](https://shimulabo.com/sims/tsundere-shindan/): 質問に答えてツンデレ度を診断。
 - [モテ度診断](https://shimulabo.com/sims/motedo-shindan/): 質問に答えて今のモテ度を診断。
 - [ヤンデレ診断](https://shimulabo.com/sims/yandere-shindan/): 質問に答えてヤンデレ度を診断。
-- [ツインレイ診断](https://shimulabo.com/sims/tsuinrei-shindan/): 質問に答えてツインレイ傾向を診断。
-- [嫉妬深さ診断](https://shimulabo.com/sims/shitto-do/): 質問に答えて嫉妬深さを診断。
-- [草食・肉食系診断](https://shimulabo.com/sims/soushoku-nikushoku/): 質問に答えて草食・肉食系を診断。
-- [結婚願望診断](https://shimulabo.com/sims/kekkon-ganbou/): 質問に答えて結婚願望の強さを診断。
 
-### 店舗・ビジネス（6本）
+### 店舗・ビジネス（5本）
 - [出店集客シミュレーター](https://shimulabo.com/sims/shutten/): 業種×立地×商圏で、出店1年目の集客を試算。MEO対策でどれだけ増えるかも同時に。
 - [口コミ波及シミュレーター](https://shimulabo.com/sims/kuchikomi-hakyu/): お店の口コミは集客にどれだけ波及する？満足度を動かすと、年間集客がプラスにも“逆波及”にも。
 - [値上げ客数シミュレーター](https://shimulabo.com/sims/neage/): 値上げしたら客数はどれだけ減る？売上はプラス？を弾力性から試算。
-- [ノーショー損失シミュ](https://shimulabo.com/sims/noshow/): 予約の無断キャンセルで毎月いくら失ってる？を試算。
 - [回転率シミュ](https://shimulabo.com/sims/kaiten/): 飲食店の1日・月の売上は？席数×回転×客単価で。
 - [労働分配率 計算シミュレーター](https://shimulabo.com/sims/roudou-bunpai/): 粗利と人件費から労働分配率を計算し目安と比較。
 
-### マネー・保険・不動産（9本）
+### マネー・保険・不動産（7本）
 - [住宅ローン返済シミュ](https://shimulabo.com/sims/jutaku-loan/): 毎月いくら？総利息は？借入・金利・年数から計算。
 - [車の維持費シミュ](https://shimulabo.com/sims/kuruma-iji/): 年間・生涯でいくら？ガソリン〜駐車場まで。
 - [ふるさと納税 上限額](https://shimulabo.com/sims/furusato/): 年収と家族構成から、お得な上限の目安を試算。
-- [リボ払い 利息シミュ](https://shimulabo.com/sims/reborisk/): 完済まで何年？払う利息の総額は？リボの怖さ。
 - [固定資産税 計算シミュレーター](https://shimulabo.com/sims/kotei-shisanzei/): 評価額から固定資産税・都市計画税の年額を概算（住宅用地軽減対応）。
 - [住宅ローン控除 計算シミュレーター](https://shimulabo.com/sims/loan-koujo/): 年末ローン残高から住宅ローン控除の年額・総額を概算。
 - [預金利息 計算シミュレーター](https://shimulabo.com/sims/yokin-risoku/): 預入額・金利・期間から利息と税引後の受取額を計算。
-- [貯金タイプ診断](https://shimulabo.com/sims/chokin-type/): 質問に答えて合う貯金タイプを診断。
 - [銀行の取り付け騒ぎシミュレーター](https://shimulabo.com/sims/bank-run/): 健全な銀行でも「危ないらしい」の噂で倒産する。準備率と預金保険で結果がどう変わるか。
 
-### 仕事・働き方（13本）
+### 仕事・働き方（7本）
 - [転職 年収ifシミュレーター](https://shimulabo.com/sims/tenshoku/): 転職した場合としない場合、生涯年収はどれだけ変わる？昇給率込みで。
-- [残業代シミュレーター](https://shimulabo.com/sims/zangyo/): あなたの残業、お金にするといくら？月・年で計算。
 - [有給消化シミュ](https://shimulabo.com/sims/yukyu/): 使わない有給、いくら捨ててる？金額に換算。
-- [フリーランス手取り](https://shimulabo.com/sims/freelance/): 売上から税・保険を引くと手取りは？ざっくり試算。
 - [通勤時間の生涯コスト](https://shimulabo.com/sims/tsukin/): 人生で何日 通勤してる？生涯の通勤時間を可視化。
 - [社会保険料 計算シミュレーター](https://shimulabo.com/sims/shakaihoken-ryou/): 月給・年齢から健康保険・厚生年金などの本人負担を概算。
-- [雇用保険料 計算シミュレーター](https://shimulabo.com/sims/koyouhoken/): 月給と業種から雇用保険料の本人負担を計算。
-- [ロールモデル診断](https://shimulabo.com/sims/rolemodel-shindan/): 質問に答えて働き方・キャリアタイプを診断。
-- [勤務時間 計算ツール](https://shimulabo.com/sims/kinmu-jikan/): 出勤・退勤・休憩から実働時間と残業を計算。
-- [適職診断](https://shimulabo.com/sims/tekishoku/): 質問に答えて向いてる仕事タイプを診断。
 - [9連休メーカー](https://shimulabo.com/sims/renkyuu-maker/): 有休を「どこに置くか」で連休は倍変わる。最新の祝日データから最大連休を自動発見。
 - [今日、世界のどこが祝日？](https://shimulabo.com/sims/sekai-yasumi/): あなたが働いている今日、世界のどこかは休んでいる。祝日データをライブ取得。
 - [時差出勤の効果シミュレーター](https://shimulabo.com/sims/jisa-shukkin/): 全体の何割が何分ずらすと朝のピーク混雑率が何%下がるか。自分だけずらした場合の混雑率も。
 
-### 学生・勉強（21本）
-- [毎日いっぽシミュレーター](https://shimulabo.com/sims/mainichi-ippo/): 毎日1歩ずつ歩数をふやす（1日目1歩、2日目2歩…）と合計は n(n+1)/2。1年で66,795歩、10年で6,663,075歩。歩幅は身長×0.45（仙台市のめやす）または直接入力で、富士山の高さ3,776m・フルマラソン42.195km・地球1周・月までの距離とくらべる。毎日同じ量をたす場合と毎日1%ずつかける場合（1.01の365乗≒37.78）のグラフ、かいだんの図、端末内保存のスタンプつき。人の成長が毎日1%続くわけではないことも明記。
-- [美容師になったらシミュレーター](https://shimulabo.com/sims/biyoushi-nattara/): 将来の夢が美容師の人に向けたシミュレーター。お客さん3人の注文を聞き、Canvasでカット・カラー・ブローを体験する。養成施設（昼間・夜間2年、通信3年以上）→国家試験→免許の道のり、合格率（第53回87.0%・第54回64.9%）、令和7年賃金構造基本統計調査の給料、美容所数・美容師数、髪がのびる速さ、カラーとパーマのしくみを出典つきで説明。ゲームの点数は設定（めやす）。
-- [抵抗の大きさシミュレーター](https://shimulabo.com/sims/teikou-ookisa/): 電気抵抗が金属線の長さ・断面積・材質（銀・銅・アルミ・タングステン・鉄・ニクロム）・温度でどう決まるか（R=ρL/A）を、電子と原子の拡大アニメーションで確かめるシミュレーター。電流計・電圧計を使うオームの法則の実験と電圧−電流グラフ、直列・並列の合成抵抗、豆電球のフィラメントの抵抗変化、導体・半導体・不導体、感電の注意、数値が毎回変わる計算問題10問つき。中2理科「電流と電圧・抵抗」向け。
+### 学生・勉強（29本）
 - [合格可能性シミュ](https://shimulabo.com/sims/goukaku/): 偏差値で志望校の合格可能性をチェック＆やる気アップ。
 - [勉強時間シミュ](https://shimulabo.com/sims/benkyo-time/): 受験までの総勉強時間とライバルとの差を可視化。
 - [学費総額シミュ](https://shimulabo.com/sims/gakuhi/): 大学卒業まで教育費はいくら？進路別に試算。
 - [部活引退カウントダウン](https://shimulabo.com/sims/bukatsu/): 引退まであと何日・あと何回練習できる？
-- [英単語マスター日数](https://shimulabo.com/sims/tango/): 単語帳、全部覚えるのにあと何日？
 - [奨学金返済シミュ](https://shimulabo.com/sims/shogakukin/): 毎月いくら・何年で返す？社会人前にチェック。
 - [目標点までの勉強量](https://shimulabo.com/sims/benkyo-target/): 目標点まで1日何時間やればいい？を逆算。
 - [内申点シミュ](https://shimulabo.com/sims/naishin/): 9教科の評定から内申点の目安を計算（実技2倍対応）。
 - [夏休みの宿題](https://shimulabo.com/sims/natsuyasumi/): 1日何ページやれば終わる？間に合うか診断。
 - [塾代 総額シミュレーター](https://shimulabo.com/sims/juku-sougaku/): 月の塾代と年数・講習費から、塾の総額を試算。
 - [勉強計画ポモドーロシミュレーター](https://shimulabo.com/sims/pomodoro/): 目標勉強時間から、ポモドーロのセット数と所要を計算。
+- [毎日いっぽシミュレーター](https://shimulabo.com/sims/mainichi-ippo/): 毎日きのうより1歩だけ多く歩くと、1年・10年でどこまで行ける？富士山や月までの距離とくらべ、1.01の365乗のグラフとスタンプもついています。
+- [美容師になったらシミュレーター](https://shimulabo.com/sims/biyoushi-nattara/): お客さんの注文を聞いて、カット・カラー・ブロー。美容師の1日を体験しよう。なり方・国家試験の合格率・お給料の統計・髪の科学も、公式の数字でわかります。
+- [抵抗の大きさシミュレーター](https://shimulabo.com/sims/teikou-ookisa/): 金属線を長く・太く・あたためると抵抗はどう変わる？電子が原子にぶつかる拡大図と、オームの法則・合成抵抗の計算問題10問。
 - [中学理科 一問一答（527問）](https://shimulabo.com/sims/rika-ichimon-ittou/): 中1〜中3の理科527問を4たくと「めくり」で復習。正解すると豆電球が光り、フラスコに液がたまる実験室つき。
 - [中学歴史 一問一答（519問）](https://shimulabo.com/sims/rekishi-ichimon-ittou/): 旧石器から平成まで519問。4たくとめくりで練習でき、正解するとキャラクターが年表の道を進みます。まちがえた問題だけの復習も。
 - [先生になったらどうなる？](https://shimulabo.com/sims/sensei-ni-nattara/): 朝の会から放課後の丸つけまで、先生の1日を教室のアニメーションで体験。国の調査の平均ともくらべられます。
 - [みんなの自習室タイマー](https://shimulabo.com/sims/minna-jishushitsu/): 仲間が出入りする塾の自習室で、席に座って25分＋5分のタイマー。スタンプと連続日数も記録できます。
 - [自分だけの自習室を作る](https://shimulabo.com/sims/jibun-jishushitsu/): 家具と明かりを選んで、ななめ上から見た自習室をデザイン。集中しやすさのめやすつきで、そのまま勉強タイマーになる。
-- [語彙力診断](https://shimulabo.com/sims/goiryoku-shindan/): 質問に答えて語彙力レベルを診断。
 - [日本の人口ピラミッド 動く年表](https://shimulabo.com/sims/jinko-pyramid/): 1950→2070年を再生。富士山型からつぼ型へ、生まれ年を入れると自分の世代が光る。
+- [立方体の切断 3Dシミュレーター](https://shimulabo.com/sims/rippoutai-setsudan-3d/): 立方体を平面で切ると、切り口は三角形？六角形？回して確かめる。
+- [回転体 3Dシミュレーター](https://shimulabo.com/sims/kaitentai-3d/): 長方形・三角形・半円を軸のまわりに回すと、どんな立体になる？
+- [投影図・第三角法 3Dシミュレーター](https://shimulabo.com/sims/toueizu-3d/): 積み木をつんで、正面・真上・横から見た図をその場でかく。
+- [すい体と球の体積くらべ 3D](https://shimulabo.com/sims/taiseki-kurabe-3d/): 円すいの水を円柱にそそぐと何ばいで満ぱい？3分の1を水で確かめる。
+- [等高線と地形 3Dシミュレーター](https://shimulabo.com/sims/toukousen-3d/): 等高線の地図が、立体の山にふくらむ。断面図もその場でかける。
+- [時差と地球儀 3Dシミュレーター](https://shimulabo.com/sims/jisa-chikyugi-3d/): 経度15°で1時間。2つの都市をえらんで、地球儀の上で時差を計算する。
+- [地球儀と世界地図 3D（メルカトル図法）](https://shimulabo.com/sims/chizu-zuhou-3d/): 地球儀がぱかっと開いて世界地図に。まっすぐな線は最短コース？
+- [古墳の大きさ 3D（大仙古墳とピラミッド）](https://shimulabo.com/sims/kofun-ookisa-3d/): 大仙古墳の長さは486m。ピラミッドやサッカーコートとならべてみる。
+- [部屋の日当たり 3Dシミュレーター](https://shimulabo.com/sims/heya-hiatari-3d/): 夏と冬、南向きと西向き。日ざしは部屋のどこまでとどく？
+- [英語の前置詞 3D（in・on・under）](https://shimulabo.com/sims/eigo-zenchishi-3d/): in・on・under・by・behind…ボールやねこの場所を3Dで見ておぼえる。
 
-### 子ども・育児（10本）
+### 子ども・育児（8本）
 - [子育て費用 総額](https://shimulabo.com/sims/kosodate-hiyou/): 子ども1人にいくら？養育費＋教育費の総額を進路から試算。
 - [子どもと過ごせる残り時間](https://shimulabo.com/sims/kodomo-jikan/): 巣立ちまであと何日一緒にいられる？今ある時間を大切に。
-- [育休手当シミュ](https://shimulabo.com/sims/ikukyu/): 育児休業給付金はいくら？月給と育休月数から。
 - [児童手当 総額](https://shimulabo.com/sims/jidou-teate/): 18歳までにもらえる児童手当の総額は？
 - [子どもの身長予測](https://shimulabo.com/sims/shinchou/): 両親の身長から、大人になった時の身長を予測。
-- [学資 積立シミュ](https://shimulabo.com/sims/gakushi/): 大学費用、毎月いくら貯めればいい？18歳まで逆算。
 - [子供の肥満度チェック](https://shimulabo.com/sims/kodomo-himan/): カウプ指数・ローレル指数で判定
 - [出産手当金 計算シミュレーター](https://shimulabo.com/sims/shussan-teate/): 月給と産休日数から出産手当金の総額を概算。
 - [メンタルリープ 計算ツール](https://shimulabo.com/sims/mental-leap/): 赤ちゃんの週数からメンタルリープ(ぐずり期)を判定。
 - [幼稚園・保育園 入園年齢 計算](https://shimulabo.com/sims/nyuen-nenrei/): 生年月日から年少・年中・年長の年度と小学校入学年をすべて表示。早生まれ対応。
 
-### ペット（9本）
+### ペット（5本）
 - [犬・猫の年齢 人間換算](https://shimulabo.com/sims/pet-age/): うちの子、人間でいうと何歳？意外と大人かも。
 - [ペットの生涯費用](https://shimulabo.com/sims/pet-hiyou/): 一生でいくらかかる？お迎え前の心づもりに。
 - [ペットと過ごせる残り時間](https://shimulabo.com/sims/pet-jikan/): あと何日一緒にいられる？今日のなでなでを大切に。
-- [ペット保険 元が取れる？](https://shimulabo.com/sims/pet-hoken/): 入る価値ある？保険料と医療費から損得を試算。
-- [犬の散歩 生涯距離](https://shimulabo.com/sims/sanpo/): 一生で何km歩く？地球何周分かな。
 - [ペットの適正フード量](https://shimulabo.com/sims/food-ryou/): 体重から1日のごはん量・カロリーを計算。
-- [一生で食べるフード量](https://shimulabo.com/sims/pet-gohan-life/): 総量は何kg・何袋？毎日のごはんが体をつくる。
-- [ペットのトイレ用品 年間費シミュレーター](https://shimulabo.com/sims/pet-toilet/): 猫砂・シーツの価格と消費から、年間費用を計算。
 - [ペット予防薬の年間費用](https://shimulabo.com/sims/pet-yobou-hiyou/): 犬・猫のフィラリア・ノミダニ予防はいくら？費用の目安を計算。
 
-### 健康・カラダ（25本）
+### 健康・カラダ（22本）
 - [BMI・適正体重チェック](https://shimulabo.com/sims/bmi/): 身長と体重でBMIと適正体重をすぐ計算。
 - [食事のエネルギーは運動何分ぶん？](https://shimulabo.com/sims/shokuji-shouhi/): 食べ物をトレーにのせると、歩く・走る・泳ぐなど12の動きで何分ぶんのエネルギーかを、アニメとレースで見られます。
 - [うんちはどうやってできる？](https://shimulabo.com/sims/unchi-dekikata/): 食べものが口から胃・小腸・大腸を通って、うんちになるまでの旅。食べものと水の量で、かたさが変わります。
@@ -504,10 +480,7 @@
 - [階段カロリーシミュレーター](https://shimulabo.com/sims/kaidan/): 1日の段数と体重から、階段の消費カロリーを計算。
 - [血圧の判定チェッカー](https://shimulabo.com/sims/ketsuatsu-check/): 上・下の数値であなたの血圧分類は？
 - [純アルコール量 計算ツール](https://shimulabo.com/sims/junalcohol/): 種類・度数・量から純アルコール量を計算し適量(20g)と比較。
-- [熱中症 危険度チェック（WBGT）](https://shimulabo.com/sims/necchusho/): 気温と湿度からWBGT(暑さ指数)と熱中症レベルを判定。
 - [体感温度 計算シミュレーター](https://shimulabo.com/sims/taikan-ondo/): 夏は湿度、冬は風速から体感温度の目安を計算。
-- [メンテナンスカロリー(TDEE)計算](https://shimulabo.com/sims/tdee-keisan/): TDEE(維持カロリー)と減量・増量の目安を計算。
-- [PFCバランス 計算ツール](https://shimulabo.com/sims/pfc-balance/): 目標カロリーとPFC比率から三大栄養素のグラムを計算。
 - [点滴 滴下数 計算ツール](https://shimulabo.com/sims/tekika-keisan/): 輸液量・時間・滴下セットから1分間の滴下数を計算。
 - [メタボ判定 計算ツール](https://shimulabo.com/sims/metabo-handan/): 腹囲とBMIからメタボリスクの目安を判定。
 - [脈拍・心拍数 平均チェック](https://shimulabo.com/sims/myakuhaku-heikin/): 安静時脈拍を年齢別の平均・正常範囲と比較して判定。測り方も解説。
@@ -536,9 +509,9 @@
 - [守護霊の強さ（レベル）診断](https://shimulabo.com/sims/shugorei-level/): 生年月日から守護霊の強さ（レベル）とタイプを占う。
 - [守護のパワーストーン診断](https://shimulabo.com/sims/power-stone/): 生年月日からあなたの守護パワーストーンを占う。
 
-### クルマ・乗り物（16本）
-- [レーシングカー ドリフト シミュレーター](https://shimulabo.com/sims/drift-racing/): 上から見たオリジナルのサーキットでレーシングカーを走らせ、コーナーでうしろのタイヤをすべらせてドリフトするシミュレーター。前後のタイヤの横すべり角とまさつ円で車の動きを計算し、ドリフトの角度・長さ・ラインで採点する。実験モードでは、遠心力 mv²/r とまさつ μmg のつり合い（v=√(μgr)）から、カーブの半径ごとに「すべらずに曲がれる速さ」を、かわいた路面・ぬれた路面・雪でくらべられる。公道ではまねをしない、サーキットの話として安全の注意つき。
+### クルマ・乗り物（14本）
 - [年間ガソリン代](https://shimulabo.com/sims/nenpi-gas/): 車のガソリン代、年いくら？
+- [レーシングカー ドリフト シミュレーター](https://shimulabo.com/sims/drift-racing/): サーキットでレーシングカーを走らせ、うしろのタイヤをすべらせてドリフト。角度・長さ・ラインで採点。路面をかえて、曲がれる速さの限界も確かめられます。
 - [車は急に止まれない 停止距離](https://shimulabo.com/sims/kuruma-tomarenai/): 物が飛び出したら止まれる？ぶつかる？速さ・路面・よそ見で変わる停止距離をスローで再現。
 - [4ストロークエンジンのしくみ](https://shimulabo.com/sims/engine-4stroke/): 吸気・圧縮・燃焼・排気の4行程を断面アニメで。ピストンやバルブ、混合気の粒の動きが見られ、1気筒と直列4気筒を切り替えられます。
 - [車購入予算](https://shimulabo.com/sims/kuruma-yosan/): 年収でいくらの車が買える？
@@ -548,19 +521,14 @@
 - [車通勤 vs 電車通勤](https://shimulabo.com/sims/tsukin-car/): どっちが安い？
 - [車の生涯総額シミュレーター](https://shimulabo.com/sims/kuruma-shogai/): 購入・維持・台数から、車にかかる生涯総額を試算。
 - [自動車保険 等級割引シミュレーター](https://shimulabo.com/sims/jidoshahoken/): 等級と基準保険料から割引後の保険料を計算。
-- [駐車場 月極 vs コインパーキング](https://shimulabo.com/sims/chushajo/): 月極とコインパーキングの年間コストを比較。
 - [定期代 元取りシミュレーター](https://shimulabo.com/sims/teikidai/): 片道運賃・定期代・通勤日数から定期の損得を計算。
 - [新幹線 vs 車 どっちが安い？](https://shimulabo.com/sims/shinkansen-car/): 距離・人数から帰省の車と新幹線の費用を比較、損益分岐人数も。
-- [定期券 vs 都度払い どっちが得？](https://shimulabo.com/sims/teiki-kaisu/): 通勤日数と定期代から、定期券が得か損益分岐日数を計算。
 - [ジュニアシート 何歳から何歳まで？ 判定](https://shimulabo.com/sims/junior-seat/): 年齢と身長からチャイルドシート/ジュニアシート/ベルトOKを判定。法律6歳・安全140cm。
 
-### 旅行・おでかけ（14本）
+### 旅行・おでかけ（11本）
 - [旅行費用 総額](https://shimulabo.com/sims/ryohi/): その旅行、ぜんぶでいくら？
-- [マイル特典航空券](https://shimulabo.com/sims/mile-tamaru/): カード払いで何ヶ月で旅に？
-- [海外移住の生活費](https://shimulabo.com/sims/kaigai-iju/): あの国で暮らすと月いくら？
 - [旅行貯金](https://shimulabo.com/sims/tabi-tsumitate/): あの旅まで毎月いくら貯める？
 - [満タンでどこまで](https://shimulabo.com/sims/gasolin-doko/): 満タンで走れる距離は？
-- [全国制覇まで何年？](https://shimulabo.com/sims/onsen-seiha/): 47都道府県・温泉めぐり。
 - [世界一周](https://shimulabo.com/sims/sekai-isshu/): 夢の世界一周、いくらかかる？
 - [生涯旅行回数シミュレーター](https://shimulabo.com/sims/shogai-ryokou/): 年の旅行回数から、生涯であと何回旅行できるかを可視化。
 - [今夜の星空指数](https://shimulabo.com/sims/hoshizora-shisu/): 今夜、星は見える？雲量予報×月の明るさから星空指数を計算。ベスト時間帯も。
@@ -570,11 +538,10 @@
 - [世界の時差・いま何時？（日照マップ付き）](https://shimulabo.com/sims/sekai-jisa/): シンガポール・アメリカ・韓国…30都市の現在時刻と日本との時差を、昼と夜が動く世界地図で。
 - [海外の祝日カレンダー（アメリカ・韓国・中国・香港…）](https://shimulabo.com/sims/kaigai-shukujitsu/): アメリカ・韓国・中国・香港・ベトナム・イギリス…20カ国の今年の祝日一覧を1年タイムラインで。旅行・海外取引の日程確認に。
 
-### 住まい・暮らし（11本）
+### 住まい・暮らし（10本）
 - [適正家賃チェック](https://shimulabo.com/sims/yachin-tekisei/): 手取りからいくらの家賃が無理ない？
 - [引っ越し費用](https://shimulabo.com/sims/hikkoshi-hiyou/): 荷物量・距離・時期で費用を試算。
 - [賃貸 vs 持ち家](https://shimulabo.com/sims/chintai-mochiie/): 生涯コストはどっちが得？
-- [光熱費の平均](https://shimulabo.com/sims/kounetsu/): うちの光熱費、高い？普通？
 - [家具・家電 買い替え積立](https://shimulabo.com/sims/kagu-tsumitate/): 毎月いくら貯めれば慌てない？
 - [節水 効果シミュレーター](https://shimulabo.com/sims/mizu-setsuyaku/): 1日の節水量から、節水で浮く水道代を試算。
 - [うちの海抜チェッカー](https://shimulabo.com/sims/kaibatsu-check/): 自分の家の海抜、言えますか？住所を入れるだけで国土地理院データから即計算。
@@ -583,31 +550,29 @@
 - [部屋はなぜ勝手に散らかる？ エントロピーシミュレーター](https://shimulabo.com/sims/heya-chirakaru/): 使って戻すだけで部屋は必ず散らかる。「片付いた配置」は場合の数が圧倒的に少ないから。
 - [浸水の深さ 3Dシミュレーター](https://shimulabo.com/sims/shinsui-fukasa-3d/): ハザードマップの浸水3mは家のどこまで？3Dの家に水を入れて確かめる。
 
-### グルメ・食（5本）
-- [ラーメン1杯の労働時間](https://shimulabo.com/sims/ramen-roudou/): 何分働けば一杯食べられる？
+### グルメ・食（3本）
 - [外食 vs 自炊](https://shimulabo.com/sims/gaishoku-jisui/): 自炊すると年いくら浮く？
 - [一生で食べる量](https://shimulabo.com/sims/issho-tabemono/): 一生で食べるお米は何kg？
-- [コンビニ vs スーパー](https://shimulabo.com/sims/conveni-super/): 多用で年いくら損してる？
 - [食べ放題の元取り](https://shimulabo.com/sims/tabehoudai/): あと何皿で元が取れる？
 
-### あそぶ・実験（63本）
-- [リズムでおどろう！ダンスゲーム](https://shimulabo.com/sims/dance-rhythm-game/): 音楽の拍に合わせて丸・矢印をタップすると、Canvasのオリジナルキャラクターがおどる無料ゲーム。曲はWeb Audio APIでその場で作る短いループで、速さは80・100・120 BPM、むずかしさは3段階、ゲームオーバーなし、音なしでも見た目の合図で遊べる。実験モードではタップのずれ（ミリ秒）の分布・平均・ばらつきを図で表示。BPMと1拍の秒数（60÷BPM）の関係、人のタップのずれの研究を出典つきで解説。判定のはばと点数は設定（めやす）。
-- [みんなでゲーム（1つの画面で2〜8人）](https://shimulabo.com/sims/minna-de-game/): スマホ・タブレット・電子黒板・PCの1つの画面を2〜8人で囲んで遊ぶ無料ミニゲーム集。合図でタップする早押し（反応時間をミリ秒で表示・フライングは減点）、心の中で数えるぴったり10秒、順番にぬる色ぬり陣取りの3種類。同時タップ対応、点数表と順位アニメ、班対抗のクラス全員モードあり。通信対戦ではなく、名前は保存も送信もしない。人の反応時間のめやす（成人1,469人の平均231ミリ秒）や時間感覚のずれを出典つきで解説。
-- [来年の今日の運勢占い](https://shimulabo.com/sims/rainen-kyou-unsei/): 「来年の今日」をのぞく占いあそび。来年の同じ日の曜日・今日からの日数・うるう年・年れいをユリウス日から計算し、月齢は国立天文台の新月と平均朔望月29.530589日で近似する。総合運・勉強/仕事・友だち・金運・ラッキーカラーは、誕生日と日付から決まる乱数で作ったお楽しみで、未来を当てるものではない（同じ入力なら同じ結果、凶や不吉な予言なし）。おみくじを10〜1万人ぶん引いて大吉の人数を数える、乱数のかたよりの実験つき。誕生日は端末内だけで使う。
-- [博物館を作るシミュレーター（人気度つき）](https://shimulabo.com/sims/hakubutsukan-tsukuru/): 上から見た館内のマス目に、恐竜の骨格・化石・鉱物・昆虫の標本・土器・よろい・隕石・体験コーナーなど14種類の展示と、通路・休けい所・売店・トイレを置いて博物館を作るシミュレーター。来館者が入口から歩き回り、人気度（★と100点満点の点数）・1日の来館者数・満足度・混み具合・展示の人気ランキングを表示。人気度の計算式は全部公開。博物館の仕事、学芸員、日本の博物館の数（1,346館・類似施設4,426館）と利用者数を文部科学省の令和6年度社会教育統計で解説。
-- [料理の組み合わせシミュレーター](https://shimulabo.com/sims/ryouri-kumiawase/): 材料24種類（たまご・ごはん・小麦粉・牛乳・肉・魚・野菜など）から2〜4つと、調理法（焼く・にる・あげる・むす・まぜる・そのまま）をえらぶと料理ができるシミュレーター。レシピは67種類で、見つけた料理は図鑑にたまる。日本食品標準成分表（八訂）の値からエネルギー・たんぱく質・脂質・炭水化物を計算し、赤・黄・緑の3色食品群も表示。たまごが固まる温度、でんぷんの糊化、肉の加熱のめやすも学べる。
-- [いん石シューティング 地球をまもれ](https://shimulabo.com/sims/shooting-inseki/): まもり船を指で左右に動かし、地球に近づく小惑星・流星のかけらをうち落とすオリジナルのシューティングゲーム。大きい岩は割れて小さくなり、はやい岩・かたい岩も出る全5ウェーブ。実験モードでは、動く的に当てる「見こし射撃」の角度（sinθ＝的の速さ×sin(向き)÷たまの速さ）を図でたしかめられる。本物の小惑星の大きさ・速さ・見つかった数、探査機DARTがぶつかって軌道を約33分変えた実験、Hera・はやぶさ2の話を、NASA・ESA・JAXAの資料つきで解説。
-- [納豆まぜまぜシミュレーター](https://shimulabo.com/sims/natto-mazeru/): 器の納豆を指やマウスでぐるぐるなぞって混ぜるだけの無料ゲーム。回した角度を足し算して回数を数え、糸・白い泡・ねばりがCanvasで育つ。10秒チャレンジ、たれを先に入れるか後に入れるかの比較グラフつき。ねばねばの正体（ポリグルタミン酸とフラクタン）、まぜると空気をふくんで口あたりが変わること、「何回まぜるとおいしいか」に決まった正解がないことを、メーカー公式ページなどの出典つきで小学生向けに解説。ねばり・泡・糸の数値はゲーム用の設定（めやす）。
-- [ヒットでつなげ！ミート野球シミュレーター](https://shimulabo.com/sims/yakyu-hit-tsunagu/): 上から見た球場で、投球に合わせてミートカーソル（バットのしん）を自分で動かして打つ野球ゲーム型シミュレーター。上下のずれで打球角度、左右のずれで打球速度、タイミングで向きが決まり、守備の間に落ちればヒット。ランナーを進めて、3アウト制の1・3・5回で得点をきそう。実験モードでは、打率と1回の平均得点の関係（乱数1万回と計算値）と、打球の角度・速さごとのヒットになりやすさを、2025年の公開統計とくらべて図でたしかめられる。
-- [サッカー ドリブルから神シュート](https://shimulabo.com/sims/soccer-dribble-shoot/): 上から見たピッチで指の場所へドリブルし、ディフェンダーをかわして、スワイプ（ねらい・強さ・カーブ）でシュートを決める無料のサッカーゲーム。キーパーは反応時間のあとに飛び、ゴールのすみ・カーブ・無回転などにボーナスがつく。実験モードでは、きょり・ボールの速さ・キーパーの反応時間を変えて、ゴールの面のどこが入るかを色で表示（16.5m・秒速25m・反応0.30秒で58%）。回転で曲がるマグヌス効果も図で見られる。寸法は競技規則、速さや時間は研究の数字。
-- [ホットケーキを焼くゲーム（泡が合図）](https://shimulabo.com/sims/hotcake-yaku/): 材料をまぜる回数、フライパンの温度、ひっくり返すタイミングを決めてホットケーキを焼き、焼き色・ふくらみ・中の火の通りで100点満点の採点をするゲーム。断面図のアニメで、ベーキングパウダーの二酸化炭素でふくらむしくみ、メイラード反応とカラメル化で茶色くなるしくみ、まぜすぎるとグルテンでかたくなる理由、表面の泡がひっくり返す合図になる理由を実験できる。材料・回数・時間・温度はメーカー公式の数字、熱の伝わり方や配点は設定（めやす）と明記。
-- [いろいろな植物の水やり](https://shimulabo.com/sims/shokubutsu-mizuyari/): いろいろな植物の水やりシミュレーター：アサガオ・ミニトマト・ヒマワリ・ホウセンカ・チューリップ・サボテン・多肉植物・ポトス・イネ・バジルの10種類を鉢の断面図で育て、土のしめり具合・土の中の空気・根・蒸散を見ながら、植物ごとにちがう水やりの適量を確かめる。季節・天気・置き場所・鉢・土・受け皿でかわく速さが変わり、水不足でしおれ、やりすぎで根ぐされになる。数種類に同じ水やりをしてくらべるモード、水の収支、水やりカレンダーつき。蒸散（小6理科）、サボテンのCAM型光合成、イネの通気組織も図で解説。
-- [カーリングゲーム（CPUと対戦）](https://shimulabo.com/sims/curling-game/): カーリングゲーム シミュレーター。投げる速さ・ねらう場所・回転を決めてストーンをすべらせ、スイープでのばしてCPUと対戦する。止まるきょりは v²=2μgd（μ=0.010）で計算し、同じ重さのストーンの衝突（運動量の保存）と得点のつけ方も学べる。シート・ストーンの数字は World Curling 競技規則による。スイープのききめと曲がる量は設定（めやす）。
-- [サッカー ドリブルゲーム](https://shimulabo.com/sims/soccer-dribble/): 上から見たピッチで選手を動かし、ドリブルでディフェンダーをかわしてゴール前まで運ぶ無料ゲーム（コーンのジグザグ・1対1・2人ぬき・3人ぬきの4ステージ）。実験モードでは切り返しの角度・自分の速さ・相手の反応時間・間合いを変え、「速さ×反応時間＝その間に進む距離」でぬける／取られるの境目を図で確認できる。小5算数「速さ」・中学理科「運動」に対応。
-- [ホームランのしくみ 打撃シミュレーター](https://shimulabo.com/sims/yakyu-homerun/): ピッチャーの球をタップで打つ打撃シミュレーター。スイングのタイミング（ms）で打球の左右、ボールをたたく高さで打球角度と回転が決まり、空気抵抗と揚力を入れた計算で飛距離・打球速度・角度・滞空時間とホームラン/ヒット/ファウル/フライ/ゴロを判定する。角度と飛距離のグラフ、バレルゾーンの図、10球のホームラン競争つき。選手はオリジナル。
-- [ランダムボックスのシークレット確率](https://shimulabo.com/sims/random-box-secret/): ランダムボックス（ブラインドボックス）のシークレットが出る確率シミュレーター。n個開けて少なくとも1つ出る確率 1−(1−p)^n、50%・90%・99%になる個数、出るまでの個数の分布（幾何分布）、全種類コンプリートまでの平均個数（クーポンコレクター問題）、ばら買いとボックス買い（アソート）のちがい、友だちと交換したときの変化を、箱を開けるアニメーションとグラフで学べる。確率・値段は自分で変えられる設定。
-- [果物電池 レモン何個で何が動く？](https://shimulabo.com/sims/kajitsu-denchi/): 果物電池シミュレーター。果物・野菜9種と金属板5種（亜鉛・銅・アルミ・鉄・マグネシウム）を選び、直列・並列につないで、電子オルゴール・LED・デジタル時計・豆電球・モーター・スマホ充電が動くかを電圧計と電流計で確かめる。電圧は標準電極電位の差と実測値、電流は実測から求めた内部抵抗で計算。電気のもとは果物ではなく、とける亜鉛。小4「電流の働き」・小6「電気の利用」・中3「化学変化と電池」に対応。
+### あそぶ・実験（62本）
 - [ローレンツ・アトラクタ](https://shimulabo.com/sims/lorenz/): カオスの蝶を回転描画。ずっと見られる。
+- [リズムでおどろう！ダンスゲーム](https://shimulabo.com/sims/dance-rhythm-game/): リズムに合わせて丸や矢印をタップすると、キャラが手を上げ、ジャンプし、くるりと回る。ゲームオーバーなし。自分のタップのずれも図で見られます。
+- [みんなでゲーム（1つの画面で2〜8人）](https://shimulabo.com/sims/minna-de-game/): 1つの画面をみんなでかこんで、2〜8人で遊べるミニゲーム集。早押し・ぴったり10秒・色ぬり陣取りの3種類。班対抗のクラス全員モードつき（通信対戦ではありません）。
+- [来年の今日の運勢占い](https://shimulabo.com/sims/rainen-kyou-unsei/): カレンダーが1年ぶんめくれて、おみくじが開く。来年の同じ日の曜日・日数・月の形は計算で、運勢は乱数のお楽しみ。1000人ぶん引く実験つき。
+- [博物館を作るシミュレーター（人気度つき）](https://shimulabo.com/sims/hakubutsukan-tsukuru/): 恐竜の骨格や化石、よろいなど14種類の展示と通路をマス目に置いて開館。来館者が歩き回り、人気度★・来館者数・満足度・混み具合が変わります。
+- [料理の組み合わせシミュレーター](https://shimulabo.com/sims/ryouri-kumiawase/): たまご＋ごはんを焼くと？ にると？ 24の材料と6つの調理法で、67種類の料理を見つけよう。栄養と赤・黄・緑もわかる。
+- [いん石シューティング 地球をまもれ](https://shimulabo.com/sims/shooting-inseki/): まもり船を左右に動かして、地球に近づく小惑星のかけらをうち落とそう。動く的に当てるコツ「見こし射撃」の実験つき。
+- [納豆まぜまぜシミュレーター](https://shimulabo.com/sims/natto-mazeru/): 指でぐるぐるなぞって納豆をまぜるだけ。糸がのび、泡で白くなっていきます。10秒で何回まぜられる？ねばねばの正体の解説つき。
+- [ヒットでつなげ！ミート野球シミュレーター](https://shimulabo.com/sims/yakyu-hit-tsunagu/): ミートカーソルを自分で動かして当てる野球ゲーム。当たりどころとタイミングで打球が変わる。ヒットをつないで点を取ろう。打率の実験つき。
+- [サッカー ドリブルから神シュート](https://shimulabo.com/sims/soccer-dribble-shoot/): 指でドリブルしてかわし、スワイプでゴールのすみへ。キーパーの反応時間から「どこをねらうと入るか」も図でたしかめられるサッカーゲーム。
+- [ホットケーキを焼くゲーム（泡が合図）](https://shimulabo.com/sims/hotcake-yaku/): まぜて、温度を決めて、泡がプツプツ出たらひっくり返す。焼き色・ふくらみ・中の火の通りで採点。ふくらむ理由と茶色くなる理由も実験できます。
+- [いろいろな植物の水やり](https://shimulabo.com/sims/shokubutsu-mizuyari/): アサガオ・サボテン・イネなど10種類を鉢の断面の絵で育てる。水が足りないとしおれ、多すぎると根ぐされに。ちょうどいい水やりをくらべよう。
+- [カーリングゲーム（CPUと対戦）](https://shimulabo.com/sims/curling-game/): ストーンを投げて、ブラシでこすって、ハウスの真ん中へ。CPUとの対戦と、摩擦で止まるきょり・衝突の実験ができます。
+- [サッカー ドリブルゲーム](https://shimulabo.com/sims/soccer-dribble/): 指でなぞってドリブル。フェイントとダッシュでディフェンダーをかわしてゴール前へ。なぜぬけるのかを反応時間と速さで実験できます。
+- [ホームランのしくみ 打撃シミュレーター](https://shimulabo.com/sims/yakyu-homerun/): タップで打つ野球ゲーム。タイミングで左右、当てる高さで角度が変わる。何度がいちばん飛ぶかを実験でたしかめよう。
+- [ランダムボックスのシークレット確率](https://shimulabo.com/sims/random-box-secret/): 中身が見えない箱を1個ずつ開けて、シークレットが出る確率をたしかめよう。1/144は144個でも約63%。コンプリートまでの個数もわかる。
+- [果物電池 レモン何個で何が動く？](https://shimulabo.com/sims/kajitsu-denchi/): 果物に金属板をさして電池を作ろう。直列・並列につないで、オルゴールやLED、スマホ充電まで何個で動くか確かめられます。
 - [曲がるフリーキック シミュレーター](https://shimulabo.com/sims/soccer-free-kick/): ボールのどこを蹴る？回転をかけて、かべをよけて曲がるフリーキックを蹴ろう。曲がった幅や時間もわかるサッカーゲーム。
 - [全国大会で優勝するには何勝？](https://shimulabo.com/sims/zenkoku-yuushou/): 地区大会から日本一まで何連勝が必要？チーム数を入れると、トーナメント表が伸びて、勝ち数と勝ちぬく確率がわかります。
 - [自分だけの太陽系を作ろう](https://shimulabo.com/sims/taiyoukei-tsukuru/): 星の重さをえらび、惑星をドラッグで置くと重力で回りだす。ぶつかる？飛び去る？100年後に何個残るか試そう。
@@ -630,12 +595,11 @@
 - [ジェットコースターとエネルギー](https://shimulabo.com/sims/coaster-energy/): 線路の形を変えてコースターを走らせよう。位置エネルギーと運動エネルギーが入れかわり、まさつで熱に変わるようすがグラフでわかる。
 - [自分だけの植物を育てる](https://shimulabo.com/sims/jibun-shokubutsu/): 葉の形や花の色を決めたタネを、日当たり・水・肥料を変えて育てる。花が咲いたらタネをとって、かけ合わせも。
 - [振り子の波](https://shimulabo.com/sims/pendulum-wave/): 波→らせん→整列をくり返す催眠演出。
-- [太陽系シミュレーター](https://shimulabo.com/sims/solar-system/): 太陽系の8惑星の公転を、JPLの軌道要素で計算した日付ごとの位置（1600〜2999年）で表示。距離と大きさを本当の比に切りかえ可能。惑星カード（NASA Planetary Fact Sheet）、他の惑星での年齢と体重、ケプラーの第3法則の競走とグラフ、火星の逆行、太陽光の到達時間、惑星が集まる日の検索、3D表示つき。中3理科「太陽系と恒星」対応。
+- [太陽系シミュレーター](https://shimulabo.com/sims/solar-system/): 今日の惑星の並びから始まる太陽系。日付を進めて、本当の距離と大きさ、火星の逆行、光がとどく時間をたしかめよう。
 - [重力シミュレーター](https://shimulabo.com/sims/gravity/): クリックで星を放つと軌道が生まれる。
 - [花火シミュレーター](https://shimulabo.com/sims/fireworks/): タップで打ち上がる花火。音は出ない。
 - [フラクタルの木](https://shimulabo.com/sims/fractal-tree/): 角度を変えて自分だけの木を育てる。
 - [マンデルブロ集合](https://shimulabo.com/sims/mandelbrot/): クリックでどこまでもズーム。無限の模様。
-- [ワープ星空](https://shimulabo.com/sims/starfield/): 星の中を飛ぶ。スピードで光の筋に。
 - [歯車シミュレーター](https://shimulabo.com/sims/gears/): 歯数を変えて回転比を体感。
 - [DNA二重らせん](https://shimulabo.com/sims/dna/): くるくる回る生命の設計図。
 - [反応速度テスト](https://shimulabo.com/sims/reaction-test/): 緑になった瞬間にクリック。何ミリ秒？
@@ -645,7 +609,7 @@
 - [波紋シミュレーター](https://shimulabo.com/sims/ripple/): 水面をタップ。波の干渉が見える。
 - [万華鏡シミュレーター](https://shimulabo.com/sims/kaleido/): なぞるだけで万華鏡のような対称模様が描ける。
 - [エイム的当てゲーム](https://shimulabo.com/sims/aim-trainer/): 30秒で的を何個タップできるか挑戦。スコアをシェア。
-- [色当てゲーム](https://shimulabo.com/sims/color-test/): 1つだけ違う色のタイルを探すゲーム。クラシック・タイムアタック（60秒）・色あわせ・グラデーション並べの4モード。見分けた最小の色差を CIEDE2000 の ΔE で表示し、色の向き別の得意・にがてを図と結果画像で出す。色の三属性、光の三原色（RGB）、同時対比、夜間モードの影響を動かして学べる。遊び用で検査ではない。
+- [色当てゲーム](https://shimulabo.com/sims/color-test/): 1つだけ違う色を探すゲーム。タイムアタック・色あわせ・並べかえも。見分けた色の差を数値で表示。何レベルまでいける？
 - [ソートアルゴリズム可視化](https://shimulabo.com/sims/sort-visualizer/): バブル・クイック等の並べ替えを棒グラフで動かして比較。
 - [ボロノイ図ジェネレーター](https://shimulabo.com/sims/voronoi/): 母点に一番近い領域で平面を分割。動かすとセルが踊る。
 - [パーリンノイズ・フローフィールド](https://shimulabo.com/sims/flow-field/): ノイズが作る見えない流れに沿って粒子が線を描く生成アート。
@@ -655,19 +619,16 @@
 - [迷路をAIが解く 探索アルゴリズム対決](https://shimulabo.com/sims/maze-ai/): 自動生成した迷路を4つのアルゴリズムが解く。調べたマス数と経路の長さで「賢さ」を比較。
 - [AIはこうやって文章を作る マルコフ連鎖シミュレーター](https://shimulabo.com/sims/markov-bunsho/): 文章を貼ると「次の文字の確率」を数えて学習し、それっぽい文を生成。ChatGPTの原理の最小版。
 
-### 美容・ファッション（10本）
+### 美容・ファッション（7本）
 - [脱毛の総額](https://shimulabo.com/sims/datsumo-sougaku/): 全身脱毛、結局いくらかかる？
 - [服の生涯コスト](https://shimulabo.com/sims/fuku-shogai/): 一生で服にいくら使う？
-- [クローゼット稼働率](https://shimulabo.com/sims/wardrobe/): 持ってる服、ちゃんと着てる？
 - [髪が伸びるまで](https://shimulabo.com/sims/kami-nobiru/): 目標の長さまであと何ヶ月？
-- [メイクタイプ診断](https://shimulabo.com/sims/make-type/): 質問に答えて似合うメイクタイプを提案。
 - [ファッションテイスト診断](https://shimulabo.com/sims/fashion-type/): 質問に答えてファッションテイストを診断。
-- [垢抜け度診断](https://shimulabo.com/sims/akanuke-do/): 質問に答えて垢抜け度を診断。
 - [バストサイズ 計算（カップ数 判定）](https://shimulabo.com/sims/bust-size/): トップとアンダーの差からカップ数とブラ表記を判定。早見表つき。
 - [日焼けタイマー](https://shimulabo.com/sims/hiyake-timer/): 今日のUV指数をリアルタイム取得。あなたの肌だと何分で焼け始めるかを計算。
 - [今日の服装指数（気温から何を着る？）](https://shimulabo.com/sims/kyou-fukusou/): 今日・明日の予想気温から「半袖？上着？コート？」を判定。朝昼夜の寒暖差と雨・風も考慮。都道府県別。
 
-### スポーツ・運動（10本）
+### スポーツ・運動（9本）
 - [ランニング目標ペース](https://shimulabo.com/sims/run-pace/): 目標タイムには1km何分？
 - [体力年齢診断](https://shimulabo.com/sims/tairyoku-nenrei/): 体力、実年齢より若い？
 - [水泳ペース換算](https://shimulabo.com/sims/swim-pace/): 100mあたり何秒？
@@ -675,32 +636,22 @@
 - [球速→反応時間シミュレーター](https://shimulabo.com/sims/yakyu-kyusoku/): 球速と距離から、ボールが届くまでの時間を計算。
 - [垂直跳び 評価シミュレーター](https://shimulabo.com/sims/vertical-jump/): 垂直跳びの記録から、滞空時間と評価レベルを判定。
 - [握力 平均 比較シミュレーター](https://shimulabo.com/sims/akuryoku-heikin/): 年齢別・男女別の握力平均とあなたの記録を比較して判定。
-- [波乗り日和チェッカー](https://shimulabo.com/sims/naminori-biyori/): 明日の朝イチ、波ある？主要サーフポイントの波高・周期を予報データから判定。
 - [いま走っていい？ランニング指数](https://shimulabo.com/sims/running-shisu/): 気温・湿度・紫外線・PM2.5をまとめて判定。今日のベストなラン時間帯も。
 - [今日の潮、いつ満ちる？](https://shimulabo.com/sims/shio-live/): 釣り・潮干狩りの基本情報。今日の満潮・干潮の時刻をエリア別にライブ表示。
 
-### 推し活・エンタメ（6本）
-- [推し活 年間費用](https://shimulabo.com/sims/oshi-nenkan/): 推しにかけてるお金、年いくら？
+### 推し活・エンタメ（5本）
 - [ライブ遠征費](https://shimulabo.com/sims/live-ensei/): 遠征、年でいくら使ってる？
 - [積みゲー消化](https://shimulabo.com/sims/tsumige/): 全部クリアに何年かかる？
 - [一生で観る映画](https://shimulabo.com/sims/eiga-shougai/): あと何本観られる？
 - [推しに使う時間](https://shimulabo.com/sims/oshi-jikan/): 一生で何日、推しと過ごす？
 - [チケット当選確率](https://shimulabo.com/sims/ticket-tousen/): 何口応募すれば当たる？
 
-### メンタル・自己分析（15本）
+### メンタル・自己分析（7本）
 - [性格タイプ診断](https://shimulabo.com/sims/seikaku-type/): あなたはどんなタイプ？
-- [価値観診断](https://shimulabo.com/sims/kachikan/): 本当に大事にしているものは？
 - [朝型・夜型診断（クロノタイプ）](https://shimulabo.com/sims/chrono/): 8つの質問で朝型・夜型の傾向を。約70万人の遺伝子研究の話も。
-- [決断スタイル診断](https://shimulabo.com/sims/ketsudan/): 直感型？熟考型？
 - [レジリエンス診断](https://shimulabo.com/sims/resilience/): あなたの立ち直る力は？
 - [モチベーションタイプ診断](https://shimulabo.com/sims/motivation-type/): 質問からあなたのモチベーションの源泉を診断。
-- [集中タイプ診断](https://shimulabo.com/sims/shuuchu-type/): 5問であなたの集中タイプを診断＋集中のコツ。
 - [酒タイプ診断](https://shimulabo.com/sims/sake-type/): 質問に答えてお酒の飲み方タイプを診断。
-- [愛着スタイル診断](https://shimulabo.com/sims/aichaku-style/): 質問に答えて愛着スタイルの傾向を診断。
-- [陰キャ陽キャ診断](https://shimulabo.com/sims/inkya-shindan/): 質問に答えて陰キャ陽キャ傾向を診断。
-- [動物顔タイプ診断](https://shimulabo.com/sims/doubutsu-kao/): 質問に答えて動物顔タイプを診断（カメラ不要）。
-- [完璧主義度診断](https://shimulabo.com/sims/kanpeki-shugi/): 質問に答えて完璧主義度を診断。
-- [心理傾向タイプ診断](https://shimulabo.com/sims/shinri-kinou/): 質問に答えて心理傾向タイプを診断。
 - [サイコパス診断](https://shimulabo.com/sims/psychopath-shindan/): 質問に答えてサイコパス度を診断。
 - [共感力診断（エンパス度チェック）](https://shimulabo.com/sims/kyokan-shindan/): 質問に答えて共感力（エンパス度）を診断。
 
@@ -726,29 +677,26 @@
 - [卒業単位 計算](https://shimulabo.com/sims/sotsugyo-tani/): 必要単位・取得単位・残り学期から卒業までの単位を計算。
 - [進級・留年 単位ボーダー 判定](https://shimulabo.com/sims/ryunen-tani/): 進級に必要な単位と取得見込みから、進級/留年を判定。
 
-### シニア・終活・介護（4本）
+### シニア・終活・介護（3本）
 - [介護費用シミュレーター](https://shimulabo.com/sims/kaigo-hiyou/): 在宅と施設の月額と期間から生涯の介護費用を比較。
 - [健康寿命シミュレーター](https://shimulabo.com/sims/kenkou-jumyo/): 年齢から平均寿命・健康寿命までの残り時間を計算。
-- [介護保険料 計算シミュレーター](https://shimulabo.com/sims/kaigohoken-ryou/): 40〜64歳・65歳以上の介護保険料の目安を計算。
 - [高齢者は何歳から？ 判定ツール](https://shimulabo.com/sims/koreisha-itsu/): 年齢から前期/後期高齢者・介護保険・高齢者マークなど該当制度をまとめて判定。
 
-### 税金・確定申告（9本）
+### 税金・確定申告（8本）
 - [住民税シミュレーター](https://shimulabo.com/sims/juuminzei/): 年収から住民税の目安を概算で計算。
 - [医療費控除シミュレーター](https://shimulabo.com/sims/iryouhi-koujo/): 年間医療費と所得から医療費控除と還付額を計算。
 - [年末調整 還付額シミュレーター](https://shimulabo.com/sims/nenmatsu-chousei/): 各種控除と税率から年末調整の還付額を計算。
 - [扶養控除シミュレーター](https://shimulabo.com/sims/fuyou-koujo/): 扶養人数と区分から扶養控除の節税額を計算。
 - [株の税金シミュレーター](https://shimulabo.com/sims/kabu-zei/): 譲渡益・配当から税金(20.315%)と手取りを計算。
-- [贈与税シミュレーター](https://shimulabo.com/sims/zoyozei/): もらった額から基礎控除110万を引いて贈与税を計算。
 - [生命保険料控除 計算シミュレーター](https://shimulabo.com/sims/seiho-koujo/): 3区分の保険料から控除額と節税額を計算（新制度）。
 - [「独身税」はいくら？ 支援金 目安計算](https://shimulabo.com/sims/dokushin-zei/): 子ども・子育て支援金（2026年4月〜）の月負担目安を年収から概算。
 - [確定申告はいつまで？期限カウントダウン](https://shimulabo.com/sims/kakutei-shinkoku-itsu/): 今年（令和8年分）の確定申告はいつからいつまで？受付開始・期限までのカウントダウンと、還付申告・消費税・贈与税の期限も。
 
-### 受験・進学（8本）
+### 受験・進学（7本）
 - [併願校 合格確率シミュレーター](https://shimulabo.com/sims/heigan-goukaku/): 各校の合格率から、少なくとも1校合格する確率を計算。
 - [必要偏差値シミュレーター](https://shimulabo.com/sims/hitsuyo-hensachi/): 今と志望校の偏差値差から必要な勉強量を計算。
 - [受験総費用シミュレーター](https://shimulabo.com/sims/juken-sougaku/): 受験料・入学金・塾代から受験の総額を試算。
 - [受験までの勉強時間シミュレーター](https://shimulabo.com/sims/juken-jikan/): 残り月数と1日の勉強時間から総勉強時間を計算。
-- [中学受験 費用シミュレーター](https://shimulabo.com/sims/chugaku-juken/): 塾代・受験料・入学金から中学受験の総費用を試算。
 - [模試判定シミュレーター](https://shimulabo.com/sims/moshi-hantei/): 点数と志望校偏差値から合格判定A〜Eの目安を表示。
 - [入試方式 診断](https://shimulabo.com/sims/nyushi-shindan/): あなたの強みから向いている入試方式を診断。
 - [志願倍率シミュレーター](https://shimulabo.com/sims/shigan-bairitsu/): 志願者数と定員から倍率と合格ラインの順位を計算。
@@ -766,17 +714,12 @@
 - [祝日カレンダー（今年・来年の祝日一覧と連休）](https://shimulabo.com/sims/shukujitsu-calendar/): 今年と来年の祝日を12ヶ月カレンダーと一覧で。3連休以上を自動で色分けし、次の祝日まであと何日かも。
 - [お盆はいつ？お盆休み・お彼岸カウントダウン](https://shimulabo.com/sims/obon-itsu/): 今年・来年のお盆（8月13〜16日）と、山の日・土日とつながるお盆休みの最長連休を自動計算。春・秋のお彼岸の日程も。
 
-### 音声入力・時短（10本）
-- [音声入力 時短シミュレーター](https://shimulabo.com/sims/input-jitan/): タイピングを音声入力にした時の年間の時短と節約額を計算。
-- [文字起こし外注費 削減シミュレーター](https://shimulabo.com/sims/moji-okoshi/): 外注の文字起こしをAI自動化した時の年間削減額を計算。
+### 音声入力・時短（5本）
 - [生涯タイピング時間シミュレーター](https://shimulabo.com/sims/shogai-typing/): 生涯のタイピング時間と音声入力で取り戻せる時間を計算。
-- [AI文章作成 時短](https://shimulabo.com/sims/ai-bunsho/): 打つより話す。AI＋音声で年間どれだけ速い？
 - [話せば何倍速？診断](https://shimulabo.com/sims/input-baisoku/): 実際に打って測定→音声入力と速度を体験比較。
-- [頭の中の棚卸し](https://shimulabo.com/sims/atama-tana/): 書き出せずに失う時間は？話せば一瞬で整理。
 - [人生の入力総決算](https://shimulabo.com/sims/jinsei-input/): 一生でキーボードに何日費やす？音声で取り戻す。
 - [文字起こし 所要時間 計算](https://shimulabo.com/sims/moji-jikan/): 録音時間から手作業の文字起こし時間とAI短縮効果を計算。
 - [文字起こし副業 収入シミュレーター](https://shimulabo.com/sims/fukugyo-okoshi/): 録音時間と単価から文字起こし副業の月収を計算。
-- [就活ES 音声入力 時短シミュレーター](https://shimulabo.com/sims/shukatsu-voice/): ES作成の総時間と音声入力での短縮を計算。
 
 ### 16タイプ性格診断（5本）
 - [動物に例えると診断](https://shimulabo.com/sims/doubutsu-type/): 12問であなたを動物に例える。相性の動物も分かる。
@@ -785,32 +728,25 @@
 - [お酒タイプ診断](https://shimulabo.com/sims/osake-type/): あなたをお酒に例えると？相性のお酒も。
 - [花に例えると診断](https://shimulabo.com/sims/hana-type/): あなたを花に例えると何の花？花言葉も。
 
-### 便利ツール（17本）
+### 便利ツール（12本）
 - [時間計算機](https://shimulabo.com/sims/jikan-keisan/): 2つの時刻の差・経過時間を計算（夜勤対応）。
 - [単位変換ツール](https://shimulabo.com/sims/tani-henkan/): 長さ・重さ・面積・容量をまとめて換算。
 - [パスワード生成](https://shimulabo.com/sims/password-gen/): 安全で強いランダムパスワードを作成。
-- [アスペクト比計算](https://shimulabo.com/sims/aspect-keisan/): 縦横比を求める・サイズを比から計算。
-- [ローマ字変換](https://shimulabo.com/sims/romaji-henkan/): ひらがな・カタカナをローマ字に。
-- [時給計算機](https://shimulabo.com/sims/jikyu-keisan/): 時給から日給・月収・年収を計算。
 - [割引計算機](https://shimulabo.com/sims/waribiki-keisan/): ○％OFF・二重割引の価格を計算
-- [偏差値計算機](https://shimulabo.com/sims/hensachi-keisan/): 点数・平均・標準偏差から偏差値
 - [比率計算機](https://shimulabo.com/sims/hiritsu-keisan/): A:B＝C:X の X をすぐ計算
 - [ローマ数字変換](https://shimulabo.com/sims/roma-suji/): 数字⇔ローマ数字を相互変換
 - [体積計算機](https://shimulabo.com/sims/taiseki-keisan/): 立方体・円柱・球などの体積
 - [二次方程式の解の計算機](https://shimulabo.com/sims/nijihoteishiki/): ax²+bx+c=0 を解の公式で
 - [今日、傘いる？メーター](https://shimulabo.com/sims/kasa-iru/): 出がけの3秒判定。今日の降水確率から「いらない/折りたたみ/ガチ傘」を即答。
 - [今日、風ヤバい？チェッカー](https://shimulabo.com/sims/kyou-kaze/): ビニール傘は生き残れるか。今日の最大瞬間風速から自転車・傘・洗濯物リスクを判定。
-- [今日の雷ゴロゴロ度](https://shimulabo.com/sims/kaminari-alert/): 夕立の前に知る。大気の不安定エネルギー（CAPE）から今日の雷リスクを判定。
 - [いまの雨雲マップ](https://shimulabo.com/sims/amagumo-now/): 日本列島のいまの雨雲をレーダー合成画像でさっと確認。10分ごと更新。
 - [週間予報、どこまで信じる？](https://shimulabo.com/sims/yohou-shinrai/): 気象庁は予報に「信頼度A/B/C」を付けている。今週の怪しい日をあぶり出す。
 
-### 脳トレ・診断テスト（59本）
+### 脳トレ・診断テスト（55本）
 - [ストレスチェック](https://shimulabo.com/sims/stress-check/): 10問で今のストレス度をセルフ診断。
 - [HSP診断（繊細さん）](https://shimulabo.com/sims/hsp-shindan/): 12問で繊細さの4つの面を。蘭・チューリップ・タンポポ、あなたはどれ？
 - [EQ診断](https://shimulabo.com/sims/eq-shindan/): 心の知能指数を10問でチェック。
 - [怒りやすさ診断](https://shimulabo.com/sims/anger-type/): あなたの“沸点”を10問でチェック。
-- [完璧主義度診断](https://shimulabo.com/sims/kanpeki-do/): こだわりの強さを10問でチェック。
-- [気疲れ・人疲れ度診断](https://shimulabo.com/sims/kizukare/): 人といると疲れる度合いをチェック。
 - [脳年齢テスト](https://shimulabo.com/sims/nou-nenrei/): 計算スピードで脳の若さをチェック。
 - [数字記憶テスト](https://shimulabo.com/sims/suuji-kioku/): 何桁まで覚えられる？記憶力チェック。
 - [ストループテスト](https://shimulabo.com/sims/stroop-test/): 文字でなく“色”を答える脳トレ。
@@ -829,7 +765,6 @@
 - [図形回転テスト](https://shimulabo.com/sims/mental-rotation/): 同じ向き？それとも鏡文字？
 - [仲間はずれ探しクイズ](https://shimulabo.com/sims/nakama-hazure/): 1つだけ違うものはどれ？
 - [単語記憶テスト](https://shimulabo.com/sims/tango-kioku/): 12個の言葉、すぐあとと少しあとで、どれだけ残る？
-- [数字探し（シュルテ）](https://shimulabo.com/sims/schulte/): 1〜25を順に速くタップ
 - [モスキート音テスト](https://shimulabo.com/sims/mosquito-on/): 何歳まで聞こえる？聴力年齢チェック
 - [反射神経テスト](https://shimulabo.com/sims/hansha-shinkei/): 緑になった瞬間にタップ！反応速度
 - [クリック連打速度（CPS）](https://shimulabo.com/sims/click-cps/): 10秒で何回クリックできる？
@@ -838,7 +773,6 @@
 - [IQテスト（パターン問題と「見ない力」）](https://shimulabo.com/sims/iq-test/): パターン問題8問と、一瞬だけ動くしま模様。IQが高い人は何を見ていない？
 - [リズム感テスト](https://shimulabo.com/sims/rhythm-test/): 音に合わせてタップ。拍よりどのくらい早い？音が消えても続けられる？
 - [的当て反応テスト](https://shimulabo.com/sims/mato-tap/): 30秒で何個タップできる？
-- [集中力テスト（Go/No-Go）](https://shimulabo.com/sims/gonogo-test/): 青はタップ・赤は我慢！
 - [共感覚テスト（文字に色が見える？）](https://shimulabo.com/sims/kyokankaku-test/): あなたの「あ」は何色？文字に色が見える人は100人に1〜2人。約2分のセルフテスト。
 - [アファンタジア テスト（頭の中の映像）](https://shimulabo.com/sims/aphantasia-test/): 目を閉じて、りんごは見える？頭の中に映像が浮かばない人は、およそ25人に1人。
 - [頭の中の声テスト](https://shimulabo.com/sims/naigen-test/): 考えるとき、頭の中で声はしていますか？ずっとしゃべる人から、まったくない人まで。
@@ -865,53 +799,40 @@
 - [図形の法則テスト（？に入る図形はどれ？）](https://shimulabo.com/sims/zukei-housoku/): IQテストによく出る行列の図形8問。あなたは答えを組み立てる派？見比べる派？
 - [待つ力テスト（今もらう？あとで多く？）](https://shimulabo.com/sims/matsu-chikara/): マシュマロの実験と同じ「今か、あとか」の10問。正解のない選び方のくせ。
 
-### 結婚式・ブライダル（2本）
+### 結婚式・ブライダル（1本）
 - [結婚指輪・婚約指輪の予算](https://shimulabo.com/sims/yubiwa-yosan/): 相場とお給料からの目安
-- [ハネムーン費用シミュレーター](https://shimulabo.com/sims/honeymoon-hiyou/): 行き先・日数から新婚旅行の予算
 
-### マッチング・恋活（9本）
+### マッチング・恋活（4本）
 - [恋愛診断](https://shimulabo.com/sims/renai-shindan/): あなたの恋愛傾向タイプは？
-- [恋愛タイプ診断](https://shimulabo.com/sims/renai-type/): 肉食？草食？あなたの恋のスタンス。
-- [恋愛偏差値診断](https://shimulabo.com/sims/renai-hensachi/): あなたの恋愛偏差値は？数値で判定。
 - [モテ度診断](https://shimulabo.com/sims/mote-do/): あなたのモテ度は何％？
-- [理想の相手診断](https://shimulabo.com/sims/risou-aite/): あなたに合うパートナーは？
 - [恋の駆け引きタイプ診断](https://shimulabo.com/sims/kakehiki-type/): 追う派？追われる派？
-- [マッチングアプリ相性診断](https://shimulabo.com/sims/matchapp-aisho/): 合う使い方・相手タイプは？
 - [結婚適齢期診断](https://shimulabo.com/sims/kekkon-tekireiki/): あなたの結婚への準備度は？
-- [恋人ができるまで診断](https://shimulabo.com/sims/koibito-itsu/): 次に恋人ができるのはいつ？
 
 ### 子どもの学習・英語（2本）
 - [タブレット学習 向いてる？診断](https://shimulabo.com/sims/kid-tablet-muki/): わが子の適性をチェック
 - [子どもに合う習い事診断](https://shimulabo.com/sims/kid-naraigoto/): わが子にぴったりの習い事は？
 
-### 浮気・調査・離婚（4本）
+### 浮気・調査・離婚（2本）
 - [浮気度チェック](https://shimulabo.com/sims/uwaki-do/): 相手の浮気の可能性を診断
 - [不倫・浮気の慰謝料シミュ](https://shimulabo.com/sims/isharyo-furin/): 慰謝料の相場の目安はいくら？
-- [浮気調査・探偵費用シミュ](https://shimulabo.com/sims/tantei-hiyou/): 調査費用の目安はいくら？
-- [養育費シミュレーター](https://shimulabo.com/sims/youikuhi/): 毎月いくら？相場の目安
 
-### 光熱費・節約（5本）
+### 光熱費・節約（4本）
 - [電気代計算機](https://shimulabo.com/sims/denkidai-keisan/): 消費電力(W)と時間から計算
 - [家電別 電気代早見](https://shimulabo.com/sims/kaden-denki/): 冷蔵庫・ドライヤー等の電気代
-- [ガス代の平均・目安](https://shimulabo.com/sims/gasudai/): 世帯人数・都市/プロパン別
 - [LED電球の節約シミュ](https://shimulabo.com/sims/led-setsuyaku/): 白熱から替えるといくら得？
 - [今日のソーラー発電シミュ](https://shimulabo.com/sims/solar-hatsuden/): 今日の日射量だと、ソーラーパネルはいくら分発電する？電気代換算つき。
 
-### 冠婚葬祭・贈り物（4本）
+### 冠婚葬祭・贈り物（3本）
 - [香典の相場早見](https://shimulabo.com/sims/koden-souba/): 関係・年代別にいくら包む？
 - [入学・卒業祝いの相場早見](https://shimulabo.com/sims/nyugaku-iwai-souba/): 関係・学齢別にいくら？
 - [寒中・暑中見舞いの時期](https://shimulabo.com/sims/kanchu-mimai/): いつ出す？
-- [厄年 早見ツール](https://shimulabo.com/sims/yakudoshi/): 生年月日から数え年と前厄・本厄・後厄を自動判定（男女別）。
 
-### 妊娠・出産・妊活（5本）
+### 妊娠・出産・妊活（3本）
 - [排卵日計算機](https://shimulabo.com/sims/hairan-keisan/): 排卵日・妊娠しやすい時期を予測
-- [妊娠週数計算機](https://shimulabo.com/sims/ninshin-shusu/): 今は妊娠何週？出産予定日も
 - [基礎体温 高温期・低温期 判定](https://shimulabo.com/sims/kiso-taion/): 今日は高温相？低温相？
-- [産休・育休の期間計算機](https://shimulabo.com/sims/sankyu-ikukyu/): 産休はいつから？育休いつまで？
 - [陣痛間隔タイマー](https://shimulabo.com/sims/jintsuu-kankaku/): タップで間隔を計測・病院連絡の目安
 
-### 料理・キッチン（13本）
-- [調味料 大さじ・小さじ→グラム換算](https://shimulabo.com/sims/chomiryo-gram/): 塩・砂糖・味噌などの大さじ小さじをグラムに換算。
+### 料理・キッチン（12本）
 - [ml⇔グラム 換算ツール](https://shimulabo.com/sims/ml-gram/): 食材の比重別にmlとグラムを相互換算。
 - [計量カップ 換算ツール](https://shimulabo.com/sims/cup-kanzan/): カップをml・グラムに換算（米用180ml対応）。
 - [揚げ物の油の温度 目安](https://shimulabo.com/sims/age-abura/): 料理別の揚げ油の適温と見極め方を表示。
@@ -940,14 +861,12 @@
 - [何代前？ 計算（ルーツ逆算）](https://shimulabo.com/sims/sedai-sakanobori/): 西暦から、その頃のご先祖が何代前・何時代かを計算。
 - [親戚は何人？ 計算](https://shimulabo.com/sims/shinseki-count/): 祖先と子どもの数から、いとこ等の親戚人数を概算。
 
-### コスト・費用（34本）
-- [帰省の総コスト計算機](https://shimulabo.com/sims/kisei-total/): 交通費・手土産・お年玉・外食…帰省の費用を内訳つきで合計。
+### コスト・費用（29本）
 - [賃貸の初期費用シミュレーター](https://shimulabo.com/sims/chintai-shoki/): 家賃から敷金・礼金・仲介手数料など初期費用を内訳つきで合計。
 - [運転免許取得の費用シミュレーター](https://shimulabo.com/sims/menkyo-hiyou/): 教習料金・検定料・仮免など免許取得の費用を内訳つきで合計。
 - [お葬式の費用シミュレーター](https://shimulabo.com/sims/soshiki-hiyou/): 葬儀一式・火葬・飲食・返礼品・お布施を内訳つきで合計。
 - [成人式の費用シミュレーター](https://shimulabo.com/sims/seijinshiki/): 振袖・前撮り・着付け・ヘアメイクなど成人式の費用を内訳つきで合計。
 - [卒業旅行の費用シミュレーター](https://shimulabo.com/sims/sotsugyo-ryoko/): 交通・宿泊・食事・観光など卒業旅行の費用を内訳つきで合計。
-- [家を買うときの諸費用シミュレーター](https://shimulabo.com/sims/ie-kau/): 仲介手数料・登記・ローン費用・税など購入諸費用を内訳つきで合計。
 - [リフォーム費用シミュレーター](https://shimulabo.com/sims/reform-hiyou/): キッチン・浴室・トイレなどリフォーム費用を内訳つきで合計。
 - [車検費用シミュレーター](https://shimulabo.com/sims/shaken-hiyou/): 自賠責・重量税・整備・代行手数料など車検費用を内訳つきで合計。
 - [バイクの維持費シミュレーター](https://shimulabo.com/sims/baiku-hiyou/): 税金・保険・ガソリン・駐輪場などバイク維持費を内訳つきで合計。
@@ -960,8 +879,6 @@
 - [マイボトル vs ペットボトル 差額シミュレーター](https://shimulabo.com/sims/mybottle/): マイボトルとペットボトルの差額・削減本数を年間で自動計算。
 - [外食の年間コスト計算機](https://shimulabo.com/sims/gaishoku-nenkan/): ランチ・ディナー・カフェ・飲みの外食費を年間で自動計算。
 - [ソシャゲ課金 生涯コスト計算機](https://shimulabo.com/sims/gacha-cost/): 毎月の課金額×継続で累計コストを見える化。1日あたりも。
-- [太陽光発電 元取りシミュレーター](https://shimulabo.com/sims/taiyoukou/): 設置費と年間メリットから回収年数・20年収支を自動計算。
-- [レーシック 元取りシミュレーター](https://shimulabo.com/sims/lasik-cost/): 手術費とコンタクト代から回収年数・生涯差額を自動計算。
 - [プロテイン・筋トレ 年間コスト計算機](https://shimulabo.com/sims/protein-nenkan/): ジム・プロテイン・サプリなど筋トレ費を内訳つきで合計。
 - [年末年始の費用シミュレーター](https://shimulabo.com/sims/nenmatsu-nenshi/): 帰省・お年玉・おせち・忘年会など年末年始の出費を内訳つきで合計。
 - [塾の年間費用シミュレーター](https://shimulabo.com/sims/juku-nenkan/): 月謝・入塾金・季節講習・模試など塾代を内訳つきで年間合計。
@@ -972,7 +889,6 @@
 - [キャンプ道具の費用シミュレーター](https://shimulabo.com/sims/camp-gear/): テント・寝袋・調理器具などキャンプ道具一式の費用を内訳つきで合計。
 - [資格取得の費用シミュレーター](https://shimulabo.com/sims/shikaku-cost/): 講座・教材・受験料など資格取得の費用を内訳つきで合計。
 - [新社会人の準備費用シミュレーター](https://shimulabo.com/sims/suit-shakaijin/): スーツ・靴・かばんなど新社会人の準備費用を内訳つきで合計。
-- [食洗機 元取りシミュレーター](https://shimulabo.com/sims/shokusenki-motodori/): 本体費と水道代節約・時短の価値から回収年数を自動計算。
 - [ウォーターサーバー vs ペットボトル 比較シミュレーター](https://shimulabo.com/sims/water-server/): 飲む量と単価からサーバーとペットボトルの年間コストを比較。
 - [保険見直し 節約シミュレーター](https://shimulabo.com/sims/hoken-minaoshi/): 今の保険料と削減率から見直しの節約額を年間・生涯で自動計算。
 
