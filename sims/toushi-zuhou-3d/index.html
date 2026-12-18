@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/toushi-zuhou-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/toushi-zuhou-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/toushi-zuhou-3d.png">
+<title>透視図法 3D｜一点透視・二点透視・三点透視と消失点を建物の模型で確かめる（中学美術）｜シミュラボ</title>
+<meta name="description" content="建物の模型を見る向きと目の高さを変えて、一点透視図法・二点透視図法・三点透視図法のちがい、消失点、目の高さの線（水平線）を3Dで確かめられる無料シミュレーター。補助線が消失点に集まるようすが見える。中学美術「遠近感の表現」や風景画の授業に。">
+<meta property="og:title" content="透視図法 3D｜一点透視・二点透視・三点透視と消失点を建物の模型で確かめる（中学美術）">
+<meta property="og:description" content="正面から見ると一点透視、かどから見ると二点透視。建物を回すと、消失点の数が変わるのが見える。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/toushi-zuhou-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "透視図法 3D（一点・二点・三点透視）", "url": "https://shimulabo.com/sims/toushi-zuhou-3d/", "description": "建物の模型を見る向きと目の高さを変えて、一点透視図法・二点透視図法・三点透視図法のちがい、消失点、目の高さの線（水平線）を3Dで確かめられる無料シミュレーター。補助線が消失点に集まるようすが見える。中学美術「遠近感の表現」や風景画の授業に。", "applicationCategory": "EducationalApplication", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "透視図法 3D（一点・二点・三点透視）", "item": "https://shimulabo.com/sims/toushi-zuhou-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "一点透視図法とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "消失点を1つだけ使う透視図法です。建物の面を正面から見たときの見え方で、おく行きの線だけが1点に集まります。ろうかや道路の絵に向いています。"}}, {"@type": "Question", "name": "二点透視図法と一点透視図法のちがいは？", "acceptedAnswer": {"@type": "Answer", "text": "二点透視図法は、建物のかどをななめから見たときの見え方で、消失点が左右に2つあります。たての線はまっすぐのままです。"}}, {"@type": "Question", "name": "消失点とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "実さいには平行な線が、遠くで1つに集まって見える点のことです。水平な線の消失点は、目の高さの線（水平線）の上にあります。"}}, {"@type": "Question", "name": "三点透視図法はどんなときに使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "高いビルを見上げたり、高い所から見下ろしたりする絵に使います。左右の2つに加えて、上か下に3つ目の消失点ができます。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+<style>#big{font-size:clamp(24px,6vw,42px);line-height:1.3}</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>美術・図工の授業向け<span>›</span><span class="cur">透視図法 3D（一点・二点・三点透視）</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">美術・図工の授業向け ／ 3D</div>
+    <h1>透視図法 3D（一点・二点・三点透視）</h1>
+    <p class="lead">遠くのものほど小さく見え、平行な線は遠くの1点に集まって見えます。この見え方を使ってかくのが透視図法です。建物を回して、線が集まる点をさがしましょう。</p>
+  </div>
+
+  <section class="panel">
+    <h2>🧊 3Dで見る（ドラッグで回転）</h2>
+    
+    <div class="view3d" id="view">
+      <div class="load">3D模型を読み込み中…</div>
+      
+    </div>
+    <div class="cam-row" id="camRow"><button data-v="one" class="on">一点透視（正面から）</button><button data-v="two">二点透視（かどから）</button><button data-v="three">三点透視（見下ろす）</button></div>
+    
+  </section>
+
+  <section class="panel">
+    <h2>🎨 目の高さと、補助線</h2>
+    <div class="field"><div class="slider-head"><label for="eye">目の高さ</label><span class="val" id="eyeL"></span></div><input type="range" id="eye" min="0.3" max="8" step="0.1" value="1.6"></div><div class="chk-row"><label><input type="checkbox" id="aux" checked> 補助線（辺をのばした線）を出す</label><label><input type="checkbox" id="hor" checked> 目の高さの線（水平線）を出す</label></div>
+  </section>
+
+  <section class="panel" id="resultPanel">
+    <div class="result">
+      <div class="label" id="resLabel">いまの見え方は</div>
+      <div class="big"><span id="big">—</span><span class="unit" id="bigUnit"></span></div>
+      <div class="sub" id="sub">—</div>
+      <div class="statline"><div class="stat"><div class="k">横の線（赤）</div><div class="v" id="sX">—</div></div><div class="stat"><div class="k">おく行きの線（青）</div><div class="v" id="sZ">—</div></div><div class="stat"><div class="k">たての線（緑）</div><div class="v accent" id="sY">—</div></div></div>
+      <div class="note" id="resNote" style="margin-top:14px;text-align:left;"></div>
+      <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+      <div class="share-row">
+        <button class="btn btn-x" id="shareBtn">𝕏 で結果をシェア</button>
+        <button class="btn btn-ghost" id="copyBtn">結果をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <article class="article">
+    <h2>3つの透視図法</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>図法</th><th>消失点</th><th>見る向き</th><th>向いている絵</th></tr>
+    <tr><td>一点透視図法</td><td>1つ</td><td>建物の面を正面から</td><td>ろうか・道路・線路・部屋の中</td></tr>
+    <tr><td>二点透視図法</td><td>2つ（左右）</td><td>建物のかどをななめから</td><td>建物の外観・街角</td></tr>
+    <tr><td>三点透視図法</td><td>3つ（左右と上か下）</td><td>ななめから見上げる・見下ろす</td><td>高いビル・空から見た街</td></tr></table></div>
+    <p>色のついた線は、建物の辺をまっすぐのばした補助線です。実さいには平行な線ですが、画面の上では遠くで1点に集まって見えます。この点を<b>消失点</b>といいます。</p>
+    <p>だいだい色の線は、見ている人の<b>目の高さの線（水平線・アイレベル）</b>です。水平な線の消失点は、かならずこの線の上にあります。目の高さを変えると、建物の屋根の上が見えたり、見上げる形になったりします。</p>
+    <p>画面をドラッグして自由に向きを変えると、消失点の数がその場で判定されます。</p>
+    <h2>授業での使い方（例）</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>学年・教科</th><th>単元・内容</th></tr><tr><td>中学 美術</td><td>表現・〔共通事項〕（余白や空間の効果、立体感や遠近感などを捉える）。透視図法は教科書であつかう内容</td></tr><tr><td>小学5・6年 図画工作</td><td>奥行きの表し方（発展）</td></tr></table></div>
+    <p><b>流れの例</b></p><ol><li>「一点透視」で、青い補助線が1点に集まるのを見せる。「この点はどの高さにある？」と問い、水平線との関係に気づかせる。</li><li>「二点透視」に切りかえ、消失点が左右に2つできることを確かめる。目の高さを上げ下げして見え方の変化を見る。</li><li>ワークシートに水平線と消失点を決めさせ、箱（直方体）を一点透視・二点透視でかかせる。</li></ol>
+    <p>校舎のろうかや外観の写真に、定規で補助線を引いて消失点をさがす活動と組み合わせられます。</p>
+
+    <h2>引用・転載について</h2>
+    <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業資料への引用を歓迎します。</p>
+    <div class="note">推奨クレジット表記：<code>出典：シミュラボ「透視図法 3D（一点・二点・三点透視）」 https://shimulabo.com/sims/toushi-zuhou-3d/</code></div>
+    <h2>よくある質問</h2><dl class="faq"><dt>一点透視図法とは何ですか？</dt><dd>消失点を1つだけ使う透視図法です。建物の面を正面から見たときの見え方で、おく行きの線だけが1点に集まります。ろうかや道路の絵に向いています。</dd><dt>二点透視図法と一点透視図法のちがいは？</dt><dd>二点透視図法は、建物のかどをななめから見たときの見え方で、消失点が左右に2つあります。たての線はまっすぐのままです。</dd><dt>消失点とは何ですか？</dt><dd>実さいには平行な線が、遠くで1つに集まって見える点のことです。水平な線の消失点は、目の高さの線（水平線）の上にあります。</dd><dt>三点透視図法はどんなときに使いますか？</dt><dd>高いビルを見上げたり、高い所から見下ろしたりする絵に使います。左右の2つに加えて、上か下に3つ目の消失点ができます。</dd></dl>
+  </article>
+
+  <aside class="jugyou-hub" aria-label="先生向けの案内" style="margin:28px 0;background:var(--teal-l);border-left:2px solid var(--teal);padding:16px 18px;">
+    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・美術・体育・英語ほか）</div>
+    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>
+    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2);">🐣 先生向け：授業の流れと発問の例は、教員向けブログ「ひよっこ教員向上委員会」の <a href="https://piyopiyo-teacher.com/jugyou-3d-kyozai/" target="_blank" rel="noopener" style="font-weight:800;">授業で使える3D教材と授業の流れ</a> にまとめています。</p>
+  </aside>
+
+  <section class="series3d" aria-label="3Dシリーズ">
+    <h2>🧊 3Dで触れるシリーズ</h2>
+    <div class="related-grid"><a class="related-card" href="../shikisou-rittai-3d/"><span class="e">🌈</span><span>色立体 3D（色相・明度・彩度）</span></a><a class="related-card" href="../track-start-3d/"><span class="e">🏃</span><span>トラックのスタート位置 3D</span></a><a class="related-card" href="../court-ookisa-3d/"><span class="e">🏟️</span><span>コートの大きさ 3D（球技のコートをくらべる）</span></a><a class="related-card" href="../eigo-michi-annai-3d/"><span class="e">🗺️</span><span>英語で道案内 3D（Go straight / Turn right）</span></a><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🧊</span><span>立方体の切断 3D</span></a><a class="related-card" href="../kaitentai-3d/"><span class="e">🌀</span><span>回転体 3D</span></a><a class="related-card" href="../toueizu-3d/"><span class="e">🧱</span><span>投影図・第三角法 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">💧</span><span>すい体と球の体積くらべ 3D</span></a><a class="related-card" href="../toukousen-3d/"><span class="e">⛰️</span><span>等高線と地形 3D</span></a><a class="related-card" href="../jisa-chikyugi-3d/"><span class="e">🌏</span><span>時差と地球儀 3D</span></a><a class="related-card" href="../chizu-zuhou-3d/"><span class="e">🗺️</span><span>地球儀と世界地図 3D（メルカトル図法）</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../chikyu-hiruyoru-3d/"><span class="e">🌍</span><span>昼と夜の地球 3D</span></a></div>
+  </section>
+
+  <nav class="related" aria-label="related">
+    <h2>ほかのシミュレーション</h2>
+    <div class="related-grid"><a class="related-card" href="../shikisou-rittai-3d/"><span class="e">🌈</span><span>色立体 3D</span></a><a class="related-card" href="../toueizu-3d/"><span class="e">🧱</span><span>投影図 3D</span></a><a class="related-card" href="../heya-hiatari-3d/"><span class="e">🏠</span><span>部屋の日当たり 3D</span></a><a class="related-card" href="../takasa-kurabe-3d/"><span class="e">🗼</span><span>高さ比べ 3D</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュも見てみたい？</h2>
+    <p>あなたの「これ数字で見たい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+    <div style="margin-top:12px;"><a href="../../board/" style="font-size:13px;font-weight:800;">📋 みんなのリクエストと進み具合を見る →</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script>
+window.SHARE = '';
+document.getElementById('shareBtn').addEventListener('click', () => window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(window.SHARE) + '&url=' + encodeURIComponent(location.href) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'));
+document.getElementById('copyBtn').addEventListener('click', async () => { const b = document.getElementById('copyBtn'); try { await navigator.clipboard.writeText(window.SHARE + '\n' + location.href); b.textContent = 'コピーしました ✓'; setTimeout(() => b.textContent = '結果をコピー', 1600); } catch { alert(window.SHARE); } });
+</script>
+<script type="module">
+import { THREE, createView, mat } from '../../assets/three/sim3d.js';
+const $ = id => document.getElementById(id);
+const PI = Math.PI;
+const v = createView($('view'), {
+  views: { one: { tgt: [0, 1.6, 0], dist: 26, th: 0, ph: 0 }, two: { tgt: [0, 1.6, 0], dist: 30, th: 0.75, ph: 0 }, three: { tgt: [0, 3, 0], dist: 30, th: 0.75, ph: 0.5 } },
+  camRow: '#camRow', bg: 0xeaf0f5, minDist: 8, maxDist: 80, shadows: false,
+});
+const { scene } = v;
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), mat(0xd9d5cc)); ground.rotation.x = -PI / 2; scene.add(ground);
+const road = new THREE.Mesh(new THREE.PlaneGeometry(5, 600), mat(0x9aa0a6)); road.rotation.x = -PI / 2; road.position.y = 0.01; scene.add(road);
+// 道の両がわにならぶ建物（全部、x・y・z の向きにそろった直方体）
+const B = [[-6, 6, 4, 5, 4], [-6.5, 0, 5, 8, 4], [-6, -6, 4, 4, 4], [-6, -13, 4, 7, 5], [6, 6.5, 4, 3.5, 5], [6.5, 0, 5, 6, 4], [6, -6, 4, 9, 4], [6, -13, 4, 5, 5]];
+const cols = [0xe9c9a3, 0xbcd3e2, 0xd8c6e0, 0xcfe0c0, 0xf0d9a0, 0xe6b8a8, 0xc8d4e8, 0xe0d2bc];
+const aux = new THREE.Group(); scene.add(aux);
+const LM = { x: new THREE.LineBasicMaterial({ color: 0xd6352b, transparent: true, opacity: 0.75 }), y: new THREE.LineBasicMaterial({ color: 0x3f9d5a, transparent: true, opacity: 0.75 }), z: new THREE.LineBasicMaterial({ color: 0x2f7fd0, transparent: true, opacity: 0.75 }) };
+const P = { x: [], y: [], z: [] }, FAR = 260;
+B.forEach(([x, z, w, h, d], i) => {
+  const g = new THREE.BoxGeometry(w, h, d), m = new THREE.Mesh(g, mat(cols[i])); m.position.set(x, h / 2, z); scene.add(m);
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: 0x22262b })); e.position.copy(m.position); scene.add(e);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) for (const yy of [0, h]) { const px = x + sx * w / 2, pz = z + sz * d / 2;
+    if (sx === (x < 0 ? 1 : -1)) P.z.push(px, yy, -FAR, px, yy, FAR);      // 道がわの辺だけ：おく行きの線
+    if (sz === 1) P.x.push(-FAR, yy, pz, FAR, yy, pz);                    // 手前の面：横の線
+    if (yy === 0 && sz === 1) P.y.push(px, -FAR / 3, pz, px, FAR / 2, pz); }   // たての線
+});
+for (const k of ['x', 'y', 'z']) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P[k], 3)); const l = new THREE.LineSegments(g, LM[k]); l.name = k; aux.add(l); }
+// 目の高さの線（水平線）：遠くの大きな輪
+const hz = new THREE.Mesh(new THREE.TorusGeometry(2400, 2.2, 6, 200), new THREE.MeshBasicMaterial({ color: 0xe9a23b })); hz.rotation.x = PI / 2; scene.add(hz);
+const lH = v.label('目の高さの線（水平線）', [0, 0, -2400], { accent: true });
+let last = '';
+function classify() {
+  const th = ((v.cam.th % (PI / 2)) + PI / 2) % (PI / 2), axis = Math.min(th, PI / 2 - th) < 0.04, flat = Math.abs(v.cam.ph) < 0.03;
+  return flat ? (axis ? 1 : 2) : (axis ? 2.5 : 3);
+}
+function draw(force) {
+  const eye = +$('eye').value; for (const k of ['one', 'two']) v.views[k].tgt[1] = eye; v.views.three.tgt[1] = eye;
+  $('eyeL').textContent = eye.toFixed(1) + ' m' + (eye < 1 ? '（地面すれすれ）' : eye <= 2 ? '（立った人の目）' : eye < 6 ? '（2階の窓くらい）' : '（屋上くらい）');
+  aux.visible = $('aux').checked; hz.visible = lH.show = $('hor').checked;
+  const k = classify(), key = k + '|' + eye + '|' + aux.visible; if (!force && key === last) return; last = key;
+  const name = k === 1 ? '一点透視図法' : k === 2 ? '二点透視図法' : k === 2.5 ? '二点透視（見下ろし・見上げ）' : '三点透視図法';
+  const n = k === 1 ? 1 : k === 3 ? 3 : 2;
+  $('big').textContent = name; $('sub').textContent = '消失点（線が集まって見える点）は ' + n + ' つ';
+  $('sX').textContent = k === 1 || k === 2.5 ? '平行のまま（集まらない）' : '左か右の消失点に集まる'; $('sZ').textContent = k === 1 || k === 2.5 ? '正面の消失点に集まる' : '反対がわの消失点に集まる'; $('sY').textContent = k === 1 || k === 2 ? '平行のまま（まっすぐ、たて）' : '上か下の消失点に集まる';
+  const why = k === 1 ? '建物の<b>正面をまっすぐ</b>見ています。<span style="color:#2f7fd0;font-weight:800">おく行きの線（青）</span>だけが、目の高さの線の上の<b>1点</b>に集まります。横の線とたての線は、画面と平行なので集まりません。ろうか、道路、線路の絵に向いています。'
+    : k === 2 ? '建物を<b>ななめ（かど）</b>から見ています。<span style="color:#d6352b;font-weight:800">横の線（赤）</span>と<span style="color:#2f7fd0;font-weight:800">おく行きの線（青）</span>が、目の高さの線の上の<b>左右2つの点</b>に、それぞれ集まります。たての線はまっすぐのままです。建物の外観をかくときによく使います。'
+    : k === 3 ? '建物をななめから、さらに<b>見下ろして（または見上げて）</b>います。横・おく行きに加えて、<span style="color:#3f9d5a;font-weight:800">たての線（緑）</span>も上か下の1点に集まり、消失点は<b>3つ</b>になります。高いビルを見上げたり、空から見下ろしたりする絵に使います。'
+    : '正面から見下ろして（見上げて）います。おく行きの線とたての線が、それぞれ1点に集まります。';
+  $('resNote').innerHTML = '<strong>平行な線は、遠くで1つの点（消失点）に集まって見える。</strong><br>' + why + '<br><b>目の高さを変えると</b>、水平線の位置が変わります。目より高い所は見上げる形（下の面が見える）、目より低い所は見下ろす形（上の面が見える）になります。水平な線の消失点は、いつも<span style="color:#b77a12;font-weight:800">目の高さの線</span>の上にあります。<br>画面をドラッグして向きを変えると、消失点の数が変わるのが分かります。';
+  window.SHARE = name + '：消失点は' + n + 'つ🎨\n建物を回して、一点・二点・三点透視のちがいを3Dで見る👇';
+}
+$('eye').addEventListener('input', () => { const e = +$('eye').value; v.goal.tgt.y = e; draw(true); });
+$('aux').addEventListener('change', () => draw(true)); $('hor').addEventListener('change', () => draw(true));
+v.onFrame(() => { const e = +$('eye').value, cy = v.cam.tgt.y + v.cam.dist * Math.sin(v.cam.ph); hz.position.y = cy; lH.at(-2400 * Math.sin(v.cam.th), cy, -2400 * Math.cos(v.cam.th)); void e; draw(false); });
+draw(true);
+
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'toushi-zuhou-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/result-fx.js?v=4"></script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>

@@ -5,7 +5,7 @@
   <url><loc>https://shimulabo.com/board/</loc><lastmod>2026-11-21</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shimulabo.com/contact/</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shimulabo.com/douga/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shimulabo.com/jugyou/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shimulabo.com/jugyou/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://shimulabo.com/kyouiku/</loc><lastmod>2026-11-20</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shimulabo.com/lab/</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://shimulabo.com/live/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
@@ -68,7 +68,7 @@
   <url><loc>https://shimulabo.com/sims/chintai-shoki/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/chiritsumo/</loc><lastmod>2026-11-18</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/chisou/</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://shimulabo.com/sims/chisou/chisou-1.png</image:loc></image:image><image:image><image:loc>https://shimulabo.com/sims/chisou/chisou-2.png</image:loc></image:image><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shimulabo.com/sims/chizu-zuhou-3d/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/chizu-zuhou-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/chladni-zukei/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/christmas-yosan/</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/chrono/</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -115,7 +115,7 @@
   <url><loc>https://shimulabo.com/sims/dunning-kruger/</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/echo-chamber/</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/eiga-shougai/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shimulabo.com/sims/eigo-zenchishi-3d/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/eigo-zenchishi-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/element-sandbox/</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/elevator-sim/</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/engine-4stroke/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -172,7 +172,7 @@
   <url><loc>https://shimulabo.com/sims/heinen-hikaku/</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/hensachi/</loc><lastmod>2026-11-18</lastmod><image:image><image:loc>https://shimulabo.com/sims/hensachi/hensachi-1.png</image:loc></image:image><image:image><image:loc>https://shimulabo.com/sims/hensachi/hensachi-2.png</image:loc></image:image><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/heya-chirakaru/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shimulabo.com/sims/heya-hiatari-3d/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/heya-hiatari-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/hidarikiki/</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/hikari-kussetsu/</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://shimulabo.com/sims/hikari-kussetsu/hikari-kussetsu-1.png</image:loc></image:image><image:image><image:loc>https://shimulabo.com/sims/hikari-kussetsu/hikari-kussetsu-2.png</image:loc></image:image><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/hikari-oto/</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://shimulabo.com/sims/hikari-oto/hikari-oto-1.png</image:loc></image:image><image:image><image:loc>https://shimulabo.com/sims/hikari-oto/hikari-oto-2.png</image:loc></image:image><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -225,7 +225,7 @@
   <url><loc>https://shimulabo.com/sims/jinsei-calendar/</loc><lastmod>2026-11-18</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/jinsei-input/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/jintsuu-kankaku/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shimulabo.com/sims/jisa-chikyugi-3d/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/jisa-chikyugi-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/jisa-shukkin/</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/jishaku-furiko/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/jishin-chikyu-3d/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -257,7 +257,7 @@
   <url><loc>https://shimulabo.com/sims/kaigo-hiyou/</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/kaikin-hantei/</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/kaiten/</loc><lastmod>2026-11-17</lastmod><image:image><image:loc>https://shimulabo.com/sims/kaiten/kaiten-1.png</image:loc></image:image><image:image><image:loc>https://shimulabo.com/sims/kaiten/kaiten-2.png</image:loc></image:image><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shimulabo.com/sims/kaitentai-3d/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/kaitentai-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/kaitou-jikan/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/kaji-moehirogari/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/kaji-nakunattara/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -305,7 +305,7 @@
   <url><loc>https://shimulabo.com/sims/koden-souba/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/kodomo-himan/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/kodomo-jikan/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shimulabo.com/sims/kofun-ookisa-3d/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/kofun-ookisa-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/kome-shinsui/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/konchu-sodachi/</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://shimulabo.com/sims/konchu-sodachi/konchu-sodachi-1.png</image:loc></image:image><image:image><image:loc>https://shimulabo.com/sims/konchu-sodachi/konchu-sodachi-2.png</image:loc></image:image><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/konkatsu-match/</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -467,7 +467,7 @@
   <url><loc>https://shimulabo.com/sims/ringo-dekiru-made/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/rinshishitsu-maku/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/ripple/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shimulabo.com/sims/rippoutai-setsudan-3d/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/rippoutai-setsudan-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/rocket-uchiage/</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/roma-suji/</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/roudou-bunpai/</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -588,7 +588,7 @@
   <url><loc>https://shimulabo.com/sims/tainai-nenrei/</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/tairyoku-nenrei/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/taiseki-keisan/</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shimulabo.com/sims/taiseki-kurabe-3d/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/taiseki-kurabe-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/taiyou-made-iku/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/taiyou-ugoki/</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://shimulabo.com/sims/taiyou-ugoki/taiyou-ugoki-1.png</image:loc></image:image><image:image><image:loc>https://shimulabo.com/sims/taiyou-ugoki/taiyou-ugoki-2.png</image:loc></image:image><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/taiyoukei-tsukuru/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -617,8 +617,8 @@
   <url><loc>https://shimulabo.com/sims/tokyo-shinbashi-ofuku/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/torihada-test/</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/totsu-lens/</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://shimulabo.com/sims/totsu-lens/totsu-lens-1.png</image:loc></image:image><image:image><image:loc>https://shimulabo.com/sims/totsu-lens/totsu-lens-2.png</image:loc></image:image><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shimulabo.com/sims/toueizu-3d/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shimulabo.com/sims/toukousen-3d/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/toueizu-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/toukousen-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/tsugi-renkyuu/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/tsuki-kyori-3d/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/tsuki-michikake/</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://shimulabo.com/sims/tsuki-michikake/tsuki-michikake-1.png</image:loc></image:image><image:image><image:loc>https://shimulabo.com/sims/tsuki-michikake/tsuki-michikake-2.png</image:loc></image:image><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -685,4 +685,24 @@
   <url><loc>https://shimulabo.com/sims/toilet-isoge/</loc><lastmod>2026-11-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/kuukou-tsukuru/</loc><lastmod>2026-11-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shimulabo.com/sims/tamago-dorobou/</loc><lastmod>2026-11-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/chokuhoutai-taiseki-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/kakuchu-enchu-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/seitamentai-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/nejire-ichi-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/sanheihou-kukan-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/souji-taiseki-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/ensui-kyokusen-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/kuukan-zahyou-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/mizu-kasa-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/keido-ido-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/daibutsu-ookisa-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/kokkai-giseki-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/kisetsufu-yuki-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/chikei-shurui-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/kaiiki-eez-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/toushi-zuhou-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/shikisou-rittai-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/track-start-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/court-ookisa-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shimulabo.com/sims/eigo-michi-annai-3d/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/nejire-ichi-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/nejire-ichi-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/nejire-ichi-3d.png">
+<title>ねじれの位置 3D｜直方体の辺をえらんで、平行・交わる・ねじれの位置を色分け（中1数学）｜シミュラボ</title>
+<meta name="description" content="直方体の辺を1本えらぶと、平行な辺・交わる辺・ねじれの位置にある辺が色分けされる無料3Dシミュレーター。辺と平行な面・垂直な面も表示。中学1年数学「空間図形（直線や平面の位置関係）」の授業や、ねじれの位置の問題の確かめに。">
+<meta property="og:title" content="ねじれの位置 3D｜直方体の辺をえらんで、平行・交わる・ねじれの位置を色分け（中1数学）">
+<meta property="og:description" content="辺ABとねじれの位置にある辺は4本。平面の図では分かりにくい関係を、3Dで回して確かめる。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/nejire-ichi-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ねじれの位置 3D（直線と平面の位置関係）", "url": "https://shimulabo.com/sims/nejire-ichi-3d/", "description": "直方体の辺を1本えらぶと、平行な辺・交わる辺・ねじれの位置にある辺が色分けされる無料3Dシミュレーター。辺と平行な面・垂直な面も表示。中学1年数学「空間図形（直線や平面の位置関係）」の授業や、ねじれの位置の問題の確かめに。", "applicationCategory": "EducationalApplication", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "ねじれの位置 3D（直線と平面の位置関係）", "item": "https://shimulabo.com/sims/nejire-ichi-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ねじれの位置とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "空間の中の2つの直線が、平行でもなく、交わりもしない位置関係のことです。同じ平面の上にない2直線ともいえます。"}}, {"@type": "Question", "name": "直方体で、1つの辺とねじれの位置にある辺は何本ですか？", "acceptedAnswer": {"@type": "Answer", "text": "4本です。12本の辺から、その辺自身（1本）、平行な辺（3本）、交わる辺（4本）をのぞいた数です。"}}, {"@type": "Question", "name": "ねじれの位置の見つけ方は？", "acceptedAnswer": {"@type": "Answer", "text": "まず平行な辺をのぞき、次に交わる辺（同じ頂点を通る辺）をのぞきます。のこった辺がねじれの位置にある辺です。"}}, {"@type": "Question", "name": "平面の上で、ねじれの位置はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。同じ平面の上にある2直線は、交わるか平行かのどちらかです。ねじれの位置は空間だけの関係です。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+<style>#big{font-size:clamp(24px,6vw,42px);line-height:1.3}</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>算数・数学の授業向け<span>›</span><span class="cur">ねじれの位置 3D（直線と平面の位置関係）</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">算数・数学の授業向け ／ 3D</div>
+    <h1>ねじれの位置 3D（直線と平面の位置関係）</h1>
+    <p class="lead">空間の中の2つの直線は、「交わる」「平行」「ねじれの位置」のどれかになります。辺を1本えらんで、ほかの辺との関係を色で確かめましょう。</p>
+  </div>
+
+  <section class="panel">
+    <h2>🧊 3Dで見る（ドラッグで回転）</h2>
+    
+    <div class="view3d" id="view">
+      <div class="load">3D模型を読み込み中…</div>
+      
+    </div>
+    <div class="cam-row" id="camRow"><button data-v="persp" class="on">ななめから</button><button data-v="top">真上から</button><button data-v="front">正面から</button></div>
+    
+  </section>
+
+  <section class="panel">
+    <h2>📐 辺を1本えらぶ（黒くなります）</h2>
+    <div class="pick-row" id="edges"></div><div class="chk-row"><label><input type="checkbox" id="show_para" checked> 平行な辺（青）</label><label><input type="checkbox" id="show_cross" checked> 交わる辺（緑）</label><label><input type="checkbox" id="show_skew" checked> ねじれの位置の辺（赤）</label><label><input type="checkbox" id="faces"> 平行な面・垂直な面に色をつける</label></div>
+  </section>
+
+  <section class="panel" id="resultPanel">
+    <div class="result">
+      <div class="label" id="resLabel">えらんだ辺は</div>
+      <div class="big"><span id="big">—</span><span class="unit" id="bigUnit"></span></div>
+      <div class="sub" id="sub">—</div>
+      <div class="statline"><div class="stat"><div class="k">平行な辺</div><div class="v" id="sP">—</div></div><div class="stat"><div class="k">交わる辺</div><div class="v" id="sX">—</div></div><div class="stat"><div class="k">ねじれの位置にある辺</div><div class="v accent" id="sN">—</div></div></div>
+      <div class="note" id="resNote" style="margin-top:14px;text-align:left;"></div>
+      <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+      <div class="share-row">
+        <button class="btn btn-x" id="shareBtn">𝕏 で結果をシェア</button>
+        <button class="btn btn-ghost" id="copyBtn">結果をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <article class="article">
+    <h2>空間の中の位置関係</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>何と何</th><th>位置関係</th></tr>
+    <tr><td>直線と直線</td><td>交わる／平行／ねじれの位置（平行でなく、交わらない）</td></tr>
+    <tr><td>直線と平面</td><td>平面上にある／交わる（垂直をふくむ）／平行</td></tr>
+    <tr><td>平面と平面</td><td>交わる（垂直をふくむ）／平行</td></tr></table></div>
+    <h2>ねじれの位置の見つけ方</h2>
+    <p>直方体の辺は12本あります。1本の辺をえらぶと、のこりは11本。そこから「平行な辺（3本）」と「交わる辺（4本）」をのぞいた<b>4本</b>が、ねじれの位置にある辺です。チェックを外して1種類ずつ消していくと、のこったものがねじれの位置だと分かります。</p>
+    <p>交わる2直線と、平行な2直線は、同じ平面の上にあります。ねじれの位置にある2直線は、同じ平面の上にありません。</p>
+    <h2>授業での使い方（例）</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>学年・教科</th><th>単元・内容</th></tr><tr><td>中学1年 数学</td><td>空間図形（空間における直線や平面の位置関係。用語「ねじれの位置」）</td></tr></table></div>
+    <p><b>流れの例</b></p><ol><li>辺ABをえらび、色を全部消した状態（チェックを外す）で「辺ABと交わらない辺は？」と予想させる。</li><li>「平行な辺」「交わる辺」の順にチェックを入れ、のこった辺がねじれの位置だと確かめる。</li><li>別の辺でもためし、「いつも4本」になることと、その理由（12−1−3−4）をまとめる。</li></ol>
+    <p>教室の柱や天井の線など、身のまわりのねじれの位置をさがす活動につなげられます。</p>
+
+    <h2>引用・転載について</h2>
+    <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業資料への引用を歓迎します。</p>
+    <div class="note">推奨クレジット表記：<code>出典：シミュラボ「ねじれの位置 3D（直線と平面の位置関係）」 https://shimulabo.com/sims/nejire-ichi-3d/</code></div>
+    <h2>よくある質問</h2><dl class="faq"><dt>ねじれの位置とは何ですか？</dt><dd>空間の中の2つの直線が、平行でもなく、交わりもしない位置関係のことです。同じ平面の上にない2直線ともいえます。</dd><dt>直方体で、1つの辺とねじれの位置にある辺は何本ですか？</dt><dd>4本です。12本の辺から、その辺自身（1本）、平行な辺（3本）、交わる辺（4本）をのぞいた数です。</dd><dt>ねじれの位置の見つけ方は？</dt><dd>まず平行な辺をのぞき、次に交わる辺（同じ頂点を通る辺）をのぞきます。のこった辺がねじれの位置にある辺です。</dd><dt>平面の上で、ねじれの位置はありますか？</dt><dd>ありません。同じ平面の上にある2直線は、交わるか平行かのどちらかです。ねじれの位置は空間だけの関係です。</dd></dl>
+  </article>
+
+  <aside class="jugyou-hub" aria-label="先生向けの案内" style="margin:28px 0;background:var(--teal-l);border-left:2px solid var(--teal);padding:16px 18px;">
+    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・美術・体育・英語ほか）</div>
+    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>
+    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2);">🐣 先生向け：授業の流れと発問の例は、教員向けブログ「ひよっこ教員向上委員会」の <a href="https://piyopiyo-teacher.com/jugyou-3d-kyozai/" target="_blank" rel="noopener" style="font-weight:800;">授業で使える3D教材と授業の流れ</a> にまとめています。</p>
+  </aside>
+
+  <section class="series3d" aria-label="3Dシリーズ">
+    <h2>🧊 3Dで触れるシリーズ</h2>
+    <div class="related-grid"><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🧊</span><span>立方体の切断 3D</span></a><a class="related-card" href="../kaitentai-3d/"><span class="e">🌀</span><span>回転体 3D</span></a><a class="related-card" href="../toueizu-3d/"><span class="e">🧱</span><span>投影図・第三角法 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">💧</span><span>すい体と球の体積くらべ 3D</span></a><a class="related-card" href="../chokuhoutai-taiseki-3d/"><span class="e">🧊</span><span>直方体の体積 3D（1cm³の積み木で数える）</span></a><a class="related-card" href="../kakuchu-enchu-3d/"><span class="e">🏛️</span><span>角柱と円柱 3D（面・辺・頂点の数）</span></a><a class="related-card" href="../seitamentai-3d/"><span class="e">🔷</span><span>正多面体 3D（5種類を回して見る）</span></a><a class="related-card" href="../sanheihou-kukan-3d/"><span class="e">📏</span><span>空間の三平方の定理 3D（対角線・高さ）</span></a><a class="related-card" href="../souji-taiseki-3d/"><span class="e">📦</span><span>相似な立体の体積比 3D</span></a><a class="related-card" href="../ensui-kyokusen-3d/"><span class="e">🔺</span><span>円すい曲線 3D（円・だ円・放物線・双曲線）</span></a><a class="related-card" href="../kuukan-zahyou-3d/"><span class="e">📍</span><span>空間の座標 3D（位置の表し方）</span></a><a class="related-card" href="../mizu-kasa-3d/"><span class="e">🥛</span><span>水のかさ 3D（L・dL・mL）</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../chikyu-hiruyoru-3d/"><span class="e">🌍</span><span>昼と夜の地球 3D</span></a></div>
+  </section>
+
+  <nav class="related" aria-label="related">
+    <h2>ほかのシミュレーション</h2>
+    <div class="related-grid"><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🔪</span><span>立方体の切断 3D</span></a><a class="related-card" href="../toueizu-3d/"><span class="e">🧱</span><span>投影図 3D</span></a><a class="related-card" href="../sanheihou-kukan-3d/"><span class="e">📏</span><span>空間の三平方の定理 3D</span></a><a class="related-card" href="../seitamentai-3d/"><span class="e">🔷</span><span>正多面体 3D</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュも見てみたい？</h2>
+    <p>あなたの「これ数字で見たい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+    <div style="margin-top:12px;"><a href="../../board/" style="font-size:13px;font-weight:800;">📋 みんなのリクエストと進み具合を見る →</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script>
+window.SHARE = '';
+document.getElementById('shareBtn').addEventListener('click', () => window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(window.SHARE) + '&url=' + encodeURIComponent(location.href) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'));
+document.getElementById('copyBtn').addEventListener('click', async () => { const b = document.getElementById('copyBtn'); try { await navigator.clipboard.writeText(window.SHARE + '\n' + location.href); b.textContent = 'コピーしました ✓'; setTimeout(() => b.textContent = '結果をコピー', 1600); } catch { alert(window.SHARE); } });
+</script>
+<script type="module">
+import { THREE, createView, mat } from '../../assets/three/sim3d.js';
+const $ = id => document.getElementById(id);
+const v = createView($('view'), {
+  views: { persp: { tgt: [0, 0, 0], dist: 16, th: 0.55, ph: 0.35 }, top: { tgt: [0, 0, 0], dist: 16, th: 0, ph: 1.45 }, front: { tgt: [0, 0, 0], dist: 16, th: 0, ph: 0.02 } },
+  camRow: '#camRow', bg: 0xf3f0ea, minDist: 6, maxDist: 40, shadows: false,
+});
+const { scene } = v;
+const S = 2.6, W = 3.4;   // 直方体（横W・たてS・高さS）
+const PT = { A: [-W, S, S], B: [W, S, S], C: [W, S, -S], D: [-W, S, -S], E: [-W, -S, S], F: [W, -S, S], G: [W, -S, -S], H: [-W, -S, -S] };
+const EDGES = ['AB', 'BC', 'CD', 'DA', 'EF', 'FG', 'GH', 'HE', 'AE', 'BF', 'CG', 'DH'];
+const FACES = { ABCD: '上の面', EFGH: '下の面', ABFE: '手前の面', DCGH: '奥の面', ADHE: '左の面', BCGF: '右の面' };
+Object.entries(PT).forEach(([k, p]) => v.label(k, p.map(x => x * 1.1)));
+$('edges').innerHTML = EDGES.map((e, i) => '<button data-e="' + e + '"' + (i === 0 ? ' class="on"' : '') + '>辺' + e + '</button>').join('');
+const COL = { sel: 0x22262b, para: 0x2f7fd0, cross: 0x3f9d5a, skew: 0xd6352b };
+const grp = new THREE.Group(); scene.add(grp);
+scene.add(new THREE.Mesh(new THREE.BoxGeometry(2 * W, 2 * S, 2 * S), mat(0xdfe6ea, { transparent: true, opacity: 0.35, depthWrite: false })));
+const faceMesh = {};
+for (const f of Object.keys(FACES)) { const p = [...f].map(c => new THREE.Vector3(...PT[c])); const g = new THREE.BufferGeometry().setFromPoints([p[0], p[1], p[2], p[0], p[2], p[3]]); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false })); scene.add(m); faceMesh[f] = m; }
+const dir = e => new THREE.Vector3(...PT[e[1]]).sub(new THREE.Vector3(...PT[e[0]])).normalize();
+function rel(a, b) { if (a === b) return 'sel'; if ([...a].some(c => b.includes(c))) return 'cross'; return Math.abs(dir(a).dot(dir(b))) > 0.99 ? 'para' : 'skew'; }
+let cur = 'AB';
+function build() {
+  grp.clear(); const out = { para: [], cross: [], skew: [] };
+  for (const e of EDGES) {
+    const r = rel(cur, e); if (out[r]) out[r].push(e);
+    const a = new THREE.Vector3(...PT[e[0]]), b = new THREE.Vector3(...PT[e[1]]), len = a.distanceTo(b);
+    const show = r === 'sel' || $('show_' + r).checked;
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r === 'sel' ? 0.13 : 0.09, r === 'sel' ? 0.13 : 0.09, len, 12), mat(show ? COL[r] : 0xb9bec4));
+    m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); grp.add(m);
+  }
+  // 面との関係：辺をふくむ面／平行な面／垂直な面
+  const fo = { in: [], para: [], perp: [] };
+  for (const f of Object.keys(FACES)) { const n = [...cur].filter(c => f.includes(c)).length; const k = n === 2 ? 'in' : n === 1 ? 'perp' : 'para'; fo[k].push(f); faceMesh[f].material.opacity = $('faces').checked && k !== 'in' ? 0.35 : 0; faceMesh[f].material.color.setHex(k === 'para' ? 0x2f7fd0 : 0x3f9d5a); }
+  const L = a => a.map(e => '辺' + e).join('・');
+  $('big').textContent = '辺' + cur; $('sub').textContent = 'この辺と、ほかの11本の辺の位置関係';
+  $('sP').textContent = L(out.para); $('sX').textContent = L(out.cross); $('sN').textContent = L(out.skew);
+  $('resNote').innerHTML = '<strong>ねじれの位置＝平行でもなく、交わりもしない。</strong><br>空間の中の2つの直線の位置関係は、①<span style="color:#3f9d5a;font-weight:800">交わる</span>、②<span style="color:#2f7fd0;font-weight:800">平行</span>、③<span style="color:#d6352b;font-weight:800">ねじれの位置</span> の3つです。①と②は同じ平面の上にありますが、③は同じ平面の上にありません。<br>辺' + cur + 'とねじれの位置にある辺は、「辺' + cur + 'と平行な辺（' + out.para.length + '本）」と「交わる辺（' + out.cross.length + '本）」をのぞいた <b>' + out.skew.length + '本</b> です。<br><b>面との関係</b>：辺' + cur + 'と平行な面は ' + fo.para.map(f => '面' + f).join('・') + '、垂直な面は ' + fo.perp.map(f => '面' + f).join('・') + ' です（辺' + cur + 'をふくむ面は ' + fo.in.map(f => '面' + f).join('・') + '）。';
+  window.SHARE = '直方体の辺' + cur + 'と「ねじれの位置」にある辺は' + out.skew.length + '本（' + L(out.skew) + '）📐\n3Dで回して確かめる👇';
+}
+$('edges').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.e; $('edges').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); build(); });
+['show_para', 'show_cross', 'show_skew', 'faces'].forEach(k => $(k).addEventListener('change', build));
+build();
+
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'nejire-ichi-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/result-fx.js?v=4"></script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/kakuchu-enchu-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/kakuchu-enchu-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/kakuchu-enchu-3d.png">
+<title>角柱と円柱 3D｜面・辺・頂点の数を回して数える（三角柱〜八角柱・円柱・角すい・円すい）｜シミュラボ</title>
+<meta name="description" content="三角柱・四角柱・五角柱・六角柱・八角柱・円柱と、角すい・円すいを3Dで回して、底面と側面の形、面・辺・頂点の数を確かめられる無料シミュレーター。小学5年算数「角柱と円柱」、中学1年数学「空間図形」の授業に。">
+<meta property="og:title" content="角柱と円柱 3D｜面・辺・頂点の数を回して数える（三角柱〜八角柱・円柱・角すい・円すい）">
+<meta property="og:description" content="六角柱の辺は何本？回して数えると、きまりが見えてくる。角柱と円柱を3Dで。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/kakuchu-enchu-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "角柱と円柱 3D（面・辺・頂点の数）", "url": "https://shimulabo.com/sims/kakuchu-enchu-3d/", "description": "三角柱・四角柱・五角柱・六角柱・八角柱・円柱と、角すい・円すいを3Dで回して、底面と側面の形、面・辺・頂点の数を確かめられる無料シミュレーター。小学5年算数「角柱と円柱」、中学1年数学「空間図形」の授業に。", "applicationCategory": "EducationalApplication", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "角柱と円柱 3D（面・辺・頂点の数）", "item": "https://shimulabo.com/sims/kakuchu-enchu-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "角柱の面・辺・頂点の数のきまりは？", "acceptedAnswer": {"@type": "Answer", "text": "底面がn角形の角柱では、面はn＋2、辺はn×3、頂点はn×2です。六角柱なら面8・辺18・頂点12になります。"}}, {"@type": "Question", "name": "角柱と円柱のちがいは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "角柱は底面が多角形で、側面は平らな長方形です。円柱は底面が円で、側面は曲面です。"}}, {"@type": "Question", "name": "角柱の底面と側面はどんな関係ですか？", "acceptedAnswer": {"@type": "Answer", "text": "2つの底面は合同で、たがいに平行です。側面は底面に垂直です。"}}, {"@type": "Question", "name": "角すいの面・辺・頂点の数は？", "acceptedAnswer": {"@type": "Answer", "text": "底面がn角形の角すいでは、面はn＋1、辺はn×2、頂点はn＋1です。四角すいなら面5・辺8・頂点5です。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+<style>#big{font-size:clamp(24px,6vw,42px);line-height:1.3}</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>算数・数学の授業向け<span>›</span><span class="cur">角柱と円柱 3D（面・辺・頂点の数）</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">算数・数学の授業向け ／ 3D</div>
+    <h1>角柱と円柱 3D（面・辺・頂点の数）</h1>
+    <p class="lead">角柱の面・辺・頂点の数には、きまりがあります。底面の形を変えながら、立体を回して数えてみましょう。</p>
+  </div>
+
+  <section class="panel">
+    <h2>🧊 3Dで見る（ドラッグで回転）</h2>
+    
+    <div class="view3d" id="view">
+      <div class="load">3D模型を読み込み中…</div>
+      
+    </div>
+    <div class="cam-row" id="camRow"><button data-v="persp" class="on">ななめから</button><button data-v="top">真上から（底面の形）</button><button data-v="side">真横から</button></div>
+    
+  </section>
+
+  <section class="panel">
+    <h2>🏛️ 底面の形と、立体の種類</h2>
+    <div class="pick-row" id="bases"></div><div class="pick-row" id="kinds"></div><div class="chk-row"><label><input type="checkbox" id="dots" checked> 頂点に赤い印をつける</label></div>
+  </section>
+
+  <section class="panel" id="resultPanel">
+    <div class="result">
+      <div class="label" id="resLabel">この立体は</div>
+      <div class="big"><span id="big">—</span><span class="unit" id="bigUnit"></span></div>
+      <div class="sub" id="sub">—</div>
+      <div class="statline"><div class="stat"><div class="k">面の数</div><div class="v" id="sF">—</div></div><div class="stat"><div class="k">辺の数</div><div class="v" id="sE">—</div></div><div class="stat"><div class="k">頂点の数</div><div class="v accent" id="sV">—</div></div></div>
+      <div class="note" id="resNote" style="margin-top:14px;text-align:left;"></div>
+      <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+      <div class="share-row">
+        <button class="btn btn-x" id="shareBtn">𝕏 で結果をシェア</button>
+        <button class="btn btn-ghost" id="copyBtn">結果をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <article class="article">
+    <h2>角柱・円柱のきまり</h2>
+    <p>だいだい色の面が<b>底面</b>、青い面が<b>側面</b>です。角柱の2つの底面は合同で平行、側面は長方形（または正方形）で底面に垂直です。</p>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>立体</th><th>面</th><th>辺</th><th>頂点</th></tr>
+    <tr><td>三角柱</td><td>5</td><td>9</td><td>6</td></tr>
+    <tr><td>四角柱</td><td>6</td><td>12</td><td>8</td></tr>
+    <tr><td>五角柱</td><td>7</td><td>15</td><td>10</td></tr>
+    <tr><td>六角柱</td><td>8</td><td>18</td><td>12</td></tr>
+    <tr><td>n角柱</td><td>n＋2</td><td>n×3</td><td>n×2</td></tr>
+    <tr><td>n角すい</td><td>n＋1</td><td>n×2</td><td>n＋1</td></tr></table></div>
+    <p>円柱の側面は曲面で、切りひらくと長方形になります。円すいの側面は、切りひらくとおうぎ形になります。</p>
+    <h2>授業での使い方（例）</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>学年・教科</th><th>単元・内容</th></tr><tr><td>小学5年 算数</td><td>基本的な角柱や円柱（底面・側面、面・辺・頂点）</td></tr><tr><td>中学1年 数学</td><td>空間図形（基本的な柱体や錐体）</td></tr></table></div>
+    <p><b>流れの例</b></p><ol><li>三角柱を回して見せ、面・辺・頂点の数をノートに書かせる。</li><li>四角柱・五角柱・六角柱と変えて表にまとめ、「底面がn角形なら？」ときまりを見つけさせる。</li><li>八角柱→円柱と切りかえ、「角をふやすと円柱に近づく」ことを見せる。中学では角すい・円すいに広げる。</li></ol>
+
+    <h2>引用・転載について</h2>
+    <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業資料への引用を歓迎します。</p>
+    <div class="note">推奨クレジット表記：<code>出典：シミュラボ「角柱と円柱 3D（面・辺・頂点の数）」 https://shimulabo.com/sims/kakuchu-enchu-3d/</code></div>
+    <h2>よくある質問</h2><dl class="faq"><dt>角柱の面・辺・頂点の数のきまりは？</dt><dd>底面がn角形の角柱では、面はn＋2、辺はn×3、頂点はn×2です。六角柱なら面8・辺18・頂点12になります。</dd><dt>角柱と円柱のちがいは何ですか？</dt><dd>角柱は底面が多角形で、側面は平らな長方形です。円柱は底面が円で、側面は曲面です。</dd><dt>角柱の底面と側面はどんな関係ですか？</dt><dd>2つの底面は合同で、たがいに平行です。側面は底面に垂直です。</dd><dt>角すいの面・辺・頂点の数は？</dt><dd>底面がn角形の角すいでは、面はn＋1、辺はn×2、頂点はn＋1です。四角すいなら面5・辺8・頂点5です。</dd></dl>
+  </article>
+
+  <aside class="jugyou-hub" aria-label="先生向けの案内" style="margin:28px 0;background:var(--teal-l);border-left:2px solid var(--teal);padding:16px 18px;">
+    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・美術・体育・英語ほか）</div>
+    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>
+    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2);">🐣 先生向け：授業の流れと発問の例は、教員向けブログ「ひよっこ教員向上委員会」の <a href="https://piyopiyo-teacher.com/jugyou-3d-kyozai/" target="_blank" rel="noopener" style="font-weight:800;">授業で使える3D教材と授業の流れ</a> にまとめています。</p>
+  </aside>
+
+  <section class="series3d" aria-label="3Dシリーズ">
+    <h2>🧊 3Dで触れるシリーズ</h2>
+    <div class="related-grid"><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🧊</span><span>立方体の切断 3D</span></a><a class="related-card" href="../kaitentai-3d/"><span class="e">🌀</span><span>回転体 3D</span></a><a class="related-card" href="../toueizu-3d/"><span class="e">🧱</span><span>投影図・第三角法 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">💧</span><span>すい体と球の体積くらべ 3D</span></a><a class="related-card" href="../chokuhoutai-taiseki-3d/"><span class="e">🧊</span><span>直方体の体積 3D（1cm³の積み木で数える）</span></a><a class="related-card" href="../seitamentai-3d/"><span class="e">🔷</span><span>正多面体 3D（5種類を回して見る）</span></a><a class="related-card" href="../nejire-ichi-3d/"><span class="e">📐</span><span>ねじれの位置 3D（直線と平面の位置関係）</span></a><a class="related-card" href="../sanheihou-kukan-3d/"><span class="e">📏</span><span>空間の三平方の定理 3D（対角線・高さ）</span></a><a class="related-card" href="../souji-taiseki-3d/"><span class="e">📦</span><span>相似な立体の体積比 3D</span></a><a class="related-card" href="../ensui-kyokusen-3d/"><span class="e">🔺</span><span>円すい曲線 3D（円・だ円・放物線・双曲線）</span></a><a class="related-card" href="../kuukan-zahyou-3d/"><span class="e">📍</span><span>空間の座標 3D（位置の表し方）</span></a><a class="related-card" href="../mizu-kasa-3d/"><span class="e">🥛</span><span>水のかさ 3D（L・dL・mL）</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../chikyu-hiruyoru-3d/"><span class="e">🌍</span><span>昼と夜の地球 3D</span></a></div>
+  </section>
+
+  <nav class="related" aria-label="related">
+    <h2>ほかのシミュレーション</h2>
+    <div class="related-grid"><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../seitamentai-3d/"><span class="e">🔷</span><span>正多面体 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">🧪</span><span>体積くらべ 3D</span></a><a class="related-card" href="../kaitentai-3d/"><span class="e">🌀</span><span>回転体 3D</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュも見てみたい？</h2>
+    <p>あなたの「これ数字で見たい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+    <div style="margin-top:12px;"><a href="../../board/" style="font-size:13px;font-weight:800;">📋 みんなのリクエストと進み具合を見る →</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script>
+window.SHARE = '';
+document.getElementById('shareBtn').addEventListener('click', () => window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(window.SHARE) + '&url=' + encodeURIComponent(location.href) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'));
+document.getElementById('copyBtn').addEventListener('click', async () => { const b = document.getElementById('copyBtn'); try { await navigator.clipboard.writeText(window.SHARE + '\n' + location.href); b.textContent = 'コピーしました ✓'; setTimeout(() => b.textContent = '結果をコピー', 1600); } catch { alert(window.SHARE); } });
+</script>
+<script type="module">
+import { THREE, createView, mat } from '../../assets/three/sim3d.js';
+const $ = id => document.getElementById(id);
+const PI = Math.PI;
+const v = createView($('view'), {
+  views: { persp: { tgt: [0, 2.5, 0], dist: 20, th: 0.6, ph: 0.4 }, top: { tgt: [0, 2.5, 0], dist: 20, th: 0, ph: 1.45 }, side: { tgt: [0, 2.5, 0], dist: 20, th: 0, ph: 0.02 } },
+  camRow: '#camRow', bg: 0xf3f0ea, minDist: 6, maxDist: 60,
+});
+const { scene } = v;
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), mat(0xe9e4d8)); ground.rotation.x = -PI / 2; ground.receiveShadow = true; scene.add(ground);
+const BASES = [[3, '三角'], [4, '四角'], [5, '五角'], [6, '六角'], [8, '八角'], [0, '円']];
+let n = 3, kind = 'chu', grp = null; const dots = [];
+$('bases').innerHTML = BASES.map(([k, t], i) => '<button data-n="' + k + '"' + (i === 0 ? ' class="on"' : '') + '>' + t + '</button>').join('');
+$('kinds').innerHTML = '<button data-k="chu" class="on">柱（角柱・円柱）</button><button data-k="sui">すい（角すい・円すい）</button>';
+const side = mat(0x8fb8d8, { transparent: true, opacity: 0.78, side: THREE.DoubleSide }), base = mat(0xe9a23b, { side: THREE.DoubleSide }), lineM = new THREE.LineBasicMaterial({ color: 0x22262b }), dotM = mat(0xd6352b);
+function build() {
+  if (grp) scene.remove(grp); grp = new THREE.Group(); scene.add(grp);
+  const R = 2.6, H = 5, seg = n || 64, chu = kind === 'chu';
+  const g = new THREE.CylinderGeometry(chu ? R : 0, R, H, seg, 1, true); const m = new THREE.Mesh(g, side); m.position.y = H / 2; m.castShadow = true; grp.add(m);
+  const cap = y => { const c = new THREE.Mesh(new THREE.CircleGeometry(R, seg), base); c.rotation.x = -PI / 2; c.rotation.z = n ? PI / 2 - PI / seg + (seg % 2 ? PI / seg : 0) : 0; c.position.y = y; return c; };
+  // CylinderGeometry の頂点は θ=0 が +z。CircleGeometry（xy平面で θ=0 が +x）を x軸で倒すと合わないので、底面は自前で作る
+  const poly = y => { const s = new THREE.Shape(); for (let i = 0; i < seg; i++) { const a = i / seg * 2 * PI; i ? s.lineTo(R * Math.sin(a), -R * Math.cos(a)) : s.moveTo(R * Math.sin(a), -R * Math.cos(a)); } s.closePath(); const c = new THREE.Mesh(new THREE.ShapeGeometry(s), base); c.rotation.x = -PI / 2; c.position.y = y; return c; };
+  void cap; grp.add(poly(0.01)); if (chu) grp.add(poly(H));
+  if (n) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.CylinderGeometry(chu ? R : 0, R, H, seg, 1, false)), lineM); e.position.y = H / 2; grp.add(e);
+    if ($('dots').checked) { for (let i = 0; i < n; i++) { const a = i / n * 2 * PI; for (const y of chu ? [0, H] : [0]) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 12), dotM); d.position.set(R * Math.sin(a), y, R * Math.cos(a)); grp.add(d); } } if (!chu) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 12), dotM); d.position.set(0, H, 0); grp.add(d); } }
+  }
+  const nm = n ? BASES.find(b => b[0] === n)[1] : '円', name = n ? nm + (chu ? '柱' : 'すい') : (chu ? '円柱' : '円すい');
+  const F = n ? (chu ? n + 2 : n + 1) : (chu ? 3 : 2), E = n ? (chu ? 3 * n : 2 * n) : 0, V = n ? (chu ? 2 * n : n + 1) : (chu ? 0 : 1);
+  $('big').textContent = name; $('sub').textContent = '底面は' + (n ? '正' + nm + '形' : '円') + '、側面は' + (n ? (chu ? '長方形が ' + n + ' つ' : '二等辺三角形が ' + n + ' つ') : '曲面（ひらくと' + (chu ? '長方形' : 'おうぎ形') + '）');
+  $('sF').textContent = n ? F + ' つ（底面 ' + (chu ? 2 : 1) + '＋側面 ' + n + '）' : (chu ? '底面 2・側面 1（曲面）' : '底面 1・側面 1（曲面）'); $('sE').textContent = n ? E + ' 本' : '—（辺はありません）'; $('sV').textContent = n ? V + ' こ' : (chu ? '—' : '1 こ（頂点）');
+  $('resNote').innerHTML = n ? '<strong>' + name + '：面 ' + F + '・辺 ' + E + '・頂点 ' + V + '。</strong><br>' + (chu ? '底面が' + n + '角形の角柱では、<b>面＝' + n + '＋2</b>、<b>辺＝' + n + '×3</b>、<b>頂点＝' + n + '×2</b> になります。2つの底面は合同で平行、側面は底面に垂直な長方形です。' : '底面が' + n + '角形の角すいでは、<b>面＝' + n + '＋1</b>、<b>辺＝' + n + '×2</b>、<b>頂点＝' + n + '＋1</b> になります。') + '<br>どの立体でも、頂点 − 辺 ＋ 面 ＝ ' + V + ' − ' + E + ' ＋ ' + F + ' ＝ <b>' + (V - E + F) + '</b> です（オイラーの多面体定理）。'
+    : '<strong>' + name + 'の側面は、平らではなく曲面。</strong><br>' + (chu ? '円柱は、2つの底面が合同な円で平行、側面は曲面です。側面を切りひらくと長方形になり、その横の長さは底面の円周と同じです。' : '円すいは、底面が円で、側面は曲面です。側面を切りひらくと、おうぎ形になります。') + '底面の角を増やしていくと（三角→四角→…→八角）、形がだんだん' + name + 'に近づきます。';
+  window.SHARE = name + 'の面・辺・頂点の数は？' + (n ? '面' + F + '・辺' + E + '・頂点' + V : '') + '\n角柱と円柱を3Dで回して確かめる👇';
+}
+$('bases').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; n = +b.dataset.n; $('bases').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); build(); });
+$('kinds').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; kind = b.dataset.k; $('kinds').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); build(); });
+$('dots').addEventListener('change', build);
+build();
+
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'kakuchu-enchu-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/result-fx.js?v=4"></script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>

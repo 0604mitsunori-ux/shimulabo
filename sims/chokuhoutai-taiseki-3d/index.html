@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/chokuhoutai-taiseki-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/chokuhoutai-taiseki-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/chokuhoutai-taiseki-3d.png">
+<title>直方体の体積 3D｜たて×横×高さを1cm³の積み木で確かめる（小5算数）｜シミュラボ</title>
+<meta name="description" content="たて・横・高さを変えて、直方体の中に1cm³の立方体が何個入るかを3Dで確かめられる無料シミュレーター。1だんずつ積んで「1だんの個数×だんの数」から、体積の公式（たて×横×高さ）の意味が分かる。小学5年算数「直方体や立方体の体積」の授業に。">
+<meta property="og:title" content="直方体の体積 3D｜たて×横×高さを1cm³の積み木で確かめる（小5算数）">
+<meta property="og:description" content="たて×横×高さは、なぜ体積？1cm³の積み木を1だんずつ積むと分かる。3Dで確かめる。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/chokuhoutai-taiseki-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "直方体の体積 3D（1cm³の積み木で数える）", "url": "https://shimulabo.com/sims/chokuhoutai-taiseki-3d/", "description": "たて・横・高さを変えて、直方体の中に1cm³の立方体が何個入るかを3Dで確かめられる無料シミュレーター。1だんずつ積んで「1だんの個数×だんの数」から、体積の公式（たて×横×高さ）の意味が分かる。小学5年算数「直方体や立方体の体積」の授業に。", "applicationCategory": "EducationalApplication", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "直方体の体積 3D（1cm³の積み木で数える）", "item": "https://shimulabo.com/sims/chokuhoutai-taiseki-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "直方体の体積はどうやって求めますか？", "acceptedAnswer": {"@type": "Answer", "text": "たて×横×高さで求めます。たて3cm・横5cm・高さ4cmなら、3×5×4＝60cm³です。"}}, {"@type": "Question", "name": "なぜ、たて×横×高さで体積が求められるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "1だん目に1cm³の立方体が「たて×横」個ならび、それが高さの数だけ重なるからです。1だんの個数×だんの数＝たて×横×高さになります。"}}, {"@type": "Question", "name": "1cm³は何mLですか？", "acceptedAnswer": {"@type": "Answer", "text": "1cm³は1mLと同じ大きさです。1000cm³が1Lです。"}}, {"@type": "Question", "name": "体積と表面積のちがいは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "体積は立体の中身の大きさ（かさ）で、単位はcm³など。表面積は立体の表面全体の面積で、単位はcm²などです。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>算数・数学の授業向け<span>›</span><span class="cur">直方体の体積 3D（1cm³の積み木で数える）</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">算数・数学の授業向け ／ 3D</div>
+    <h1>直方体の体積 3D（1cm³の積み木で数える）</h1>
+    <p class="lead">直方体の体積は「たて×横×高さ」。でも、なぜかけ算で求められるのでしょう。1辺1cmの立方体（1cm³）を1だんずつ積んで、数えてみましょう。</p>
+  </div>
+
+  <section class="panel">
+    <h2>🧊 3Dで見る（ドラッグで回転）</h2>
+    
+    <div class="view3d" id="view">
+      <div class="load">3D模型を読み込み中…</div>
+      
+    </div>
+    <div class="cam-row" id="camRow"><button data-v="persp" class="on">ななめから</button><button data-v="top">真上から（1だん目）</button><button data-v="front">真横から（だんの数）</button></div>
+    <div class="play-row"><button class="btn btn-primary" id="playBtn">▶ 1だんずつ積む</button><input type="range" id="lay" min="0" max="4" value="4" aria-label="積むだんの数"><span class="val" id="layL" style="min-width:9em;text-align:right;font-weight:800"></span></div>
+  </section>
+
+  <section class="panel">
+    <h2>🧊 直方体の大きさ</h2>
+    <div class="ctl-grid"><div class="field"><div class="slider-head"><label for="b">たて</label><span class="val" id="bL"></span></div><input type="range" id="b" min="1" max="8" step="1" value="3"></div><div class="field"><div class="slider-head"><label for="a">横</label><span class="val" id="aL"></span></div><input type="range" id="a" min="1" max="8" step="1" value="5"></div><div class="field"><div class="slider-head"><label for="c">高さ</label><span class="val" id="cL"></span></div><input type="range" id="c" min="1" max="8" step="1" value="4"></div></div>
+  </section>
+
+  <section class="panel" id="resultPanel">
+    <div class="result">
+      <div class="label" id="resLabel">体積は</div>
+      <div class="big"><span id="big">—</span><span class="unit" id="bigUnit">cm³</span></div>
+      <div class="sub" id="sub">—</div>
+      <div class="statline"><div class="stat"><div class="k">たて×横×高さ</div><div class="v" id="sF">—</div></div><div class="stat"><div class="k">1だんの個数（たて×横）</div><div class="v" id="sL">—</div></div><div class="stat"><div class="k">表面積</div><div class="v accent" id="sS">—</div></div></div>
+      <div class="note" id="resNote" style="margin-top:14px;text-align:left;"></div>
+      <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+      <div class="share-row">
+        <button class="btn btn-x" id="shareBtn">𝕏 で結果をシェア</button>
+        <button class="btn btn-ghost" id="copyBtn">結果をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <article class="article">
+    <h2>この計算について</h2>
+    <p>1辺が1cmの立方体の体積を 1cm³（1立方センチメートル）といいます。直方体の体積は、この立方体が何個分あるかで表します。色は1だんごとに変えてあります。</p>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>立体</th><th>体積の公式</th></tr>
+    <tr><td>直方体</td><td>たて × 横 × 高さ</td></tr>
+    <tr><td>立方体</td><td>1辺 × 1辺 × 1辺</td></tr></table></div>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>体積の単位</th><th>関係</th></tr>
+    <tr><td>1 cm³</td><td>1辺が1cmの立方体の体積。1 mL と同じ</td></tr>
+    <tr><td>1000 cm³</td><td>1辺が10cmの立方体の体積。1 L と同じ</td></tr>
+    <tr><td>1 m³</td><td>1辺が1mの立方体の体積。1000000 cm³（100×100×100）、1000 L</td></tr></table></div>
+    <h2>授業での使い方（例）</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>学年・教科</th><th>単元・内容</th></tr><tr><td>小学5年 算数</td><td>立方体及び直方体の体積（体積の単位 cm³・m³、体積の求め方）</td></tr></table></div>
+    <p><b>流れの例</b></p><ol><li>たて3cm・横5cm・高さ4cmの直方体を見せ、「1cm³の積み木は何個入る？」と予想させる。</li><li>「▶ 1だんずつ積む」をおし、1だん目が何個か、それが何だんあるかを数えさせる。</li><li>「1だんの個数×だんの数」を式にして、たて×横×高さの公式にまとめる。大きさを変えて確かめる。</li></ol>
+    <p>実物の1cm³の積み木（算数セットなど）で1だん分だけ作ってから画面を見せると、数え方がつながります。</p>
+
+    <h2>引用・転載について</h2>
+    <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業資料への引用を歓迎します。</p>
+    <div class="note">推奨クレジット表記：<code>出典：シミュラボ「直方体の体積 3D（1cm³の積み木で数える）」 https://shimulabo.com/sims/chokuhoutai-taiseki-3d/</code></div>
+    <h2>よくある質問</h2><dl class="faq"><dt>直方体の体積はどうやって求めますか？</dt><dd>たて×横×高さで求めます。たて3cm・横5cm・高さ4cmなら、3×5×4＝60cm³です。</dd><dt>なぜ、たて×横×高さで体積が求められるのですか？</dt><dd>1だん目に1cm³の立方体が「たて×横」個ならび、それが高さの数だけ重なるからです。1だんの個数×だんの数＝たて×横×高さになります。</dd><dt>1cm³は何mLですか？</dt><dd>1cm³は1mLと同じ大きさです。1000cm³が1Lです。</dd><dt>体積と表面積のちがいは何ですか？</dt><dd>体積は立体の中身の大きさ（かさ）で、単位はcm³など。表面積は立体の表面全体の面積で、単位はcm²などです。</dd></dl>
+  </article>
+
+  <aside class="jugyou-hub" aria-label="先生向けの案内" style="margin:28px 0;background:var(--teal-l);border-left:2px solid var(--teal);padding:16px 18px;">
+    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・美術・体育・英語ほか）</div>
+    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>
+    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2);">🐣 先生向け：授業の流れと発問の例は、教員向けブログ「ひよっこ教員向上委員会」の <a href="https://piyopiyo-teacher.com/jugyou-3d-kyozai/" target="_blank" rel="noopener" style="font-weight:800;">授業で使える3D教材と授業の流れ</a> にまとめています。</p>
+  </aside>
+
+  <section class="series3d" aria-label="3Dシリーズ">
+    <h2>🧊 3Dで触れるシリーズ</h2>
+    <div class="related-grid"><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🧊</span><span>立方体の切断 3D</span></a><a class="related-card" href="../kaitentai-3d/"><span class="e">🌀</span><span>回転体 3D</span></a><a class="related-card" href="../toueizu-3d/"><span class="e">🧱</span><span>投影図・第三角法 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">💧</span><span>すい体と球の体積くらべ 3D</span></a><a class="related-card" href="../kakuchu-enchu-3d/"><span class="e">🏛️</span><span>角柱と円柱 3D（面・辺・頂点の数）</span></a><a class="related-card" href="../seitamentai-3d/"><span class="e">🔷</span><span>正多面体 3D（5種類を回して見る）</span></a><a class="related-card" href="../nejire-ichi-3d/"><span class="e">📐</span><span>ねじれの位置 3D（直線と平面の位置関係）</span></a><a class="related-card" href="../sanheihou-kukan-3d/"><span class="e">📏</span><span>空間の三平方の定理 3D（対角線・高さ）</span></a><a class="related-card" href="../souji-taiseki-3d/"><span class="e">📦</span><span>相似な立体の体積比 3D</span></a><a class="related-card" href="../ensui-kyokusen-3d/"><span class="e">🔺</span><span>円すい曲線 3D（円・だ円・放物線・双曲線）</span></a><a class="related-card" href="../kuukan-zahyou-3d/"><span class="e">📍</span><span>空間の座標 3D（位置の表し方）</span></a><a class="related-card" href="../mizu-kasa-3d/"><span class="e">🥛</span><span>水のかさ 3D（L・dL・mL）</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../chikyu-hiruyoru-3d/"><span class="e">🌍</span><span>昼と夜の地球 3D</span></a></div>
+  </section>
+
+  <nav class="related" aria-label="related">
+    <h2>ほかのシミュレーション</h2>
+    <div class="related-grid"><a class="related-card" href="../mizu-kasa-3d/"><span class="e">🥛</span><span>水のかさ 3D（L・dL・mL）</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">🧪</span><span>体積くらべ 3D</span></a><a class="related-card" href="../souji-taiseki-3d/"><span class="e">📦</span><span>相似な立体の体積比 3D</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュも見てみたい？</h2>
+    <p>あなたの「これ数字で見たい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+    <div style="margin-top:12px;"><a href="../../board/" style="font-size:13px;font-weight:800;">📋 みんなのリクエストと進み具合を見る →</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script>
+window.SHARE = '';
+document.getElementById('shareBtn').addEventListener('click', () => window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(window.SHARE) + '&url=' + encodeURIComponent(location.href) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'));
+document.getElementById('copyBtn').addEventListener('click', async () => { const b = document.getElementById('copyBtn'); try { await navigator.clipboard.writeText(window.SHARE + '\n' + location.href); b.textContent = 'コピーしました ✓'; setTimeout(() => b.textContent = '結果をコピー', 1600); } catch { alert(window.SHARE); } });
+</script>
+<script type="module">
+import { THREE, createView, mat } from '../../assets/three/sim3d.js';
+const $ = id => document.getElementById(id);
+const v = createView($('view'), {
+  views: { persp: { tgt: [0, 2, 0], dist: 26, th: 0.7, ph: 0.45 }, top: { tgt: [0, 0, 0], dist: 26, th: 0, ph: 1.45 }, front: { tgt: [0, 3, 0], dist: 24, th: 0, ph: 0.05 } },
+  camRow: '#camRow', bg: 0xf3f0ea, minDist: 6, maxDist: 70,
+});
+const { scene } = v;
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), mat(0xe9e4d8)); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const MAX = 8 * 8 * 8, geo = new THREE.BoxGeometry(0.94, 0.94, 0.94);
+const cubes = new THREE.InstancedMesh(geo, mat(0xffffff), MAX); cubes.castShadow = cubes.receiveShadow = true; scene.add(cubes);
+const frame = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x22262b })); scene.add(frame);
+const lA = v.label('', [0, 0, 0]), lB = v.label('', [0, 0, 0]), lC = v.label('', [0, 0, 0]);
+const M = new THREE.Matrix4(), C = new THREE.Color(), COLS = [0xe9a23b, 0x4f9fd8, 0x6fb36a, 0xd9644a, 0x9a7fd1, 0xe3c33d, 0x3fb5a8, 0xc77fb0];
+function draw() {
+  const a = +$('a').value, b = +$('b').value, c = +$('c').value;
+  $('lay').max = c; if (+$('lay').value > c || $('lay').dataset.full === '1') $('lay').value = c;
+  const lay = +$('lay').value; $('lay').dataset.full = lay === c ? '1' : '0';
+  let n = 0;
+  for (let y = 0; y < lay; y++) for (let x = 0; x < a; x++) for (let z = 0; z < b; z++) {
+    M.makeTranslation(x - a / 2 + 0.5, y + 0.5, z - b / 2 + 0.5); cubes.setMatrixAt(n, M); cubes.setColorAt(n, C.setHex(COLS[y % COLS.length])); n++;
+  }
+  cubes.count = n; cubes.instanceMatrix.needsUpdate = true; if (cubes.instanceColor) cubes.instanceColor.needsUpdate = true;
+  frame.geometry.dispose(); frame.geometry = new THREE.EdgesGeometry(new THREE.BoxGeometry(a, c, b)); frame.position.set(0, c / 2, 0);
+  lA.set('たて ' + b + 'cm'); lA.at(a / 2 + 0.6, 0.2, 0); lB.set('横 ' + a + 'cm'); lB.at(0, 0.2, b / 2 + 0.6); lC.set('高さ ' + c + 'cm'); lC.at(-a / 2 - 0.5, c / 2, b / 2 + 0.3);
+  v.goal.tgt.set(0, c / 2, 0); v.goal.dist = 12 + Math.max(a, b, c) * 2.2;
+  const V = a * b * c, S = 2 * (a * b + b * c + c * a);
+  $('aL').textContent = a + ' cm'; $('bL').textContent = b + ' cm'; $('cL').textContent = c + ' cm'; $('layL').textContent = lay + ' だん目まで（' + a * b * lay + '個）';
+  $('big').textContent = V; $('sub').textContent = '1辺が1cmの立方体（1cm³）が ' + V + ' 個分';
+  $('sF').textContent = b + ' × ' + a + ' × ' + c + ' ＝ ' + V; $('sL').textContent = b + ' × ' + a + ' ＝ ' + a * b + ' 個'; $('sS').textContent = S + ' cm²';
+  $('resNote').innerHTML = '<strong>1だんに ' + a * b + ' 個、それが ' + c + ' だん。</strong><br>直方体の体積は、1cm³の立方体が何個分あるかで表します。1だん目に「たて×横」＝' + a * b + '個ならび、それが高さの分だけ' + c + 'だん重なるので、' + a * b + '×' + c + '＝' + V + '個。だから <b>直方体の体積＝たて×横×高さ</b> です。' + (a === b && b === c ? '<br>3つの辺が同じ長さなので、これは立方体です（立方体の体積＝1辺×1辺×1辺）。' : '') + (V >= 1000 ? '<br>1000cm³＝1L（リットル）なので、この箱には ' + (V / 1000) + ' L の水が入ります。' : '');
+  window.SHARE = 'たて' + b + 'cm・横' + a + 'cm・高さ' + c + 'cmの直方体は、1cm³の積み木' + V + '個分📦\n体積の公式を積み木で確かめる3D👇';
+}
+['a', 'b', 'c'].forEach(k => $(k).addEventListener('input', draw));
+$('lay').addEventListener('input', () => { $('lay').dataset.full = '0'; draw(); });
+let playing = false, acc = 0;
+$('playBtn').onclick = () => { playing = true; $('lay').value = 0; $('lay').dataset.full = '0'; draw(); };
+v.onFrame((t, dt) => { if (!playing) return; acc += dt; if (acc > 0.7) { acc = 0; const c = +$('c').value, l = +$('lay').value; if (l >= c) { playing = false; return; } $('lay').value = l + 1; draw(); } });
+$('lay').dataset.full = '1'; draw();
+
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'chokuhoutai-taiseki-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/result-fx.js?v=4"></script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>

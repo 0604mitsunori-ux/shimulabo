@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/sanheihou-kukan-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/sanheihou-kukan-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/sanheihou-kukan-3d.png">
+<title>空間図形の三平方の定理 3D｜直方体の対角線・正四角すいと円すいの高さを求める（中3数学）｜シミュラボ</title>
+<meta name="description" content="直方体の対角線の長さ、正四角すいの高さ、円すいの高さを、立体の中の直角三角形を色で示しながら求められる無料3Dシミュレーター。辺の長さを変えると式と答えが変わる。中学3年数学「三平方の定理（空間図形への利用）」の授業に。">
+<meta property="og:title" content="空間図形の三平方の定理 3D｜直方体の対角線・正四角すいと円すいの高さを求める（中3数学）">
+<meta property="og:description" content="直方体の対角線は√(a²＋b²＋c²)。三平方の定理を2回使うところを、3Dで見える形に。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/sanheihou-kukan-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "空間の三平方の定理 3D（対角線・高さ）", "url": "https://shimulabo.com/sims/sanheihou-kukan-3d/", "description": "直方体の対角線の長さ、正四角すいの高さ、円すいの高さを、立体の中の直角三角形を色で示しながら求められる無料3Dシミュレーター。辺の長さを変えると式と答えが変わる。中学3年数学「三平方の定理（空間図形への利用）」の授業に。", "applicationCategory": "EducationalApplication", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "空間の三平方の定理 3D（対角線・高さ）", "item": "https://shimulabo.com/sims/sanheihou-kukan-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "直方体の対角線の長さの求め方は？", "acceptedAnswer": {"@type": "Answer", "text": "横a・たてb・高さcの直方体の対角線は √(a²＋b²＋c²) です。底面の対角線を求めてから、もう一度三平方の定理を使います。"}}, {"@type": "Question", "name": "立方体の対角線の長さは？", "acceptedAnswer": {"@type": "Answer", "text": "1辺がaの立方体の対角線は √3×a です。1辺が2cmなら 2√3cm（約3.46cm）です。"}}, {"@type": "Question", "name": "正四角すいの高さはどうやって求めますか？", "acceptedAnswer": {"@type": "Answer", "text": "頂点から底面に下ろした垂線は、底面の対角線の交点に落ちます。高さ・底面の対角線の半分・側面の辺で直角三角形ができるので、三平方の定理で求めます。"}}, {"@type": "Question", "name": "円すいの高さの求め方は？", "acceptedAnswer": {"@type": "Answer", "text": "高さ・底面の半径・母線で直角三角形ができます。高さ＝√(母線²−半径²) です。半径3cm・母線5cmなら、高さは4cmです。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>算数・数学の授業向け<span>›</span><span class="cur">空間の三平方の定理 3D（対角線・高さ）</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">算数・数学の授業向け ／ 3D</div>
+    <h1>空間の三平方の定理 3D（対角線・高さ）</h1>
+    <p class="lead">空間図形の長さを求めるコツは、立体の中に直角三角形を見つけることです。色のついた三角形を、回して確かめましょう。</p>
+  </div>
+
+  <section class="panel">
+    <h2>🧊 3Dで見る（ドラッグで回転）</h2>
+    
+    <div class="view3d" id="view">
+      <div class="load">3D模型を読み込み中…</div>
+      
+    </div>
+    <div class="cam-row" id="camRow"><button data-v="persp" class="on">ななめから</button><button data-v="top">真上から</button><button data-v="front">正面から</button></div>
+    
+  </section>
+
+  <section class="panel">
+    <h2>📏 求めるものと、長さ</h2>
+    <div class="pick-row" id="modes"></div><div class="ctl-grid"><div class="field"><div class="slider-head"><label for="a" id="aN">横 a</label><span class="val" id="aL"></span></div><input type="range" id="a" min="1" max="12" step="1" value="4"></div><div class="field"><div class="slider-head"><label for="b" id="bN">たて b</label><span class="val" id="bL"></span></div><input type="range" id="b" min="1" max="12" step="1" value="3"></div><div id="cWrap"><div class="field"><div class="slider-head"><label for="c">高さ c</label><span class="val" id="cL"></span></div><input type="range" id="c" min="1" max="12" step="1" value="12"></div></div></div>
+  </section>
+
+  <section class="panel" id="resultPanel">
+    <div class="result">
+      <div class="label" id="resLabel">求める長さは</div>
+      <div class="big"><span id="big">—</span><span class="unit" id="bigUnit">cm</span></div>
+      <div class="sub" id="sub">—</div>
+      <div class="statline"><div class="stat"><div class="k">① 底面の中の長さ</div><div class="v" id="s1">—</div></div><div class="stat"><div class="k">② 求める長さ</div><div class="v" id="s2">—</div></div><div class="stat"><div class="k">まとめ・体積</div><div class="v accent" id="s3">—</div></div></div>
+      <div class="note" id="resNote" style="margin-top:14px;text-align:left;"></div>
+      <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+      <div class="share-row">
+        <button class="btn btn-x" id="shareBtn">𝕏 で結果をシェア</button>
+        <button class="btn btn-ghost" id="copyBtn">結果をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <article class="article">
+    <h2>この計算について</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>求めるもの</th><th>使う直角三角形</th><th>式</th></tr>
+    <tr><td>直方体の対角線</td><td>①底面の2辺と底面の対角線 ②底面の対角線・高さ・対角線</td><td>√(a²＋b²＋c²)</td></tr>
+    <tr><td>立方体の対角線（1辺a）</td><td>同じ</td><td>√3 × a</td></tr>
+    <tr><td>正四角すいの高さ</td><td>高さ・底面の対角線の半分・側面の辺</td><td>√(辺² − (底面の対角線の半分)²)</td></tr>
+    <tr><td>円すいの高さ</td><td>高さ・底面の半径・母線</td><td>√(母線² − 半径²)</td></tr></table></div>
+    <p>はじめの設定（横4・たて3・高さ12）では、底面の対角線が5、直方体の対角線が13になります。3：4：5 と 5：12：13 の直角三角形が、2つつながった形です。</p>
+    <h2>授業での使い方（例）</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>学年・教科</th><th>単元・内容</th></tr><tr><td>中学3年 数学</td><td>三平方の定理（三平方の定理を具体的な場面で活用すること。空間図形への利用）</td></tr></table></div>
+    <p><b>流れの例</b></p><ol><li>横4・たて3・高さ12の直方体を見せ、「この箱に入る、いちばん長い棒は何cm？」と問う。</li><li>青い三角形（底面）→赤い三角形の順に注目させ、三平方の定理を2回使って求める。</li><li>正四角すい・円すいに切りかえ、「どこに直角三角形がある？」をさがさせてから高さと体積を求める。</li></ol>
+
+    <h2>引用・転載について</h2>
+    <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業資料への引用を歓迎します。</p>
+    <div class="note">推奨クレジット表記：<code>出典：シミュラボ「空間の三平方の定理 3D（対角線・高さ）」 https://shimulabo.com/sims/sanheihou-kukan-3d/</code></div>
+    <h2>よくある質問</h2><dl class="faq"><dt>直方体の対角線の長さの求め方は？</dt><dd>横a・たてb・高さcの直方体の対角線は √(a²＋b²＋c²) です。底面の対角線を求めてから、もう一度三平方の定理を使います。</dd><dt>立方体の対角線の長さは？</dt><dd>1辺がaの立方体の対角線は √3×a です。1辺が2cmなら 2√3cm（約3.46cm）です。</dd><dt>正四角すいの高さはどうやって求めますか？</dt><dd>頂点から底面に下ろした垂線は、底面の対角線の交点に落ちます。高さ・底面の対角線の半分・側面の辺で直角三角形ができるので、三平方の定理で求めます。</dd><dt>円すいの高さの求め方は？</dt><dd>高さ・底面の半径・母線で直角三角形ができます。高さ＝√(母線²−半径²) です。半径3cm・母線5cmなら、高さは4cmです。</dd></dl>
+  </article>
+
+  <aside class="jugyou-hub" aria-label="先生向けの案内" style="margin:28px 0;background:var(--teal-l);border-left:2px solid var(--teal);padding:16px 18px;">
+    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・美術・体育・英語ほか）</div>
+    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>
+    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2);">🐣 先生向け：授業の流れと発問の例は、教員向けブログ「ひよっこ教員向上委員会」の <a href="https://piyopiyo-teacher.com/jugyou-3d-kyozai/" target="_blank" rel="noopener" style="font-weight:800;">授業で使える3D教材と授業の流れ</a> にまとめています。</p>
+  </aside>
+
+  <section class="series3d" aria-label="3Dシリーズ">
+    <h2>🧊 3Dで触れるシリーズ</h2>
+    <div class="related-grid"><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🧊</span><span>立方体の切断 3D</span></a><a class="related-card" href="../kaitentai-3d/"><span class="e">🌀</span><span>回転体 3D</span></a><a class="related-card" href="../toueizu-3d/"><span class="e">🧱</span><span>投影図・第三角法 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">💧</span><span>すい体と球の体積くらべ 3D</span></a><a class="related-card" href="../chokuhoutai-taiseki-3d/"><span class="e">🧊</span><span>直方体の体積 3D（1cm³の積み木で数える）</span></a><a class="related-card" href="../kakuchu-enchu-3d/"><span class="e">🏛️</span><span>角柱と円柱 3D（面・辺・頂点の数）</span></a><a class="related-card" href="../seitamentai-3d/"><span class="e">🔷</span><span>正多面体 3D（5種類を回して見る）</span></a><a class="related-card" href="../nejire-ichi-3d/"><span class="e">📐</span><span>ねじれの位置 3D（直線と平面の位置関係）</span></a><a class="related-card" href="../souji-taiseki-3d/"><span class="e">📦</span><span>相似な立体の体積比 3D</span></a><a class="related-card" href="../ensui-kyokusen-3d/"><span class="e">🔺</span><span>円すい曲線 3D（円・だ円・放物線・双曲線）</span></a><a class="related-card" href="../kuukan-zahyou-3d/"><span class="e">📍</span><span>空間の座標 3D（位置の表し方）</span></a><a class="related-card" href="../mizu-kasa-3d/"><span class="e">🥛</span><span>水のかさ 3D（L・dL・mL）</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../chikyu-hiruyoru-3d/"><span class="e">🌍</span><span>昼と夜の地球 3D</span></a></div>
+  </section>
+
+  <nav class="related" aria-label="related">
+    <h2>ほかのシミュレーション</h2>
+    <div class="related-grid"><a class="related-card" href="../nejire-ichi-3d/"><span class="e">📐</span><span>ねじれの位置 3D</span></a><a class="related-card" href="../kuukan-zahyou-3d/"><span class="e">📍</span><span>空間の座標 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">🧪</span><span>体積くらべ 3D</span></a><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🔪</span><span>立方体の切断 3D</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュも見てみたい？</h2>
+    <p>あなたの「これ数字で見たい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+    <div style="margin-top:12px;"><a href="../../board/" style="font-size:13px;font-weight:800;">📋 みんなのリクエストと進み具合を見る →</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script>
+window.SHARE = '';
+document.getElementById('shareBtn').addEventListener('click', () => window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(window.SHARE) + '&url=' + encodeURIComponent(location.href) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'));
+document.getElementById('copyBtn').addEventListener('click', async () => { const b = document.getElementById('copyBtn'); try { await navigator.clipboard.writeText(window.SHARE + '\n' + location.href); b.textContent = 'コピーしました ✓'; setTimeout(() => b.textContent = '結果をコピー', 1600); } catch { alert(window.SHARE); } });
+</script>
+<script type="module">
+import { THREE, createView, mat } from '../../assets/three/sim3d.js';
+const $ = id => document.getElementById(id);
+const v = createView($('view'), {
+  views: { persp: { tgt: [0, 2, 0], dist: 22, th: 0.6, ph: 0.4 }, top: { tgt: [0, 0, 0], dist: 22, th: 0, ph: 1.45 }, front: { tgt: [0, 2, 0], dist: 22, th: 0, ph: 0.03 } },
+  camRow: '#camRow', bg: 0xf3f0ea, minDist: 6, maxDist: 60, shadows: false,
+});
+const { scene } = v;
+const grp = new THREE.Group(); scene.add(grp);
+const labels = []; const lab = (t, p, acc) => { const l = v.label(t, p, { accent: !!acc }); labels.push(l); };
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const tri = (a, b, c, col) => new THREE.Mesh(new THREE.BufferGeometry().setFromPoints([a, b, c]), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false }));
+const seg = (a, b, col, r = 0.07) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, a.distanceTo(b), 10), mat(col)); m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(V3(0, 1, 0), b.clone().sub(a).normalize()); return m; };
+const rt = x => { const r = Math.sqrt(x); return Math.abs(r - Math.round(r)) < 1e-9 ? String(Math.round(r)) : '√' + (Math.round(x * 100) / 100) + '（約' + r.toFixed(2) + '）'; };
+let mode = 'box';
+$('modes').innerHTML = '<button data-m="box" class="on">直方体の対角線</button><button data-m="pyr">正四角すいの高さ</button><button data-m="cone">円すいの高さ</button>';
+function build() {
+  grp.clear(); labels.forEach(l => { l.show = false; l.el.remove(); }); labels.length = 0;
+  const a = +$('a').value, b = +$('b').value, c = +$('c').value, edge = new THREE.LineBasicMaterial({ color: 0x22262b });
+  $('cWrap').style.display = mode === 'box' ? '' : 'none';
+  if (mode === 'box') {
+    $('aN').textContent = '横 a'; $('bN').textContent = 'たて b'; $('aL').textContent = a + ' cm'; $('bL').textContent = b + ' cm'; $('cL').textContent = c + ' cm';
+    const box = new THREE.BoxGeometry(a, c, b); const m = new THREE.Mesh(box, mat(0xbcd3e2, { transparent: true, opacity: 0.25, depthWrite: false })); m.position.y = c / 2; grp.add(m);
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(box), edge); e.position.y = c / 2; grp.add(e);
+    const A = V3(-a / 2, 0, b / 2), B = V3(a / 2, 0, b / 2), C = V3(a / 2, 0, -b / 2), G = V3(a / 2, c, -b / 2);
+    grp.add(tri(A, B, C, 0x2f7fd0), tri(A, C, G, 0xd6352b), seg(A, C, 0x2f7fd0), seg(A, G, 0xd6352b, 0.1));
+    const d2 = a * a + b * b, D2 = d2 + c * c;
+    lab('底面の対角線 ' + rt(d2), [0, 0, 0]); lab('対角線 ' + rt(D2), [0, c / 2 + 0.3, 0], true);
+    $('big').textContent = Math.sqrt(D2).toFixed(2); $('bigUnit').textContent = 'cm'; $('sub').textContent = '直方体の対角線の長さ ＝ √(' + a + '²＋' + b + '²＋' + c + '²) ＝ ' + rt(D2);
+    $('s1').textContent = '√(' + a + '²＋' + b + '²) ＝ ' + rt(d2); $('s2').textContent = '√(' + d2 + '＋' + c + '²) ＝ ' + rt(D2); $('s3').textContent = '√(a²＋b²＋c²)';
+    $('resNote').innerHTML = '<strong>三平方の定理を2回使う。</strong><br>① まず底面の<span style="color:#2f7fd0;font-weight:800">青い直角三角形</span>で、底面の対角線＝√(a²＋b²)＝' + rt(d2) + '。<br>② 次に、底面の対角線と高さでできる<span style="color:#d6352b;font-weight:800">赤い直角三角形</span>で、対角線＝√(' + d2 + '＋c²)＝' + rt(D2) + '。<br>まとめると、<b>直方体の対角線＝√(a²＋b²＋c²)</b> です。立方体（1辺a）なら √3×a になります。';
+    v.goal.tgt.set(0, c / 2, 0); v.goal.dist = 12 + Math.max(a, b, c) * 1.6;
+    window.SHARE = '横' + a + '・たて' + b + '・高さ' + c + 'cmの直方体の対角線は' + rt(D2) + 'cm📐\n空間の三平方の定理を3Dで👇';
+  } else {
+    const cone = mode === 'cone'; $('aN').textContent = cone ? '底面の半径 r' : '底面の1辺 a'; $('bN').textContent = cone ? '母線の長さ l' : '側面の辺の長さ b'; $('aL').textContent = a + ' cm'; $('bL').textContent = b + ' cm';
+    const half2 = cone ? a * a : a * a / 2, ok = b * b > half2;   // 底面の中心から頂点（かど）までの長さの2乗
+    if (!ok) { $('big').textContent = '—'; $('bigUnit').textContent = ''; $('sub').textContent = (cone ? '母線' : '側面の辺') + 'が短すぎて、立体になりません'; $('s1').textContent = $('s2').textContent = $('s3').textContent = '—'; $('resNote').innerHTML = (cone ? '母線は、底面の半径（' + a + 'cm）' : '側面の辺は、底面の対角線の半分（' + rt(half2) + 'cm）') + 'より長くないと、頂点が底面より上にきません。'; return; }
+    const h2 = b * b - half2, h = Math.sqrt(h2), R = Math.sqrt(half2);
+    const g = cone ? new THREE.ConeGeometry(a, h, 48) : new THREE.ConeGeometry(R, h, 4); if (!cone) g.rotateY(Math.PI / 4);
+    const m = new THREE.Mesh(g, mat(0xbcd3e2, { transparent: true, opacity: 0.3, depthWrite: false })); m.position.y = h / 2; grp.add(m);
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(g, cone ? 30 : 1), edge); e.position.y = h / 2; grp.add(e);
+    const O = V3(0, 0, 0), T = V3(0, h, 0), Q = cone ? V3(a, 0, 0) : V3(a / 2, 0, a / 2);
+    grp.add(tri(O, Q, T, 0xd6352b), seg(O, T, 0xd6352b, 0.1), seg(O, Q, 0x2f7fd0), seg(Q, T, 0x22262b));
+    lab('高さ ' + rt(h2), [0, h / 2, 0], true); lab((cone ? '半径 ' : '対角線の半分 ') + rt(half2), [Q.x / 2, 0, Q.z / 2]); lab((cone ? '母線 ' : '辺 ') + b, [Q.x / 2, h / 2, Q.z / 2]);
+    const vol = (cone ? Math.PI * a * a : a * a) * h / 3;
+    $('big').textContent = h.toFixed(2); $('bigUnit').textContent = 'cm'; $('sub').textContent = (cone ? '円すい' : '正四角すい') + 'の高さ ＝ √(' + b + '²−' + (cone ? a + '²' : (Math.round(half2 * 100) / 100)) + ') ＝ ' + rt(h2);
+    $('s1').textContent = cone ? '半径 ' + a + ' cm' : a + '×√2÷2 ＝ ' + rt(half2) + ' cm'; $('s2').textContent = '√(' + b * b + '−' + (Math.round(half2 * 100) / 100) + ') ＝ ' + rt(h2); $('s3').textContent = '体積 ' + vol.toFixed(1) + ' cm³';
+    $('resNote').innerHTML = '<strong>立体の中に、直角三角形を見つける。</strong><br>頂点から底面に垂線を下ろすと、底面の中心に落ちます。' + (cone ? '「高さ・底面の半径・母線」' : '「高さ・底面の対角線の半分・側面の辺」') + 'で<span style="color:#d6352b;font-weight:800">直角三角形</span>ができるので、高さ²＝' + b + '²−' + (Math.round(half2 * 100) / 100) + '＝' + (Math.round(h2 * 100) / 100) + '。高さは ' + rt(h2) + ' cm です。<br>高さが分かれば、体積（底面積×高さ÷3）＝' + vol.toFixed(1) + ' cm³ も求められます。';
+    v.goal.tgt.set(0, h / 2, 0); v.goal.dist = 12 + Math.max(a, h) * 1.8;
+    window.SHARE = (cone ? '半径' + a + 'cm・母線' + b + 'cmの円すい' : '底面' + a + 'cm・辺' + b + 'cmの正四角すい') + 'の高さは' + rt(h2) + 'cm📐\n空間の三平方の定理を3Dで👇';
+  }
+}
+$('modes').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.m; $('modes').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); if (mode === 'box') { $('a').value = 4; $('b').value = 3; } else if (mode === 'pyr') { $('a').value = 6; $('b').value = 9; } else { $('a').value = 3; $('b').value = 5; } build(); });
+['a', 'b', 'c'].forEach(k => $(k).addEventListener('input', build));
+build();
+
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'sanheihou-kukan-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/result-fx.js?v=4"></script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>

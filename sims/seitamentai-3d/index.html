@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/seitamentai-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/seitamentai-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/seitamentai-3d.png">
+<title>正多面体 3D｜正四面体・立方体・正八面体・正十二面体・正二十面体を回して見る｜シミュラボ</title>
+<meta name="description" content="5種類の正多面体（正四面体・正六面体・正八面体・正十二面体・正二十面体）を3Dで回して、面の形、頂点・辺・面の数、オイラーの多面体定理（頂点−辺＋面＝2）を確かめられる無料シミュレーター。正多面体が5種類しかない理由も解説。中学1年数学「空間図形」の授業に。">
+<meta property="og:title" content="正多面体 3D｜正四面体・立方体・正八面体・正十二面体・正二十面体を回して見る">
+<meta property="og:description" content="正多面体は5種類だけ。頂点−辺＋面は、どれも2。3Dで回して数えてみた。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/seitamentai-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "正多面体 3D（5種類を回して見る）", "url": "https://shimulabo.com/sims/seitamentai-3d/", "description": "5種類の正多面体（正四面体・正六面体・正八面体・正十二面体・正二十面体）を3Dで回して、面の形、頂点・辺・面の数、オイラーの多面体定理（頂点−辺＋面＝2）を確かめられる無料シミュレーター。正多面体が5種類しかない理由も解説。中学1年数学「空間図形」の授業に。", "applicationCategory": "EducationalApplication", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "正多面体 3D（5種類を回して見る）", "item": "https://shimulabo.com/sims/seitamentai-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "正多面体は何種類ありますか？", "acceptedAnswer": {"@type": "Answer", "text": "正四面体・正六面体（立方体）・正八面体・正十二面体・正二十面体の5種類です。"}}, {"@type": "Question", "name": "正多面体とはどんな立体ですか？", "acceptedAnswer": {"@type": "Answer", "text": "どの面もすべて合同な正多角形で、どの頂点にも同じ数の面が集まっている、へこみのない多面体です。"}}, {"@type": "Question", "name": "なぜ正多面体は5種類しかないのですか？", "acceptedAnswer": {"@type": "Answer", "text": "1つの頂点に集まる角の合計が360°より小さくなければ立体にならないからです。この条件に合うのは、正三角形が3・4・5つ、正方形が3つ、正五角形が3つの5通りだけです。"}}, {"@type": "Question", "name": "オイラーの多面体定理とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "へこみのない多面体では、頂点の数−辺の数＋面の数＝2になるというきまりです。立方体なら8−12＋6＝2です。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+<style>#big{font-size:clamp(24px,6vw,42px);line-height:1.3}</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>算数・数学の授業向け<span>›</span><span class="cur">正多面体 3D（5種類を回して見る）</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">算数・数学の授業向け ／ 3D</div>
+    <h1>正多面体 3D（5種類を回して見る）</h1>
+    <p class="lead">どの面も同じ正多角形で、どの頂点にも同じ数の面が集まる立体を、正多面体といいます。全部で5種類しかありません。回して、数えてみましょう。</p>
+  </div>
+
+  <section class="panel">
+    <h2>🧊 3Dで見る（ドラッグで回転）</h2>
+    
+    <div class="view3d" id="view">
+      <div class="load">3D模型を読み込み中…</div>
+      
+    </div>
+    <div class="cam-row" id="camRow"><button data-v="persp" class="on">ななめから</button><button data-v="top">真上から</button><button data-v="front">正面から</button></div>
+    
+  </section>
+
+  <section class="panel">
+    <h2>🔷 正多面体をえらぶ</h2>
+    <div class="pick-row" id="polys"></div><div class="chk-row"><label><input type="checkbox" id="see"> すきとおらせる（うらがわの辺も見る）</label><label><input type="checkbox" id="spin" checked> ゆっくり回す</label></div>
+  </section>
+
+  <section class="panel" id="resultPanel">
+    <div class="result">
+      <div class="label" id="resLabel">この立体は</div>
+      <div class="big"><span id="big">—</span><span class="unit" id="bigUnit"></span></div>
+      <div class="sub" id="sub">—</div>
+      <div class="statline"><div class="stat"><div class="k">頂点の数</div><div class="v" id="sV">—</div></div><div class="stat"><div class="k">辺の数</div><div class="v" id="sE">—</div></div><div class="stat"><div class="k">面の数</div><div class="v accent" id="sF">—</div></div></div>
+      <div class="note" id="resNote" style="margin-top:14px;text-align:left;"></div>
+      <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+      <div class="share-row">
+        <button class="btn btn-x" id="shareBtn">𝕏 で結果をシェア</button>
+        <button class="btn btn-ghost" id="copyBtn">結果をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <article class="article">
+    <h2>5種類の正多面体</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>名前</th><th>面の形</th><th>1つの頂点に集まる面</th><th>頂点</th><th>辺</th><th>面</th></tr>
+    <tr><td>正四面体</td><td>正三角形</td><td>3</td><td>4</td><td>6</td><td>4</td></tr>
+    <tr><td>正六面体（立方体）</td><td>正方形</td><td>3</td><td>8</td><td>12</td><td>6</td></tr>
+    <tr><td>正八面体</td><td>正三角形</td><td>4</td><td>6</td><td>12</td><td>8</td></tr>
+    <tr><td>正十二面体</td><td>正五角形</td><td>3</td><td>20</td><td>30</td><td>12</td></tr>
+    <tr><td>正二十面体</td><td>正三角形</td><td>5</td><td>12</td><td>30</td><td>20</td></tr></table></div>
+    <h2>なぜ5種類しかないのか</h2>
+    <p>立体のかどを作るには、1つの頂点に面が3つ以上集まり、集まった角の合計が360°より小さくなければなりません。正三角形（60°）なら3・4・5つ、正方形（90°）なら3つ、正五角形（108°）なら3つまで。正六角形（120°）は3つで360°になり、平らになってしまいます。だから、5通りしかありません。</p>
+    <p>どの立体でも「頂点の数 − 辺の数 ＋ 面の数 ＝ 2」が成り立ちます。これをオイラーの多面体定理といいます。</p>
+    <h2>授業での使い方（例）</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>学年・教科</th><th>単元・内容</th></tr><tr><td>中学1年 数学</td><td>空間図形（いろいろな立体。正多面体は教科書であつかう内容）</td></tr></table></div>
+    <p><b>流れの例</b></p><ol><li>正四面体を回して、頂点・辺・面を数えさせる。次に立方体・正八面体でも数えて表にする。</li><li>「頂点−辺＋面」を計算させ、どれも2になることに気づかせる。</li><li>「正三角形を1つの頂点に6つ集めたら？」と問い、5種類しかない理由を考えさせる。</li></ol>
+    <p>正十二面体・正二十面体は数えにくいので、「面の数×1つの面の辺の数÷2」で辺の数を求める方法もあつかえます。</p>
+
+    <h2>引用・転載について</h2>
+    <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業資料への引用を歓迎します。</p>
+    <div class="note">推奨クレジット表記：<code>出典：シミュラボ「正多面体 3D（5種類を回して見る）」 https://shimulabo.com/sims/seitamentai-3d/</code></div>
+    <h2>よくある質問</h2><dl class="faq"><dt>正多面体は何種類ありますか？</dt><dd>正四面体・正六面体（立方体）・正八面体・正十二面体・正二十面体の5種類です。</dd><dt>正多面体とはどんな立体ですか？</dt><dd>どの面もすべて合同な正多角形で、どの頂点にも同じ数の面が集まっている、へこみのない多面体です。</dd><dt>なぜ正多面体は5種類しかないのですか？</dt><dd>1つの頂点に集まる角の合計が360°より小さくなければ立体にならないからです。この条件に合うのは、正三角形が3・4・5つ、正方形が3つ、正五角形が3つの5通りだけです。</dd><dt>オイラーの多面体定理とは何ですか？</dt><dd>へこみのない多面体では、頂点の数−辺の数＋面の数＝2になるというきまりです。立方体なら8−12＋6＝2です。</dd></dl>
+  </article>
+
+  <aside class="jugyou-hub" aria-label="先生向けの案内" style="margin:28px 0;background:var(--teal-l);border-left:2px solid var(--teal);padding:16px 18px;">
+    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・美術・体育・英語ほか）</div>
+    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>
+    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2);">🐣 先生向け：授業の流れと発問の例は、教員向けブログ「ひよっこ教員向上委員会」の <a href="https://piyopiyo-teacher.com/jugyou-3d-kyozai/" target="_blank" rel="noopener" style="font-weight:800;">授業で使える3D教材と授業の流れ</a> にまとめています。</p>
+  </aside>
+
+  <section class="series3d" aria-label="3Dシリーズ">
+    <h2>🧊 3Dで触れるシリーズ</h2>
+    <div class="related-grid"><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🧊</span><span>立方体の切断 3D</span></a><a class="related-card" href="../kaitentai-3d/"><span class="e">🌀</span><span>回転体 3D</span></a><a class="related-card" href="../toueizu-3d/"><span class="e">🧱</span><span>投影図・第三角法 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">💧</span><span>すい体と球の体積くらべ 3D</span></a><a class="related-card" href="../chokuhoutai-taiseki-3d/"><span class="e">🧊</span><span>直方体の体積 3D（1cm³の積み木で数える）</span></a><a class="related-card" href="../kakuchu-enchu-3d/"><span class="e">🏛️</span><span>角柱と円柱 3D（面・辺・頂点の数）</span></a><a class="related-card" href="../nejire-ichi-3d/"><span class="e">📐</span><span>ねじれの位置 3D（直線と平面の位置関係）</span></a><a class="related-card" href="../sanheihou-kukan-3d/"><span class="e">📏</span><span>空間の三平方の定理 3D（対角線・高さ）</span></a><a class="related-card" href="../souji-taiseki-3d/"><span class="e">📦</span><span>相似な立体の体積比 3D</span></a><a class="related-card" href="../ensui-kyokusen-3d/"><span class="e">🔺</span><span>円すい曲線 3D（円・だ円・放物線・双曲線）</span></a><a class="related-card" href="../kuukan-zahyou-3d/"><span class="e">📍</span><span>空間の座標 3D（位置の表し方）</span></a><a class="related-card" href="../mizu-kasa-3d/"><span class="e">🥛</span><span>水のかさ 3D（L・dL・mL）</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../chikyu-hiruyoru-3d/"><span class="e">🌍</span><span>昼と夜の地球 3D</span></a></div>
+  </section>
+
+  <nav class="related" aria-label="related">
+    <h2>ほかのシミュレーション</h2>
+    <div class="related-grid"><a class="related-card" href="../kakuchu-enchu-3d/"><span class="e">🏛️</span><span>角柱と円柱 3D</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🔪</span><span>立方体の切断 3D</span></a><a class="related-card" href="../nejire-ichi-3d/"><span class="e">📐</span><span>ねじれの位置 3D</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュも見てみたい？</h2>
+    <p>あなたの「これ数字で見たい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+    <div style="margin-top:12px;"><a href="../../board/" style="font-size:13px;font-weight:800;">📋 みんなのリクエストと進み具合を見る →</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script>
+window.SHARE = '';
+document.getElementById('shareBtn').addEventListener('click', () => window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(window.SHARE) + '&url=' + encodeURIComponent(location.href) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'));
+document.getElementById('copyBtn').addEventListener('click', async () => { const b = document.getElementById('copyBtn'); try { await navigator.clipboard.writeText(window.SHARE + '\n' + location.href); b.textContent = 'コピーしました ✓'; setTimeout(() => b.textContent = '結果をコピー', 1600); } catch { alert(window.SHARE); } });
+</script>
+<script type="module">
+import { THREE, createView, mat } from '../../assets/three/sim3d.js';
+const $ = id => document.getElementById(id);
+const v = createView($('view'), {
+  views: { persp: { tgt: [0, 0, 0], dist: 14, th: 0.5, ph: 0.35 }, top: { tgt: [0, 0, 0], dist: 14, th: 0, ph: 1.45 }, front: { tgt: [0, 0, 0], dist: 14, th: 0, ph: 0 } },
+  camRow: '#camRow', bg: 0xf3f0ea, minDist: 5, maxDist: 40, shadows: false,
+});
+const { scene } = v;
+// [名前, 面の形, 1つの頂点に集まる面の数, 頂点, 辺, 面, 色, 作り方]
+const P = {
+  t4: ['正四面体', '正三角形', 3, 4, 6, 4, 0xe9a23b, () => new THREE.TetrahedronGeometry(3.2)],
+  t6: ['正六面体（立方体）', '正方形', 3, 8, 12, 6, 0x4f9fd8, () => new THREE.BoxGeometry(3.6, 3.6, 3.6)],
+  t8: ['正八面体', '正三角形', 4, 6, 12, 8, 0x6fb36a, () => new THREE.OctahedronGeometry(3.2)],
+  t12: ['正十二面体', '正五角形', 3, 20, 30, 12, 0x9a7fd1, () => new THREE.DodecahedronGeometry(3.1)],
+  t20: ['正二十面体', '正三角形', 5, 12, 30, 20, 0xd9644a, () => new THREE.IcosahedronGeometry(3.1)],
+};
+$('polys').innerHTML = Object.entries(P).map(([k, p], i) => '<button data-k="' + k + '"' + (i === 0 ? ' class="on"' : '') + '>' + p[0].replace(/（.*/, '') + '</button>').join('');
+let cur = 't4', grp = null;
+function build() {
+  if (grp) scene.remove(grp); grp = new THREE.Group(); scene.add(grp);
+  const [name, face, k, V, E, F, col, make] = P[cur], g = make();
+  grp.add(new THREE.Mesh(g, mat(col, { flatShading: true, transparent: true, opacity: $('see').checked ? 0.45 : 1, side: THREE.DoubleSide, depthWrite: !$('see').checked })));
+  const eg = new THREE.EdgesGeometry(g, 1); grp.add(new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ color: 0x22262b })));
+  // 頂点の玉（重なりをのぞく）
+  const seen = new Set(), pos = g.attributes.position, dm = mat(0x22262b);
+  for (let i = 0; i < pos.count; i++) { const key = [pos.getX(i), pos.getY(i), pos.getZ(i)].map(x => x.toFixed(3)).join(','); if (seen.has(key)) continue; seen.add(key); const d = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 8), dm); d.position.set(pos.getX(i), pos.getY(i), pos.getZ(i)); grp.add(d); }
+  $('big').textContent = name; $('sub').textContent = 'どの面も合同な' + face + '。どの頂点にも面が ' + k + ' つずつ集まる';
+  $('sV').textContent = V + ' こ'; $('sE').textContent = E + ' 本'; $('sF').textContent = F + ' つ';
+  const ang = { 正三角形: 60, 正方形: 90, 正五角形: 108 }[face];
+  $('resNote').innerHTML = '<strong>頂点 ' + V + ' − 辺 ' + E + ' ＋ 面 ' + F + ' ＝ 2。</strong><br>正多面体は、①どの面もすべて合同な正多角形で、②どの頂点にも同じ数の面が集まっている、へこみのない立体です。' + name.replace(/（.*/, '') + 'では、1つの頂点に' + face + '（1つの角は' + ang + '°）が' + k + 'つ集まり、角の合計は ' + ang * k + '° です。<br>1つの頂点に集まる角の合計は、<b>360°より小さく</b>なければ立体になりません（360°だと平らになってしまいます）。この条件に合うのは、正三角形が3・4・5つ、正方形が3つ、正五角形が3つの <b>5通りだけ</b>。だから正多面体は5種類しかありません。<br>辺の数は、面の数×1つの面の辺の数÷2（' + F + '×' + (face === '正三角形' ? 3 : face === '正方形' ? 4 : 5) + '÷2＝' + E + '）で求められます。';
+  window.SHARE = name.replace(/（.*/, '') + 'は、頂点' + V + '・辺' + E + '・面' + F + '。頂点−辺＋面＝2🔷\n5つの正多面体を3Dで回す👇';
+}
+$('polys').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.k; $('polys').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); build(); });
+$('see').addEventListener('change', build);
+v.onFrame((t, dt) => { if (grp && $('spin').checked) grp.rotation.y += dt * 0.5; });
+build();
+
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'seitamentai-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/result-fx.js?v=4"></script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>

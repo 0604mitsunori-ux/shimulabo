@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/shikisou-rittai-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/shikisou-rittai-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/shikisou-rittai-3d.png">
+<title>色立体 3D｜色相・明度・彩度（色の三属性）と補色を立体で確かめる（中学美術）｜シミュラボ</title>
+<meta name="description" content="12色相環をもとにした色立体を3Dで回して、色相・明度・彩度（色の三属性）、無彩色と有彩色、補色の関係を確かめられる無料シミュレーター。等色相面や同じ明度の輪だけを取り出して見られる。中学美術「色彩」の授業に。">
+<meta property="og:title" content="色立体 3D｜色相・明度・彩度（色の三属性）と補色を立体で確かめる（中学美術）">
+<meta property="og:description" content="色相はぐるりと回る向き、明度は上下、彩度は中心からのきょり。色の三属性を立体で見る。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/shikisou-rittai-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "色立体 3D（色相・明度・彩度）", "url": "https://shimulabo.com/sims/shikisou-rittai-3d/", "description": "12色相環をもとにした色立体を3Dで回して、色相・明度・彩度（色の三属性）、無彩色と有彩色、補色の関係を確かめられる無料シミュレーター。等色相面や同じ明度の輪だけを取り出して見られる。中学美術「色彩」の授業に。", "applicationCategory": "EducationalApplication", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "色立体 3D（色相・明度・彩度）", "item": "https://shimulabo.com/sims/shikisou-rittai-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "色の三属性とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "色相（色み）、明度（明るさ）、彩度（あざやかさ）の3つの性質のことです。"}}, {"@type": "Question", "name": "明度と彩度のちがいは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "明度は色の明るさの度合いで、白に近いほど高く、黒に近いほど低くなります。彩度は色のあざやかさの度合いで、純色に近いほど高く、灰色に近いほど低くなります。"}}, {"@type": "Question", "name": "補色とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "色相環で向かい合う位置にある2つの色のことです。赤と青緑、黄と青紫などが補色の関係です。"}}, {"@type": "Question", "name": "無彩色とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "白・灰色・黒のように、色みのない色のことです。色相と彩度がなく、明度だけをもっています。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+<style>#big{font-size:clamp(24px,6vw,42px);line-height:1.3}#hues button{flex:1 1 22%;font-size:12px;border:2px solid transparent}#hues button.on{outline:3px solid #222;outline-offset:1px}</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>美術・図工の授業向け<span>›</span><span class="cur">色立体 3D（色相・明度・彩度）</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">美術・図工の授業向け ／ 3D</div>
+    <h1>色立体 3D（色相・明度・彩度）</h1>
+    <p class="lead">色には、色み（色相）・明るさ（明度）・あざやかさ（彩度）の3つの性質があります。この3つを立体にならべたものが色立体です。回して、色のならび方を見てみましょう。</p>
+  </div>
+
+  <section class="panel">
+    <h2>🧊 3Dで見る（ドラッグで回転）</h2>
+    
+    <div class="view3d" id="view">
+      <div class="load">3D模型を読み込み中…</div>
+      
+    </div>
+    <div class="cam-row" id="camRow"><button data-v="persp" class="on">ななめから</button><button data-v="top">真上から（色相環）</button><button data-v="side">真横から（明度）</button></div>
+    
+  </section>
+
+  <section class="panel">
+    <h2>🌈 色をえらぶ</h2>
+    <div class="pick-row" id="hues"></div><div class="ctl-grid"><div class="field"><div class="slider-head"><label for="val">明度（明るさ）</label><span class="val" id="valL"></span></div><input type="range" id="val" min="0" max="8" step="1" value="4"></div><div class="field"><div class="slider-head"><label for="chr">彩度（あざやかさ）</label><span class="val" id="chrL"></span></div><input type="range" id="chr" min="1" max="4" step="1" value="4"></div></div><div class="chk-row"><label><input type="radio" name="mode" value="all" checked> 全部の色</label><label><input type="radio" name="mode" value="hue"> えらんだ色相だけ（等色相面）</label><label><input type="radio" name="mode" value="val"> えらんだ明度だけ（輪切り）</label><label><input type="checkbox" id="comp" checked> 補色も出す</label></div>
+  </section>
+
+  <section class="panel" id="resultPanel">
+    <div class="result">
+      <div class="label" id="resLabel">えらんだ色は</div>
+      <div class="big"><span id="big">—</span><span class="unit" id="bigUnit"></span></div>
+      <div class="sub" id="sub">—</div>
+      <div class="statline"><div class="stat"><div class="k">色相</div><div class="v" id="sH">—</div></div><div class="stat"><div class="k">補色</div><div class="v" id="sC">—</div></div><div class="stat"><div class="k">色のコード</div><div class="v accent" id="sX">—</div></div></div>
+      <div class="note" id="resNote" style="margin-top:14px;text-align:left;"></div>
+      <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+      <div class="share-row">
+        <button class="btn btn-x" id="shareBtn">𝕏 で結果をシェア</button>
+        <button class="btn btn-ghost" id="copyBtn">結果をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <article class="article">
+    <h2>色の三属性</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>属性</th><th>意味</th><th>この立体では</th></tr>
+    <tr><td>色相</td><td>赤・黄・青などの色みのちがい</td><td>まわりをぐるりと回る向き</td></tr>
+    <tr><td>明度</td><td>明るさの度合い</td><td>上下の向き（上が白、下が黒）</td></tr>
+    <tr><td>彩度</td><td>あざやかさの度合い</td><td>中心の軸からのきょり（外がわほどあざやか）</td></tr></table></div>
+    <p>白・灰色・黒のように色みのない色を<b>無彩色</b>、色みのある色を<b>有彩色</b>といいます。無彩色には明度しかありません。立体の中心の軸が無彩色です。</p>
+    <p>それぞれの色相で、いちばん彩度の高い色を<b>純色</b>といいます。純色に白をまぜると明るくうすい色に、黒をまぜると暗い色に、灰色をまぜるとにぶい色になります。</p>
+    <p>色相環で向かい合う位置にある2色を<b>補色</b>といいます。補色をとなりにならべると、おたがいの色が目立ちます。</p>
+    <p>この立体は、色の三属性を見せるためにかんたんにした模型です。実さいの色立体（マンセル表色系など）は、色相によって形がでこぼこしています。色は、画面の種類や設定によって少しちがって見えます。</p>
+    <h2>授業での使い方（例）</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>学年・教科</th><th>単元・内容</th></tr><tr><td>中学 美術</td><td>〔共通事項〕（色彩の色味や明るさ、鮮やかさを捉える）。色の三属性・色相環は教科書であつかう内容</td></tr><tr><td>小学5・6年 図画工作</td><td>〔共通事項〕（色の鮮やかさなどを捉える）</td></tr></table></div>
+    <p><b>流れの例</b></p><ol><li>「真上から」で色相環を見せ、色のならび方と補色の位置を確かめる。</li><li>「えらんだ色相だけ」に切りかえ、同じ赤でも明度・彩度で色が変わることを見せる。</li><li>ポスターカラーで、純色に白・黒・灰色をまぜて、明度・彩度を変えた色を作らせる。</li></ol>
+
+    <h2>引用・転載について</h2>
+    <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業資料への引用を歓迎します。</p>
+    <div class="note">推奨クレジット表記：<code>出典：シミュラボ「色立体 3D（色相・明度・彩度）」 https://shimulabo.com/sims/shikisou-rittai-3d/</code></div>
+    <h2>よくある質問</h2><dl class="faq"><dt>色の三属性とは何ですか？</dt><dd>色相（色み）、明度（明るさ）、彩度（あざやかさ）の3つの性質のことです。</dd><dt>明度と彩度のちがいは何ですか？</dt><dd>明度は色の明るさの度合いで、白に近いほど高く、黒に近いほど低くなります。彩度は色のあざやかさの度合いで、純色に近いほど高く、灰色に近いほど低くなります。</dd><dt>補色とは何ですか？</dt><dd>色相環で向かい合う位置にある2つの色のことです。赤と青緑、黄と青紫などが補色の関係です。</dd><dt>無彩色とは何ですか？</dt><dd>白・灰色・黒のように、色みのない色のことです。色相と彩度がなく、明度だけをもっています。</dd></dl>
+  </article>
+
+  <aside class="jugyou-hub" aria-label="先生向けの案内" style="margin:28px 0;background:var(--teal-l);border-left:2px solid var(--teal);padding:16px 18px;">
+    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・美術・体育・英語ほか）</div>
+    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>
+    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2);">🐣 先生向け：授業の流れと発問の例は、教員向けブログ「ひよっこ教員向上委員会」の <a href="https://piyopiyo-teacher.com/jugyou-3d-kyozai/" target="_blank" rel="noopener" style="font-weight:800;">授業で使える3D教材と授業の流れ</a> にまとめています。</p>
+  </aside>
+
+  <section class="series3d" aria-label="3Dシリーズ">
+    <h2>🧊 3Dで触れるシリーズ</h2>
+    <div class="related-grid"><a class="related-card" href="../toushi-zuhou-3d/"><span class="e">🎨</span><span>透視図法 3D（一点・二点・三点透視）</span></a><a class="related-card" href="../court-ookisa-3d/"><span class="e">🏟️</span><span>コートの大きさ 3D（球技のコートをくらべる）</span></a><a class="related-card" href="../eigo-michi-annai-3d/"><span class="e">🗺️</span><span>英語で道案内 3D（Go straight / Turn right）</span></a><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🧊</span><span>立方体の切断 3D</span></a><a class="related-card" href="../kaitentai-3d/"><span class="e">🌀</span><span>回転体 3D</span></a><a class="related-card" href="../toueizu-3d/"><span class="e">🧱</span><span>投影図・第三角法 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">💧</span><span>すい体と球の体積くらべ 3D</span></a><a class="related-card" href="../toukousen-3d/"><span class="e">⛰️</span><span>等高線と地形 3D</span></a><a class="related-card" href="../jisa-chikyugi-3d/"><span class="e">🌏</span><span>時差と地球儀 3D</span></a><a class="related-card" href="../chizu-zuhou-3d/"><span class="e">🗺️</span><span>地球儀と世界地図 3D（メルカトル図法）</span></a><a class="related-card" href="../kofun-ookisa-3d/"><span class="e">🗝️</span><span>古墳の大きさ 3D（大仙古墳とピラミッド）</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../chikyu-hiruyoru-3d/"><span class="e">🌍</span><span>昼と夜の地球 3D</span></a></div>
+  </section>
+
+  <nav class="related" aria-label="related">
+    <h2>ほかのシミュレーション</h2>
+    <div class="related-grid"><a class="related-card" href="../toushi-zuhou-3d/"><span class="e">🎨</span><span>透視図法 3D</span></a><a class="related-card" href="../toueizu-3d/"><span class="e">🧱</span><span>投影図 3D</span></a><a class="related-card" href="../seitamentai-3d/"><span class="e">🔷</span><span>正多面体 3D</span></a><a class="related-card" href="../heya-hiatari-3d/"><span class="e">🏠</span><span>部屋の日当たり 3D</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュも見てみたい？</h2>
+    <p>あなたの「これ数字で見たい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+    <div style="margin-top:12px;"><a href="../../board/" style="font-size:13px;font-weight:800;">📋 みんなのリクエストと進み具合を見る →</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script>
+window.SHARE = '';
+document.getElementById('shareBtn').addEventListener('click', () => window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(window.SHARE) + '&url=' + encodeURIComponent(location.href) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'));
+document.getElementById('copyBtn').addEventListener('click', async () => { const b = document.getElementById('copyBtn'); try { await navigator.clipboard.writeText(window.SHARE + '\n' + location.href); b.textContent = 'コピーしました ✓'; setTimeout(() => b.textContent = '結果をコピー', 1600); } catch { alert(window.SHARE); } });
+</script>
+<script type="module">
+import { THREE, createView } from '../../assets/three/sim3d.js';
+const $ = id => document.getElementById(id);
+const PI = Math.PI;
+const v = createView($('view'), {
+  views: { persp: { tgt: [0, 0, 0], dist: 26, th: 0.4, ph: 0.35 }, top: { tgt: [0, 0, 0], dist: 26, th: 0, ph: 1.45 }, side: { tgt: [0, 0, 0], dist: 26, th: 0, ph: 0.02 } },
+  camRow: '#camRow', bg: 0x8d8d8d, minDist: 8, maxDist: 60, shadows: false,
+});
+const { scene } = v;
+// 12色相環（学校でよく使う色の名前）と、その純色
+const HUE = [['赤', 0xe60012], ['赤みのだいだい', 0xf15a22], ['黄みのだいだい', 0xf7931e], ['黄', 0xffe100], ['黄緑', 0x8fc31f], ['緑', 0x00a651], ['青緑', 0x00a99d], ['緑みの青', 0x0090c8], ['青', 0x0068b7], ['青紫', 0x4b3b9b], ['紫', 0x8e2d8f], ['赤紫', 0xd4145a]];
+const NV = 9, NC = 4, R = 5.2, HGT = 9;   // 明度9段階・彩度4段階
+const N = HUE.length * NV * NC + NV, mesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.42, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }), N); scene.add(mesh);
+const W = new THREE.Color(0xffffff), K = new THREE.Color(0x000000), C = new THREE.Color(), G = new THREE.Color(), M = new THREE.Matrix4(), S = new THREE.Vector3(), Q = new THREE.Quaternion();
+const colorAt = (h, val, c) => { const p = new THREE.Color(HUE[h][1]), t = val / (NV - 1); const full = t > 0.5 ? p.clone().lerp(W, (t - 0.5) * 2) : K.clone().lerp(p, t * 2); G.setRGB(t, t, t); return C.copy(G).lerp(full, c); };
+const items = [];
+for (let val = 0; val < NV; val++) { items.push({ h: -1, val, c: 0 }); for (let h = 0; h < 12; h++) for (let c = 1; c <= NC; c++) items.push({ h, val, c }); }
+$('hues').innerHTML = HUE.map((x, i) => '<button data-h="' + i + '" title="' + x[0] + '" style="background:#' + x[1].toString(16).padStart(6, '0') + ';color:' + (i === 3 || i === 4 ? '#222' : '#fff') + '"' + (i === 0 ? ' class="on"' : '') + '>' + x[0] + '</button>').join('');
+let hue = 0;
+const lT = v.label('白（明度が高い）', [0, HGT / 2 + 0.9, 0]), lB = v.label('黒（明度が低い）', [0, -HGT / 2 - 0.9, 0]), lS = v.label('', [0, 0, 0], { accent: true }), lC = v.label('', [0, 0, 0]);
+function draw() {
+  const val = +$('val').value, chr = +$('chr').value, mode = document.querySelector('input[name=mode]:checked').value, comp = (hue + 6) % 12;
+  items.forEach((it, i) => {
+    const t = it.val / (NV - 1), rmax = R * (1 - Math.abs(2 * t - 1) * 0.92), r = it.c / NC * rmax, a = it.h < 0 ? 0 : it.h / 12 * 2 * PI;
+    let show = true;
+    if (mode === 'hue') show = it.h < 0 || it.h === hue || ($('comp').checked && it.h === comp);
+    else if (mode === 'val') show = it.val === val;
+    const sel = it.h === hue && it.val === val && it.c === chr;
+    S.setScalar(show ? (sel ? 1.7 : 1) : 0.0001); M.compose(new THREE.Vector3(r * Math.sin(a), (t - 0.5) * HGT, r * Math.cos(a)), Q, S); mesh.setMatrixAt(i, M);
+    mesh.setColorAt(i, it.h < 0 ? C.setRGB(t, t, t) : colorAt(it.h, it.val, it.c / NC));
+    if (sel) { lS.at(r * Math.sin(a), (t - 0.5) * HGT + 0.8, r * Math.cos(a)); }
+  });
+  mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true;
+  const col = colorAt(hue, val, chr / NC).clone(), hex = '#' + col.getHexString(), cc = colorAt(comp, 4, 1).clone();
+  const a2 = comp / 12 * 2 * PI; lC.set('補色：' + HUE[comp][0]); lC.at(R * 1.15 * Math.sin(a2), 0, R * 1.15 * Math.cos(a2)); lC.show = $('comp').checked;
+  const vn = ['とても暗い', '暗い', '暗い', 'やや暗い', '中くらい', 'やや明るい', '明るい', '明るい', 'とても明るい'][val], cn = ['', 'にぶい（低い）', 'やや低い', 'やや高い', 'あざやか（高い）'][chr];
+  lS.set(HUE[hue][0] + '・明度' + (val + 1) + '・彩度' + chr);
+  $('valL').textContent = (val + 1) + ' / 9（' + vn + '）'; $('chrL').textContent = chr + ' / 4（' + cn + '）';
+  $('big').innerHTML = '<span style="display:inline-block;width:1.1em;height:1.1em;border-radius:50%;vertical-align:-0.12em;margin-right:.25em;border:2px solid #fff;box-shadow:0 0 0 1px #999;background:' + hex + '"></span>' + HUE[hue][0];
+  $('sub').textContent = '色相：' + HUE[hue][0] + '／明度：' + vn + '／彩度：' + cn;
+  $('sH').textContent = HUE[hue][0] + '（12色相環の ' + (hue + 1) + ' 番目）'; $('sC').innerHTML = '<span style="display:inline-block;width:.9em;height:.9em;border-radius:50%;vertical-align:-0.08em;margin-right:.3em;background:#' + cc.getHexString() + '"></span>' + HUE[comp][0]; $('sX').textContent = hex.toUpperCase() + '（画面上の色）';
+  $('resNote').innerHTML = '<strong>色は「色相・明度・彩度」の3つで表せる（色の三属性）。</strong><br><b>色相</b>は、赤・黄・青などの色みのちがい。輪にならべたものが色相環で、この立体では<b>まわりをぐるりと回る向き</b>です。<br><b>明度</b>は、明るさの度合い。立体の<b>上下の向き</b>で、上ほど明るく（白に近く）、下ほど暗く（黒に近く）なります。<br><b>彩度</b>は、あざやかさの度合い。<b>中心からのきょり</b>で、外がわほどあざやか、中心の軸は色みのない無彩色（白・灰色・黒）です。<br>色相環で向かい合う色が<b>補色</b>です（' + HUE[hue][0] + 'の補色は' + HUE[comp][0] + '）。補色をならべると、おたがいを目立たせます。<br><span style="font-size:12.5px">※ 色の三属性を見せるためにかんたんにした模型です。実さいの色立体（マンセルなど）は、色相によって形がでこぼこしています。色は画面によって少しちがって見えます。</span>';
+  window.SHARE = HUE[hue][0] + '・明度' + (val + 1) + '・彩度' + chr + '。色を「色相・明度・彩度」の立体で見る🎨\n色立体を3Dで回す👇';
+}
+$('hues').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; hue = +b.dataset.h; $('hues').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+['val', 'chr'].forEach(k => $(k).addEventListener('input', draw)); $('comp').addEventListener('change', draw);
+document.querySelectorAll('input[name=mode]').forEach(r => r.addEventListener('change', draw));
+draw();
+
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'shikisou-rittai-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/result-fx.js?v=4"></script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>

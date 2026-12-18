@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/ensui-kyokusen-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/ensui-kyokusen-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/ensui-kyokusen-3d.png">
+<title>円すい曲線 3D｜円すいを切ると円・楕円・放物線・双曲線になる（二次曲線・高校数学C）｜シミュラボ</title>
+<meta name="description" content="円すいを切る平面のかたむきと位置を変えて、切り口が円・楕円・放物線・双曲線に変わるようすを3Dで確かめられる無料シミュレーター。母線のかたむきとの関係、離心率も表示。高校数学C「平面上の曲線（二次曲線）」の導入や、中学の空間図形の発展に。">
+<meta property="og:title" content="円すい曲線 3D｜円すいを切ると円・楕円・放物線・双曲線になる（二次曲線・高校数学C）">
+<meta property="og:description" content="円すいを切るだけで、円・だ円・放物線・双曲線が全部出てくる。かたむきを変えて確かめる3D。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/ensui-kyokusen-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "円すい曲線 3D（円・だ円・放物線・双曲線）", "url": "https://shimulabo.com/sims/ensui-kyokusen-3d/", "description": "円すいを切る平面のかたむきと位置を変えて、切り口が円・楕円・放物線・双曲線に変わるようすを3Dで確かめられる無料シミュレーター。母線のかたむきとの関係、離心率も表示。高校数学C「平面上の曲線（二次曲線）」の導入や、中学の空間図形の発展に。", "applicationCategory": "EducationalApplication", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "円すい曲線 3D（円・だ円・放物線・双曲線）", "item": "https://shimulabo.com/sims/ensui-kyokusen-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "円すい曲線とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "円すいを平面で切ったときの切り口として現れる曲線のことで、円・楕円・放物線・双曲線の4つがあります。二次曲線ともよばれます。"}}, {"@type": "Question", "name": "円すいをどう切ると放物線になりますか？", "acceptedAnswer": {"@type": "Answer", "text": "切る平面が、円すいの母線と平行になるように切ると、切り口は放物線になります。"}}, {"@type": "Question", "name": "楕円と双曲線は、切り方がどうちがいますか？", "acceptedAnswer": {"@type": "Answer", "text": "平面のかたむきが母線よりゆるいと、片方の円すいだけを横切って楕円になります。母線より急だと、上下両方の円すいを切って、2つに分かれた双曲線になります。"}}, {"@type": "Question", "name": "離心率とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "二次曲線の形を表す数です。0なら円、0より大きく1より小さければ楕円、1なら放物線、1より大きければ双曲線です。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+<style>#big{font-size:clamp(24px,6vw,42px);line-height:1.3}</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>算数・数学の授業向け<span>›</span><span class="cur">円すい曲線 3D（円・だ円・放物線・双曲線）</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">算数・数学の授業向け ／ 3D</div>
+    <h1>円すい曲線 3D（円・だ円・放物線・双曲線）</h1>
+    <p class="lead">円・だ円（楕円）・放物線・双曲線は、どれも円すいを平面で切った切り口として現れます。平面のかたむきを少しずつ変えて、形が変わるさかい目をさがしましょう。</p>
+  </div>
+
+  <section class="panel">
+    <h2>🧊 3Dで見る（ドラッグで回転）</h2>
+    
+    <div class="view3d" id="view">
+      <div class="load">3D模型を読み込み中…</div>
+      
+    </div>
+    <div class="cam-row" id="camRow"><button data-v="persp" class="on">ななめから</button><button data-v="top">真上から</button><button data-v="side">真横から（かたむき）</button></div>
+    
+  </section>
+
+  <section class="panel">
+    <h2>🔺 切る平面</h2>
+    <div class="pick-row" id="pres"></div><div class="ctl-grid"><div class="field"><div class="slider-head"><label for="phi">平面のかたむき</label><span class="val" id="phiL"></span></div><input type="range" id="phi" min="0" max="90" step="5" value="35"></div><div class="field"><div class="slider-head"><label for="d">平面の位置（頂点からのずれ）</label><span class="val" id="dL"></span></div><input type="range" id="d" min="-3" max="3" step="0.1" value="1.2"></div></div>
+  </section>
+
+  <section class="panel" id="resultPanel">
+    <div class="result">
+      <div class="label" id="resLabel">切り口は</div>
+      <div class="big"><span id="big">—</span><span class="unit" id="bigUnit"></span></div>
+      <div class="sub" id="sub">—</div>
+      <div class="statline"><div class="stat"><div class="k">平面のかたむき</div><div class="v" id="sA">—</div></div><div class="stat"><div class="k">母線のかたむき</div><div class="v" id="sB">—</div></div><div class="stat"><div class="k">離心率 e</div><div class="v accent" id="sE">—</div></div></div>
+      <div class="note" id="resNote" style="margin-top:14px;text-align:left;"></div>
+      <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+      <div class="share-row">
+        <button class="btn btn-x" id="shareBtn">𝕏 で結果をシェア</button>
+        <button class="btn btn-ghost" id="copyBtn">結果をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <article class="article">
+    <h2>切り方と、切り口の形</h2>
+    <p>模型は、母線が水平から60°かたむいた円すいを、頂点で上下に2つつないだものです。赤い線が切り口です。</p>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>平面のかたむき</th><th>切り口</th><th>離心率 e</th></tr>
+    <tr><td>0°（軸に垂直）</td><td>円</td><td>0</td></tr>
+    <tr><td>母線より小さい（0°〜60°）</td><td>だ円（楕円）</td><td>0＜e＜1</td></tr>
+    <tr><td>母線と同じ（60°）</td><td>放物線</td><td>1</td></tr>
+    <tr><td>母線より大きい（60°〜90°）</td><td>双曲線（上下2つに分かれる）</td><td>e＞1</td></tr></table></div>
+    <p>平面がちょうど頂点を通るときは、切り口は1つの点、1本の直線、交わる2本の直線になります。</p>
+    <p>離心率は、平面のかたむきをα、母線のかたむきをβ（どちらも水平からの角）とすると、e＝sin α ÷ sin β で求められます。</p>
+    <h2>身のまわりの円すい曲線</h2>
+    <p>（例）かい中電灯の光を、かべに当てる角度を変えると、光のふちが円→だ円→放物線→双曲線と変わります。光が円すいの形に広がり、かべがそれを切る平面になるからです。投げたボールの道すじは放物線、わく星の通り道はだ円です。</p>
+    <h2>授業での使い方（例）</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>学年・教科</th><th>単元・内容</th></tr><tr><td>高校 数学C</td><td>平面上の曲線と複素数平面（二次曲線：放物線・楕円・双曲線）</td></tr><tr><td>中学1年 数学（発展）</td><td>空間図形（立体を平面で切る）</td></tr></table></div>
+    <p><b>流れの例</b></p><ol><li>「円」のボタンから始め、かたむきを少しずつ大きくして、切り口がだ円にのびていくのを見せる。</li><li>60°で放物線になり、こえると双曲線（2つに分かれる）になることを、「真横から」の視点で確かめる。</li><li>「なぜ60°がさかい目？」と問い、母線と平行になるときだと気づかせる。式での定義（焦点・準線）につなげる。</li></ol>
+
+    <h2>引用・転載について</h2>
+    <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業資料への引用を歓迎します。</p>
+    <div class="note">推奨クレジット表記：<code>出典：シミュラボ「円すい曲線 3D（円・だ円・放物線・双曲線）」 https://shimulabo.com/sims/ensui-kyokusen-3d/</code></div>
+    <h2>よくある質問</h2><dl class="faq"><dt>円すい曲線とは何ですか？</dt><dd>円すいを平面で切ったときの切り口として現れる曲線のことで、円・楕円・放物線・双曲線の4つがあります。二次曲線ともよばれます。</dd><dt>円すいをどう切ると放物線になりますか？</dt><dd>切る平面が、円すいの母線と平行になるように切ると、切り口は放物線になります。</dd><dt>楕円と双曲線は、切り方がどうちがいますか？</dt><dd>平面のかたむきが母線よりゆるいと、片方の円すいだけを横切って楕円になります。母線より急だと、上下両方の円すいを切って、2つに分かれた双曲線になります。</dd><dt>離心率とは何ですか？</dt><dd>二次曲線の形を表す数です。0なら円、0より大きく1より小さければ楕円、1なら放物線、1より大きければ双曲線です。</dd></dl>
+  </article>
+
+  <aside class="jugyou-hub" aria-label="先生向けの案内" style="margin:28px 0;background:var(--teal-l);border-left:2px solid var(--teal);padding:16px 18px;">
+    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・美術・体育・英語ほか）</div>
+    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>
+    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2);">🐣 先生向け：授業の流れと発問の例は、教員向けブログ「ひよっこ教員向上委員会」の <a href="https://piyopiyo-teacher.com/jugyou-3d-kyozai/" target="_blank" rel="noopener" style="font-weight:800;">授業で使える3D教材と授業の流れ</a> にまとめています。</p>
+  </aside>
+
+  <section class="series3d" aria-label="3Dシリーズ">
+    <h2>🧊 3Dで触れるシリーズ</h2>
+    <div class="related-grid"><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🧊</span><span>立方体の切断 3D</span></a><a class="related-card" href="../kaitentai-3d/"><span class="e">🌀</span><span>回転体 3D</span></a><a class="related-card" href="../toueizu-3d/"><span class="e">🧱</span><span>投影図・第三角法 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">💧</span><span>すい体と球の体積くらべ 3D</span></a><a class="related-card" href="../chokuhoutai-taiseki-3d/"><span class="e">🧊</span><span>直方体の体積 3D（1cm³の積み木で数える）</span></a><a class="related-card" href="../kakuchu-enchu-3d/"><span class="e">🏛️</span><span>角柱と円柱 3D（面・辺・頂点の数）</span></a><a class="related-card" href="../seitamentai-3d/"><span class="e">🔷</span><span>正多面体 3D（5種類を回して見る）</span></a><a class="related-card" href="../nejire-ichi-3d/"><span class="e">📐</span><span>ねじれの位置 3D（直線と平面の位置関係）</span></a><a class="related-card" href="../sanheihou-kukan-3d/"><span class="e">📏</span><span>空間の三平方の定理 3D（対角線・高さ）</span></a><a class="related-card" href="../souji-taiseki-3d/"><span class="e">📦</span><span>相似な立体の体積比 3D</span></a><a class="related-card" href="../kuukan-zahyou-3d/"><span class="e">📍</span><span>空間の座標 3D（位置の表し方）</span></a><a class="related-card" href="../mizu-kasa-3d/"><span class="e">🥛</span><span>水のかさ 3D（L・dL・mL）</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../chikyu-hiruyoru-3d/"><span class="e">🌍</span><span>昼と夜の地球 3D</span></a></div>
+  </section>
+
+  <nav class="related" aria-label="related">
+    <h2>ほかのシミュレーション</h2>
+    <div class="related-grid"><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🔪</span><span>立方体の切断 3D</span></a><a class="related-card" href="../kaitentai-3d/"><span class="e">🌀</span><span>回転体 3D</span></a><a class="related-card" href="../kuukan-zahyou-3d/"><span class="e">📍</span><span>空間の座標 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">🧪</span><span>体積くらべ 3D</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュも見てみたい？</h2>
+    <p>あなたの「これ数字で見たい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+    <div style="margin-top:12px;"><a href="../../board/" style="font-size:13px;font-weight:800;">📋 みんなのリクエストと進み具合を見る →</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script>
+window.SHARE = '';
+document.getElementById('shareBtn').addEventListener('click', () => window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(window.SHARE) + '&url=' + encodeURIComponent(location.href) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'));
+document.getElementById('copyBtn').addEventListener('click', async () => { const b = document.getElementById('copyBtn'); try { await navigator.clipboard.writeText(window.SHARE + '\n' + location.href); b.textContent = 'コピーしました ✓'; setTimeout(() => b.textContent = '結果をコピー', 1600); } catch { alert(window.SHARE); } });
+</script>
+<script type="module">
+import { THREE, createView, mat } from '../../assets/three/sim3d.js';
+const $ = id => document.getElementById(id);
+const PI = Math.PI, H = 5, BETA = 60, K = 1 / Math.tan(BETA * PI / 180);   // 母線は水平から60°。半径 = K × 高さ
+const v = createView($('view'), {
+  views: { persp: { tgt: [0, 0, 0], dist: 26, th: 0.5, ph: 0.3 }, top: { tgt: [0, 0, 0], dist: 26, th: 0, ph: 1.45 }, side: { tgt: [0, 0, 0], dist: 26, th: 0, ph: 0.02 }, face: { tgt: [0, 0, 0], dist: 26, th: 0, ph: 0.3 } },
+  camRow: '#camRow', bg: 0xf3f0ea, minDist: 8, maxDist: 70, shadows: false,
+});
+const { scene } = v;
+const coneM = mat(0x8fb8d8, { transparent: true, opacity: 0.4, side: THREE.DoubleSide, depthWrite: false });
+const up = new THREE.Mesh(new THREE.ConeGeometry(K * H, H, 64, 1, true), coneM); up.rotation.x = PI; up.position.y = H / 2; scene.add(up);
+const dn = new THREE.Mesh(new THREE.ConeGeometry(K * H, H, 64, 1, true), coneM); dn.position.y = -H / 2; scene.add(dn);
+const plane = new THREE.Mesh(new THREE.PlaneGeometry(12, 9), new THREE.MeshBasicMaterial({ color: 0xe9a23b, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false })); scene.add(plane);
+const curve = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xd6352b })); scene.add(curve);
+const tube = new THREE.Group(); scene.add(tube);
+const PRE = [['円', 0, 2], ['だ円', 35, 1.2], ['放物線', 60, 1], ['双曲線', 90, 1]];
+$('pres').innerHTML = PRE.map((p, i) => '<button data-i="' + i + '">' + p[0] + '</button>').join('');
+function draw() {
+  const phi = +$('phi').value, d = +$('d').value, f = phi * PI / 180, c = Math.cos(f), s = Math.sin(f);
+  const n = new THREE.Vector3(-s, c, 0); plane.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n); plane.position.copy(n).multiplyScalar(d);
+  tube.clear(); const N = 720, pts = []; let prev = null;
+  for (let i = 0; i <= N; i++) {
+    const th = i / N * 2 * PI, den = c - K * s * Math.cos(th); let p = null;
+    if (Math.abs(den) > 1e-6) { const y = d / den; if (Math.abs(y) <= H) p = new THREE.Vector3(K * y * Math.cos(th), y, K * y * Math.sin(th)); }
+    if (p && prev && Math.sign(p.y) === Math.sign(prev.y) && p.distanceTo(prev) < 1.2) pts.push(prev, p);
+    prev = p;
+  }
+  for (let i = 0; i < pts.length; i += 2) { const a = pts[i], b = pts[i + 1], l = a.distanceTo(b); if (l < 1e-4) continue; const m = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, l, 6), mat(0xd6352b)); m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); tube.add(m); }
+  curve.geometry.dispose(); curve.geometry = new THREE.BufferGeometry().setFromPoints(pts);
+  let kind, why;
+  if (Math.abs(d) < 1e-9) { kind = phi < BETA ? '1つの点' : phi === BETA ? '1本の直線' : '交わる2本の直線'; why = '平面が円すいの頂点を通るときは、切り口は曲線になりません（点・1本の直線・交わる2本の直線）。平面の位置を動かしてみましょう。'; }
+  else if (phi === 0) { kind = '円'; why = '平面が軸に垂直なとき、切り口は<b>円</b>です。'; }
+  else if (phi < BETA) { kind = 'だ円'; why = '平面のかたむき（' + phi + '°）が母線のかたむき（' + BETA + '°）より<b>小さい</b>とき、平面は片方の円すいをななめに横切り、切り口は閉じた<b>だ円</b>になります。'; }
+  else if (phi === BETA) { kind = '放物線'; why = '平面のかたむきが母線のかたむき（' + BETA + '°）と<b>ちょうど同じ</b>（母線に平行）とき、切り口は閉じずに、片方へどこまでも開いた<b>放物線</b>になります。'; }
+  else { kind = '双曲線'; why = '平面のかたむき（' + phi + '°）が母線のかたむき（' + BETA + '°）より<b>大きい</b>とき、平面は上と下の両方の円すいを切り、2つに分かれた<b>双曲線</b>になります。'; }
+  $('phiL').textContent = phi + '°'; $('dL').textContent = (d >= 0 ? '+' : '') + d.toFixed(1);
+  $('big').textContent = kind; $('sub').textContent = '円すいを平面で切ったときの、切り口の形';
+  $('sA').textContent = phi + '°'; $('sB').textContent = BETA + '°'; $('sE').textContent = Math.abs(d) < 1e-9 ? '—' : phi === 0 ? '0（円）' : (Math.sin(f) / Math.sin(BETA * PI / 180)).toFixed(2) + (phi < BETA ? '（1より小さい）' : phi === BETA ? '（ちょうど1）' : '（1より大きい）');
+  $('resNote').innerHTML = '<strong>切り方を変えるだけで、円・だ円・放物線・双曲線が全部出てくる。</strong><br>' + why + '<br>この4つの曲線をまとめて<b>円すい曲線（二次曲線）</b>といいます。x と y の2次式で表せる曲線で、離心率 e が 0 なら円、0＜e＜1 ならだ円、e＝1 なら放物線、e＞1 なら双曲線です。<br><span style="font-size:12.5px">※ 模型は、母線が水平から60°かたむいた円すいを、上下に2つつないだものです。</span>';
+  window.SHARE = '円すいを切ると、切り口は' + kind + '。かたむきを変えると円→だ円→放物線→双曲線に🔺\n円すい曲線を3Dで👇';
+  $('pres').querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', PRE[i][1] === phi && (PRE[i][0] === kind)));
+}
+$('pres').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const p = PRE[+b.dataset.i]; $('phi').value = p[1]; $('d').value = p[2]; draw(); });
+$('phi').addEventListener('input', draw); $('d').addEventListener('input', draw);
+draw();
+
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'ensui-kyokusen-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/result-fx.js?v=4"></script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>

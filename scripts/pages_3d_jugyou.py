@@ -24,4 +24,7 @@ MATH, SHAKAI, KATEI, EIGO = "算数・数学の授業向け", "社会の授業�
 from pages_3d_jugyou_a import PAGES_A  # noqa: E402
 from pages_3d_jugyou_b import PAGES_B  # noqa: E402
 
-PAGES = PAGES_A + PAGES_B
+from pages_3d_jugyou_c import PAGES_C  # noqa: E402  （2026-12-19 追加：算数・数学9本）
+from pages_3d_jugyou_d import PAGES_D  # noqa: E402  （2026-12-19 追加：社会6・美術2・体育2・英語1）
+
+PAGES = PAGES_A + PAGES_B + PAGES_C + PAGES_D

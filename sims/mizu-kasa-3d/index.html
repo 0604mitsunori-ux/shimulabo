@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/mizu-kasa-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/mizu-kasa-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/mizu-kasa-3d.png">
+<title>水のかさ 3D｜1Lますで L・dL・mL の関係を確かめる（小2算数・かさの単位）｜シミュラボ</title>
+<meta name="description" content="1Lますに 1L・1dL・10mL ずつ水を入れて、かさの単位 L（リットル）・dL（デシリットル）・mL（ミリリットル）の関係を3Dで確かめられる無料シミュレーター。1L＝10dL＝1000mL が目で分かる。小学2年算数「かさ」の授業に。">
+<meta property="og:title" content="水のかさ 3D｜1Lますで L・dL・mL の関係を確かめる（小2算数・かさの単位）">
+<meta property="og:description" content="1L＝10dL＝1000mL。1Lますに水を入れて、目もりで確かめる3D。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/mizu-kasa-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "水のかさ 3D（L・dL・mL）", "url": "https://shimulabo.com/sims/mizu-kasa-3d/", "description": "1Lますに 1L・1dL・10mL ずつ水を入れて、かさの単位 L（リットル）・dL（デシリットル）・mL（ミリリットル）の関係を3Dで確かめられる無料シミュレーター。1L＝10dL＝1000mL が目で分かる。小学2年算数「かさ」の授業に。", "applicationCategory": "EducationalApplication", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "水のかさ 3D（L・dL・mL）", "item": "https://shimulabo.com/sims/mizu-kasa-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1Lは何dLですか？", "acceptedAnswer": {"@type": "Answer", "text": "1Lは10dLです。1Lますの目もり1つ分が1dLで、10目もりで1Lになります。"}}, {"@type": "Question", "name": "1dLは何mLですか？", "acceptedAnswer": {"@type": "Answer", "text": "1dLは100mLです。1Lは1000mLなので、その10分の1です。"}}, {"@type": "Question", "name": "1L5dLは何mLですか？", "acceptedAnswer": {"@type": "Answer", "text": "1500mLです。1Lが1000mL、5dLが500mLなので、合わせて1500mLです。dLで表すと15dLです。"}}, {"@type": "Question", "name": "dL（デシリットル）はふだん使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "日本の日常生活ではあまり使われませんが、LとmLの間の大きさをつかむのに便利な単位です。小学2年の算数で学びます。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+<style>#big{font-size:clamp(24px,6vw,42px);line-height:1.3}</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>算数・数学の授業向け<span>›</span><span class="cur">水のかさ 3D（L・dL・mL）</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">算数・数学の授業向け ／ 3D</div>
+    <h1>水のかさ 3D（L・dL・mL）</h1>
+    <p class="lead">水などのかさは、L（リットル）・dL（デシリットル）・mL（ミリリットル）で表します。1Lますに水を入れて、目もりを読んでみましょう。</p>
+  </div>
+
+  <section class="panel">
+    <h2>🧊 3Dで見る（ドラッグで回転）</h2>
+    
+    <div class="view3d" id="view">
+      <div class="load">3D模型を読み込み中…</div>
+      
+    </div>
+    <div class="cam-row" id="camRow"><button data-v="persp" class="on">ななめから</button><button data-v="front">真横から（目もりを読む）</button><button data-v="top">真上から</button></div>
+    
+  </section>
+
+  <section class="panel">
+    <h2>🥛 水を入れる</h2>
+    <div class="chk-row"><button class="btn btn-primary" id="addL" style="width:auto;padding:8px 16px">＋1 L</button><button class="btn btn-primary" id="addD" style="width:auto;padding:8px 16px">＋1 dL</button><button class="btn btn-primary" id="addM" style="width:auto;padding:8px 16px">＋10 mL</button><button class="btn btn-ghost" id="subD" style="width:auto;padding:8px 16px">−1 dL</button><button class="btn btn-ghost" id="reset" style="width:auto;padding:8px 16px">からにする</button></div><p class="hint" style="margin:0 0 4px">身のまわりの入れ物（例）</p><div class="pick-row" id="pres"></div>
+  </section>
+
+  <section class="panel" id="resultPanel">
+    <div class="result">
+      <div class="label" id="resLabel">水のかさは</div>
+      <div class="big"><span id="big">—</span><span class="unit" id="bigUnit"></span></div>
+      <div class="sub" id="sub">—</div>
+      <div class="statline"><div class="stat"><div class="k">L で表すと</div><div class="v" id="sL">—</div></div><div class="stat"><div class="k">dL で表すと</div><div class="v" id="sD">—</div></div><div class="stat"><div class="k">mL で表すと</div><div class="v accent" id="sM">—</div></div></div>
+      <div class="note" id="resNote" style="margin-top:14px;text-align:left;"></div>
+      <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+      <div class="share-row">
+        <button class="btn btn-x" id="shareBtn">𝕏 で結果をシェア</button>
+        <button class="btn btn-ghost" id="copyBtn">結果をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <article class="article">
+    <h2>かさの単位</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>単位</th><th>読み方</th><th>関係</th></tr>
+    <tr><td>L</td><td>リットル</td><td>1 L ＝ 10 dL ＝ 1000 mL</td></tr>
+    <tr><td>dL</td><td>デシリットル</td><td>1 dL ＝ 100 mL（1Lますの1目もり）</td></tr>
+    <tr><td>mL</td><td>ミリリットル</td><td>1000 mL ＝ 1 L</td></tr></table></div>
+    <p>ますは3つあり、1つに1Lまで入ります。1つ目がいっぱいになると、2つ目に入ります。ますの横の線は1dLごとの目もりで、長い線が5dLです。</p>
+    <p>「デシ」は10分の1、「ミリ」は1000分の1という意味です。長さの mm（ミリメートル）も、1mの1000分の1です。</p>
+    <h2>授業での使い方（例）</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>学年・教科</th><th>単元・内容</th></tr><tr><td>小学2年 算数</td><td>かさの単位（ミリリットル mL、デシリットル dL、リットル L）と測定</td></tr></table></div>
+    <p><b>流れの例</b></p><ol><li>「＋1 dL」を何回おすと1Lますがいっぱいになるか予想させ、10回おして 1L＝10dL を確かめる。</li><li>1L3dL のように入れ、「真横から」で目もりを読ませる。L・dL・mL の3通りで言わせる。</li><li>「給食の牛にゅう200mLは何dL？」など、身のまわりの入れ物で言いかえの練習をする。</li></ol>
+    <p>本物の1Lますと水で活動したあとに、まとめやふり返りで使うと効果的です。</p>
+
+    <h2>引用・転載について</h2>
+    <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業資料への引用を歓迎します。</p>
+    <div class="note">推奨クレジット表記：<code>出典：シミュラボ「水のかさ 3D（L・dL・mL）」 https://shimulabo.com/sims/mizu-kasa-3d/</code></div>
+    <h2>よくある質問</h2><dl class="faq"><dt>1Lは何dLですか？</dt><dd>1Lは10dLです。1Lますの目もり1つ分が1dLで、10目もりで1Lになります。</dd><dt>1dLは何mLですか？</dt><dd>1dLは100mLです。1Lは1000mLなので、その10分の1です。</dd><dt>1L5dLは何mLですか？</dt><dd>1500mLです。1Lが1000mL、5dLが500mLなので、合わせて1500mLです。dLで表すと15dLです。</dd><dt>dL（デシリットル）はふだん使いますか？</dt><dd>日本の日常生活ではあまり使われませんが、LとmLの間の大きさをつかむのに便利な単位です。小学2年の算数で学びます。</dd></dl>
+  </article>
+
+  <aside class="jugyou-hub" aria-label="先生向けの案内" style="margin:28px 0;background:var(--teal-l);border-left:2px solid var(--teal);padding:16px 18px;">
+    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・美術・体育・英語ほか）</div>
+    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>
+    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2);">🐣 先生向け：授業の流れと発問の例は、教員向けブログ「ひよっこ教員向上委員会」の <a href="https://piyopiyo-teacher.com/jugyou-3d-kyozai/" target="_blank" rel="noopener" style="font-weight:800;">授業で使える3D教材と授業の流れ</a> にまとめています。</p>
+  </aside>
+
+  <section class="series3d" aria-label="3Dシリーズ">
+    <h2>🧊 3Dで触れるシリーズ</h2>
+    <div class="related-grid"><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🧊</span><span>立方体の切断 3D</span></a><a class="related-card" href="../kaitentai-3d/"><span class="e">🌀</span><span>回転体 3D</span></a><a class="related-card" href="../toueizu-3d/"><span class="e">🧱</span><span>投影図・第三角法 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">💧</span><span>すい体と球の体積くらべ 3D</span></a><a class="related-card" href="../chokuhoutai-taiseki-3d/"><span class="e">🧊</span><span>直方体の体積 3D（1cm³の積み木で数える）</span></a><a class="related-card" href="../kakuchu-enchu-3d/"><span class="e">🏛️</span><span>角柱と円柱 3D（面・辺・頂点の数）</span></a><a class="related-card" href="../seitamentai-3d/"><span class="e">🔷</span><span>正多面体 3D（5種類を回して見る）</span></a><a class="related-card" href="../nejire-ichi-3d/"><span class="e">📐</span><span>ねじれの位置 3D（直線と平面の位置関係）</span></a><a class="related-card" href="../sanheihou-kukan-3d/"><span class="e">📏</span><span>空間の三平方の定理 3D（対角線・高さ）</span></a><a class="related-card" href="../souji-taiseki-3d/"><span class="e">📦</span><span>相似な立体の体積比 3D</span></a><a class="related-card" href="../ensui-kyokusen-3d/"><span class="e">🔺</span><span>円すい曲線 3D（円・だ円・放物線・双曲線）</span></a><a class="related-card" href="../kuukan-zahyou-3d/"><span class="e">📍</span><span>空間の座標 3D（位置の表し方）</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../chikyu-hiruyoru-3d/"><span class="e">🌍</span><span>昼と夜の地球 3D</span></a></div>
+  </section>
+
+  <nav class="related" aria-label="related">
+    <h2>ほかのシミュレーション</h2>
+    <div class="related-grid"><a class="related-card" href="../chokuhoutai-taiseki-3d/"><span class="e">🧊</span><span>直方体の体積 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">🧪</span><span>体積くらべ 3D</span></a><a class="related-card" href="../kakuchu-enchu-3d/"><span class="e">🏛️</span><span>角柱と円柱 3D</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュも見てみたい？</h2>
+    <p>あなたの「これ数字で見たい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+    <div style="margin-top:12px;"><a href="../../board/" style="font-size:13px;font-weight:800;">📋 みんなのリクエストと進み具合を見る →</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script>
+window.SHARE = '';
+document.getElementById('shareBtn').addEventListener('click', () => window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(window.SHARE) + '&url=' + encodeURIComponent(location.href) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'));
+document.getElementById('copyBtn').addEventListener('click', async () => { const b = document.getElementById('copyBtn'); try { await navigator.clipboard.writeText(window.SHARE + '\n' + location.href); b.textContent = 'コピーしました ✓'; setTimeout(() => b.textContent = '結果をコピー', 1600); } catch { alert(window.SHARE); } });
+</script>
+<script type="module">
+import { THREE, createView, mat, water } from '../../assets/three/sim3d.js';
+const $ = id => document.getElementById(id);
+const v = createView($('view'), {
+  views: { persp: { tgt: [0, 1.6, 0], dist: 20, th: 0.35, ph: 0.3 }, front: { tgt: [0, 1.6, 0], dist: 20, th: 0, ph: 0.03 }, top: { tgt: [0, 0, 0], dist: 20, th: 0, ph: 1.45 } },
+  camRow: '#camRow', bg: 0xf3f0ea, minDist: 6, maxDist: 50,
+});
+const { scene } = v;
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), mat(0xe9e4d8)); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const S = 3, N = 3, GAP = 0.9;   // 1Lます（10cmの立方体）を3つ
+const waters = [], labs = [];
+for (let i = 0; i < N; i++) {
+  const x = (i - (N - 1) / 2) * (S + GAP), g = new THREE.BoxGeometry(S, S, S);
+  const glass = new THREE.Mesh(g, mat(0xdfeef6, { transparent: true, opacity: 0.18, depthWrite: false })); glass.position.set(x, S / 2, 0); scene.add(glass);
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: 0x55606a })); e.position.copy(glass.position); scene.add(e);
+  const pts = []; for (let k = 1; k < 10; k++) { const y = k / 10 * S, w = k === 5 ? 0.9 : 0.45; pts.push(x - S / 2, y, S / 2 + 0.01, x - S / 2 + w, y, S / 2 + 0.01); }
+  const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); scene.add(new THREE.LineSegments(tg, new THREE.LineBasicMaterial({ color: 0x22262b })));
+  const w = new THREE.Mesh(new THREE.BoxGeometry(S * 0.985, 1, S * 0.985), water(0.7)); w.position.set(x, 0, 0); scene.add(w); waters.push(w);
+  labs.push(v.label('', [x, S + 0.5, 0]));
+}
+let ml = 1300, shown = 1300;
+function draw() {
+  const L = Math.floor(ml / 1000), dL = Math.floor(ml % 1000 / 100), m = ml % 100;
+  const parts = []; if (L) parts.push(L + ' L'); if (dL) parts.push(dL + ' dL'); if (m) parts.push(m + ' mL');
+  $('big').textContent = parts.join(' ') || '0'; $('sub').textContent = '1Lます ' + N + ' つに入っている水のかさ';
+  $('sL').textContent = (ml / 1000) + ' L'; $('sD').textContent = (ml / 100) + ' dL'; $('sM').textContent = ml.toLocaleString() + ' mL';
+  $('resNote').innerHTML = '<strong>1 L ＝ 10 dL ＝ 1000 mL。</strong><br>1Lますの1目もりは <b>1 dL</b>（デシリットル）です。1 dL ＝ 100 mL なので、' + (ml ? 'いまの水のかさは ' + (parts.join(' ') || '0') + ' ＝ <b>' + (ml / 100) + ' dL</b> ＝ <b>' + ml.toLocaleString() + ' mL</b> と、3通りに表せます。' : '水を入れてみましょう。') + '<br>（例）牛にゅうパックは 1 L（＝1000 mL）、給食の牛にゅうは 200 mL（＝2 dL）、ペットボトルは 500 mL（＝5 dL）です。<br>1Lますは、内側が たて10cm×横10cm×高さ10cm の箱です。だから 1 L ＝ 1000 cm³、1 mL ＝ 1 cm³ になります（体積は5年生で学びます）。';
+  window.SHARE = (parts.join(' ') || '0') + ' は ' + (ml / 100) + ' dL ＝ ' + ml.toLocaleString() + ' mL🥛\n1Lますで、かさの単位を確かめる3D👇';
+}
+const add = d => { ml = Math.max(0, Math.min(N * 1000, ml + d)); draw(); };
+$('addL').onclick = () => add(1000); $('addD').onclick = () => add(100); $('addM').onclick = () => add(10); $('subD').onclick = () => add(-100); $('reset').onclick = () => { ml = 0; draw(); };
+$('pres').innerHTML = [['牛にゅうパック 1L', 1000], ['ペットボトル 500mL', 500], ['給食の牛にゅう 200mL', 200], ['大きいペットボトル 2L', 2000]].map(p => '<button data-ml="' + p[1] + '">' + p[0] + '</button>').join('');
+$('pres').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ml = +b.dataset.ml; draw(); });
+v.onFrame((t, dt) => {
+  shown += (ml - shown) * Math.min(1, dt * 6);
+  for (let i = 0; i < N; i++) { const a = Math.max(0, Math.min(1000, shown - i * 1000)), h = a / 1000 * S; waters[i].visible = h > 0.004; waters[i].scale.y = Math.max(0.004, h); waters[i].position.y = h / 2; const q = Math.max(0, Math.min(1000, ml - i * 1000)); labs[i].set(q ? (q === 1000 ? '1 L' : (q / 100) + ' dL') : 'から'); }
+});
+draw();
+
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'mizu-kasa-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/result-fx.js?v=4"></script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/souji-taiseki-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/souji-taiseki-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/souji-taiseki-3d.png">
+<title>相似な立体の体積比 3D｜長さをk倍にすると表面積はk²倍・体積はk³倍（中3数学）｜シミュラボ</title>
+<meta name="description" content="立方体・円柱・円すい・球を1〜4倍に拡大して、もとの立体とならべて表面積の比・体積の比を確かめられる無料3Dシミュレーター。相似比 m:n のとき面積比 m²:n²、体積比 m³:n³ になる理由が分かる。中学3年数学「相似な図形」の授業に。">
+<meta property="og:title" content="相似な立体の体積比 3D｜長さをk倍にすると表面積はk²倍・体積はk³倍（中3数学）">
+<meta property="og:description" content="長さ2倍で、体積は8倍。立方体をならべると、中に8個入るのが見える。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/souji-taiseki-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "相似な立体の体積比 3D", "url": "https://shimulabo.com/sims/souji-taiseki-3d/", "description": "立方体・円柱・円すい・球を1〜4倍に拡大して、もとの立体とならべて表面積の比・体積の比を確かめられる無料3Dシミュレーター。相似比 m:n のとき面積比 m²:n²、体積比 m³:n³ になる理由が分かる。中学3年数学「相似な図形」の授業に。", "applicationCategory": "EducationalApplication", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "相似な立体の体積比 3D", "item": "https://shimulabo.com/sims/souji-taiseki-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "相似な立体で、相似比が1:2のとき体積比は？", "acceptedAnswer": {"@type": "Answer", "text": "1:8です。体積比は相似比の3乗になります。"}}, {"@type": "Question", "name": "相似比と面積比の関係は？", "acceptedAnswer": {"@type": "Answer", "text": "相似比がm:nのとき、面積の比（表面積の比）はm²:n²です。1:3なら1:9になります。"}}, {"@type": "Question", "name": "なぜ体積比は3乗になるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "体積は「たて×横×高さ」のように長さを3回かけて求めるからです。どの長さもk倍になるので、体積はk×k×k倍になります。"}}, {"@type": "Question", "name": "長さを1.5倍にすると体積は何倍ですか？", "acceptedAnswer": {"@type": "Answer", "text": "1.5×1.5×1.5＝3.375倍です。表面積は1.5×1.5＝2.25倍になります。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>算数・数学の授業向け<span>›</span><span class="cur">相似な立体の体積比 3D</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">算数・数学の授業向け ／ 3D</div>
+    <h1>相似な立体の体積比 3D</h1>
+    <p class="lead">形を変えずに大きさだけを変えた立体を、相似な立体といいます。長さを2倍にすると、表面積と体積は何倍になるでしょう。</p>
+  </div>
+
+  <section class="panel">
+    <h2>🧊 3Dで見る（ドラッグで回転）</h2>
+    
+    <div class="view3d" id="view">
+      <div class="load">3D模型を読み込み中…</div>
+      
+    </div>
+    <div class="cam-row" id="camRow"><button data-v="persp" class="on">ななめから</button><button data-v="top">真上から</button><button data-v="front">正面から</button></div>
+    
+  </section>
+
+  <section class="panel">
+    <h2>📦 立体と、拡大する倍率</h2>
+    <div class="pick-row" id="shapes"></div><div class="field"><div class="slider-head"><label for="k">相似比（長さを何倍にするか）</label><span class="val" id="kL"></span></div><input type="range" id="k" min="1" max="4" step="0.5" value="2"></div>
+  </section>
+
+  <section class="panel" id="resultPanel">
+    <div class="result">
+      <div class="label" id="resLabel">体積は、もとの</div>
+      <div class="big"><span id="big">—</span><span class="unit" id="bigUnit">倍</span></div>
+      <div class="sub" id="sub">—</div>
+      <div class="statline"><div class="stat"><div class="k">相似比（長さの比）</div><div class="v" id="sL">—</div></div><div class="stat"><div class="k">表面積の比</div><div class="v" id="sA">—</div></div><div class="stat"><div class="k">体積の比</div><div class="v accent" id="sV">—</div></div></div>
+      <div class="note" id="resNote" style="margin-top:14px;text-align:left;"></div>
+      <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+      <div class="share-row">
+        <button class="btn btn-x" id="shareBtn">𝕏 で結果をシェア</button>
+        <button class="btn btn-ghost" id="copyBtn">結果をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <article class="article">
+    <h2>相似比と、面積比・体積比</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>相似比</th><th>面積の比</th><th>体積の比</th></tr>
+    <tr><td>1 : 2</td><td>1 : 4</td><td>1 : 8</td></tr>
+    <tr><td>1 : 3</td><td>1 : 9</td><td>1 : 27</td></tr>
+    <tr><td>2 : 3</td><td>4 : 9</td><td>8 : 27</td></tr>
+    <tr><td>m : n</td><td>m² : n²</td><td>m³ : n³</td></tr></table></div>
+    <p>面積は長さを2回かけて求めるので比は2乗に、体積は長さを3回かけて求めるので比は3乗になります。立方体で倍率を整数にすると、大きい立方体の中にもとの立方体が何個入るかが、線で区切って表示されます。</p>
+    <p>もとの立体の大きさは、立方体が1辺2cm、円柱と円すいが底面の半径1cm・高さ2cm、球が半径1cmです。</p>
+    <h2>授業での使い方（例）</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>学年・教科</th><th>単元・内容</th></tr><tr><td>中学3年 数学</td><td>図形の相似（相似な図形の相似比と面積比や体積比との関係）</td></tr></table></div>
+    <p><b>流れの例</b></p><ol><li>立方体で倍率を2にし、「体積は何倍？」と予想させる（2倍・4倍・8倍に分かれやすい）。</li><li>線で区切られた立方体を数えて8個と確かめ、倍率3でも27個になることを見る。</li><li>円すいや球でも同じ比になることを数値で確かめ、m:n のとき m³:n³ とまとめる。</li></ol>
+    <p>「同じ形で高さ2倍のペットボトルには何倍入る？」など、身のまわりの例（例）で考えさせると定着します。</p>
+
+    <h2>引用・転載について</h2>
+    <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業資料への引用を歓迎します。</p>
+    <div class="note">推奨クレジット表記：<code>出典：シミュラボ「相似な立体の体積比 3D」 https://shimulabo.com/sims/souji-taiseki-3d/</code></div>
+    <h2>よくある質問</h2><dl class="faq"><dt>相似な立体で、相似比が1:2のとき体積比は？</dt><dd>1:8です。体積比は相似比の3乗になります。</dd><dt>相似比と面積比の関係は？</dt><dd>相似比がm:nのとき、面積の比（表面積の比）はm²:n²です。1:3なら1:9になります。</dd><dt>なぜ体積比は3乗になるのですか？</dt><dd>体積は「たて×横×高さ」のように長さを3回かけて求めるからです。どの長さもk倍になるので、体積はk×k×k倍になります。</dd><dt>長さを1.5倍にすると体積は何倍ですか？</dt><dd>1.5×1.5×1.5＝3.375倍です。表面積は1.5×1.5＝2.25倍になります。</dd></dl>
+  </article>
+
+  <aside class="jugyou-hub" aria-label="先生向けの案内" style="margin:28px 0;background:var(--teal-l);border-left:2px solid var(--teal);padding:16px 18px;">
+    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・美術・体育・英語ほか）</div>
+    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>
+    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2);">🐣 先生向け：授業の流れと発問の例は、教員向けブログ「ひよっこ教員向上委員会」の <a href="https://piyopiyo-teacher.com/jugyou-3d-kyozai/" target="_blank" rel="noopener" style="font-weight:800;">授業で使える3D教材と授業の流れ</a> にまとめています。</p>
+  </aside>
+
+  <section class="series3d" aria-label="3Dシリーズ">
+    <h2>🧊 3Dで触れるシリーズ</h2>
+    <div class="related-grid"><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🧊</span><span>立方体の切断 3D</span></a><a class="related-card" href="../kaitentai-3d/"><span class="e">🌀</span><span>回転体 3D</span></a><a class="related-card" href="../toueizu-3d/"><span class="e">🧱</span><span>投影図・第三角法 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">💧</span><span>すい体と球の体積くらべ 3D</span></a><a class="related-card" href="../chokuhoutai-taiseki-3d/"><span class="e">🧊</span><span>直方体の体積 3D（1cm³の積み木で数える）</span></a><a class="related-card" href="../kakuchu-enchu-3d/"><span class="e">🏛️</span><span>角柱と円柱 3D（面・辺・頂点の数）</span></a><a class="related-card" href="../seitamentai-3d/"><span class="e">🔷</span><span>正多面体 3D（5種類を回して見る）</span></a><a class="related-card" href="../nejire-ichi-3d/"><span class="e">📐</span><span>ねじれの位置 3D（直線と平面の位置関係）</span></a><a class="related-card" href="../sanheihou-kukan-3d/"><span class="e">📏</span><span>空間の三平方の定理 3D（対角線・高さ）</span></a><a class="related-card" href="../ensui-kyokusen-3d/"><span class="e">🔺</span><span>円すい曲線 3D（円・だ円・放物線・双曲線）</span></a><a class="related-card" href="../kuukan-zahyou-3d/"><span class="e">📍</span><span>空間の座標 3D（位置の表し方）</span></a><a class="related-card" href="../mizu-kasa-3d/"><span class="e">🥛</span><span>水のかさ 3D（L・dL・mL）</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../chikyu-hiruyoru-3d/"><span class="e">🌍</span><span>昼と夜の地球 3D</span></a></div>
+  </section>
+
+  <nav class="related" aria-label="related">
+    <h2>ほかのシミュレーション</h2>
+    <div class="related-grid"><a class="related-card" href="../chokuhoutai-taiseki-3d/"><span class="e">🧊</span><span>直方体の体積 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">🧪</span><span>体積くらべ 3D</span></a><a class="related-card" href="../sanheihou-kukan-3d/"><span class="e">📏</span><span>空間の三平方の定理 3D</span></a><a class="related-card" href="../kaitentai-3d/"><span class="e">🌀</span><span>回転体 3D</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュも見てみたい？</h2>
+    <p>あなたの「これ数字で見たい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+    <div style="margin-top:12px;"><a href="../../board/" style="font-size:13px;font-weight:800;">📋 みんなのリクエストと進み具合を見る →</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script>
+window.SHARE = '';
+document.getElementById('shareBtn').addEventListener('click', () => window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(window.SHARE) + '&url=' + encodeURIComponent(location.href) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'));
+document.getElementById('copyBtn').addEventListener('click', async () => { const b = document.getElementById('copyBtn'); try { await navigator.clipboard.writeText(window.SHARE + '\n' + location.href); b.textContent = 'コピーしました ✓'; setTimeout(() => b.textContent = '結果をコピー', 1600); } catch { alert(window.SHARE); } });
+</script>
+<script type="module">
+import { THREE, createView, mat } from '../../assets/three/sim3d.js';
+const $ = id => document.getElementById(id);
+const PI = Math.PI;
+const v = createView($('view'), {
+  views: { persp: { tgt: [2, 2, 0], dist: 24, th: 0.5, ph: 0.35 }, top: { tgt: [2, 0, 0], dist: 24, th: 0, ph: 1.45 }, front: { tgt: [2, 2, 0], dist: 24, th: 0, ph: 0.03 } },
+  camRow: '#camRow', bg: 0xf3f0ea, minDist: 6, maxDist: 70,
+});
+const { scene } = v;
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), mat(0xe9e4d8)); ground.rotation.x = -PI / 2; ground.receiveShadow = true; scene.add(ground);
+// 元の立体（長さの単位 cm）：[名前, 作り方(倍率), 表面積, 体積, 高さ, 幅]
+const U = 2;
+const SH = {
+  cube: ['立方体（1辺2cm）', k => new THREE.BoxGeometry(U * k, U * k, U * k), 6 * U * U, U ** 3, U, U],
+  cyl: ['円柱（半径1cm・高さ2cm）', k => new THREE.CylinderGeometry(k, k, U * k, 48), 2 * PI + 2 * PI * U, PI * U, U, 2],
+  cone: ['円すい（半径1cm・高さ2cm）', k => new THREE.ConeGeometry(k, U * k, 48), PI + PI * Math.sqrt(5), PI * U / 3, U, 2],
+  ball: ['球（半径1cm）', k => new THREE.SphereGeometry(k, 48, 32), 4 * PI, 4 / 3 * PI, 2, 2],
+};
+$('shapes').innerHTML = Object.entries(SH).map(([k, s], i) => '<button data-k="' + k + '"' + (i === 0 ? ' class="on"' : '') + '>' + s[0].replace(/（.*/, '') + '</button>').join('');
+let cur = 'cube', grp = null; const lA = v.label('', [0, 0, 0]), lB = v.label('', [0, 0, 0], { accent: true });
+const fr = x => Number.isInteger(x) ? String(x) : (Math.round(x * 1000) / 1000).toString();
+function build() {
+  if (grp) scene.remove(grp); grp = new THREE.Group(); scene.add(grp);
+  const k = +$('k').value, [name, make, S, V, h, w] = SH[cur];
+  const put = (kk, x, col) => { const g = make(kk); const m = new THREE.Mesh(g, mat(col)); m.position.set(x, h * kk / 2, 0); m.castShadow = m.receiveShadow = true; grp.add(m); if (cur === 'cube') { const e = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: 0x22262b })); e.position.copy(m.position); grp.add(e); } };
+  const xb = w / 2 + 1.5 + w * k / 2; put(1, 0, 0xe9a23b); put(k, xb, 0x4f9fd8);
+  // 立方体で倍率が整数のときは、小さい立方体に分けた線をかく
+  if (cur === 'cube' && Number.isInteger(k) && k > 1) { const pts = [], L = U * k, x0 = xb - L / 2; for (let i = 1; i < k; i++) { const t = i * U; for (const y of [0, L]) pts.push(x0 + t, y, -L / 2, x0 + t, y, L / 2, x0, y, -L / 2 + t, x0 + L, y, -L / 2 + t); for (const z of [-L / 2, L / 2]) pts.push(x0 + t, 0, z, x0 + t, L, z, x0, t, z, x0 + L, t, z); for (const x of [x0, x0 + L]) pts.push(x, t, -L / 2, x, t, L / 2, x, 0, -L / 2 + t, x, L, -L / 2 + t); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); grp.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x22262b, transparent: true, opacity: 0.45 }))); }
+  lA.set('もとの立体'); lA.at(0, h + 0.5, 0); lB.set(fr(k) + '倍に拡大'); lB.at(xb, h * k + 0.5, 0);
+  v.goal.tgt.set(xb / 2, h * k / 2, 0); v.goal.dist = 14 + k * 4.5;
+  $('kL').textContent = fr(k) + ' 倍';
+  $('big').textContent = fr(k ** 3); $('sub').textContent = '相似比が 1 : ' + fr(k) + ' のとき、体積の比は 1 : ' + fr(k) + '³ ＝ 1 : ' + fr(k ** 3);
+  $('sL').textContent = '1 : ' + fr(k); $('sA').textContent = '1 : ' + fr(k * k) + '（' + S.toFixed(1) + ' → ' + (S * k * k).toFixed(1) + ' cm²）'; $('sV').textContent = '1 : ' + fr(k ** 3) + '（' + V.toFixed(1) + ' → ' + (V * k ** 3).toFixed(1) + ' cm³）';
+  $('resNote').innerHTML = '<strong>長さが' + fr(k) + '倍なら、表面積は' + fr(k * k) + '倍、体積は' + fr(k ** 3) + '倍。</strong><br>相似な立体で、相似比が m : n のとき、<b>表面積の比は m² : n²</b>、<b>体積の比は m³ : n³</b> になります。面積は「たて×横」で長さを2回、体積は「たて×横×高さ」で長さを3回かけるからです。' + (cur === 'cube' && Number.isInteger(k) && k > 1 ? '<br>右の立方体には、もとの立方体が ' + k + '×' + k + '×' + k + '＝<b>' + k ** 3 + '個</b> 入ります（線で区切ってあります）。' : '') + '<br>（例）同じ形のペットボトルで高さが2倍なら、入る量は8倍。Lサイズのピザ（直径1.5倍）の面積は2.25倍です。';
+  window.SHARE = '長さを' + fr(k) + '倍にすると、表面積は' + fr(k * k) + '倍、体積は' + fr(k ** 3) + '倍📦\n相似な立体の体積比を3Dで👇';
+}
+$('shapes').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.k; $('shapes').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); build(); });
+$('k').addEventListener('input', build);
+build();
+
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'souji-taiseki-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/result-fx.js?v=4"></script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>

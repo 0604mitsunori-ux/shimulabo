@@ -2,7 +2,7 @@
 """理科以外の授業向け3D教材の入口ページ /jugyou/ を作る（2026-12-12）
    使い方: python scripts/build_jugyou.py
    作る物: ① jugyou/index.html ② トップの棚 jugyouShelf（rikaShelf の直後）③ sitemap.xml に /jugyou/ ④ ogp/jugyou.png
-   中身は pages_3d_jugyou.py（10本）と、下の UNIT（学年・単元）・EXTRA（前からあるページ）。
+   中身は pages_3d_jugyou.py（30本。12/12の10本＋12/19の20本）と、下の UNIT（学年・単元）・EXTRA（前からあるページ）。
    ひよっこ教員向上委員会の紹介記事ができたら PIYO にURLを入れて作り直す。
 """
 import html, io, json, os, re, sys
@@ -24,10 +24,12 @@ def wr(p, s): io.open(p, "w", encoding="utf-8", newline="\n").write(s)
 def esc(s): return html.escape(s, quote=True)
 
 
-SUBJ = [("math", "📐", "算数・数学", "空間図形は、黒板の図だけでは伝わりにくい単元です。回して・切って・水をそそいで確かめられます。"),
-        ("shakai", "🌏", "社会（地理・歴史）", "地球儀・地形図・古墳の大きさなど、教科書の図を立体で見せられます。"),
+SUBJ = [("math", "📐", "算数・数学", "体積・空間図形・位置の表し方など、黒板の図だけでは伝わりにくい単元です。回して・切って・積んで・水をそそいで確かめられます。"),
+        ("shakai", "🌏", "社会（地理・歴史）", "地球儀・地形・古墳や大仏の大きさ・国会の議席・領海など、教科書の図を立体で見せられます。"),
         ("katei", "🏠", "家庭科", "季節や窓の向きによる日ざしのちがいを、部屋の模型で確かめられます。"),
-        ("eigo", "🔤", "外国語・英語", "場所を表す前置詞を、絵と音声でくり返し練習できます。")]
+        ("bijutsu", "🎨", "美術・図画工作", "透視図法の消失点や、色の三属性を、立体で回して確かめられます。"),
+        ("taiiku", "🏃", "体育・保健体育", "トラックのスタート位置やコートの大きさを、場づくりの前に確かめられます。"),
+        ("eigo", "🔤", "外国語・英語", "場所を表す前置詞や道案内を、絵と音声・町の模型でくり返し練習できます。")]
 UNIT = {
     "rippoutai-setsudan-3d": "中1 数学「空間図形」の発展・中学入試の算数",
     "kaitentai-3d": "中1 数学「空間図形（回転体）」",
@@ -39,6 +41,27 @@ UNIT = {
     "kofun-ookisa-3d": "小6 社会・中学 歴史「古墳と大和政権」",
     "heya-hiatari-3d": "小5・6 家庭「快適な住まい方」／中学 家庭分野",
     "eigo-zenchishi-3d": "小5・6 外国語／中1 英語「場所を表す前置詞」",
+    # ---- 2026-12-19 追加の20本 ----
+    "chokuhoutai-taiseki-3d": "小5 算数「直方体や立方体の体積」",
+    "kakuchu-enchu-3d": "小5 算数「角柱と円柱」／中1 数学「空間図形」",
+    "seitamentai-3d": "中1 数学「空間図形（正多面体）」",
+    "nejire-ichi-3d": "中1 数学「直線や平面の位置関係」",
+    "sanheihou-kukan-3d": "中3 数学「三平方の定理（空間図形）」",
+    "souji-taiseki-3d": "中3 数学「相似比と面積比・体積比」",
+    "ensui-kyokusen-3d": "高校 数学C「二次曲線」／中学の発展",
+    "kuukan-zahyou-3d": "小4 算数「位置の表し方」／高校 数学C「空間座標」",
+    "mizu-kasa-3d": "小2 算数「かさ（L・dL・mL）」",
+    "keido-ido-3d": "小5 社会／中学 地理「緯度と経度」",
+    "daibutsu-ookisa-3d": "小6 社会・中学 歴史「大仏造営と聖武天皇」",
+    "kokkai-giseki-3d": "小6 社会／中学 公民「国会」",
+    "kisetsufu-yuki-3d": "小5 社会／中学 地理「日本の気候」",
+    "chikei-shurui-3d": "小5 社会／中学 地理「日本の地形」",
+    "kaiiki-eez-3d": "小5 社会／中学 地理・公民「日本の領域」",
+    "toushi-zuhou-3d": "中学 美術「遠近感の表現（透視図法）」",
+    "shikisou-rittai-3d": "中学 美術「色彩（色の三属性）」",
+    "track-start-3d": "小・中 体育「陸上運動・陸上競技」／算数「円周」",
+    "court-ookisa-3d": "小・中 体育「ボール運動・球技」／算数「面積」",
+    "eigo-michi-annai-3d": "小5・6 外国語／中学 英語「道案内」",
 }
 assert set(UNIT) == {p["slug"] for p in P.PAGES}
 # 前からあるページで、理科以外の授業でも使える物（slug, 絵文字, 題名, 学年・単元, ひとこと）
@@ -77,10 +100,10 @@ for k, ic, t, note in SUBJ:
     part_ld += [{"@type": "WebApplication", "name": p["name"], "url": f'{BASE}/sims/{p["slug"]}/'} for p in ps]
 body += '\n  <h2 class="lab-h2" id="extra">📚 ほかにも授業で使えるページ</h2>\n  <p class="rika-note">3Dではないページもふくみます。</p>\n  <div class="lab-grid">' + "".join(card(*e) for e in EXTRA) + "</div>"
 
-H1 = "授業で使える3D教材（算数・数学・社会・家庭科・英語）"
-title = "授業で使える3D教材｜算数・数学・社会・家庭科・英語の単元別【無料・ログイン不要】｜シミュラボ"
-desc = "立方体の切断、回転体、投影図、等高線、時差、メルカトル図法、古墳の大きさ、部屋の日当たり、英語の前置詞。理科以外の授業で使える無料の3D教材を、教科・単元別にまとめました。ログイン不要で、学校のタブレットや電子黒板でそのまま使えます。"
-lead = "黒板の図では伝わりにくい内容を、回して・切って・ならべて確かめられる3D教材です。算数・数学、社会、家庭科、英語の授業で、電子黒板にも1人1台の端末にも使えます。"
+H1 = "授業で使える3D教材（算数・数学・社会・美術・体育・家庭科・英語）"
+title = "授業で使える3D教材30本｜算数・数学・社会・美術・体育・英語の単元別【無料・ログイン不要】｜シミュラボ"
+desc = "直方体の体積、立方体の切断、ねじれの位置、三平方の定理、等高線、緯度と経度、時差、地形、大仏や古墳の大きさ、国会の議席、透視図法、色立体、トラックやコートの大きさ、英語の道案内。理科以外の授業で使える無料の3D教材30本を、教科・単元別にまとめました。ログイン不要で、学校のタブレットや電子黒板でそのまま使えます。"
+lead = "黒板の図では伝わりにくい内容を、回して・切って・ならべて確かめられる3D教材です。算数・数学、社会、美術、体育、家庭科、英語の授業で、電子黒板にも1人1台の端末にも使えます。"
 J = lambda o: json.dumps(o, ensure_ascii=False)
 ld1 = {"@context": "https://schema.org", "@type": "CollectionPage", "name": H1, "url": f"{BASE}/jugyou/", "description": desc, "inLanguage": "ja",
        "educationalLevel": "小学校・中学校・高等学校", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "hasPart": part_ld}
@@ -108,7 +131,7 @@ page = f'''<!DOCTYPE html>
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta property="og:title" content="{esc(H1)}">
-<meta property="og:description" content="立方体を切る、地球儀を地図にひらく、古墳とピラミッドをならべる。理科以外の授業で使える無料の3D教材。">
+<meta property="og:description" content="立方体を切る、地球儀を地図にひらく、大仏と小学生をならべる。理科以外の授業で使える無料の3D教材30本。">
 <meta property="og:type" content="website">
     <meta property="og:image" content="{BASE}/ogp/jugyou.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -130,7 +153,7 @@ page = f'''<!DOCTYPE html>
 <main class="wrap">
   <nav class="breadcrumb" aria-label="breadcrumb"><a href="../">ホーム</a><span>›</span><span class="cur">{esc(H1)}</span></nav>
   <div class="sim-head">
-    <span class="lab-badge">🏫 算数・数学／社会／家庭科／英語の授業向け</span>
+    <span class="lab-badge">🏫 算数・数学／社会／美術／体育／家庭科／英語の授業向け</span>
     <h1>{esc(H1)}</h1>
     <p class="lead">{esc(lead)}</p>
   </div>
@@ -181,7 +204,7 @@ if f"<loc>{BASE}/jugyou/</loc>" in sm:
     sm = re.sub(r"<url><loc>" + re.escape(BASE) + r"/jugyou/</loc>.*?</url>", entry, sm, count=1)
 else:
     sm = sm.replace("</urlset>", "  " + entry + ("\r\n" if "\r\n" in sm else "\n") + "</urlset>")
-for p in P.PAGES:  # 新しい10本の日付を今日に
+for p in P.PAGES:  # 授業向け3Dの日付を今日に（どのページにも載る一覧が変わるため）
     sm = re.sub(r"(<loc>" + re.escape(f"{BASE}/sims/{p['slug']}/") + r"</loc><lastmod>)[^<]+", r"\g<1>" + TODAY, sm)
 io.open(sp, "w", encoding="utf-8", newline="").write(sm)
 print("sitemap.xml: /jugyou/")
@@ -192,5 +215,5 @@ if not os.path.exists(ogp):
     gp = os.path.join(HERE, "gen_images.py"); src = rd(gp)
     ns = {"__file__": gp, "__name__": "gen_images_partial"}
     exec(compile(src[:src.index("\nSIMS = [") if "\nSIMS = [" in src else src.index("\nfor _m in")], gp, "exec"), ns)
-    ns["make_ogp"](ogp, "授業で使える3D教材", "算数・数学／社会／家庭科／英語")
+    ns["make_ogp"](ogp, "授業で使える3D教材", "算数・数学／社会／美術／体育／英語ほか 30本")
     print("ogp/jugyou.png を作成")

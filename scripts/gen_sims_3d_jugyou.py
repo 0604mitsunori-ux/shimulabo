@@ -14,13 +14,25 @@ import gen_sims_3d10 as G  # noqa: E402
 import pages_3d_jugyou as P  # noqa: E402
 
 ROOT = G.ROOT
-# どのページにも載せる「3Dで触れるシリーズ」は、授業向けの10本＋算数・社会で使える既存の2本にする
+# どのページにも載せる「3Dで触れるシリーズ」は、同じ教科の授業向けページ＋ほかの教科から数本＋既存の2本にする（series_for。30本になったので全部は載せない）
+def _nm(p):
+    return p["name"].replace(" 3Dシミュレーター", " 3D").replace("シミュレーター", "")
+
+
+def series_for(page):
+    same = [p for p in P.PAGES if p["subj"] == page["subj"]]
+    other = [p for p in P.PAGES if p["subj"] != page["subj"]]
+    i = P.PAGES.index(page); other = other[i % max(1, len(other)):] + other[:i % max(1, len(other))]
+    pick = (same + other)[:max(len(same), 12)]
+    return [(p["slug"], p["emoji"], _nm(p)) for p in pick] + [("tenkaizu-3d", "📦", "立体の展開図 3D"), ("chikyu-hiruyoru-3d", "🌍", "昼と夜の地球 3D")]
+
+
 G.SERIES = [(p["slug"], p["emoji"], p["name"].replace(" 3Dシミュレーター", " 3D").replace("シミュレーター", "")) for p in P.PAGES] + [("tenkaizu-3d", "📦", "立体の展開図 3D"), ("chikyu-hiruyoru-3d", "🌍", "昼と夜の地球 3D")]
 HUB = ('  <aside class="jugyou-hub" aria-label="先生向けの案内" style="margin:28px 0;background:var(--teal-l);border-left:2px solid var(--teal);padding:16px 18px;">\n'
-       '    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・家庭・英語）</div>\n'
+       '    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・美術・体育・英語ほか）</div>\n'
        '    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>\n'
        '    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>\n'
-       '    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2);">🐣 先生向け：授業の流れと発問の例は、教員向けブログ「ひよっこ教員向上委員会」の <a href="https://piyopiyo-teacher.com/jugyou-3d-kyozai/" target="_blank" rel="noopener" style="font-weight:800;">授業で使える3D教材10本と授業の流れ</a> にまとめています。</p>\n'
+       '    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2);">🐣 先生向け：授業の流れと発問の例は、教員向けブログ「ひよっこ教員向上委員会」の <a href="https://piyopiyo-teacher.com/jugyou-3d-kyozai/" target="_blank" rel="noopener" style="font-weight:800;">授業で使える3D教材と授業の流れ</a> にまとめています。</p>\n'
        '  </aside>\n\n')
 
 if __name__ == "__main__":
@@ -28,6 +40,7 @@ if __name__ == "__main__":
     for p in P.PAGES:
         if only and p["slug"] not in only:
             continue
+        G.SERIES = series_for(p)
         for r in p["related"]:
             assert os.path.isdir(os.path.join(ROOT, "sims", r[0])) or r[0] in [q["slug"] for q in P.PAGES], (p["slug"], r[0])
         html = G.page(p)
