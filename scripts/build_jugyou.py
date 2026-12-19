@@ -2,7 +2,7 @@
 """理科以外の授業向け3D教材の入口ページ /jugyou/ を作る（2026-12-12）
    使い方: python scripts/build_jugyou.py
    作る物: ① jugyou/index.html ② トップの棚 jugyouShelf（rikaShelf の直後）③ sitemap.xml に /jugyou/ ④ ogp/jugyou.png
-   中身は pages_3d_jugyou.py（30本。12/12の10本＋12/19の20本）と、下の UNIT（学年・単元）・EXTRA（前からあるページ）。
+   中身は pages_3d_jugyou.py（50本。12/12の10本＋12/19の20本＋12/19の中学生向け20本）と、下の UNIT（学年・単元）・EXTRA（前からあるページ）。
    ひよっこ教員向上委員会の紹介記事ができたら PIYO にURLを入れて作り直す。
 """
 import html, io, json, os, re, sys
@@ -29,7 +29,9 @@ SUBJ = [("math", "📐", "算数・数学", "体積・空間図形・位置の�
         ("katei", "🏠", "家庭科", "季節や窓の向きによる日ざしのちがいを、部屋の模型で確かめられます。"),
         ("bijutsu", "🎨", "美術・図画工作", "透視図法の消失点や、色の三属性を、立体で回して確かめられます。"),
         ("taiiku", "🏃", "体育・保健体育", "トラックのスタート位置やコートの大きさを、場づくりの前に確かめられます。"),
-        ("eigo", "🔤", "外国語・英語", "場所を表す前置詞や道案内を、絵と音声・町の模型でくり返し練習できます。")]
+        ("eigo", "🔤", "外国語・英語", "場所を表す前置詞や道案内、時制、比較を、絵と音声・動きでくり返し練習できます。"),
+        ("gijutsu", "⚙️", "技術", "回転を往復に変える機構や、2進数のしくみを、動かしながら確かめられます。"),
+        ("ongaku", "🎹", "音楽", "音階と和音のしくみを、けんばんの光と音で確かめられます。")]
 UNIT = {
     "rippoutai-setsudan-3d": "中1 数学「空間図形」の発展・中学入試の算数",
     "kaitentai-3d": "中1 数学「空間図形（回転体）」",
@@ -62,6 +64,27 @@ UNIT = {
     "track-start-3d": "小・中 体育「陸上運動・陸上競技」／算数「円周」",
     "court-ookisa-3d": "小・中 体育「ボール運動・球技」／算数「面積」",
     "eigo-michi-annai-3d": "小5・6 外国語／中学 英語「道案内」",
+    # ---- 2026-12-19 追加の中学生向け20本（動きを豊かにしたもの） ----
+    "zukei-idou-3d": "中1 数学「平面図形（図形の移動）」",
+    "ensui-tenkai-3d": "中1 数学「空間図形（おうぎ形・円すいの表面積）」",
+    "gaikaku-wa-3d": "中2 数学「多角形の角」",
+    "douten-mondai-3d": "中2 数学「一次関数の利用」",
+    "hakohige-3d": "中2 数学「データの分布（箱ひげ図）」",
+    "saikoro-2ko-3d": "中2 数学「確率」",
+    "nijikansu-3d": "中3 数学「関数 y＝ax²」",
+    "enshukaku-3d": "中3 数学「円周角と中心角」",
+    "sanheihou-shoumei-3d": "中3 数学「三平方の定理」",
+    "hyouhon-chousa-3d": "中3 数学「標本調査」",
+    "nenpyou-3d": "小6 社会／中学 歴史「年代の表し方と時代区分」",
+    "daikoukai-3d": "中学 歴史「ヨーロッパ人との出会い」",
+    "sanken-bunritsu-3d": "小6 社会／中学 公民「三権分立」",
+    "donto-shiki-3d": "中学 公民「選挙のしくみ（比例代表制）」",
+    "juyou-kyoukyuu-3d": "中学 公民「市場経済と価格」",
+    "eigo-jisei-3d": "中学 英語「時制（現在・過去・未来・現在完了）」",
+    "eigo-hikaku-3d": "中学 英語「比較（比較級・最上級）」",
+    "kikou-link-3d": "中学 技術「エネルギー変換の技術（機構）」",
+    "nishinsu-3d": "中学 技術「情報の技術」／高校 情報Ⅰ",
+    "waon-kenban-3d": "小5・6 音楽／中学 音楽「音階・調・和音」",
 }
 assert set(UNIT) == {p["slug"] for p in P.PAGES}
 # 前からあるページで、理科以外の授業でも使える物（slug, 絵文字, 題名, 学年・単元, ひとこと）
@@ -100,10 +123,10 @@ for k, ic, t, note in SUBJ:
     part_ld += [{"@type": "WebApplication", "name": p["name"], "url": f'{BASE}/sims/{p["slug"]}/'} for p in ps]
 body += '\n  <h2 class="lab-h2" id="extra">📚 ほかにも授業で使えるページ</h2>\n  <p class="rika-note">3Dではないページもふくみます。</p>\n  <div class="lab-grid">' + "".join(card(*e) for e in EXTRA) + "</div>"
 
-H1 = "授業で使える3D教材（算数・数学・社会・美術・体育・家庭科・英語）"
-title = "授業で使える3D教材30本｜算数・数学・社会・美術・体育・英語の単元別【無料・ログイン不要】｜シミュラボ"
-desc = "直方体の体積、立方体の切断、ねじれの位置、三平方の定理、等高線、緯度と経度、時差、地形、大仏や古墳の大きさ、国会の議席、透視図法、色立体、トラックやコートの大きさ、英語の道案内。理科以外の授業で使える無料の3D教材30本を、教科・単元別にまとめました。ログイン不要で、学校のタブレットや電子黒板でそのまま使えます。"
-lead = "黒板の図では伝わりにくい内容を、回して・切って・ならべて確かめられる3D教材です。算数・数学、社会、美術、体育、家庭科、英語の授業で、電子黒板にも1人1台の端末にも使えます。"
+H1 = "授業で使える3D教材（算数・数学・社会・英語・技術・音楽・美術・体育・家庭科）"
+title = "授業で使える3D教材50本｜小学校・中学校の算数・数学・社会・英語・技術・音楽ほか単元別【無料】｜シミュラボ"
+desc = "直方体の体積、立方体の切断、ねじれの位置、三平方の定理、等高線、緯度と経度、時差、地形、大仏や古墳の大きさ、国会の議席、透視図法、色立体、トラックやコートの大きさ、英語の道案内。中学生向けには、図形の移動、円周角、三平方の定理の証明、箱ひげ図、三権分立、需要と供給、英語の時制と比較、リンク機構、2進数、音階と和音も。理科以外の授業で使える無料の3D教材50本を、教科・単元別にまとめました。ログイン不要で、学校のタブレットや電子黒板でそのまま使えます。"
+lead = "黒板の図では伝わりにくい内容を、回して・切って・ならべて確かめられる3D教材です。算数・数学、社会、英語、技術、音楽、美術、体育、家庭科の授業で、電子黒板にも1人1台の端末にも使えます。中学生向けの20本は、ボタン1つで動きが始まります。"
 J = lambda o: json.dumps(o, ensure_ascii=False)
 ld1 = {"@context": "https://schema.org", "@type": "CollectionPage", "name": H1, "url": f"{BASE}/jugyou/", "description": desc, "inLanguage": "ja",
        "educationalLevel": "小学校・中学校・高等学校", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "hasPart": part_ld}
@@ -131,7 +154,7 @@ page = f'''<!DOCTYPE html>
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta property="og:title" content="{esc(H1)}">
-<meta property="og:description" content="立方体を切る、地球儀を地図にひらく、大仏と小学生をならべる。理科以外の授業で使える無料の3D教材30本。">
+<meta property="og:description" content="立方体を切る、地球儀を地図にひらく、大仏と小学生をならべる。理科以外の授業で使える無料の3D教材50本。">
 <meta property="og:type" content="website">
     <meta property="og:image" content="{BASE}/ogp/jugyou.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -215,5 +238,5 @@ if not os.path.exists(ogp):
     gp = os.path.join(HERE, "gen_images.py"); src = rd(gp)
     ns = {"__file__": gp, "__name__": "gen_images_partial"}
     exec(compile(src[:src.index("\nSIMS = [") if "\nSIMS = [" in src else src.index("\nfor _m in")], gp, "exec"), ns)
-    ns["make_ogp"](ogp, "授業で使える3D教材", "算数・数学／社会／美術／体育／英語ほか 30本")
+    ns["make_ogp"](ogp, "授業で使える3D教材", "算数・数学／社会／英語／技術／音楽ほか 50本")
     print("ogp/jugyou.png を作成")

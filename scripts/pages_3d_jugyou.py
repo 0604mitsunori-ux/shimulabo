@@ -27,4 +27,7 @@ from pages_3d_jugyou_b import PAGES_B  # noqa: E402
 from pages_3d_jugyou_c import PAGES_C  # noqa: E402  （2026-12-19 追加：算数・数学9本）
 from pages_3d_jugyou_d import PAGES_D  # noqa: E402  （2026-12-19 追加：社会6・美術2・体育2・英語1）
 
-PAGES = PAGES_A + PAGES_B + PAGES_C + PAGES_D
+from pages_3d_jugyou_e import PAGES_E  # noqa: E402  （2026-12-19 追加：中学生向け・動きを豊かにした数学10本）
+from pages_3d_jugyou_f import PAGES_F  # noqa: E402  （2026-12-19 追加：社会5・英語2・技術2・音楽1）
+
+PAGES = PAGES_A + PAGES_B + PAGES_C + PAGES_D + PAGES_E + PAGES_F

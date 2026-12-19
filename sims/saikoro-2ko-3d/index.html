@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/saikoro-2ko-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/saikoro-2ko-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/saikoro-2ko-3d.png">
+<title>2つのさいころの確率 3D｜36通りの表と実験で「和が7」の確率を確かめる（中2数学）｜シミュラボ</title>
+<meta name="description" content="2つのさいころをふって、出た目を6×6の36マスの表に積み上げていく無料の3Dシミュレーター。和が7・ぞろ目・少なくとも1つは6などの確率を、36通りの表（理論）と実験の結果でくらべられる。中学2年数学「確率」の授業に。">
+<meta property="og:title" content="2つのさいころの確率 3D｜36通りの表と実験で「和が7」の確率を確かめる（中2数学）">
+<meta property="og:description" content="2つのさいころを何百回もふって、36マスに積み上げる。実験と計算が近づいていく。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/saikoro-2ko-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "2つのさいころの確率 3D（36通りの表）", "url": "https://shimulabo.com/sims/saikoro-2ko-3d/", "description": "2つのさいころをふって、出た目を6×6の36マスの表に積み上げていく無料の3Dシミュレーター。和が7・ぞろ目・少なくとも1つは6などの確率を、36通りの表（理論）と実験の結果でくらべられる。中学2年数学「確率」の授業に。", "applicationCategory": "EducationalApplication", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "2つのさいころの確率 3D（36通りの表）", "item": "https://shimulabo.com/sims/saikoro-2ko-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2つのさいころをふったとき、目の出方は何通りですか？", "acceptedAnswer": {"@type": "Answer", "text": "2つのさいころを区別すると、6 × 6 ＝ 36 通りです。"}}, {"@type": "Question", "name": "2つのさいころの和が7になる確率は？", "acceptedAnswer": {"@type": "Answer", "text": "（1, 6）（2, 5）（3, 4）（4, 3）（5, 2）（6, 1）の6通りなので、6/36 ＝ 1/6 です。和の中でいちばん出やすい数です。"}}, {"@type": "Question", "name": "少なくとも1つは6の目が出る確率は？", "acceptedAnswer": {"@type": "Answer", "text": "11/36 です。36通りから、2つとも6以外の 5 × 5 ＝ 25 通りをひいて、11通りと求められます。"}}, {"@type": "Question", "name": "実験の結果が計算とぴったり合わないのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "確率は、多数回くり返したときに起こる割合が近づいていく値だからです。回数が少ないうちは、ばらつきが大きくなります。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+<style>#big{font-size:clamp(24px,6vw,42px);line-height:1.3}</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>算数・数学の授業向け<span>›</span><span class="cur">2つのさいころの確率 3D（36通りの表）</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">算数・数学の授業向け ／ 3D</div>
+    <h1>2つのさいころの確率 3D（36通りの表）</h1>
+    <p class="lead">2つのさいころを同時にふるとき、目の出方は全部で36通りあります。表のマスに色をつけ、実際にふった結果とくらべてみましょう。</p>
+  </div>
+
+  <section class="panel">
+    <h2>🧊 3Dで見る（ドラッグで回転）</h2>
+    
+    <div class="view3d" id="view">
+      <div class="load">3D模型を読み込み中…</div>
+      
+    </div>
+    <div class="cam-row" id="camRow"><button data-v="persp" class="on">ななめから</button><button data-v="top">表を真上から</button><button data-v="dice">さいころの近くから</button></div>
+    
+  </section>
+
+  <section class="panel">
+    <h2>🎲 調べることがら</h2>
+    <div class="pick-row" id="ev"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary" id="roll1" style="width:auto;padding:8px 16px">🎲 1回ふる</button><button class="btn btn-primary" id="roll100" style="width:auto;padding:8px 16px">🎲 100回ふる</button><button class="btn btn-ghost" id="resetBtn" style="width:auto;padding:8px 16px">はじめにもどす</button></div>
+  </section>
+
+  <section class="panel" id="resultPanel">
+    <div class="result">
+      <div class="label" id="resLabel">確率は</div>
+      <div class="big"><span id="big">—</span><span class="unit" id="bigUnit"></span></div>
+      <div class="sub" id="sub">—</div>
+      <div class="statline"><div class="stat"><div class="k">計算で求めた確率</div><div class="v" id="sT">—</div></div><div class="stat"><div class="k">実験の結果</div><div class="v" id="sE">—</div></div><div class="stat"><div class="k">ふった回数</div><div class="v accent" id="sN">—</div></div></div>
+      <div class="note" id="resNote" style="margin-top:14px;text-align:left;"></div>
+      <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+      <div class="share-row">
+        <button class="btn btn-x" id="shareBtn">𝕏 で結果をシェア</button>
+        <button class="btn btn-ghost" id="copyBtn">結果をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <article class="article">
+    <h2>36通りの表で考える</h2>
+    <p>2つのさいころを区別して（赤と青）、たてと横に 1〜6 の目をならべた表を作ると、目の出方は 6 × 6 ＝ 36 通りあり、どのマスも同じ程度に起こりやすいと考えられます。確率は、<b>あてはまるマスの数 ÷ 36</b> で求められます。</p>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>ことがら</th><th>あてはまる場合</th><th>確率</th></tr>
+    <tr><td>和が 7</td><td>6 通り</td><td>6/36 ＝ 1/6</td></tr>
+    <tr><td>和が 10 以上</td><td>6 通り</td><td>6/36 ＝ 1/6</td></tr>
+    <tr><td>和が 4 以下</td><td>6 通り</td><td>6/36 ＝ 1/6</td></tr>
+    <tr><td>同じ目（ぞろ目）</td><td>6 通り</td><td>6/36 ＝ 1/6</td></tr>
+    <tr><td>積が奇数</td><td>9 通り</td><td>9/36 ＝ 1/4</td></tr>
+    <tr><td>少なくとも1つは 6</td><td>11 通り</td><td>11/36</td></tr></table></div>
+    <p>和が 7 になる場合がいちばん多いのは、表のななめの線にそって 6 マスならぶからです。「（1, 6）と（6, 1）は同じ」と数えてしまうまちがいが多いので、2つのさいころを区別することが大切です。</p>
+    <p>実験の結果は、乱数を使ったものです。回数が少ないうちは計算した確率からずれますが、回数を多くするほど近づいていきます。</p>
+    <h2>授業での使い方（例）</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>学年・教科</th><th>単元・内容</th></tr><tr><td>中学2年 数学</td><td>確率（多数回の試行によって得られる確率と関連付けて、場合の数を基にして得られる確率の必要性と意味を理解すること）</td></tr></table></div>
+    <p><b>流れの例</b></p><ol><li>「和が7」と「和が2」では、どちらが出やすいかを予想させ、「100回ふる」を数回おして、積み上がり方を見せる。</li><li>表を真上から見て、「和が7」のマスがななめに6つならぶことを確かめ、6/36 を計算する。</li><li>「少なくとも1つは 6」を、表で数える方法と、「1つも6が出ない」25通りをひく方法の両方で求めさせる。</li></ol>
+    <p>実物のさいころで班ごとに50回ずつふり、クラス全体の結果を合計する活動と組み合わせられます。</p>
+
+    <h2>引用・転載について</h2>
+    <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業資料への引用を歓迎します。</p>
+    <div class="note">推奨クレジット表記：<code>出典：シミュラボ「2つのさいころの確率 3D（36通りの表）」 https://shimulabo.com/sims/saikoro-2ko-3d/</code></div>
+    <h2>よくある質問</h2><dl class="faq"><dt>2つのさいころをふったとき、目の出方は何通りですか？</dt><dd>2つのさいころを区別すると、6 × 6 ＝ 36 通りです。</dd><dt>2つのさいころの和が7になる確率は？</dt><dd>（1, 6）（2, 5）（3, 4）（4, 3）（5, 2）（6, 1）の6通りなので、6/36 ＝ 1/6 です。和の中でいちばん出やすい数です。</dd><dt>少なくとも1つは6の目が出る確率は？</dt><dd>11/36 です。36通りから、2つとも6以外の 5 × 5 ＝ 25 通りをひいて、11通りと求められます。</dd><dt>実験の結果が計算とぴったり合わないのはなぜですか？</dt><dd>確率は、多数回くり返したときに起こる割合が近づいていく値だからです。回数が少ないうちは、ばらつきが大きくなります。</dd></dl>
+  </article>
+
+  <aside class="jugyou-hub" aria-label="先生向けの案内" style="margin:28px 0;background:var(--teal-l);border-left:2px solid var(--teal);padding:16px 18px;">
+    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・美術・体育・英語ほか）</div>
+    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>
+    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2);">🐣 先生向け：授業の流れと発問の例は、教員向けブログ「ひよっこ教員向上委員会」の <a href="https://piyopiyo-teacher.com/jugyou-3d-kyozai/" target="_blank" rel="noopener" style="font-weight:800;">授業で使える3D教材と授業の流れ</a> にまとめています。</p>
+  </aside>
+
+  <section class="series3d" aria-label="3Dシリーズ">
+    <h2>🧊 3Dで触れるシリーズ</h2>
+    <div class="related-grid"><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🧊</span><span>立方体の切断 3D</span></a><a class="related-card" href="../kaitentai-3d/"><span class="e">🌀</span><span>回転体 3D</span></a><a class="related-card" href="../toueizu-3d/"><span class="e">🧱</span><span>投影図・第三角法 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">💧</span><span>すい体と球の体積くらべ 3D</span></a><a class="related-card" href="../chokuhoutai-taiseki-3d/"><span class="e">🧊</span><span>直方体の体積 3D（1cm³の積み木で数える）</span></a><a class="related-card" href="../kakuchu-enchu-3d/"><span class="e">🏛️</span><span>角柱と円柱 3D（面・辺・頂点の数）</span></a><a class="related-card" href="../seitamentai-3d/"><span class="e">🔷</span><span>正多面体 3D（5種類を回して見る）</span></a><a class="related-card" href="../nejire-ichi-3d/"><span class="e">📐</span><span>ねじれの位置 3D（直線と平面の位置関係）</span></a><a class="related-card" href="../sanheihou-kukan-3d/"><span class="e">📏</span><span>空間の三平方の定理 3D（対角線・高さ）</span></a><a class="related-card" href="../souji-taiseki-3d/"><span class="e">📦</span><span>相似な立体の体積比 3D</span></a><a class="related-card" href="../ensui-kyokusen-3d/"><span class="e">🔺</span><span>円すい曲線 3D（円・だ円・放物線・双曲線）</span></a><a class="related-card" href="../kuukan-zahyou-3d/"><span class="e">📍</span><span>空間の座標 3D（位置の表し方）</span></a><a class="related-card" href="../mizu-kasa-3d/"><span class="e">🥛</span><span>水のかさ 3D（L・dL・mL）</span></a><a class="related-card" href="../zukei-idou-3d/"><span class="e">🔁</span><span>図形の移動 3D（平行・回転・対称）</span></a><a class="related-card" href="../ensui-tenkai-3d/"><span class="e">🍦</span><span>円すいの展開図と側面積 3D</span></a><a class="related-card" href="../gaikaku-wa-3d/"><span class="e">🚗</span><span>多角形の外角の和 3D（車で1周）</span></a><a class="related-card" href="../douten-mondai-3d/"><span class="e">📈</span><span>動く点と面積のグラフ 3D（動点の問題）</span></a><a class="related-card" href="../hakohige-3d/"><span class="e">📦</span><span>箱ひげ図 3D（データから箱ひげ図ができるまで）</span></a><a class="related-card" href="../nijikansu-3d/"><span class="e">🎢</span><span>関数 y＝ax² 3D（坂を転がるボール）</span></a><a class="related-card" href="../enshukaku-3d/"><span class="e">⭕</span><span>円周角の定理 3D（点Pを動かす）</span></a><a class="related-card" href="../sanheihou-shoumei-3d/"><span class="e">📐</span><span>三平方の定理の証明 3D（4枚の三角形）</span></a><a class="related-card" href="../hyouhon-chousa-3d/"><span class="e">🔴</span><span>標本調査 3D（箱の中の赤玉を推定する）</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../chikyu-hiruyoru-3d/"><span class="e">🌍</span><span>昼と夜の地球 3D</span></a></div>
+  </section>
+
+  <nav class="related" aria-label="related">
+    <h2>ほかのシミュレーション</h2>
+    <div class="related-grid"><a class="related-card" href="../hyouhon-chousa-3d/"><span class="e">🔴</span><span>標本調査 3D</span></a><a class="related-card" href="../hakohige-3d/"><span class="e">📦</span><span>箱ひげ図 3D</span></a><a class="related-card" href="../donto-shiki-3d/"><span class="e">🗳️</span><span>ドント式 3D</span></a><a class="related-card" href="../seitamentai-3d/"><span class="e">🔷</span><span>正多面体 3D</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュも見てみたい？</h2>
+    <p>あなたの「これ数字で見たい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+    <div style="margin-top:12px;"><a href="../../board/" style="font-size:13px;font-weight:800;">📋 みんなのリクエストと進み具合を見る →</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script>
+window.SHARE = '';
+document.getElementById('shareBtn').addEventListener('click', () => window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(window.SHARE) + '&url=' + encodeURIComponent(location.href) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'));
+document.getElementById('copyBtn').addEventListener('click', async () => { const b = document.getElementById('copyBtn'); try { await navigator.clipboard.writeText(window.SHARE + '\n' + location.href); b.textContent = 'コピーしました ✓'; setTimeout(() => b.textContent = '結果をコピー', 1600); } catch { alert(window.SHARE); } });
+</script>
+<script type="module">
+import { THREE, createView, mat } from '../../assets/three/sim3d.js';
+import { animator, ease, burst, sprite } from '../../assets/three/anim3d.js';
+const $ = id => document.getElementById(id), PI = Math.PI;
+const v = createView($('view'), {
+  views: { persp: { tgt: [1.5, 1, 0], dist: 25, th: 0.55, ph: 0.6 }, top: { tgt: [1.5, 0, 0], dist: 25, th: 0, ph: 1.45 }, dice: { tgt: [7.5, 0.6, 0], dist: 11, th: 0.4, ph: 0.5 } },
+  camRow: '#camRow', bg: 0xf1f0ec, minDist: 6, maxDist: 60,
+});
+const { scene } = v, A = animator(v);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), mat(0xe9e5dc)); floor.rotation.x = -PI / 2; floor.position.y = -0.02; floor.receiveShadow = true; scene.add(floor);
+// さいころ（目の絵をかいた立方体）
+function face(n, bg, dot) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = bg; g.fillRect(0, 0, 128, 128); g.fillStyle = n === 1 ? '#d6352b' : dot;
+  const P = { 1: [[64, 64]], 2: [[36, 36], [92, 92]], 3: [[32, 32], [64, 64], [96, 96]], 4: [[36, 36], [92, 36], [36, 92], [92, 92]], 5: [[34, 34], [94, 34], [64, 64], [34, 94], [94, 94]], 6: [[36, 30], [92, 30], [36, 64], [92, 64], [36, 98], [92, 98]] }[n];
+  P.forEach(([x, y]) => { g.beginPath(); g.arc(x, y, n === 1 ? 17 : 12, 0, 7); g.fill(); }); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+const UP = { 1: [0, 0], 6: [PI, 0], 2: [-PI / 2, 0], 5: [PI / 2, 0], 3: [0, PI / 2], 4: [0, -PI / 2] };   // その目を上にする回し方 [x, z]
+function die(bg, dot) { const g = new THREE.Group(), m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), [3, 4, 1, 6, 2, 5].map(n => new THREE.MeshStandardMaterial({ map: face(n, bg, dot), roughness: 0.5 }))); m.castShadow = true; g.add(m); g.userData.m = m; scene.add(g); return g; }
+const dA = die('#e2574c', '#ffffff'), dB = die('#3f8fd8', '#ffffff');
+const tray = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.2, 5), mat(0x3d6b4f)); tray.position.set(7.6, 0.1, 0); tray.receiveShadow = true; scene.add(tray);
+// 6×6 の表（たて＝赤、横＝青）
+const S = 1.15, cell = (a, b) => [(b - 3.5) * S - 2.2, (a - 3.5) * S], tiles = [], bars = [], cnt = Array.from({ length: 7 }, () => Array(7).fill(0));
+for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) { const [x, z] = cell(a, b);
+  const t = new THREE.Mesh(new THREE.BoxGeometry(S * 0.96, 0.12, S * 0.96), mat(0xffffff)); t.position.set(x, 0.06, z); t.receiveShadow = true; scene.add(t); tiles.push({ t, a, b });
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(S * 0.62, 1, S * 0.62), mat(0x2c6b86)); bar.position.set(x, 0.12, z); bar.scale.y = 0.0001; bar.castShadow = true; scene.add(bar); bars.push({ bar, a, b, h: 0 });
+  const s = sprite(String(a + b), { size: 0.36, color: '#8a8f98' }); s.position.set(x - S * 0.3, 0.16, z + S * 0.3); scene.add(s); }
+for (let i = 1; i <= 6; i++) { const r = sprite(String(i), { size: 0.6, color: '#fff', bg: '#e2574c' }); r.position.set(cell(i, 1)[0] - S * 0.95, 0.4, cell(i, 1)[1]); scene.add(r); const b = sprite(String(i), { size: 0.6, color: '#fff', bg: '#3f8fd8' }); b.position.set(cell(1, i)[0], 0.4, cell(1, i)[1] - S * 0.95); scene.add(b); }
+v.label('赤いさいころの目', [cell(3, 1)[0] - S * 2, 0.5, 0.6], { sub: true }); v.label('青いさいころの目', [cell(1, 3)[0] + 0.6, 0.5, cell(1, 1)[1] - S * 1.7], { sub: true });
+const EV = { s7: ['和が 7', (a, b) => a + b === 7], s10: ['和が 10 以上', (a, b) => a + b >= 10], s4: ['和が 4 以下', (a, b) => a + b <= 4], zoro: ['同じ目（ぞろ目）', (a, b) => a === b], odd: ['積が奇数', (a, b) => a * b % 2 === 1], six: ['少なくとも1つは 6', (a, b) => a === 6 || b === 6] };
+$('ev').innerHTML = Object.entries(EV).map(([k, e], i) => '<button data-k="' + k + '"' + (i ? '' : ' class="on"') + '>' + e[0] + '</button>').join('');
+let cur = 's7', N = 0, hit = 0, last = [1, 1];
+const gcd = (a, b) => b ? gcd(b, a % b) : a, pct = x => (x * 100).toFixed(1) + '%';
+function paint() { tiles.forEach(o => o.t.material.color.setHex(EV[cur][1](o.a, o.b) ? 0xf5c84c : 0xffffff)); bars.forEach(o => o.bar.material.color.setHex(EV[cur][1](o.a, o.b) ? 0xd6352b : 0x2c6b86)); hit = 0; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (EV[cur][1](a, b)) hit += cnt[a][b]; info(); }
+function heights(animate) { let mx = 1; bars.forEach(o => mx = Math.max(mx, cnt[o.a][o.b])); const u = Math.min(0.45, 4.5 / mx);
+  bars.forEach(o => { const to = cnt[o.a][o.b] * u; if (Math.abs(to - o.h) < 1e-4) return; const from = o.h; o.h = to; const set = h => { o.bar.scale.y = Math.max(0.0001, h); o.bar.position.y = 0.12 + h / 2; }; animate ? A.run(0.4, k => set(from + (to - from) * k), { e: ease.back }) : set(to); }); }
+function info() {
+  let ok = 0; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (EV[cur][1](a, b)) ok++; const g = gcd(ok, 36);
+  $('big').textContent = ok / g + '/' + 36 / g; $('sub').textContent = '「' + EV[cur][0] + '」になる確率（36通りのうち ' + ok + ' 通り）';
+  $('sT').textContent = ok + '/36 ≒ ' + pct(ok / 36); $('sE').textContent = N ? hit + ' / ' + N + ' 回 ＝ ' + pct(hit / N) : 'まだふっていません'; $('sN').textContent = N + ' 回（さいごは 赤' + last[0] + '・青' + last[1] + '）';
+  $('resNote').innerHTML = '<strong>2つのさいころの目の出方は、全部で 6 × 6 ＝ 36 通り。どれも同じ程度に起こりやすいと考えられます。</strong><br>黄色のますが「' + EV[cur][0] + '」になる出方で、' + ok + ' 通りあります。確率は ' + ok + '/36' + (g > 1 ? ' ＝ <b>' + ok / g + '/' + 36 / g + '</b>' : '') + ' です。<br>'
+    + (N ? 'いままでに ' + N + ' 回ふって、' + hit + ' 回起こりました（' + pct(hit / N) + '）。回数が少ないうちは、理論の確率（' + pct(ok / 36) + '）からずれます。回数をふやすほど、理論の値に近づいていきます。' : '「100回ふる」を何回かおして、実験の割合が理論の確率に近づいていく様子を見てみましょう。')
+    + '<br><span style="font-size:12.5px">※ 赤と青は別のさいころなので、（赤1・青2）と（赤2・青1）は別の出方として数えます。ますの小さい数字は、2つの目の和です。さいころの目は、乱数で決めています。</span>';
+  window.SHARE = '2つのさいころで「' + EV[cur][0] + '」になる確率は' + ok / g + '/' + 36 / g + '🎲\n36通りの表と実験を3Dで確かめる👇';
+}
+function setDie(d, n, k, sp, x, z) { const [rx, rz] = UP[n]; d.userData.m.rotation.set(rx + (1 - k) * sp[0], 0, rz + (1 - k) * sp[1]); d.rotation.y = sp[2] * (1 - k) + sp[3]; d.position.set(x + (1 - k) * 2.2, 0.7 + Math.abs(Math.sin(k * PI * 2.5)) * (1 - k) * 2.4, z + (1 - k) * sp[4]); }
+const rnd6 = () => 1 + Math.floor(Math.random() * 6), spin = () => [(Math.random() + 1) * 6 * (Math.random() < 0.5 ? -1 : 1), (Math.random() + 1) * 6, (Math.random() - 0.5) * 8, (Math.random() - 0.5) * 0.8, (Math.random() - 0.5) * 2];
+function roll(times) {
+  A.stop(); const res = Array.from({ length: times }, () => [rnd6(), rnd6()]), sA = spin(), sB = spin(), fin = res[times - 1]; let done = 0;
+  A.run(times > 1 ? 2.2 : 1.1, k => { setDie(dA, fin[0], k, sA, 7.0, -0.9); setDie(dB, fin[1], k, sB, 8.2, 0.9);
+    if (times > 1) { const upto = Math.floor(k * times); while (done < upto) { const [a, b] = res[done++]; cnt[a][b]++; N++; last = [a, b]; } heights(false); paint(); } },
+  { e: ease.out, done: () => { if (times === 1) { const [a, b] = fin; cnt[a][b]++; N++; last = fin; heights(true); const [x, z] = cell(a, b); burst(v, [x, 0.8, z], { n: 24, speed: 3, colors: EV[cur][1](a, b) ? [0xf5c84c, 0xd6352b] : [0x9aa3ad, 0xffffff] }); } else { while (done < times) { const [a, b] = res[done++]; cnt[a][b]++; N++; last = [a, b]; } heights(false); } paint(); } });
+}
+$('ev').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.k; $('ev').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); paint(); });
+$('roll1').addEventListener('click', () => roll(1)); $('roll100').addEventListener('click', () => roll(100));
+$('resetBtn').addEventListener('click', () => { A.stop(); for (let a = 1; a <= 6; a++) cnt[a].fill(0); N = 0; last = [1, 1]; heights(false); paint(); });
+setDie(dA, 1, 1, [0, 0, 0, 0.3, 0], 7.0, -0.9); setDie(dB, 1, 1, [0, 0, 0, -0.2, 0], 8.2, 0.9); paint(); A.wait(0.6, () => roll(1));
+
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'saikoro-2ko-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/result-fx.js?v=4"></script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>

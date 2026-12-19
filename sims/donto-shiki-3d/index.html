@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/donto-shiki-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/donto-shiki-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/donto-shiki-3d.png">
+<title>ドント式 3D｜比例代表の議席の決め方を、わり算の柱と動きで確かめる（中学公民）｜シミュラボ</title>
+<meta name="description" content="各政党の得票数を1、2、3…でわった商を柱にしてならべ、大きい順に議席（いす）が配られていく様子を3Dの動きで見られる無料シミュレーター。得票数と定数を変えて、最後の1議席がどの党に行くかを確かめられる。中学公民「選挙のしくみ（比例代表制）」の授業に。">
+<meta property="og:title" content="ドント式 3D｜比例代表の議席の決め方を、わり算の柱と動きで確かめる（中学公民）">
+<meta property="og:description" content="票を1、2、3…でわって、大きい順に議席を配る。ドント式を、柱といすの動きで。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/donto-shiki-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ドント式 3D（比例代表の議席の配り方）", "url": "https://shimulabo.com/sims/donto-shiki-3d/", "description": "各政党の得票数を1、2、3…でわった商を柱にしてならべ、大きい順に議席（いす）が配られていく様子を3Dの動きで見られる無料シミュレーター。得票数と定数を変えて、最後の1議席がどの党に行くかを確かめられる。中学公民「選挙のしくみ（比例代表制）」の授業に。", "applicationCategory": "EducationalApplication", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "ドント式 3D（比例代表の議席の配り方）", "item": "https://shimulabo.com/sims/donto-shiki-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ドント式とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "比例代表制の選挙で、各政党の得票数を1、2、3…の整数でわり、その商の大きい順に議席を配る計算方法です。"}}, {"@type": "Question", "name": "ドント式は、日本のどの選挙で使われていますか？", "acceptedAnswer": {"@type": "Answer", "text": "衆議院議員選挙と参議院議員選挙の、比例代表の議席を配るときに使われています。"}}, {"@type": "Question", "name": "ドント式という名前の由来は？", "acceptedAnswer": {"@type": "Answer", "text": "この方法を考えた、ベルギーの法学者ビクトル・ドントの名前に由来します。"}}, {"@type": "Question", "name": "比例代表制の長所は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "得票の割合と議席の割合が近くなり、死票が少なく、少数の意見も反映されやすいことです。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+<style>#big{font-size:clamp(20px,4.6vw,32px);line-height:1.35}</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>社会の授業向け<span>›</span><span class="cur">ドント式 3D（比例代表の議席の配り方）</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">社会の授業向け ／ 3D</div>
+    <h1>ドント式 3D（比例代表の議席の配り方）</h1>
+    <p class="lead">比例代表制の選挙では、政党の得票数に応じて議席を配ります。日本で使われている「ドント式」の計算を、柱の高さで確かめましょう。</p>
+  </div>
+
+  <section class="panel">
+    <h2>🧊 3Dで見る（ドラッグで回転）</h2>
+    
+    <div class="view3d" id="view">
+      <div class="load">3D模型を読み込み中…</div>
+      
+    </div>
+    <div class="cam-row" id="camRow"><button data-v="persp" class="on">ななめから</button><button data-v="top">真上から</button><button data-v="front">正面から</button></div>
+    
+  </section>
+
+  <section class="panel">
+    <h2>🗳️ 得票数と定数（例）</h2>
+    <div class="ctl-grid"><div class="field"><div class="slider-head"><label for="a">A党の得票</label><span class="val" id="aL"></span></div><input type="range" id="a" min="10" max="200" step="5" value="120"></div><div class="field"><div class="slider-head"><label for="b">B党の得票</label><span class="val" id="bL"></span></div><input type="range" id="b" min="10" max="200" step="5" value="90"></div><div class="field"><div class="slider-head"><label for="c">C党の得票</label><span class="val" id="cL"></span></div><input type="range" id="c" min="10" max="200" step="5" value="50"></div><div class="field"><div class="slider-head"><label for="d">D党の得票</label><span class="val" id="dL"></span></div><input type="range" id="d" min="10" max="200" step="5" value="30"></div></div><div class="field"><div class="slider-head"><label for="seats">定数（配る議席の数）</label><span class="val" id="seatsL"></span></div><input type="range" id="seats" min="3" max="8" step="1" value="6"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary" id="playBtn" style="width:auto;padding:8px 16px">▶ 議席を配る</button></div>
+  </section>
+
+  <section class="panel" id="resultPanel">
+    <div class="result">
+      <div class="label" id="resLabel">配られた議席は</div>
+      <div class="big"><span id="big">—</span><span class="unit" id="bigUnit"></span></div>
+      <div class="sub" id="sub">—</div>
+      <div class="statline"><div class="stat"><div class="k">最後の議席を得た商</div><div class="v" id="sL">—</div></div><div class="stat"><div class="k">次点（あと少しで議席）</div><div class="v" id="sX">—</div></div><div class="stat"><div class="k">得票の割合 → 議席の割合</div><div class="v accent" id="sV">—</div></div></div>
+      <div class="note" id="resNote" style="margin-top:14px;text-align:left;"></div>
+      <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+      <div class="share-row">
+        <button class="btn btn-x" id="shareBtn">𝕏 で結果をシェア</button>
+        <button class="btn btn-ghost" id="copyBtn">結果をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <article class="article">
+    <h2>ドント式の計算</h2>
+    <ol><li>各政党の得票数を、1、2、3…と整数で順にわる。</li>
+    <li>出てきた商（わり算の答え）を、全部の政党をまぜて、大きい順にならべる。</li>
+    <li>大きい方から順に、定数の数だけ議席を配る。</li></ol>
+    <p>例：定数6で、A党120万票・B党90万票・C党50万票・D党30万票のとき</p>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th></th><th>A党</th><th>B党</th><th>C党</th><th>D党</th></tr>
+    <tr><td>÷1</td><td><b>120</b>（1番）</td><td><b>90</b>（2番）</td><td><b>50</b>（4番）</td><td>30</td></tr>
+    <tr><td>÷2</td><td><b>60</b>（3番）</td><td><b>45</b>（5番）</td><td>25</td><td>15</td></tr>
+    <tr><td>÷3</td><td><b>40</b>（6番）</td><td>30</td><td>16.7</td><td>10</td></tr>
+    <tr><td>議席</td><td>3</td><td>2</td><td>1</td><td>0</td></tr></table></div>
+    <h2>比例代表制の特色</h2>
+    <p>比例代表制は、得票数に応じて各政党に議席を配るしくみです。1つの選挙区で1人だけが当選する小選挙区制にくらべて、落選した候補者に入れられた票（死票）が少なく、少数の意見も議席に反映されやすい特色があります。いっぽう、多くの政党が議席を得て、物事を決めにくくなることがあるとも言われます。</p>
+    <p>日本では、衆議院議員の選挙（小選挙区比例代表並立制）と参議院議員の選挙の比例代表で、ドント式が使われています。</p>
+    <p>政党の名前と得票数は、説明のための例です。</p>
+    <h2>授業での使い方（例）</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>学年・教科</th><th>単元・内容</th></tr><tr><td>中学 社会（公民的分野）</td><td>民主政治と政治参加（議会制民主主義の意義、選挙の意義。ドント式は教科書であつかう内容）</td></tr></table></div>
+    <p><b>流れの例</b></p><ol><li>表の例を見せ、「6議席をどう配るのが公平か」を自由に考えさせる（票の割合で分ける案などが出る）。</li><li>「議席を配る」で、商の大きい順にいすが配られる様子を見せ、同じ計算をノートの表でやらせる。</li><li>得票を少し変えて最後の議席が入れかわる場面を作り、「1票の重み」や比例代表制の特色を話し合わせる。</li></ol>
+    <p>学級で好きな給食のメニューなどを「政党」にして投票し、ドント式で「議席」を配る活動にも使えます。</p>
+
+    <h2>引用・転載について</h2>
+    <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業資料への引用を歓迎します。</p>
+    <div class="note">推奨クレジット表記：<code>出典：シミュラボ「ドント式 3D（比例代表の議席の配り方）」 https://shimulabo.com/sims/donto-shiki-3d/</code><br>公職選挙法（衆議院・参議院の比例代表選出議員の当選人の数の決め方）。</div>
+    <h2>よくある質問</h2><dl class="faq"><dt>ドント式とは何ですか？</dt><dd>比例代表制の選挙で、各政党の得票数を1、2、3…の整数でわり、その商の大きい順に議席を配る計算方法です。</dd><dt>ドント式は、日本のどの選挙で使われていますか？</dt><dd>衆議院議員選挙と参議院議員選挙の、比例代表の議席を配るときに使われています。</dd><dt>ドント式という名前の由来は？</dt><dd>この方法を考えた、ベルギーの法学者ビクトル・ドントの名前に由来します。</dd><dt>比例代表制の長所は何ですか？</dt><dd>得票の割合と議席の割合が近くなり、死票が少なく、少数の意見も反映されやすいことです。</dd></dl>
+  </article>
+
+  <aside class="jugyou-hub" aria-label="先生向けの案内" style="margin:28px 0;background:var(--teal-l);border-left:2px solid var(--teal);padding:16px 18px;">
+    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・美術・体育・英語ほか）</div>
+    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>
+    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2);">🐣 先生向け：授業の流れと発問の例は、教員向けブログ「ひよっこ教員向上委員会」の <a href="https://piyopiyo-teacher.com/jugyou-3d-kyozai/" target="_blank" rel="noopener" style="font-weight:800;">授業で使える3D教材と授業の流れ</a> にまとめています。</p>
+  </aside>
+
+  <section class="series3d" aria-label="3Dシリーズ">
+    <h2>🧊 3Dで触れるシリーズ</h2>
+    <div class="related-grid"><a class="related-card" href="../toukousen-3d/"><span class="e">⛰️</span><span>等高線と地形 3D</span></a><a class="related-card" href="../jisa-chikyugi-3d/"><span class="e">🌏</span><span>時差と地球儀 3D</span></a><a class="related-card" href="../chizu-zuhou-3d/"><span class="e">🗺️</span><span>地球儀と世界地図 3D（メルカトル図法）</span></a><a class="related-card" href="../kofun-ookisa-3d/"><span class="e">🗝️</span><span>古墳の大きさ 3D（大仙古墳とピラミッド）</span></a><a class="related-card" href="../keido-ido-3d/"><span class="e">🌐</span><span>緯度と経度 3D（地球儀で位置を表す）</span></a><a class="related-card" href="../daibutsu-ookisa-3d/"><span class="e">🙏</span><span>奈良の大仏の大きさ 3D</span></a><a class="related-card" href="../kokkai-giseki-3d/"><span class="e">🏛️</span><span>国会の議席 3D（過半数と3分の2）</span></a><a class="related-card" href="../kisetsufu-yuki-3d/"><span class="e">❄️</span><span>季節風と雪 3D（日本海側と太平洋側）</span></a><a class="related-card" href="../chikei-shurui-3d/"><span class="e">🏞️</span><span>地形の種類 3D（扇状地・三角州・河岸段丘ほか）</span></a><a class="related-card" href="../kaiiki-eez-3d/"><span class="e">🚢</span><span>領海と排他的経済水域 3D</span></a><a class="related-card" href="../nenpyou-3d/"><span class="e">📜</span><span>時代の長さ 3D年表（縄文から令和まで）</span></a><a class="related-card" href="../daikoukai-3d/"><span class="e">⛵</span><span>大航海時代の航路 3D（地球儀でたどる）</span></a><a class="related-card" href="../sanken-bunritsu-3d/"><span class="e">⚖️</span><span>三権分立 3D（国会・内閣・裁判所）</span></a><a class="related-card" href="../juyou-kyoukyuu-3d/"><span class="e">🍎</span><span>需要と供給 3D（価格の決まり方）</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../chikyu-hiruyoru-3d/"><span class="e">🌍</span><span>昼と夜の地球 3D</span></a></div>
+  </section>
+
+  <nav class="related" aria-label="related">
+    <h2>ほかのシミュレーション</h2>
+    <div class="related-grid"><a class="related-card" href="../kokkai-giseki-3d/"><span class="e">🏛️</span><span>国会の議席 3D</span></a><a class="related-card" href="../sanken-bunritsu-3d/"><span class="e">⚖️</span><span>三権分立 3D</span></a><a class="related-card" href="../juyou-kyoukyuu-3d/"><span class="e">🍎</span><span>需要と供給 3D</span></a><a class="related-card" href="../saikoro-2ko-3d/"><span class="e">🎲</span><span>2つのさいころの確率 3D</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュも見てみたい？</h2>
+    <p>あなたの「これ数字で見たい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+    <div style="margin-top:12px;"><a href="../../board/" style="font-size:13px;font-weight:800;">📋 みんなのリクエストと進み具合を見る →</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script>
+window.SHARE = '';
+document.getElementById('shareBtn').addEventListener('click', () => window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(window.SHARE) + '&url=' + encodeURIComponent(location.href) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'));
+document.getElementById('copyBtn').addEventListener('click', async () => { const b = document.getElementById('copyBtn'); try { await navigator.clipboard.writeText(window.SHARE + '\n' + location.href); b.textContent = 'コピーしました ✓'; setTimeout(() => b.textContent = '結果をコピー', 1600); } catch { alert(window.SHARE); } });
+</script>
+<script type="module">
+import { THREE, createView, mat } from '../../assets/three/sim3d.js';
+import { animator, ease, burst, sprite, popS } from '../../assets/three/anim3d.js';
+const $ = id => document.getElementById(id), PI = Math.PI;
+const v = createView($('view'), {
+  views: { persp: { tgt: [1.5, 2, 0], dist: 25, th: 0.45, ph: 0.55 }, top: { tgt: [0.5, 0, 0], dist: 30, th: 0, ph: 1.4 }, front: { tgt: [0.5, 2.5, 0], dist: 28, th: 0, ph: 0.2 } },
+  camRow: '#camRow', bg: 0xf1f0ec, minDist: 8, maxDist: 70,
+});
+const { scene } = v, A = animator(v);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), mat(0xe9e5dc)); floor.rotation.x = -PI / 2; floor.position.y = -0.02; floor.receiveShadow = true; scene.add(floor);
+const PARTY = [['A党', 0xe2574c, 'a'], ['B党', 0x3f8fd8, 'b'], ['C党', 0x3f9d5a, 'c'], ['D党', 0xf0a23c, 'd']], HEX = c => '#' + c.toString(16).padStart(6, '0');
+const G = new THREE.Group(); scene.add(G);
+const ZP = i => (i - 1.5) * 2.3, XD = d => -5 + (d - 1) * 1.9, HMAX = 6;
+let cells = [], order = [], seats = 6, votes = [];
+function build(animate) {
+  A.stop(); while (G.children.length) G.remove(G.children[0]);
+  seats = +$('seats').value; votes = PARTY.map(p => +$(p[2]).value); const mx = Math.max(...votes), ND = seats;
+  cells = [];
+  PARTY.forEach((p, i) => {
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(ND * 1.9 + 6.6, 0.12, 2.0), mat(0xffffff)); plate.position.set(XD(1) + (ND - 1) * 0.95 - 1.2, 0.06, ZP(i)); plate.receiveShadow = true; G.add(plate);
+    const nm = sprite(p[0] + ' ' + votes[i] + '万票', { size: 0.62, color: '#fff', bg: HEX(p[1]) }); nm.position.set(XD(1) - 3.6, 0.7, ZP(i)); G.add(nm);
+    for (let d = 1; d <= ND; d++) { const q = votes[i] / d, h = q / mx * HMAX, m = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1, 1.3), new THREE.MeshStandardMaterial({ color: p[1], transparent: true, opacity: 0.35, roughness: 0.7 })); m.castShadow = true; m.position.set(XD(d), 0.12 + h / 2, ZP(i)); m.scale.y = h; G.add(m);
+      const t = sprite(String(Math.round(q * 10) / 10), { size: 0.42, bg: 'rgba(255,255,255,.9)' }); t.position.set(XD(d), 0.12 + h + 0.4, ZP(i)); G.add(t);
+      cells.push({ i, d, q, h, m, t, rank: 0 }); }
+  });
+  for (let d = 1; d <= ND; d++) { const s = sprite('÷' + d, { size: 0.6 }); s.position.set(XD(d), 0.4, ZP(-1) + 0.4); G.add(s); }
+  order = cells.slice().sort((x, y) => y.q - x.q || votes[y.i] - votes[x.i] || x.i - y.i).slice(0, seats); order.forEach((c, k) => c.rank = k + 1);
+  if (animate) { cells.forEach(c => { c.m.scale.y = 0.001; c.t.visible = false; A.run(0.6, k => { c.m.scale.y = Math.max(0.001, c.h * k); c.m.position.y = 0.12 + c.m.scale.y / 2; }, { e: ease.back, delay: 0.1 + c.d * 0.18 + c.i * 0.05, done: () => popS(A, c.t, 0.25) }); });
+    const t0 = 0.4 + ND * 0.18 + 0.9; order.forEach((c, k) => A.wait(t0 + k * 0.7, () => win(c, true))); A.wait(t0 + seats * 0.7 + 0.2, () => { info(seats); burst(v, [0, 4, 0], { n: 70 }); }); info(0); }
+  else { order.forEach(c => win(c, false)); info(seats); }
+}
+const got = [0, 0, 0, 0];
+function win(c, animate) {
+  if (c.rank === 1) got.fill(0); const n = got[c.i]++;
+  c.m.material.opacity = 1; const r = sprite(String(c.rank), { size: 0.62, color: '#fff', bg: '#22262b' }); r.position.set(XD(c.d), 0.12 + c.h + 1.05, ZP(c.i)); G.add(r);
+  const chair = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 0.5), mat(PARTY[c.i][1])); chair.castShadow = true; G.add(chair); const to = new THREE.Vector3(XD(seats) + 1.9 + (n % 4) * 0.62, 0.37 + Math.floor(n / 4) * 0.56, ZP(c.i)), from = new THREE.Vector3(XD(c.d), 0.12 + c.h, ZP(c.i));
+  if (!animate) { chair.position.copy(to); return; }
+  popS(A, r, 0.3); A.run(0.35, k => c.m.scale.x = c.m.scale.z = 1 + Math.sin(k * PI) * 0.35);
+  A.run(0.6, k => { chair.position.lerpVectors(from, to, k); chair.position.y += Math.sin(k * PI) * 2.5; chair.rotation.y = k * PI * 2; }, { e: ease.io, done: () => info(c.rank) });
+}
+function info(shown) {
+  const res = [0, 0, 0, 0]; order.slice(0, shown).forEach(c => res[c.i]++); const fin = [0, 0, 0, 0]; order.forEach(c => fin[c.i]++); const tot = votes.reduce((s, x) => s + x, 0), last = order[order.length - 1], next = cells.filter(c => !c.rank).sort((x, y) => y.q - x.q)[0];
+  PARTY.forEach((p, i) => { $(p[2] + 'L').textContent = votes[i] + ' 万票'; }); $('seatsL').textContent = seats + ' 議席';
+  $('big').textContent = PARTY.map((p, i) => p[0].replace('党', '') + ' ' + res[i]).join('・'); $('sub').textContent = shown < seats ? '商の大きい順に、議席を配っています（' + shown + ' / ' + seats + '）' : '定数 ' + seats + ' 議席を、ドント式で配った結果';
+  $('sL').textContent = PARTY[last.i][0] + ' ÷' + last.d + ' ＝ ' + Math.round(last.q * 10) / 10; $('sX').textContent = next ? PARTY[next.i][0] + ' ÷' + next.d + ' ＝ ' + Math.round(next.q * 10) / 10 + '（あと ' + Math.round((last.q - next.q) * next.d * 10) / 10 + ' 万票）' : '−';
+  $('sV').textContent = PARTY.map((p, i) => p[0].replace('党', '') + ' ' + Math.round(votes[i] / tot * 100) + '%→' + Math.round(fin[i] / seats * 100) + '%').join('　');
+  $('resNote').innerHTML = '<strong>ドント式：各政党の得票数を 1、2、3…の整数でわり、その答え（商）の大きい順に、定数の数だけ議席を配ります。</strong><br>'
+    + '大きい順：' + order.map(c => PARTY[c.i][0] + '÷' + c.d + '＝' + Math.round(c.q * 10) / 10).join(' ＞ ') + '<br>'
+    + '結果：' + PARTY.map((p, i) => p[0] + ' ' + fin[i] + '議席').join('、') + '。' + seats + '番目（最後）の議席は ' + PARTY[last.i][0] + ' が得ました。'
+    + (next ? '次点は ' + PARTY[next.i][0] + '（÷' + next.d + '）で、あと約 ' + Math.round((last.q - next.q) * next.d * 10) / 10 + ' 万票多ければ、議席が入れかわっていました。' : '') + '<br>'
+    + '日本では、衆議院と参議院の<b>比例代表選挙</b>で、ドント式が使われています。得票の割合と議席の割合が近くなり、少数の意見も反映されやすいのが、比例代表制の特色です。<br><span style="font-size:12.5px">※ 政党の名前と得票数は、説明のための例です。商が同じになったときは、ここでは得票数の多い政党を先にしています（実際の選挙では、くじで決めます）。</span>';
+  window.SHARE = 'ドント式で' + seats + '議席を配ると、' + PARTY.map((p, i) => p[0] + fin[i]).join('・') + '🗳️\n比例代表の議席の決め方を3Dの動きで確かめる👇';
+}
+[...PARTY.map(p => p[2]), 'seats'].forEach(id => $(id).addEventListener('input', () => build(false)));
+$('playBtn').addEventListener('click', () => build(true));
+build(true);
+
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'donto-shiki-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/result-fx.js?v=4"></script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>

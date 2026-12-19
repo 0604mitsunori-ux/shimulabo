@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/enshukaku-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/enshukaku-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/enshukaku-3d.png">
+<title>円周角の定理 3D｜点Pを動かしても円周角は一定・中心角の半分（中3数学）｜シミュラボ</title>
+<meta name="description" content="円周上の点Pを動かしても、同じ弧に対する円周角の大きさが変わらないこと、中心角の半分になることを、3Dの動きで確かめられる無料シミュレーター。弧を半円にすると円周角が90°になることも見える。中学3年数学「円周角と中心角」の授業に。">
+<meta property="og:title" content="円周角の定理 3D｜点Pを動かしても円周角は一定・中心角の半分（中3数学）">
+<meta property="og:description" content="点Pを円周の上でぐるっと動かしても、角の大きさは変わらない。円周角の定理を動きで。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/enshukaku-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "円周角の定理 3D（点Pを動かす）", "url": "https://shimulabo.com/sims/enshukaku-3d/", "description": "円周上の点Pを動かしても、同じ弧に対する円周角の大きさが変わらないこと、中心角の半分になることを、3Dの動きで確かめられる無料シミュレーター。弧を半円にすると円周角が90°になることも見える。中学3年数学「円周角と中心角」の授業に。", "applicationCategory": "EducationalApplication", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "円周角の定理 3D（点Pを動かす）", "item": "https://shimulabo.com/sims/enshukaku-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "円周角の定理とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "1つの弧に対する円周角の大きさは、その弧に対する中心角の半分であり、同じ弧に対する円周角はすべて等しい、という定理です。"}}, {"@type": "Question", "name": "半円の弧に対する円周角は何度ですか？", "acceptedAnswer": {"@type": "Answer", "text": "90° です。中心角が 180° なので、その半分になります。"}}, {"@type": "Question", "name": "中心角が100°のとき、円周角は何度ですか？", "acceptedAnswer": {"@type": "Answer", "text": "50° です。"}}, {"@type": "Question", "name": "円周角の定理は何年生で習いますか？", "acceptedAnswer": {"@type": "Answer", "text": "中学3年の数学「円」で学習します。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>算数・数学の授業向け<span>›</span><span class="cur">円周角の定理 3D（点Pを動かす）</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">算数・数学の授業向け ／ 3D</div>
+    <h1>円周角の定理 3D（点Pを動かす）</h1>
+    <p class="lead">円周上の2点 A、B と、もう1つの点 P をむすんでできる角 ∠APB を、円周角といいます。P を動かすと、角の大きさはどうなるでしょうか。</p>
+  </div>
+
+  <section class="panel">
+    <h2>🧊 3Dで見る（ドラッグで回転）</h2>
+    
+    <div class="view3d" id="view">
+      <div class="load">3D模型を読み込み中…</div>
+      
+    </div>
+    <div class="cam-row" id="camRow"><button data-v="persp" class="on">ななめから</button><button data-v="top">真上から</button><button data-v="low">低い位置から</button></div>
+    
+  </section>
+
+  <section class="panel">
+    <h2>⭕ 弧と点Pの位置</h2>
+    <div class="ctl-grid"><div class="field"><div class="slider-head"><label for="arc">弧 AB に対する中心角</label><span class="val" id="arcL"></span></div><input type="range" id="arc" min="30" max="300" step="5" value="100"></div><div class="field"><div class="slider-head"><label for="p">点 P の位置</label><span class="val" id="pL"></span></div><input type="range" id="p" min="0" max="100" step="1" value="50"></div></div><div class="chk-row"><label><input type="checkbox" id="ctr" checked> 中心角 ∠AOB を表示する</label></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary" id="playBtn" style="width:auto;padding:8px 16px">▶ P を動かす</button><button class="btn btn-ghost" id="ghostBtn" style="width:auto;padding:8px 16px">👀 ほかの点でもくらべる</button><button class="btn btn-ghost" id="halfBtn" style="width:auto;padding:8px 16px">弧を半円にする</button></div>
+  </section>
+
+  <section class="panel" id="resultPanel">
+    <div class="result">
+      <div class="label" id="resLabel">円周角 ∠APB は</div>
+      <div class="big"><span id="big">—</span><span class="unit" id="bigUnit"></span></div>
+      <div class="sub" id="sub">—</div>
+      <div class="statline"><div class="stat"><div class="k">中心角 ∠AOB</div><div class="v" id="sC">—</div></div><div class="stat"><div class="k">中心角の半分</div><div class="v" id="sP">—</div></div><div class="stat"><div class="k">半円のとき</div><div class="v accent" id="sH">—</div></div></div>
+      <div class="note" id="resNote" style="margin-top:14px;text-align:left;"></div>
+      <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+      <div class="share-row">
+        <button class="btn btn-x" id="shareBtn">𝕏 で結果をシェア</button>
+        <button class="btn btn-ghost" id="copyBtn">結果をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <article class="article">
+    <h2>円周角の定理</h2>
+    <ul><li>1つの弧に対する円周角の大きさは、その弧に対する<b>中心角の半分</b>である。</li>
+    <li>同じ弧に対する円周角の大きさは、<b>すべて等しい</b>。</li></ul>
+    <p>点 P を弧 AB の反対側の円周の上で動かしても、∠APB の大きさは変わりません。どの位置でも、中心角 ∠AOB の半分になるからです。</p>
+    <h2>半円の弧に対する円周角は 90°</h2>
+    <p>弧 AB を半円にすると、AB は直径になり、中心角は 180° です。円周角はその半分の <b>90°</b> になります。直径を1辺とし、残りの頂点が円周上にある三角形は、いつも直角三角形です。</p>
+    <h2>なぜ中心角の半分になるのか</h2>
+    <p>OA、OB、OP はどれも円の半径なので、三角形 OPA と三角形 OPB は二等辺三角形です。二等辺三角形の底角が等しいことと、三角形の外角の性質を使うと、∠AOB ＝ 2 × ∠APB を証明できます。</p>
+    <h2>授業での使い方（例）</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>学年・教科</th><th>単元・内容</th></tr><tr><td>中学3年 数学</td><td>円（円周角と中心角の関係の意味を理解し、それが証明できることを知ること）</td></tr></table></div>
+    <p><b>流れの例</b></p><ol><li>「P を動かす」で、角の大きさの表示が変わらないことに気づかせる。「ほかの点でもくらべる」で、いくつもの円周角が等しいことを見せる。</li><li>中心角の大きさを変え、円周角との関係を表にまとめさせる（いつも半分）。</li><li>「弧を半円にする」で 90° になることを確かめ、直径と直角の関係にふれる。そのあと、二等辺三角形を使った証明に進む。</li></ol>
+    <p>コンパスと分度器で実際に作図して角をはかる活動のあとに見せると、「どこでも同じ」が印象に残ります。</p>
+
+    <h2>引用・転載について</h2>
+    <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業資料への引用を歓迎します。</p>
+    <div class="note">推奨クレジット表記：<code>出典：シミュラボ「円周角の定理 3D（点Pを動かす）」 https://shimulabo.com/sims/enshukaku-3d/</code></div>
+    <h2>よくある質問</h2><dl class="faq"><dt>円周角の定理とは何ですか？</dt><dd>1つの弧に対する円周角の大きさは、その弧に対する中心角の半分であり、同じ弧に対する円周角はすべて等しい、という定理です。</dd><dt>半円の弧に対する円周角は何度ですか？</dt><dd>90° です。中心角が 180° なので、その半分になります。</dd><dt>中心角が100°のとき、円周角は何度ですか？</dt><dd>50° です。</dd><dt>円周角の定理は何年生で習いますか？</dt><dd>中学3年の数学「円」で学習します。</dd></dl>
+  </article>
+
+  <aside class="jugyou-hub" aria-label="先生向けの案内" style="margin:28px 0;background:var(--teal-l);border-left:2px solid var(--teal);padding:16px 18px;">
+    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・美術・体育・英語ほか）</div>
+    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>
+    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2);">🐣 先生向け：授業の流れと発問の例は、教員向けブログ「ひよっこ教員向上委員会」の <a href="https://piyopiyo-teacher.com/jugyou-3d-kyozai/" target="_blank" rel="noopener" style="font-weight:800;">授業で使える3D教材と授業の流れ</a> にまとめています。</p>
+  </aside>
+
+  <section class="series3d" aria-label="3Dシリーズ">
+    <h2>🧊 3Dで触れるシリーズ</h2>
+    <div class="related-grid"><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🧊</span><span>立方体の切断 3D</span></a><a class="related-card" href="../kaitentai-3d/"><span class="e">🌀</span><span>回転体 3D</span></a><a class="related-card" href="../toueizu-3d/"><span class="e">🧱</span><span>投影図・第三角法 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">💧</span><span>すい体と球の体積くらべ 3D</span></a><a class="related-card" href="../chokuhoutai-taiseki-3d/"><span class="e">🧊</span><span>直方体の体積 3D（1cm³の積み木で数える）</span></a><a class="related-card" href="../kakuchu-enchu-3d/"><span class="e">🏛️</span><span>角柱と円柱 3D（面・辺・頂点の数）</span></a><a class="related-card" href="../seitamentai-3d/"><span class="e">🔷</span><span>正多面体 3D（5種類を回して見る）</span></a><a class="related-card" href="../nejire-ichi-3d/"><span class="e">📐</span><span>ねじれの位置 3D（直線と平面の位置関係）</span></a><a class="related-card" href="../sanheihou-kukan-3d/"><span class="e">📏</span><span>空間の三平方の定理 3D（対角線・高さ）</span></a><a class="related-card" href="../souji-taiseki-3d/"><span class="e">📦</span><span>相似な立体の体積比 3D</span></a><a class="related-card" href="../ensui-kyokusen-3d/"><span class="e">🔺</span><span>円すい曲線 3D（円・だ円・放物線・双曲線）</span></a><a class="related-card" href="../kuukan-zahyou-3d/"><span class="e">📍</span><span>空間の座標 3D（位置の表し方）</span></a><a class="related-card" href="../mizu-kasa-3d/"><span class="e">🥛</span><span>水のかさ 3D（L・dL・mL）</span></a><a class="related-card" href="../zukei-idou-3d/"><span class="e">🔁</span><span>図形の移動 3D（平行・回転・対称）</span></a><a class="related-card" href="../ensui-tenkai-3d/"><span class="e">🍦</span><span>円すいの展開図と側面積 3D</span></a><a class="related-card" href="../gaikaku-wa-3d/"><span class="e">🚗</span><span>多角形の外角の和 3D（車で1周）</span></a><a class="related-card" href="../douten-mondai-3d/"><span class="e">📈</span><span>動く点と面積のグラフ 3D（動点の問題）</span></a><a class="related-card" href="../hakohige-3d/"><span class="e">📦</span><span>箱ひげ図 3D（データから箱ひげ図ができるまで）</span></a><a class="related-card" href="../saikoro-2ko-3d/"><span class="e">🎲</span><span>2つのさいころの確率 3D（36通りの表）</span></a><a class="related-card" href="../nijikansu-3d/"><span class="e">🎢</span><span>関数 y＝ax² 3D（坂を転がるボール）</span></a><a class="related-card" href="../sanheihou-shoumei-3d/"><span class="e">📐</span><span>三平方の定理の証明 3D（4枚の三角形）</span></a><a class="related-card" href="../hyouhon-chousa-3d/"><span class="e">🔴</span><span>標本調査 3D（箱の中の赤玉を推定する）</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../chikyu-hiruyoru-3d/"><span class="e">🌍</span><span>昼と夜の地球 3D</span></a></div>
+  </section>
+
+  <nav class="related" aria-label="related">
+    <h2>ほかのシミュレーション</h2>
+    <div class="related-grid"><a class="related-card" href="../sanheihou-shoumei-3d/"><span class="e">📐</span><span>三平方の定理の証明 3D</span></a><a class="related-card" href="../zukei-idou-3d/"><span class="e">🔁</span><span>図形の移動 3D</span></a><a class="related-card" href="../gaikaku-wa-3d/"><span class="e">🚗</span><span>多角形の外角の和 3D</span></a><a class="related-card" href="../sanheihou-kukan-3d/"><span class="e">📏</span><span>空間の三平方の定理 3D</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュも見てみたい？</h2>
+    <p>あなたの「これ数字で見たい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+    <div style="margin-top:12px;"><a href="../../board/" style="font-size:13px;font-weight:800;">📋 みんなのリクエストと進み具合を見る →</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script>
+window.SHARE = '';
+document.getElementById('shareBtn').addEventListener('click', () => window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(window.SHARE) + '&url=' + encodeURIComponent(location.href) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'));
+document.getElementById('copyBtn').addEventListener('click', async () => { const b = document.getElementById('copyBtn'); try { await navigator.clipboard.writeText(window.SHARE + '\n' + location.href); b.textContent = 'コピーしました ✓'; setTimeout(() => b.textContent = '結果をコピー', 1600); } catch { alert(window.SHARE); } });
+</script>
+<script type="module">
+import { THREE, createView, mat } from '../../assets/three/sim3d.js';
+import { animator, ease, line, burst } from '../../assets/three/anim3d.js';
+const $ = id => document.getElementById(id), PI = Math.PI, DEG = PI / 180, R = 5;
+const v = createView($('view'), {
+  views: { persp: { tgt: [0, 0, 0], dist: 24, th: 0.3, ph: 0.8 }, top: { tgt: [0, 0, 0], dist: 24, th: 0, ph: 1.45 }, low: { tgt: [0, 0.5, 0], dist: 21, th: 0.8, ph: 0.3 } },
+  camRow: '#camRow', bg: 0xf1f0ec, minDist: 7, maxDist: 60,
+});
+const { scene } = v, A = animator(v);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), mat(0xe9e5dc)); floor.rotation.x = -PI / 2; floor.position.y = -0.02; floor.receiveShadow = true; scene.add(floor);
+const disc = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 0.12, 96), mat(0xffffff)); disc.position.y = 0.06; disc.receiveShadow = true; scene.add(disc);
+const ring = new THREE.Mesh(new THREE.TorusGeometry(R, 0.05, 8, 128), mat(0x22262b)); ring.rotation.x = PI / 2; ring.position.y = 0.14; scene.add(ring);
+const W = (a, r = R, y = 0.16) => new THREE.Vector3(r * Math.cos(a), y, -r * Math.sin(a));   // a：中心から見た角（反時計回り）
+const pin = (color, r = 0.2) => { const g = new THREE.Group(), s = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 12), mat(color)); s.position.y = 0.45; const c = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.45, 8), mat(0x22262b)); c.position.y = 0.22; g.add(s, c); s.castShadow = true; scene.add(g); return g; };
+const pA = pin(0x22262b), pB = pin(0x22262b), pO = pin(0x3f9d5a, 0.16), pP = pin(0xd6352b, 0.24), ghosts = [pin(0xf0a23c, 0.17), pin(0xf0a23c, 0.17), pin(0xf0a23c, 0.17)];
+const arcAB = new THREE.Mesh(new THREE.TorusGeometry(R, 0.11, 8, 96, 1), mat(0x3f8fd8)); arcAB.rotation.x = PI / 2; arcAB.position.y = 0.16; scene.add(arcAB);
+const lPA = line([[0, 0, 0], [0, 0, 0]], 0xd6352b), lPB = line([[0, 0, 0], [0, 0, 0]], 0xd6352b), lOA = line([[0, 0, 0], [0, 0, 0]], 0x3f9d5a), lOB = line([[0, 0, 0], [0, 0, 0]], 0x3f9d5a), lG = ghosts.map(() => [line([[0, 0, 0], [0, 0, 0]], 0xf0a23c), line([[0, 0, 0], [0, 0, 0]], 0xf0a23c)]);
+scene.add(lPA, lPB, lOA, lOB, ...lG.flat());
+const wedge = color => { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 40, 0, 1), new THREE.MeshStandardMaterial({ color, side: THREE.DoubleSide, transparent: true, opacity: 0.8 })); m.rotation.x = -PI / 2; scene.add(m); m.setA = (r, a0, len) => { m.geometry.dispose(); m.geometry = new THREE.CircleGeometry(r, 40, a0, Math.max(0.001, len)); }; return m; };
+const wP = wedge(0xd6352b), wO = wedge(0x3f9d5a), wG = ghosts.map(() => wedge(0xf0a23c));
+const L = { A: v.label('A', [0, 0, 0], { sub: true }), B: v.label('B', [0, 0, 0], { sub: true }), O: v.label('O', [0.3, 0.8, 0.4], { sub: true }), P: v.label('P', [0, 0, 0], { accent: true }), c: v.label('', [0, 0, 0], { sub: true }) };
+let pk = 0.5, gk = 0;   // pk：Pの位置（0〜1）、gk：ほかの点の出ぐあい
+const r1 = n => Math.round(n * 10) / 10;
+function angleAt(p, a, b) { const u = a.clone().sub(p), w = b.clone().sub(p); return [Math.atan2(-u.z, u.x), Math.atan2(-w.z, w.x)]; }
+function setW(m, p, a, b, r) { let [x, y] = angleAt(p, a, b), d = y - x; while (d > PI) d -= 2 * PI; while (d < -PI) d += 2 * PI; m.setA(r, d >= 0 ? x : y, Math.abs(d)); m.position.set(p.x, 0.17, p.z); return Math.abs(d); }
+function draw() {
+  const arc = +$('arc').value * DEG, show = $('ctr').checked, a = W(-arc / 2), b = W(arc / 2), free = 2 * PI - arc, m = Math.min(0.12, free * 0.08);
+  const pa = arc / 2 + m + (free - 2 * m) * pk, p = W(pa), o = new THREE.Vector3(0, 0.16, 0);
+  pA.position.copy(a).setY(0); pB.position.copy(b).setY(0); pP.position.copy(p).setY(0); pO.visible = lOA.visible = lOB.visible = wO.visible = L.O.show = show;
+  arcAB.geometry.dispose(); arcAB.geometry = new THREE.TorusGeometry(R, 0.11, 8, 96, arc); arcAB.rotation.set(PI / 2, 0, -arc / 2);
+  lPA.set([p, a]); lPB.set([p, b]); lOA.set([o, a]); lOB.set([o, b]);
+  const ins = setW(wP, p, a, b, 1.3); wO.setA(1.0, -arc / 2, arc); wO.position.set(0, 0.17, 0);
+  ghosts.forEach((g, i) => { const ga = arc / 2 + m + (free - 2 * m) * ((pk + (i + 1) * 0.25) % 1), q = W(ga); g.position.copy(q).setY(0); g.visible = lG[i][0].visible = lG[i][1].visible = wG[i].visible = gk > 0.01; g.scale.setScalar(Math.max(0.001, gk)); lG[i][0].set([q, q.clone().lerp(a, gk)]); lG[i][1].set([q, q.clone().lerp(b, gk)]); setW(wG[i], q, a, b, 1.1 * Math.max(0.01, gk)); });
+  L.A.at(a.x * 1.1, 0.8, a.z * 1.1); L.B.at(b.x * 1.1, 0.8, b.z * 1.1); L.P.at(p.x * 1.1, 0.9, p.z * 1.1); L.P.set('P　' + r1(ins / DEG) + '°');
+  L.c.show = show; L.c.set('中心角 ' + r1(arc / DEG) + '°'); L.c.at(1.6, 0.5, 0);
+  $('arcL').textContent = r1(arc / DEG) + '°'; $('pL').textContent = Math.round(pk * 100);
+  $('big').textContent = r1(ins / DEG) + '°'; $('sub').textContent = '弧 AB に対する円周角 ∠APB（P を動かしても変わらない）';
+  $('sC').textContent = r1(arc / DEG) + '°'; $('sP').textContent = r1(arc / DEG) + '° ÷ 2 ＝ ' + r1(arc / DEG / 2) + '°'; $('sH').textContent = Math.abs(arc / DEG - 180) < 0.5 ? 'いま、AB は直径。円周角は 90°' : '弧を 180° にすると、円周角は 90°';
+  $('resNote').innerHTML = '<strong>1つの弧に対する円周角の大きさは一定で、その弧に対する中心角の半分です（円周角の定理）。</strong><br>'
+    + '青い弧 AB に対する中心角 ∠AOB は ' + r1(arc / DEG) + '°。点P を円周の上のどこに動かしても、円周角 ∠APB は <b>' + r1(arc / DEG / 2) + '°</b> のままです。<br>'
+    + '「ほかの点でもくらべる」をおすと、だいだい色の点が3つ出ます。どの点から弧 AB を見た角も、同じ大きさです。<br>'
+    + (Math.abs(arc / DEG - 180) < 0.5 ? '<b>AB が直径のとき、円周角は 90°</b> になります（半円の弧に対する円周角は直角）。' : '弧のスライダーを 180° にすると、AB が直径になり、円周角は 90°（直角）になります。')
+    + '<br><span style="font-size:12.5px">※ 点P は、青い弧 AB をのぞいた円周の上を動きます。' + (arc > PI ? '弧 AB が半円より長いとき、円周角は 90° より大きくなります。' : '') + '</span>';
+  window.SHARE = '点Pを動かしても、円周角はずっと' + r1(arc / DEG / 2) + '°のまま⭕\n円周角の定理を3Dで動かして確かめる👇';
+}
+function play() { A.stop(); const from = pk; A.run(4.5, k => { const u = (from + k * 2) % 2; pk = u <= 1 ? u : 2 - u; $('p').value = pk * 100; draw(); }, { e: ease.io }); }
+function others() { A.stop(); const to = gk > 0.5 ? 0 : 1, from = gk; A.run(0.9, k => { gk = from + (to - from) * k; draw(); }, { e: ease.back, done: () => { if (to) burst(v, [0, 1, 0], { n: 40, speed: 4 }); $('ghostBtn').textContent = to ? '👀 ほかの点をかくす' : '👀 ほかの点でもくらべる'; } }); }
+$('arc').addEventListener('input', () => { A.stop(); draw(); }); $('p').addEventListener('input', () => { A.stop(); pk = +$('p').value / 100; draw(); }); $('ctr').addEventListener('change', draw);
+$('playBtn').addEventListener('click', play); $('ghostBtn').addEventListener('click', others); $('halfBtn').addEventListener('click', () => { A.stop(); const from = +$('arc').value; A.run(0.9, k => { $('arc').value = from + (180 - from) * k; draw(); }); });
+draw(); A.wait(0.6, play);
+
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'enshukaku-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/result-fx.js?v=4"></script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>

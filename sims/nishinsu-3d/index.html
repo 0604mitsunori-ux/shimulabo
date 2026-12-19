@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/nishinsu-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/nishinsu-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/nishinsu-3d.png">
+<title>2進数 3D｜8個の電球で0〜255を数える・くり上がりとビットのしくみ（中学技術・高校情報）｜シミュラボ</title>
+<meta name="description" content="8個の電球のオン・オフで、0から255までの数を2進数で表す無料の3Dシミュレーター。1ずつ数え上げると、くり上がりで電球が次々に切りかわる。電球をおして自分で数を作ることもでき、10進数・16進数との対応が分かる。中学技術「情報の技術」・高校「情報Ⅰ」の授業に。">
+<meta property="og:title" content="2進数 3D｜8個の電球で0〜255を数える・くり上がりとビットのしくみ（中学技術・高校情報）">
+<meta property="og:description" content="8この電球が、0と1で数を数えていく。2進数のくり上がりを、光の動きで見る3D。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/nishinsu-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "2進数 3D（8この電球で数える）", "url": "https://shimulabo.com/sims/nishinsu-3d/", "description": "8個の電球のオン・オフで、0から255までの数を2進数で表す無料の3Dシミュレーター。1ずつ数え上げると、くり上がりで電球が次々に切りかわる。電球をおして自分で数を作ることもでき、10進数・16進数との対応が分かる。中学技術「情報の技術」・高校「情報Ⅰ」の授業に。", "applicationCategory": "EducationalApplication", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "2進数 3D（8この電球で数える）", "item": "https://shimulabo.com/sims/nishinsu-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2進数とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "0 と 1 の2種類の数字だけで数を表す方法です。2 になると、次のけたにくり上がります。"}}, {"@type": "Question", "name": "10進数の10を2進数で表すと？", "acceptedAnswer": {"@type": "Answer", "text": "1010 です（8 ＋ 2 ＝ 10）。"}}, {"@type": "Question", "name": "8ビットで表せる数は、いくつまでですか？", "acceptedAnswer": {"@type": "Answer", "text": "0 から 255 までの 256 通りです（2 を8回かけた数）。"}}, {"@type": "Question", "name": "なぜコンピュータは2進数を使うのですか？", "acceptedAnswer": {"@type": "Answer", "text": "電気が流れている・流れていない、という2つの状態で表せるので、回路が作りやすく、まちがいが起こりにくいからです。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>技術の授業向け<span>›</span><span class="cur">2進数 3D（8この電球で数える）</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">技術の授業向け ／ 3D</div>
+    <h1>2進数 3D（8この電球で数える）</h1>
+    <p class="lead">コンピュータは、0 と 1 だけで数を表します。8この電球が数を数えていく様子を見て、2進数のしくみを確かめましょう。電球をおすと、切りかえられます。</p>
+  </div>
+
+  <section class="panel">
+    <h2>🧊 3Dで見る（ドラッグで回転）</h2>
+    
+    <div class="view3d" id="view">
+      <div class="load">3D模型を読み込み中…</div>
+      
+    </div>
+    <div class="cam-row" id="camRow"><button data-v="front" class="on">正面から</button><button data-v="persp">ななめから</button><button data-v="top">真上から</button></div>
+    
+  </section>
+
+  <section class="panel">
+    <h2>💡 数を決める</h2>
+    <div class="ctl-grid"><div class="field"><div class="slider-head"><label for="n">10進数の数</label><span class="val" id="nL"></span></div><input type="range" id="n" min="0" max="255" step="1" value="0"></div><div class="field"><div class="slider-head"><label for="speed">数える速さ</label><span class="val" id="speedL"></span></div><input type="range" id="speed" min="1" max="8" step="1" value="2"></div></div><div class="chk-row"><label><input type="checkbox" id="snd"> 音を出す</label></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary" id="countBtn" style="width:auto;padding:8px 16px">▶ 1ずつ数える</button><button class="btn btn-ghost" id="plusBtn" style="width:auto;padding:8px 16px">＋1</button><button class="btn btn-ghost" id="zeroBtn" style="width:auto;padding:8px 16px">0 にもどす</button></div>
+  </section>
+
+  <section class="panel" id="resultPanel">
+    <div class="result">
+      <div class="label" id="resLabel">2進数で表すと</div>
+      <div class="big"><span id="big">—</span><span class="unit" id="bigUnit"></span></div>
+      <div class="sub" id="sub">—</div>
+      <div class="statline"><div class="stat"><div class="k">10進数</div><div class="v" id="sD">—</div></div><div class="stat"><div class="k">16進数</div><div class="v" id="sH">—</div></div><div class="stat"><div class="k">ついている電球</div><div class="v accent" id="sB">—</div></div></div>
+      <div class="note" id="resNote" style="margin-top:14px;text-align:left;"></div>
+      <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+      <div class="share-row">
+        <button class="btn btn-x" id="shareBtn">𝕏 で結果をシェア</button>
+        <button class="btn btn-ghost" id="copyBtn">結果をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <article class="article">
+    <h2>10進数と2進数</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>10進数</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>8</th><th>10</th><th>16</th><th>255</th></tr>
+    <tr><td>2進数</td><td>0</td><td>1</td><td>10</td><td>11</td><td>100</td><td>101</td><td>1000</td><td>1010</td><td>10000</td><td>11111111</td></tr></table></div>
+    <p>10進数は、0〜9 の10種類の数字を使い、10 になるとくり上がります。2進数は、0 と 1 の2種類だけを使い、<b>2 になるとくり上がります</b>。</p>
+    <p>2進数の各けたは、右から順に 1、2、4、8、16…の重みをもちます。たとえば 1010 は、8 ＋ 2 ＝ 10 です。</p>
+    <h2>ビットとバイト</h2>
+    <p>0 か 1 かを表す、情報のいちばん小さい単位を<b>ビット（bit）</b>といいます。1ビットで2通り、2ビットで4通り、8ビットでは 2 を8回かけた 256 通りを表せます。8ビットをまとめたものが<b>1バイト（byte）</b>です。</p>
+    <p>コンピュータの中では、文字も、画像の色も、音も、すべて 0 と 1 の組み合わせで表されています。電気が流れている・流れていない、という2つの状態は、区別しやすく、まちがいが起こりにくいからです。</p>
+    <p>16進数は、0〜9 と A〜F の16種類の文字を使う表し方で、2進数の4けたを1文字にまとめられます。色の指定（#FF0000 は赤）などで使われています。</p>
+    <h2>授業での使い方（例）</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>学年・教科</th><th>単元・内容</th></tr><tr><td>中学 技術・家庭（技術分野）</td><td>情報の技術（情報の表現、記録、計算、通信の特性等の原理・法則と、情報のデジタル化に関わる基礎的な技術の仕組み。2進数は教科書であつかう内容）</td></tr><tr><td>高校 情報Ⅰ</td><td>コミュニケーションと情報デザイン（情報のデジタル化）</td></tr></table></div>
+    <p><b>流れの例</b></p><ol><li>「電球が1こなら、何通り表せる？ 2こなら？」と問い、8こで何通りになるかを予想させる。</li><li>「1ずつ数える」をゆっくりの速さで見せ、右はしの電球がいちばんよく切りかわること、くり上がりで一気に変わる場面に注目させる。</li><li>先生が言った数（例：100）を、生徒に電球をおして作らせる。ついている電球の重みを足して確かめる。</li></ol>
+    <p>指を折って2進数を数える活動（片手で 0〜31）と組み合わせると、体で覚えられます。</p>
+
+    <h2>引用・転載について</h2>
+    <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業資料への引用を歓迎します。</p>
+    <div class="note">推奨クレジット表記：<code>出典：シミュラボ「2進数 3D（8この電球で数える）」 https://shimulabo.com/sims/nishinsu-3d/</code></div>
+    <h2>よくある質問</h2><dl class="faq"><dt>2進数とは何ですか？</dt><dd>0 と 1 の2種類の数字だけで数を表す方法です。2 になると、次のけたにくり上がります。</dd><dt>10進数の10を2進数で表すと？</dt><dd>1010 です（8 ＋ 2 ＝ 10）。</dd><dt>8ビットで表せる数は、いくつまでですか？</dt><dd>0 から 255 までの 256 通りです（2 を8回かけた数）。</dd><dt>なぜコンピュータは2進数を使うのですか？</dt><dd>電気が流れている・流れていない、という2つの状態で表せるので、回路が作りやすく、まちがいが起こりにくいからです。</dd></dl>
+  </article>
+
+  <aside class="jugyou-hub" aria-label="先生向けの案内" style="margin:28px 0;background:var(--teal-l);border-left:2px solid var(--teal);padding:16px 18px;">
+    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・美術・体育・英語ほか）</div>
+    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>
+    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2);">🐣 先生向け：授業の流れと発問の例は、教員向けブログ「ひよっこ教員向上委員会」の <a href="https://piyopiyo-teacher.com/jugyou-3d-kyozai/" target="_blank" rel="noopener" style="font-weight:800;">授業で使える3D教材と授業の流れ</a> にまとめています。</p>
+  </aside>
+
+  <section class="series3d" aria-label="3Dシリーズ">
+    <h2>🧊 3Dで触れるシリーズ</h2>
+    <div class="related-grid"><a class="related-card" href="../kikou-link-3d/"><span class="e">⚙️</span><span>リンク機構とカム機構 3D（動きを変えるしくみ）</span></a><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🧊</span><span>立方体の切断 3D</span></a><a class="related-card" href="../kaitentai-3d/"><span class="e">🌀</span><span>回転体 3D</span></a><a class="related-card" href="../toueizu-3d/"><span class="e">🧱</span><span>投影図・第三角法 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">💧</span><span>すい体と球の体積くらべ 3D</span></a><a class="related-card" href="../toukousen-3d/"><span class="e">⛰️</span><span>等高線と地形 3D</span></a><a class="related-card" href="../jisa-chikyugi-3d/"><span class="e">🌏</span><span>時差と地球儀 3D</span></a><a class="related-card" href="../chizu-zuhou-3d/"><span class="e">🗺️</span><span>地球儀と世界地図 3D（メルカトル図法）</span></a><a class="related-card" href="../kofun-ookisa-3d/"><span class="e">🗝️</span><span>古墳の大きさ 3D（大仙古墳とピラミッド）</span></a><a class="related-card" href="../heya-hiatari-3d/"><span class="e">🏠</span><span>部屋の日当たり 3D</span></a><a class="related-card" href="../eigo-zenchishi-3d/"><span class="e">🐈</span><span>英語の前置詞 3D（in・on・under）</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../chikyu-hiruyoru-3d/"><span class="e">🌍</span><span>昼と夜の地球 3D</span></a></div>
+  </section>
+
+  <nav class="related" aria-label="related">
+    <h2>ほかのシミュレーション</h2>
+    <div class="related-grid"><a class="related-card" href="../kikou-link-3d/"><span class="e">⚙️</span><span>リンク機構とカム機構 3D</span></a><a class="related-card" href="../saikoro-2ko-3d/"><span class="e">🎲</span><span>2つのさいころの確率 3D</span></a><a class="related-card" href="../shikisou-rittai-3d/"><span class="e">🌈</span><span>色立体 3D</span></a><a class="related-card" href="../waon-kenban-3d/"><span class="e">🎹</span><span>音階と和音 3D</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュも見てみたい？</h2>
+    <p>あなたの「これ数字で見たい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+    <div style="margin-top:12px;"><a href="../../board/" style="font-size:13px;font-weight:800;">📋 みんなのリクエストと進み具合を見る →</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script>
+window.SHARE = '';
+document.getElementById('shareBtn').addEventListener('click', () => window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(window.SHARE) + '&url=' + encodeURIComponent(location.href) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'));
+document.getElementById('copyBtn').addEventListener('click', async () => { const b = document.getElementById('copyBtn'); try { await navigator.clipboard.writeText(window.SHARE + '\n' + location.href); b.textContent = 'コピーしました ✓'; setTimeout(() => b.textContent = '結果をコピー', 1600); } catch { alert(window.SHARE); } });
+</script>
+<script type="module">
+import { THREE, createView, mat } from '../../assets/three/sim3d.js';
+import { animator, ease, burst, sprite, tone } from '../../assets/three/anim3d.js';
+const $ = id => document.getElementById(id), PI = Math.PI;
+const v = createView($('view'), {
+  views: { front: { tgt: [0, 2.2, 0], dist: 21, th: 0, ph: 0.22 }, persp: { tgt: [0, 2, 0], dist: 22, th: 0.5, ph: 0.4 }, top: { tgt: [0, 0, 0.5], dist: 22, th: 0, ph: 1.3 } },
+  camRow: '#camRow', bg: 0x23272e, minDist: 6, maxDist: 60,
+});
+const { scene } = v, A = animator(v);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(70, 50), mat(0x2f343c)); floor.rotation.x = -PI / 2; floor.position.y = -0.02; floor.receiveShadow = true; scene.add(floor);
+const base = new THREE.Mesh(new THREE.BoxGeometry(17.4, 0.5, 3), mat(0x444b55)); base.position.y = 0.25; base.receiveShadow = true; scene.add(base);
+const BX = i => (3.5 - i) * 2.05;   // i = けた（0 が右はし）
+const bulbs = Array.from({ length: 8 }, (_, i) => {
+  const g = new THREE.Group(); g.position.set(BX(i), 0.5, 0);
+  const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.4, 0.5, 20), mat(0x8a8f98)); sock.position.y = 0.25;
+  const glass = new THREE.Mesh(new THREE.SphereGeometry(0.66, 24, 18), new THREE.MeshStandardMaterial({ color: 0x555b66, emissive: 0xffc83a, emissiveIntensity: 0, roughness: 0.3 })); glass.position.y = 1.05; glass.castShadow = true;
+  const sw = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.16, 0.7), mat(0xd6352b)); sw.position.set(0, 0.1, 1.05);
+  g.add(sock, glass, sw); scene.add(g);
+  const w = sprite(String(2 ** i), { size: 0.62, color: '#cfd6de' }); w.position.set(BX(i), 0.4, 2.1); scene.add(w);
+  const d = sprite('0', { size: 1.15, color: '#ffffff' }); d.position.set(BX(i), 3.0, 0); scene.add(d);
+  const light = new THREE.PointLight(0xffc83a, 0, 6); light.position.set(BX(i), 1.6, 0.6); scene.add(light);
+  return { g, glass, sw, d, light, on: 0, glow: 0, i, dv: -1 };
+});
+v.label('下の数字は、けたの重み（左へ1けたいくごとに2倍）', [0, 0.2, 3.6], { sub: true });
+let n = 0, timer = 0, counting = false, touched = false;
+function setDigit(b) { if (b.dv === b.on) return; b.dv = b.on; scene.remove(b.d); const d = sprite(String(b.on), { size: 1.15, color: b.on ? '#ffd45a' : '#7c8591' }); d.position.copy(b.d.position); scene.add(d); b.d = d; }
+v.onFrame((t, dt) => { bulbs.forEach(b => { b.glow += (b.on - b.glow) * Math.min(1, dt * 12); b.glass.material.emissiveIntensity = b.glow * 1.6; b.glass.material.color.setHex(b.glow > 0.5 ? 0xffe08a : 0x555b66); b.light.intensity = b.glow * 6; b.sw.rotation.x = (b.glow - 0.5) * 0.5; });
+  if (counting) { timer += dt * +$('speed').value; if (timer > 1) { timer = 0; step(1); } } });
+function apply(sound) {
+  const prev = bulbs.map(b => b.on); bulbs.forEach(b => { b.on = (n >> b.i) & 1; setDigit(b); if (b.on !== prev[b.i]) { A.run(0.25, k => b.g.scale.setScalar(1 + Math.sin(k * PI) * 0.22)); } });
+  const carry = bulbs.filter(b => prev[b.i] === 1 && b.on === 0).length;
+  if (sound && $('snd').checked) tone(330 + bulbs.filter(b => b.on).length * 55, 0.09, { type: 'triangle', vol: 0.12 });
+  info(carry);
+}
+function info(carry = 0) {
+  const bin = n.toString(2).padStart(8, '0'), on = bulbs.filter(b => b.on).map(b => 2 ** b.i).sort((a, b) => b - a);
+  $('nL').textContent = n; $('n').value = n; $('speedL').textContent = '1秒に約 ' + (+$('speed').value) + ' ずつ';
+  $('big').textContent = bin.slice(0, 4) + ' ' + bin.slice(4); $('sub').textContent = '10進数の ' + n + ' を、2進数（8けた・8ビット）で表したもの';
+  $('sD').textContent = n + (on.length ? '（＝ ' + on.join(' ＋ ') + '）' : ''); $('sH').textContent = n.toString(16).toUpperCase().padStart(2, '0'); $('sB').textContent = bulbs.filter(b => b.on).length + ' こ点灯';
+  $('resNote').innerHTML = '<strong>コンピュータは、「電気が流れている（1）」「流れていない（0）」の2つの状態だけで、すべての情報を表します。この 0 と 1 だけで数を表す方法が2進数です。</strong><br>'
+    + '2進数の各けたは、右から順に 1、2、4、8、16、32、64、128 の重みをもちます（1つ左へいくごとに2倍）。ついている電球の重みを足すと、10進数の数になります。<br>'
+    + (on.length ? 'いまは ' + on.join(' ＋ ') + ' ＝ <b>' + n + '</b> です。' : 'いまは、全部消えているので 0 です。') + (carry >= 2 ? '<br>いま、右の ' + carry + ' けたが 1 から 0 にもどり、その左のけたが 1 になりました（<b>くり上がり</b>）。10進数で 99 の次が 100 になるのと同じしくみです。' : '') + '<br>'
+    + '0 か 1 かを表す、情報のいちばん小さい単位を<b>ビット</b>、8ビットをまとめたものを<b>1バイト</b>といいます。8ビットでは、0 から 255 までの 256 通りを表せます。<br><span style="font-size:12.5px">※ 16進数は、2進数の4けたを1文字（0〜9、A〜F）にまとめた書き方です。色の指定（例：FF は 255）などで使われます。</span>';
+  window.SHARE = '10進数の' + n + 'は、2進数で ' + bin + '💡\n8この電球で、2進数とくり上がりを確かめる👇';
+}
+function step(d) { n = (n + d + 256) % 256; apply(true); if (n === 255) burst(v, [0, 4, 0], { n: 80 }); }
+// 電球をおして切りかえる
+const ray = new THREE.Raycaster(), pt = new THREE.Vector2(); let down = null;
+v.renderer.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
+v.renderer.domElement.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const r = v.renderer.domElement.getBoundingClientRect(); pt.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(pt, v.camera);
+  const hit = ray.intersectObjects(bulbs.map(b => b.g), true)[0]; if (!hit) return; let o = hit.object; while (o.parent && !bulbs.some(b => b.g === o)) o = o.parent; const b = bulbs.find(x => x.g === o); if (!b) return; counting = false; btn(); n ^= 1 << b.i; apply(true); });
+const btn = () => $('countBtn').textContent = counting ? '⏸ 止める' : '▶ 1ずつ数える';
+$('countBtn').addEventListener('click', () => { counting = !counting; timer = 0.8; btn(); });
+$('plusBtn').addEventListener('click', () => { counting = false; btn(); step(1); }); $('zeroBtn').addEventListener('click', () => { counting = false; btn(); n = 0; apply(false); });
+$('n').addEventListener('input', () => { counting = false; btn(); n = +$('n').value; apply(false); }); $('speed').addEventListener('input', () => info());
+['pointerdown', 'input', 'click'].forEach(ev => document.addEventListener(ev, () => { touched = true; }, true));
+apply(false); A.wait(0.8, () => { if (!touched) { counting = true; btn(); } });
+
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'nishinsu-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/result-fx.js?v=4"></script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>

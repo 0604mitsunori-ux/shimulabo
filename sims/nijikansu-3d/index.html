@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/nijikansu-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/nijikansu-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/nijikansu-3d.png">
+<title>関数 y＝ax² 3D｜坂を転がるボールで放物線と変化の割合を確かめる（中3数学）｜シミュラボ</title>
+<meta name="description" content="坂を転がるボールの動きと、時間 x と進んだきょり y のグラフ（y＝ax²）を同時に見られる無料の3Dシミュレーター。1秒ごとに進むきょりが 1：3：5：7 とふえること、平均の速さ（変化の割合）が一定でないことが分かる。中学3年数学「関数 y＝ax²」の授業に。">
+<meta property="og:title" content="関数 y＝ax² 3D｜坂を転がるボールで放物線と変化の割合を確かめる（中3数学）">
+<meta property="og:description" content="坂を転がるボールは、1秒ごとに 1・3・5・7 と進むきょりがふえる。y＝ax² を動きで。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/nijikansu-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "関数 y＝ax² 3D（坂を転がるボール）", "url": "https://shimulabo.com/sims/nijikansu-3d/", "description": "坂を転がるボールの動きと、時間 x と進んだきょり y のグラフ（y＝ax²）を同時に見られる無料の3Dシミュレーター。1秒ごとに進むきょりが 1：3：5：7 とふえること、平均の速さ（変化の割合）が一定でないことが分かる。中学3年数学「関数 y＝ax²」の授業に。", "applicationCategory": "EducationalApplication", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "関数 y＝ax² 3D（坂を転がるボール）", "item": "https://shimulabo.com/sims/nijikansu-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "y＝ax² のグラフはどんな形ですか？", "acceptedAnswer": {"@type": "Answer", "text": "原点を通り、y 軸について対称な放物線です。a が正のとき上に開き、a が負のとき下に開きます。"}}, {"@type": "Question", "name": "y＝ax² の変化の割合は一定ですか？", "acceptedAnswer": {"@type": "Answer", "text": "一定ではありません。x の値がどこからどこまでふえるかによって変わります。"}}, {"@type": "Question", "name": "y＝x² で、x が 1 から 3 までふえるときの変化の割合は？", "acceptedAnswer": {"@type": "Answer", "text": "(9 − 1) ÷ (3 − 1) ＝ 4 です。"}}, {"@type": "Question", "name": "坂を転がるボールは、なぜ y＝ax² で表せるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "一定の割合で速くなっていく運動では、進んだきょりが時間の2乗に比例するからです。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>算数・数学の授業向け<span>›</span><span class="cur">関数 y＝ax² 3D（坂を転がるボール）</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">算数・数学の授業向け ／ 3D</div>
+    <h1>関数 y＝ax² 3D（坂を転がるボール）</h1>
+    <p class="lead">坂を転がるボールは、だんだん速くなります。転がりはじめてからの時間を x 秒、進んだきょりを y m とすると、y は x の2乗に比例します。</p>
+  </div>
+
+  <section class="panel">
+    <h2>🧊 3Dで見る（ドラッグで回転）</h2>
+    
+    <div class="view3d" id="view">
+      <div class="load">3D模型を読み込み中…</div>
+      
+    </div>
+    <div class="cam-row" id="camRow"><button data-v="persp" class="on">ななめから</button><button data-v="side">坂を真横から</button><button data-v="graph">グラフを正面から</button></div>
+    
+  </section>
+
+  <section class="panel">
+    <h2>🎢 坂と時間</h2>
+    <div class="ctl-grid"><div class="field"><div class="slider-head"><label for="a">比例定数 a（坂のかたむき）</label><span class="val" id="aL"></span></div><input type="range" id="a" min="0.5" max="3" step="0.5" value="1"></div><div class="field"><div class="slider-head"><label for="t">時間 x</label><span class="val" id="tL"></span></div><input type="range" id="t" min="0" max="4" step="0.05" value="0"></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary" id="playBtn" style="width:auto;padding:8px 16px">▶ ボールを転がす</button></div>
+  </section>
+
+  <section class="panel" id="resultPanel">
+    <div class="result">
+      <div class="label" id="resLabel">進んだきょり y は</div>
+      <div class="big"><span id="big">—</span><span class="unit" id="bigUnit">m</span></div>
+      <div class="sub" id="sub">—</div>
+      <div class="statline"><div class="stat"><div class="k">式にあてはめると</div><div class="v" id="sY">—</div></div><div class="stat"><div class="k">いまの1秒間の平均の速さ</div><div class="v" id="sV">—</div></div><div class="stat"><div class="k">1秒ごとに進むきょり</div><div class="v accent" id="sR">—</div></div></div>
+      <div class="note" id="resNote" style="margin-top:14px;text-align:left;"></div>
+      <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+      <div class="share-row">
+        <button class="btn btn-x" id="shareBtn">𝕏 で結果をシェア</button>
+        <button class="btn btn-ghost" id="copyBtn">結果をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <article class="article">
+    <h2>y は x の2乗に比例する</h2>
+    <p>a ＝ 1 のとき、時間と進んだきょりの関係は次のようになります。</p>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>時間 x（秒）</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+    <tr><td>きょり y（m）</td><td>0</td><td>1</td><td>4</td><td>9</td><td>16</td></tr>
+    <tr><td>その1秒間に進んだきょり</td><td>−</td><td>1</td><td>3</td><td>5</td><td>7</td></tr></table></div>
+    <p>x が2倍、3倍になると、y は4倍、9倍になります。グラフは、原点を通る放物線（の右半分）です。</p>
+    <p>一次関数では変化の割合が一定でしたが、y＝ax² では<b>変化の割合が一定ではありません</b>。x が 1 から 3 までふえるときの変化の割合は (9 − 1) ÷ (3 − 1) ＝ 4 で、これは、その間の平均の速さ（秒速 4m）を表しています。</p>
+    <p>a を大きくするほど（坂を急にするほど）、グラフの開き方は小さくなり、同じ時間で進むきょりは大きくなります。</p>
+    <p>坂のかたむきと a の関係は、動きが分かりやすいように決めた例です。実際のボールでは、まさつや空気の抵抗、ボールの回転のえいきょうを受けます。</p>
+    <h2>授業での使い方（例）</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>学年・教科</th><th>単元・内容</th></tr><tr><td>中学3年 数学</td><td>関数 y＝ax²（関数 y＝ax² として捉えられる二つの数量について、変化や対応の特徴を見いだすこと。いろいろな事象と関数）</td></tr></table></div>
+    <p><b>流れの例</b></p><ol><li>ボールを転がし、1秒ごとの位置に残る印の間かくが、だんだん広がることに気づかせる。</li><li>表を作らせ、x が2倍・3倍のとき y が4倍・9倍になることから、y＝ax² の式を見つけさせる。</li><li>1〜2秒、2〜3秒の平均の速さを計算し、変化の割合が一定でないことを一次関数とくらべてまとめる。</li></ol>
+    <p>理科（中3「運動とエネルギー」）の斜面を下る台車の実験と結びつけてあつかえます。</p>
+
+    <h2>引用・転載について</h2>
+    <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業資料への引用を歓迎します。</p>
+    <div class="note">推奨クレジット表記：<code>出典：シミュラボ「関数 y＝ax² 3D（坂を転がるボール）」 https://shimulabo.com/sims/nijikansu-3d/</code></div>
+    <h2>よくある質問</h2><dl class="faq"><dt>y＝ax² のグラフはどんな形ですか？</dt><dd>原点を通り、y 軸について対称な放物線です。a が正のとき上に開き、a が負のとき下に開きます。</dd><dt>y＝ax² の変化の割合は一定ですか？</dt><dd>一定ではありません。x の値がどこからどこまでふえるかによって変わります。</dd><dt>y＝x² で、x が 1 から 3 までふえるときの変化の割合は？</dt><dd>(9 − 1) ÷ (3 − 1) ＝ 4 です。</dd><dt>坂を転がるボールは、なぜ y＝ax² で表せるのですか？</dt><dd>一定の割合で速くなっていく運動では、進んだきょりが時間の2乗に比例するからです。</dd></dl>
+  </article>
+
+  <aside class="jugyou-hub" aria-label="先生向けの案内" style="margin:28px 0;background:var(--teal-l);border-left:2px solid var(--teal);padding:16px 18px;">
+    <div style="font-weight:900;font-size:15px;">🏫 授業で使える3D教材（算数・数学・社会・美術・体育・英語ほか）</div>
+    <p style="margin:6px 0 4px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">教科・単元ごとにまとめた一覧があります。ログインもインストールもいらず、学校のタブレットでそのまま開けます。</p>
+    <div style="font-size:14px;"><a href="../../jugyou/" style="font-weight:800;">教科・単元から3D教材をさがす →</a>　<a href="../../rika/" style="font-weight:800;">理科のシミュレーションはこちら →</a></div>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2);">🐣 先生向け：授業の流れと発問の例は、教員向けブログ「ひよっこ教員向上委員会」の <a href="https://piyopiyo-teacher.com/jugyou-3d-kyozai/" target="_blank" rel="noopener" style="font-weight:800;">授業で使える3D教材と授業の流れ</a> にまとめています。</p>
+  </aside>
+
+  <section class="series3d" aria-label="3Dシリーズ">
+    <h2>🧊 3Dで触れるシリーズ</h2>
+    <div class="related-grid"><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🧊</span><span>立方体の切断 3D</span></a><a class="related-card" href="../kaitentai-3d/"><span class="e">🌀</span><span>回転体 3D</span></a><a class="related-card" href="../toueizu-3d/"><span class="e">🧱</span><span>投影図・第三角法 3D</span></a><a class="related-card" href="../taiseki-kurabe-3d/"><span class="e">💧</span><span>すい体と球の体積くらべ 3D</span></a><a class="related-card" href="../chokuhoutai-taiseki-3d/"><span class="e">🧊</span><span>直方体の体積 3D（1cm³の積み木で数える）</span></a><a class="related-card" href="../kakuchu-enchu-3d/"><span class="e">🏛️</span><span>角柱と円柱 3D（面・辺・頂点の数）</span></a><a class="related-card" href="../seitamentai-3d/"><span class="e">🔷</span><span>正多面体 3D（5種類を回して見る）</span></a><a class="related-card" href="../nejire-ichi-3d/"><span class="e">📐</span><span>ねじれの位置 3D（直線と平面の位置関係）</span></a><a class="related-card" href="../sanheihou-kukan-3d/"><span class="e">📏</span><span>空間の三平方の定理 3D（対角線・高さ）</span></a><a class="related-card" href="../souji-taiseki-3d/"><span class="e">📦</span><span>相似な立体の体積比 3D</span></a><a class="related-card" href="../ensui-kyokusen-3d/"><span class="e">🔺</span><span>円すい曲線 3D（円・だ円・放物線・双曲線）</span></a><a class="related-card" href="../kuukan-zahyou-3d/"><span class="e">📍</span><span>空間の座標 3D（位置の表し方）</span></a><a class="related-card" href="../mizu-kasa-3d/"><span class="e">🥛</span><span>水のかさ 3D（L・dL・mL）</span></a><a class="related-card" href="../zukei-idou-3d/"><span class="e">🔁</span><span>図形の移動 3D（平行・回転・対称）</span></a><a class="related-card" href="../ensui-tenkai-3d/"><span class="e">🍦</span><span>円すいの展開図と側面積 3D</span></a><a class="related-card" href="../gaikaku-wa-3d/"><span class="e">🚗</span><span>多角形の外角の和 3D（車で1周）</span></a><a class="related-card" href="../douten-mondai-3d/"><span class="e">📈</span><span>動く点と面積のグラフ 3D（動点の問題）</span></a><a class="related-card" href="../hakohige-3d/"><span class="e">📦</span><span>箱ひげ図 3D（データから箱ひげ図ができるまで）</span></a><a class="related-card" href="../saikoro-2ko-3d/"><span class="e">🎲</span><span>2つのさいころの確率 3D（36通りの表）</span></a><a class="related-card" href="../enshukaku-3d/"><span class="e">⭕</span><span>円周角の定理 3D（点Pを動かす）</span></a><a class="related-card" href="../sanheihou-shoumei-3d/"><span class="e">📐</span><span>三平方の定理の証明 3D（4枚の三角形）</span></a><a class="related-card" href="../hyouhon-chousa-3d/"><span class="e">🔴</span><span>標本調査 3D（箱の中の赤玉を推定する）</span></a><a class="related-card" href="../tenkaizu-3d/"><span class="e">📦</span><span>立体の展開図 3D</span></a><a class="related-card" href="../chikyu-hiruyoru-3d/"><span class="e">🌍</span><span>昼と夜の地球 3D</span></a></div>
+  </section>
+
+  <nav class="related" aria-label="related">
+    <h2>ほかのシミュレーション</h2>
+    <div class="related-grid"><a class="related-card" href="../douten-mondai-3d/"><span class="e">📈</span><span>動く点と面積のグラフ 3D</span></a><a class="related-card" href="../ensui-kyokusen-3d/"><span class="e">🔺</span><span>円すい曲線 3D</span></a><a class="related-card" href="../sanheihou-shoumei-3d/"><span class="e">📐</span><span>三平方の定理の証明 3D</span></a><a class="related-card" href="../enshukaku-3d/"><span class="e">⭕</span><span>円周角の定理 3D</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュも見てみたい？</h2>
+    <p>あなたの「これ数字で見たい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+    <div style="margin-top:12px;"><a href="../../board/" style="font-size:13px;font-weight:800;">📋 みんなのリクエストと進み具合を見る →</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script>
+window.SHARE = '';
+document.getElementById('shareBtn').addEventListener('click', () => window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(window.SHARE) + '&url=' + encodeURIComponent(location.href) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'));
+document.getElementById('copyBtn').addEventListener('click', async () => { const b = document.getElementById('copyBtn'); try { await navigator.clipboard.writeText(window.SHARE + '\n' + location.href); b.textContent = 'コピーしました ✓'; setTimeout(() => b.textContent = '結果をコピー', 1600); } catch { alert(window.SHARE); } });
+</script>
+<script type="module">
+import { THREE, createView, mat } from '../../assets/three/sim3d.js';
+import { animator, ease, line, trail, burst, sprite, popS } from '../../assets/three/anim3d.js';
+const $ = id => document.getElementById(id), PI = Math.PI;
+const v = createView($('view'), {
+  views: { persp: { tgt: [0, 4, -2], dist: 34, th: 0.3, ph: 0.35 }, side: { tgt: [-1, 3.5, 0], dist: 30, th: 0, ph: 0.05 }, graph: { tgt: [2, 6, -6], dist: 24, th: 0, ph: 0.05 } },
+  camRow: '#camRow', bg: 0xeef1f3, minDist: 8, maxDist: 80,
+});
+const { scene } = v, A = animator(v);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), mat(0xdfe6d8)); floor.rotation.x = -PI / 2; floor.position.y = -0.02; floor.receiveShadow = true; scene.add(floor);
+const LEN = 16, X0 = -9, GX = -6, GZ = -6, GW = 12, GH = 10;
+const ramp = new THREE.Group(), marks = new THREE.Group(), Gr = new THREE.Group(); scene.add(ramp, marks, Gr);
+const ball = new THREE.Mesh(new THREE.SphereGeometry(0.45, 28, 20), new THREE.MeshStandardMaterial({ color: 0xe2574c, roughness: 0.4 })); ball.castShadow = true; scene.add(ball);
+const stripe = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.05, 8, 28), mat(0xffffff)); ball.add(stripe);
+const board = new THREE.Mesh(new THREE.BoxGeometry(GW + 2.6, GH + 2.4, 0.15), mat(0xffffff)); board.position.set(GX + GW / 2 - 0.2, GH / 2 + 0.6, GZ - 0.1); scene.add(board);
+const curveAll = line([[0, 0, 0], [0, 0, 0]], 0xc9ced4), graphL = trail(0x2c6b86, 500), dotG = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 12), mat(0xb3261e)), sec = line([[0, 0, 0], [0, 0, 0]], 0xd6352b); scene.add(curveAll, graphL, dotG, sec);
+v.label('x（秒）', [GX + GW + 0.7, 1.2, GZ], { sub: true }); v.label('y（m）', [GX, GH + 1.6, GZ], { sub: true });
+const lblB = v.label('', [0, 0, 0], { accent: true });
+let a = 2, th = 0.4, lastT = -1, flagged = 0;
+const r2 = n => Math.round(n * 100) / 100;
+const onRamp = d => new THREE.Vector3(X0 + d * Math.cos(th), 0.3 + (LEN - d) * Math.sin(th), 0);   // d：坂の上を進んだ長さ（画面の単位。t秒で t²）
+const GP = (t, y) => new THREE.Vector3(GX + t / 4 * GW, 0.9 + y / (16 * a) * (GH - 0.6), GZ);
+function setup() {
+  a = +$('a').value; th = Math.asin(Math.min(0.62, a / 5));
+  while (ramp.children.length) ramp.remove(ramp.children[0]); while (Gr.children.length) Gr.remove(Gr.children[0]);
+  const top = onRamp(0), bot = onRamp(LEN), sh = new THREE.Shape(); sh.moveTo(top.x - 0.8, top.y - 0.25); sh.lineTo(bot.x + 1, bot.y - 0.25); sh.lineTo(bot.x + 1, 0); sh.lineTo(top.x - 0.8, 0); sh.closePath();
+  const body = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 2.4, bevelEnabled: false }), mat(0xcbb79a)); body.position.z = -1.2; body.castShadow = body.receiveShadow = true; ramp.add(body);
+  for (let s = 0; s <= 4; s++) { const p = onRamp(s * s); ramp.add(line([[p.x, p.y - 0.2, -1.2], [p.x, p.y - 0.2, 1.2]], 0x7a5a3a)); }
+  Gr.add(line([GP(0, 0), GP(4.25, 0)], 0x22262b), line([GP(0, 0), new THREE.Vector3(GX, GH + 1, GZ)], 0x22262b));
+  for (let i = 0; i <= 4; i++) { const p = GP(i, 0); const s = sprite(String(i), { size: 0.45 }); s.position.set(p.x, p.y - 0.45, p.z + 0.05); Gr.add(s); if (i) { const q = GP(i, a * i * i); Gr.add(line([[p.x, p.y, p.z], [q.x, q.y, q.z]], 0xe3e6ea)); const t = sprite(String(r2(a * i * i)), { size: 0.42 }); t.position.set(GX - 0.7, q.y, q.z + 0.05); Gr.add(t); Gr.add(line([[GX, q.y, q.z], [q.x, q.y, q.z]], 0xe3e6ea)); } }
+  curveAll.set(Array.from({ length: 81 }, (_, i) => GP(i / 20, a * (i / 20) ** 2)));
+  reset(); draw();
+}
+function reset() { while (marks.children.length) marks.remove(marks.children[0]); graphL.clear(); lastT = -1; flagged = 0; }
+function flag(s) { const p = onRamp(s * s), g = new THREE.Group(); const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.6, 8), mat(0x22262b)); pole.position.y = 0.8; const f = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.42, 0.04), mat([0xf5c84c, 0xf0a23c, 0xe2574c, 0x3f9d5a, 0x3f8fd8][s])); f.position.set(0.36, 1.4, 0); g.add(pole, f); g.position.set(p.x, p.y - 0.2, 1.0); marks.add(g);
+  const t = sprite(s + '秒：' + r2(a * s * s) + 'm', { size: 0.55, bg: 'rgba(255,255,255,.92)' }); t.position.set(p.x, p.y + 2.1, 1.0); marks.add(t); popS(A, t, 0.3); g.scale.setScalar(0.001); A.run(0.35, k => g.scale.setScalar(Math.max(0.001, k)), { e: ease.back }); }
+function draw() {
+  const t = +$('t').value, d = t * t, p = onRamp(d), y = a * t * t;
+  if (t < lastT) reset();
+  ball.position.set(p.x - Math.sin(th) * 0.45 * 0 + 0, p.y + 0.25, 0); ball.rotation.z = -d / 0.45;
+  for (let s = Math.max(0, lastT); s <= t; s += 0.02) { const q = GP(s, a * s * s); graphL.push(q.x, q.y, q.z + 0.03); }
+  while (flagged <= 4 && flagged <= t + 1e-6) { flag(flagged); flagged++; }
+  lastT = t; const g = GP(t, y); dotG.position.set(g.x, g.y, g.z + 0.06); lblB.set(r2(y) + ' m'); lblB.at(p.x, p.y + 1.3, 0);
+  const t0 = Math.max(0, Math.floor(t - 1e-6)), t1 = Math.min(4, t0 + 1), q0 = GP(t0, a * t0 * t0), q1 = GP(t1, a * t1 * t1); sec.set([[q0.x, q0.y, q0.z + 0.04], [q1.x, q1.y, q1.z + 0.04]]);
+  $('aL').textContent = 'a ＝ ' + a; $('tL').textContent = r2(t) + ' 秒後';
+  $('big').textContent = r2(y); $('sub').textContent = '転がりはじめてから ' + r2(t) + ' 秒間に進んだきょり（y ＝ ' + a + 'x²）';
+  $('sY').textContent = 'y ＝ ' + a + ' × ' + r2(t) + '² ＝ ' + r2(y) + ' m'; $('sV').textContent = '秒速 ' + r2(a * (t1 * t1 - t0 * t0)) + ' m（' + t0 + '〜' + t1 + ' 秒）'; $('sR').textContent = [1, 2, 3, 4].map(s => r2(a * (2 * s - 1))).join(' → ') + ' m';
+  $('resNote').innerHTML = '<strong>坂を転がるボールが進むきょり y は、時間 x の2乗に比例します（y ＝ ax²）。</strong><br>'
+    + '時間が2倍、3倍、4倍になると、きょりは 4倍、9倍、16倍になります（' + [1, 2, 3, 4].map(s => s + '秒で' + r2(a * s * s) + 'm').join('、') + '）。<br>'
+    + '1秒ごとに進むきょりは ' + [1, 2, 3, 4].map(s => r2(a * (2 * s - 1)) + 'm').join('、') + ' と、どんどん長くなります。一次関数とちがって、<b>変化の割合が一定ではありません</b>。<br>'
+    + 'グラフの赤い線分は、' + t0 + '秒から' + t1 + '秒までの変化の割合（＝その1秒間の平均の速さ、秒速 ' + r2(a * (t1 * t1 - t0 * t0)) + 'm）を表しています。<br><span style="font-size:12.5px">※ a の値は、坂のかたむきが急なほど大きくなります。画面の坂は、ちがいが分かるようにかいた模型で、まさつや空気のていこうは考えていません。旗の間かくは、どの a でも同じ比（1：3：5：7）になります。</span>';
+  window.SHARE = '坂を転がるボールは、1秒・2秒・3秒で 1：4：9 のきょりを進む⚽\n関数 y＝ax² を3Dの動きで確かめる👇';
+}
+function play() { A.stop(); $('t').value = 0; reset(); draw(); A.run(4, k => { $('t').value = k * 4; draw(); }, { e: ease.lin, delay: 0.4, done: () => { const p = onRamp(LEN); burst(v, [p.x, 1.2, 0], { n: 50 }); } }); }
+$('a').addEventListener('input', () => { A.stop(); setup(); }); $('t').addEventListener('input', () => { A.stop(); draw(); }); $('playBtn').addEventListener('click', play);
+setup(); A.wait(0.7, play);
+
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'nijikansu-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/result-fx.js?v=4"></script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>
