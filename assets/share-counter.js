@@ -134,5 +134,9 @@
     var t = document.createElement('script');
     t.src = me.src.replace(/share-counter\.js.*$/, 'yt-track.js?v=1'); t.async = true;
     document.head.appendChild(t);
+    // 題名の下の「1分でわかる論文」の帯（assets/mk-bar.js）
+    var m = document.createElement('script');
+    m.src = me.src.replace(/share-counter\.js.*$/, 'mk-bar.js?v=1'); m.async = true;
+    document.head.appendChild(m);
   } catch (e) {}
 })();
