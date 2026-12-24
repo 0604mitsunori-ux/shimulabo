@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/ryuseibin-shooting/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/ryuseibin-shooting.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/ryuseibin-shooting.png">
+<title>流星便｜弾が重力で曲がる3D宇宙シューティングゲーム（無料・ランキングつき）｜シミュラボ</title>
+<meta name="description" content="月や惑星、ブラックホールの引力で、弾の道が本当に曲がる3Dの宇宙シューティングゲーム。無料・登録なしで、パソコンでもスマホでも遊べます。スコアと名前をランキングにのせられます。弾が曲がるわけ、スイングバイ、光が曲がるしくみも3Dの図で解説。">
+<meta property="og:title" content="流星便｜弾が重力で曲がる3D宇宙シューティング">
+<meta property="og:description" content="スコアと名前がランキングにのる、無料の宇宙シューティング。月やブラックホールの引力で、弾を曲げて当てよう。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
+<link rel="stylesheet" href="game.css?v=380a912b">
+<script type="importmap">{"imports": {"./core.js": "./core.js?v=4aa81203", "./models.js": "./models.js?v=71edf19f", "./space.js": "./space.js?v=5fbd10cc", "./fx.js": "./fx.js?v=998e8f26", "./audio.js": "./audio.js?v=90d219ad", "./game.js": "./game.js?v=807bbb72", "./rank.js": "./rank.js?v=dad8523c", "./main.js": "./main.js?v=ac35e6c5"}}</script>
+<link rel="modulepreload" href="../../assets/three/three.module.js">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/ryuseibin-shooting/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebApplication", "VideoGame"], "name": "流星便（りゅうせいびん）", "url": "https://shimulabo.com/sims/ryuseibin-shooting/", "description": "月や惑星、ブラックホールの引力で、弾の道が本当に曲がる3Dの宇宙シューティングゲーム。無料・登録なしで、パソコンでもスマホでも遊べます。スコアと名前をランキングにのせられます。弾が曲がるわけ、スイングバイ、光が曲がるしくみも3Dの図で解説。", "applicationCategory": "GameApplication", "operatingSystem": "Any", "gamePlatform": ["パソコンのブラウザ", "スマートフォンのブラウザ"], "genre": ["シューティングゲーム", "宇宙"], "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "流星便（りゅうせいびん）", "item": "https://shimulabo.com/sims/ryuseibin-shooting/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "流星便は無料ですか？登録はいりますか？", "acceptedAnswer": {"@type": "Answer", "text": "無料です。登録もアプリも要りません。このページを開いて「出発する」をおすと、そのまま遊べます。"}}, {"@type": "Question", "name": "スマホでも遊べますか？", "acceptedAnswer": {"@type": "Answer", "text": "遊べます。画面を指ですべらせると船が動き、弾は自動で出ます。右下のボタンで重力弾を使えます。横向きにすると、広い画面で遊べます。"}}, {"@type": "Question", "name": "弾が曲がるのは、本物の物理ですか？", "acceptedAnswer": {"@type": "Answer", "text": "曲がり方の式は、本物の万有引力の式（距離の2乗に反比例）です。ただし、引力の強さと大きさは、画面の中で曲がりが見えるように、ゲーム用に決めた設定です。"}}, {"@type": "Question", "name": "動きがカクカクします。", "acceptedAnswer": {"@type": "Answer", "text": "パソコンやスマホの力に合わせて、絵の細かさを自動で下げます。それでも重いときは、ほかのタブやアプリを閉じて、画面いっぱいの表示をやめてみてください。"}}, {"@type": "Question", "name": "ランキングの名前は、あとから消せますか？", "acceptedAnswer": {"@type": "Answer", "text": "消したいときは、お問い合わせのページから、名前と点数を送ってください。名前はだれでも見られるので、本名や学校名は入れないでください。"}}, {"@type": "Question", "name": "ゲームのコントローラーは使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "つなぐと使えます。スティックか十字ボタンで動き、前面のボタンで重力弾が出ます。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>あそぶ・実験<span>›</span><span class="cur">流星便</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">あそぶ・実験</div>
+    <h1>流星便<small class="rs-h1">弾が重力で曲がる 3D宇宙シューティング</small></h1>
+    <p class="lead">月や惑星の引力で、弾の道が曲がります。曲げて当てれば、点は2倍。</p>
+  </div>
+
+  <div class="rs-wrap"><section class="rs" id="rs" aria-label="流星便のゲーム画面">
+    <canvas id="rsCv" tabindex="-1" role="img" aria-label="宇宙を右へ飛ぶ小さな船。月や惑星の引力で、弾の通り道が曲がる3Dのシューティングゲーム"></canvas>
+    <div class="rs-load" id="rsLoad">宇宙を準備しています…<i><u id="rsBar"></u></i></div>
+    <div class="rs-title" id="rsTitle" hidden>
+      <div class="rs-logo"><b>流星便</b><span>星の種を、ブラックホールのむこうまで。</span></div>
+      <div class="rs-ttrow"><div>
+        <div class="rs-mode" id="ttMode" role="group" aria-label="難しさ"><button type="button" data-m="easy" aria-pressed="false">やさしい</button><button type="button" data-m="normal" aria-pressed="true">ふつう</button><button type="button" data-m="hard" aria-pressed="false">むずかしい</button></div>
+        <button type="button" class="rs-go" id="ttGo">出発する</button>
+        <p class="rs-keys k-pc"><b>矢印キー / WASD</b> 動く　<b>スペース</b> 重力弾　<b>P</b> 一時停止　（弾は自動で出ます）</p>
+        <p class="rs-keys k-tp"><b>指をすべらせて</b>動く　<b>右下のボタン</b>で重力弾　（弾は自動で出ます）</p>
+      </div><div class="rs-tt3" id="ttRank" hidden><p>いまの上位</p><ol id="ttTop"></ol></div></div>
+    </div>
+    <div class="rs-hud" id="rsHud" hidden>
+      <div class="h-tl"><div class="sc" id="hScore">0</div><div class="h-mul" id="hMulW"><b id="hMul">×1</b><span class="h-bar"><u id="hMulB"></u></span></div></div>
+      <div class="h-tr"><small>ステージ</small> <b id="hStage">1</b>　<span class="bst"><small>自己ベスト</small> <b id="hBest">0</b></span></div>
+      <div class="h-boss" id="hBoss" hidden><span id="hBossN"></span><span class="h-bar"><u id="hBossB"></u></span></div>
+      <div class="h-bl"><div><small>シールド</small><span class="pips" id="hShield"></span></div><div class="lf"><small>予備の船</small><b id="hLife">×2</b></div><div id="hW"><b id="hWn">プラズマ弾</b><span class="pips" id="hLv"></span></div><div id="hWellW"><small>重力弾</small><span class="pips" id="hWell"></span><span class="h-bar"><u id="hWellG"></u></span></div></div>
+      <div class="h-body" id="hBody" hidden><b id="hBn"></b><br><small>表面の重力 <span id="hBg"></span></small></div>
+      <button type="button" class="rs-bomb" id="rsBomb"><b id="bombN">2</b>重力弾</button>
+    </div>
+    <div class="rs-pops" id="rsPops" aria-hidden="true"></div><div class="rs-msg" id="rsMsg" hidden></div>
+    <div class="rs-tools"><button type="button" id="rsPauseB" aria-label="一時停止"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><button type="button" id="rsSnd" aria-label="音" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button><button type="button" id="rsFull" aria-label="画面いっぱいにする" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+    <div class="rs-ov" id="rsPause" hidden><div class="rs-box"><h2>一時停止</h2><div class="rs-btns"><button type="button" class="pri" id="psGo">つづける</button><button type="button" id="psHome">やめて題名へ</button></div></div></div>
+    <div class="rs-ov" id="rsDeliver" hidden><div class="rs-box"><h2>星の種、とどきました</h2><p class="rs-meta">ブラックホールをこえて、配達<b id="dvN">1</b>回目が完了。つぎは、もっと手ごわい敵が待っています。</p><div class="rs-btns"><button type="button" class="pri" id="dvGo">つぎの配達へ</button></div></div></div>
+    <div class="rs-ov" id="rsOver" hidden><div class="rs-box">
+      <span class="rs-new" id="ovNew" hidden>自己ベスト！</span><div class="big"><span id="ovScore">0</span><small>点</small></div><p class="rs-meta" id="ovMeta"></p>
+      <div class="rs-rec" id="ovRec"></div>
+      <form class="rs-form" id="ovForm" autocomplete="off"><input id="ovName" maxlength="10" placeholder="なまえ（10文字まで）" aria-label="ランキングにのせる名前" enterkeyhint="done"><button class="rs-go" id="ovSend">ランキングにのせる</button><p>だれでも見られます。本名は入れないでね。</p><p class="err" id="ovErr" role="alert"></p></form>
+      <div class="rs-done" id="ovDone" hidden></div>
+      <div class="rs-btns"><button type="button" class="pri" id="ovAgain">もう一度</button><button type="button" id="ovCont">つづきから</button><button type="button" id="ovX">𝕏 でシェア</button><button type="button" id="ovHome">題名へ</button></div>
+    </div></div>
+  </section></div>
+
+  <section class="rk" id="ranking" aria-label="ランキング">
+    <div class="rk-h"><h2>ランキング</h2><div class="rk-tabs" role="group" aria-label="期間"><button type="button" data-p="day" aria-pressed="true">今日</button><button type="button" data-p="month" aria-pressed="false">今月</button><button type="button" data-p="all" aria-pressed="false">ぜんぶ</button></div></div>
+    <div class="rk-top" id="rkTop"></div><ol class="rk-list" id="rkList"></ol><p id="rkEmpty" hidden>まだ記録がありません。いちばん乗りをねらおう。</p><p class="rk-note" id="rkNote"></p>
+    <div style="text-align:center;margin-top:18px;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+    <div class="share-row"><button class="btn btn-x" id="shareBtn">𝕏 でシェア</button><button class="btn btn-ghost" id="copyBtn">結果をコピー</button></div>
+  </section>
+
+  <article class="article">
+
+    <h2>流星便の遊び方</h2>
+    <p>弾は自動で出ます。あなたは<b>船を動かすことと、重力弾を使うこと</b>に集中できます。5つのステージの終わりに、それぞれ大型機が待っています。</p>
+    <div class="tbl-scroll"><table class="seo-table"><thead><tr><th>すること</th><th>パソコン</th><th>スマホ</th></tr></thead><tbody>
+      <tr><td>船を動かす</td><td>矢印キー か WASD（Shiftでゆっくり）</td><td>画面を指ですべらせる</td></tr>
+      <tr><td>重力弾を使う</td><td>スペース か X</td><td>右下の丸いボタン</td></tr>
+      <tr><td>一時停止</td><td>P か Esc</td><td>右上のボタン</td></tr>
+    </tbody></table></div>
+    <p>敵の編隊をぜんめつさせると、文字の書かれた玉が出ます。文字は少しずつ変わるので、ほしいものに変わったときに取ろう。同じ武器を取ると、レベルが上がります。</p>
+    <div class="tbl-scroll"><table class="seo-table"><thead><tr><th>玉</th><th>中身</th><th>とくちょう</th></tr></thead><tbody>
+      <tr><td>弾</td><td>プラズマ弾</td><td>速くて連射がきく。引力で少し曲がる</td></tr>
+      <tr><td>質</td><td>質量弾</td><td>おそいけれど強く、まわりもまきこむ。引力で大きく曲がる</td></tr>
+      <tr><td>光</td><td>光線</td><td>敵をつらぬく。ふつうの星では曲がらず、中性子星や重力弾のそばでだけ曲がる</td></tr>
+      <tr><td>盾</td><td>シールド</td><td>シールドが1つもどる</td></tr>
+    </tbody></table></div>
+    <h3>高い点をとる3つのコツ</h3>
+    <ul>
+      <li><b>カーブで当てる</b>：引力で大きく曲がった弾を当てると、点が2倍になります。星のうしろにかくれた敵にも、とどきます。</li>
+      <li><b>スイングバイ</b>：星にぶつからないように、すぐそばを通りぬけると、点の倍率が1つ上がります（最大8倍）。</li>
+      <li><b>重力弾</b>：小さなブラックホールを数秒だけ作ります。敵の弾を吸いこみ、敵を引きよせます。弾にかこまれたときの切り札です。</li>
+    </ul>
+
+    <h2>弾はなぜ曲がるの？</h2>
+    <p>重さのあるものは、おたがいに引きあいます。これが<b>万有引力</b>です。引っぱる強さは、星が重いほど強く、近いほど強くなります。きょりが半分になると、強さは4倍です。</p>
+    <p class="rs-eq">引力で速度が変わる割合 ＝ 星の引力の強さ ÷ きょり ÷ きょり</p>
+    <p id="rsA1">流星便では、弾も、敵の弾も、こわれた破片も、この式で1こまごとに道を計算しています。おそい弾ほど、星のそばに長くいるので、大きく曲がります。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 おそい弾ほど、引力の強い星ほど、大きく曲がる</p><div class="fig3d-stage" role="img" aria-label="星のそばを通る弾の道を、ゲームと同じ計算で見せる3Dの図。弾の速さと星の引力の強さを変えると、曲がる角度が変わる"><div class="load">3Dの図を準備中…</div></div><figcaption>2つのつまみを動かすと、弾の道が変わります。オレンジの点は、同じ時間ごとの弾の場所。下の網のくぼみは、引力の強さを表した絵です。計算の式と数字はゲームと同じです。</figcaption></figure><!-- fig3d:end -->
+    <p>ゲームの中の月のそばを、同じ場所からねらって通したときの曲がり方をくらべると、こうなります。</p>
+    <div class="tbl-scroll"><table class="seo-table"><thead><tr><th>弾</th><th>速さ（ゲームの単位）</th><th>曲がる角度</th></tr></thead><tbody>
+      <tr><td>プラズマ弾</td><td>29</td><td>約17度</td></tr>
+      <tr><td>質量弾</td><td>18.5</td><td>約40度</td></tr>
+    </tbody></table></div>
+    <p class="note">月の引力の強さ520、月の中心から4.2はなれた線をねらった場合。遠くから来て遠くへ去る、として計算した値です。弾が重いか軽いかは、曲がり方に関係しません（重いものも軽いものも、同じように落ちるのと同じです）。</p>
+
+    <h2>スイングバイ：星の引力で加速する</h2>
+    <p>探査機は、惑星のそばを通って速さや向きを変えることがあります。これが<b>スイングバイ</b>です。燃料をほとんど使わずに、遠くまで行けます。</p>
+    <p id="rsA2">ふしぎに思えるのは、「引っぱられて速くなっても、はなれるときに引きもどされて、元の速さにもどるのでは？」というところ。惑星から見ると、そのとおりです。でも、惑星そのものが太陽のまわりを走っているので、太陽から見ると速さが変わります。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 惑星が走っているから、船は加速できる</p><div class="fig3d-stage" role="img" aria-label="船が惑星のそばを通って曲がる3Dの図。惑星から見ると速さは前と後で同じ、太陽から見ると後の方が速くなることを2段階で見せる"><div class="load">3Dの図を準備中…</div></div><figcaption>模式図です。道は、引力の式で計算しています。惑星から見た船の速さを1、惑星の速さを1.3とした場合で、数字は、惑星からじゅうぶんはなれたときの速さです。惑星の大きさは、見やすく描いています。</figcaption></figure><!-- fig3d:end -->
+    <p>本物の例が、日本の探査機「はやぶさ2」です。2015年12月3日に地球のそばを通り、道を約80度曲げて、太陽に対する速さが<b>秒速約1.6km</b>上がり、<b>秒速約31.9km</b>になりました（<a href="https://www.jaxa.jp/press/2015/12/20151214_hayabusa2_j.html" target="_blank" rel="noopener">JAXA</a>）。探査機が得た分だけ、惑星はほんの少しおそくなります。惑星はとても重いので、変わる量は測れないほどわずかです（しくみ：<a href="https://science.nasa.gov/learn/basics-of-space-flight/primer/" target="_blank" rel="noopener">NASA</a>）。</p>
+    <p>ゲームでは、これを分かりやすくして、「星のすぐそばを通りぬけたら、点の倍率アップ」にしました。</p>
+
+    <h2>ステージに出てくる星の、本当の重力</h2>
+    <p>ゲーム中、画面の右下に出る「表面の重力」は、本物の数字です。</p>
+    <div class="tbl-scroll"><table class="seo-table"><thead><tr><th>星</th><th>どこにある？</th><th>表面の重力</th><th>地球とくらべると</th></tr></thead><tbody>
+      <tr><td>月</td><td>地球のまわり</td><td>1.62 m/s²</td><td>約6分の1</td></tr>
+      <tr><td>準惑星ケレス</td><td>火星と木星のあいだ</td><td>0.28 m/s²</td><td>約35分の1</td></tr>
+      <tr><td>イオ</td><td>木星のまわり</td><td>1.80 m/s²</td><td>約5分の1</td></tr>
+      <tr><td>エウロパ</td><td>木星のまわり</td><td>1.31 m/s²</td><td>約7分の1</td></tr>
+      <tr><td>エンケラドス</td><td>土星のまわり</td><td>0.11 m/s²</td><td>約86分の1</td></tr>
+      <tr><td>タイタン</td><td>土星のまわり</td><td>1.35 m/s²</td><td>約7分の1</td></tr>
+      <tr><td>中性子星</td><td>宇宙のあちこち</td><td>約1兆 m/s²</td><td>約1000億倍</td></tr>
+    </tbody></table></div>
+    <p class="note"><a href="https://ssd.jpl.nasa.gov/sats/phys_par/" target="_blank" rel="noopener">JPLの表</a>と<a href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=1" target="_blank" rel="noopener">小天体データベース</a>の重さと半径から、「重さ÷半径の2乗」で計算しました。中性子星は、太陽の1.4倍の重さ、半径10〜12kmとして計算したけた数のめやすです（大きさ：<a href="https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html" target="_blank" rel="noopener">NASA</a>）。</p>
+
+    <h2>ブラックホールは、なぜあんな形に見えるの？</h2>
+    <p>最後のステージの背景は、光の通り道を1歩ずつ計算して描いています。円ばんは本当は平らなのに、<b>うしろ側の円ばんから出た光が、ブラックホールの上と下を回りこんで</b>目にとどくので、上にも下にも輪があるように見えます。</p>
+    <p id="rsA3">まん中の黒いところは「影」と呼ばれます。近すぎるところを通った光が、吸いこまれて出てこられないからです。影は、ブラックホール本体（事象の地平面）より大きく見えます。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-3"><p class="fig3d-t">🧊 近くを通る光ほど曲がり、近すぎると出てこられない</p><div class="fig3d-stage" role="img" aria-label="ブラックホールのそばを通る光の道の3D図。遠い光は少し曲がり、近い光は大きく曲がり、近すぎる光は吸いこまれることを3段階で見せる"><div class="load">3Dの図を準備中…</div></div><figcaption>回転していないブラックホールの式（シュワルツシルト解）で、光の道を計算しました。影のふちは、本体の半径の約2.6倍になります（回転していると少し変わります）。</figcaption></figure><!-- fig3d:end -->
+    <p>円ばんの片側だけが明るいのも、本物と同じ理由です。こちらへ向かって回ってくるガスの光は明るく、遠ざかるガスの光は暗く見えます（<a href="https://science.nasa.gov/universe/black-holes/anatomy/" target="_blank" rel="noopener">NASA</a>）。</p>
+
+    <h2>本物の宇宙とちがうところ</h2>
+    <p>見て楽しく、遊びやすくするために、わざと変えたところがあります。</p>
+    <ul>
+      <li><b>小惑星はこんなに近くない</b>：直径1km以上の小惑星どうしは、平均で数十万kmもはなれています（<a href="https://lucy.swri.edu/MainBeltDensity.html" target="_blank" rel="noopener">ルーシー探査機チーム</a>）。地球と月のきょりが約38万kmなので、それくらいのすき間です。</li>
+      <li><b>音はしない</b>：宇宙はほとんど真空なので、爆発の音は伝わりません。</li>
+      <li><b>光線は横から見えない</b>：けむりやちりがない宇宙では、光の筋は横から見えません。</li>
+      <li><b>土星の環はとてもうすい</b>：主な環の厚さは、ふつう約10mしかありません（<a href="https://science.nasa.gov/saturn/facts/" target="_blank" rel="noopener">NASA</a>）。</li>
+      <li><b>引力の強さと大きさ</b>：本物の月の引力では、これほど速い弾はほとんど曲がりません。画面の中で曲がりが見えるように、強さと大きさをゲーム用に決めました。船は、エンジンで引力の大部分を打ち消している設定です。</li>
+    </ul>
+
+    <h2>点とランキングのルール</h2>
+    <ul>
+      <li>点は「敵の点 × 倍率 × 難しさ」。難しさは、やさしい0.5倍・ふつう1倍・むずかしい1.5倍です。</li>
+      <li>カーブで当てると2倍、編隊をぜんめつさせると500点、スイングバイで800点。大型機は、ステージが進むほど高い点になります。</li>
+      <li>1回も当たらずにステージをこえると、1万点のボーナス。50,000点になると、予備の船が1つふえます。</li>
+      <li>「つづきから」で始めたときは、0点から数えなおします。</li>
+      <li>ランキングにのるのは、名前・点・難しさ・進んだステージです。人をきずつける言葉や、個人の情報が入った名前は、のせられません。見つけたときは消します。</li>
+    </ul>
+
+    <h2>よくある質問</h2>
+    <dl class="faq"><dt>流星便は無料ですか？登録はいりますか？</dt><dd>無料です。登録もアプリも要りません。このページを開いて「出発する」をおすと、そのまま遊べます。</dd><dt>スマホでも遊べますか？</dt><dd>遊べます。画面を指ですべらせると船が動き、弾は自動で出ます。右下のボタンで重力弾を使えます。横向きにすると、広い画面で遊べます。</dd><dt>弾が曲がるのは、本物の物理ですか？</dt><dd>曲がり方の式は、本物の万有引力の式（距離の2乗に反比例）です。ただし、引力の強さと大きさは、画面の中で曲がりが見えるように、ゲーム用に決めた設定です。</dd><dt>動きがカクカクします。</dt><dd>パソコンやスマホの力に合わせて、絵の細かさを自動で下げます。それでも重いときは、ほかのタブやアプリを閉じて、画面いっぱいの表示をやめてみてください。</dd><dt>ランキングの名前は、あとから消せますか？</dt><dd>消したいときは、お問い合わせのページから、名前と点数を送ってください。名前はだれでも見られるので、本名や学校名は入れないでください。</dd><dt>ゲームのコントローラーは使えますか？</dt><dd>つなぐと使えます。スティックか十字ボタンで動き、前面のボタンで重力弾が出ます。</dd></dl>
+
+    <h2>参考にした資料</h2>
+    <ul class="seo-refs"><li>JPL（NASAジェット推進研究所）Planetary Satellite Physical Parameters（月・イオ・エウロパ・エンケラドス・タイタンの重さと半径）<br><a href="https://ssd.jpl.nasa.gov/sats/phys_par/" target="_blank" rel="noopener">https://ssd.jpl.nasa.gov/sats/phys_par/</a></li><li>JPL Small-Body Database（準惑星ケレスの重さと直径）<br><a href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=1" target="_blank" rel="noopener">https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=1</a></li><li>NASA Imagine the Universe「Neutron Stars」（中性子星の大きさ）<br><a href="https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html" target="_blank" rel="noopener">https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html</a></li><li>NASA Basics of Spaceflight「A Gravity Assist Primer」（スイングバイのしくみ）<br><a href="https://science.nasa.gov/learn/basics-of-space-flight/primer/" target="_blank" rel="noopener">https://science.nasa.gov/learn/basics-of-space-flight/primer/</a></li><li>JAXA「はやぶさ2」の地球スイングバイ実施結果について（2015年12月14日）<br><a href="https://www.jaxa.jp/press/2015/12/20151214_hayabusa2_j.html" target="_blank" rel="noopener">https://www.jaxa.jp/press/2015/12/20151214_hayabusa2_j.html</a></li><li>NASA「Black Holes: Anatomy」（影・光の輪・片側が明るいわけ）<br><a href="https://science.nasa.gov/universe/black-holes/anatomy/" target="_blank" rel="noopener">https://science.nasa.gov/universe/black-holes/anatomy/</a></li><li>ルーシー探査機チーム（SwRI）「The Density of the Asteroid Belt」（小惑星どうしの間隔）<br><a href="https://lucy.swri.edu/MainBeltDensity.html" target="_blank" rel="noopener">https://lucy.swri.edu/MainBeltDensity.html</a></li><li>NASA「Saturn: Facts」（環の厚さ）<br><a href="https://science.nasa.gov/saturn/facts/" target="_blank" rel="noopener">https://science.nasa.gov/saturn/facts/</a></li><li>Natural Earth（ゲームの中の地球の、陸の形）<br><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">https://www.naturalearthdata.com/</a></li></ul>
+    <p class="note">船・敵・ステージ・曲・効果音は、すべてこのゲームのために作ったものです。</p>
+  </article>
+
+  <nav class="related" aria-label="related">
+    <h2>関連するシミュレーター</h2>
+    <div class="related-grid"><a class="related-card" href="../black-hole-ochiru/"><span class="e">🧑‍🚀</span><span>ブラックホールに落ちたら</span></a><a class="related-card" href="../solar-system/"><span class="e">🪐</span><span>太陽系シミュレーター</span></a><a class="related-card" href="../juuoku-nengo/"><span class="e">🌏</span><span>10億年後の地球ですごす</span></a><a class="related-card" href="../tsuki-kyori-3d/"><span class="e">🌕</span><span>地球と月の本当の距離 3D</span></a><a class="related-card" href="../rocket-uchiage/"><span class="e">🚀</span><span>ロケット打ち上げ</span></a><a class="related-card" href="../shooting-inseki/"><span class="e">☄️</span><span>いん石シューティング</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュレーターも見てみたい？</h2>
+    <p>あなたの「これシミュレーションしてみたい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:8px;font-size:.85em"><!-- footer-links --><a href="../../about/">運営者情報</a>　<a href="../../privacy/">プライバシーポリシー</a>　<a href="../../terms/">利用規約</a>　<a href="../../contact/">お問い合わせ</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script type="module">import './main.js';</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'ryuseibin-shooting', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=0bb1da69').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
+</body>
+</html>
