@@ -36,8 +36,8 @@ const heart = n => fill(inkOf(Array.from({ length: 60 }, (_, i) => { const t = M
 function hungarian(C) { const n = C.length, u = new Float64Array(n + 1), v = new Float64Array(n + 1), p = new Int32Array(n + 1), w = new Int32Array(n + 1); for (let i = 1; i <= n; i++) { p[0] = i; let j0 = 0; const m = new Float64Array(n + 1).fill(Infinity), used = new Uint8Array(n + 1); do { used[j0] = 1; const i0 = p[j0]; let d = Infinity, j1 = 0; for (let j = 1; j <= n; j++) if (!used[j]) { const c = C[i0 - 1][j - 1] - u[i0] - v[j]; if (c < m[j]) { m[j] = c; w[j] = j0; } if (m[j] < d) { d = m[j]; j1 = j; } } for (let j = 0; j <= n; j++) if (used[j]) { u[p[j]] += d; v[j] -= d; } else m[j] -= d; j0 = j1; } while (p[j0]); do { const j1 = w[j0]; p[j0] = p[j1]; j0 = j1; } while (j0); } const o = new Array(n); for (let j = 1; j <= n; j++) o[p[j] - 1] = j - 1; return o; }
 function assign(how, A, B) {
   const n = A.length, id = A.map((_, i) => i); if (how === 'num') return id;                                       // 番号の順に、はしから入る
-  // 左右の順番を守る：左から何人かずつ区切り、区切りの中では前後の順番を守る（紙の上でもできるやり方）
-  if (how === 'lr') { const g = Math.max(3, Math.round(Math.sqrt(n / 2))), by = (P, k) => (a, b) => P[a][k] - P[b][k] || a - b, sa = [...id].sort(by(A, 0)), sb = [...id].sort(by(B, 0)), o = []; for (let i = 0; i < n; i += g) { const x = sa.slice(i, i + g).sort(by(A, 1)), y = sb.slice(i, i + g).sort(by(B, 1)); x.forEach((q, k) => o[q] = y[k]); } return o; }
+  // 左の列から順に入る：左から7人ずつ（四角ならたて1列）区切り、区切りの中では前後の順番を守る（紙の上でもできるやり方。2026-12-24 に √(人数÷2) 人ずつから変更＝動くきょりもぶつかりも少ない）
+  if (how === 'lr') { const g = 7, by = (P, k) => (a, b) => P[a][k] - P[b][k] || a - b, sa = [...id].sort(by(A, 0)), sb = [...id].sort(by(B, 0)), o = []; for (let i = 0; i < n; i += g) { const x = sa.slice(i, i + g).sort(by(A, 1)), y = sb.slice(i, i + g).sort(by(B, 1)); x.forEach((q, k) => o[q] = y[k]); } return o; }
   return hungarian(A.map(a => B.map(b => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2)));                               // きょりの2乗の合計がいちばん小さい入り方
 }
 const HIT = 0.5;                                    // 体の中心どうしが50cmより近づいたら「ぶつかりそう」
@@ -152,7 +152,7 @@ document.querySelectorAll('#camRow button').forEach(b => b.addEventListener('cli
 function camTo(k, snap) { fp.on = k === 'aud' || k === 'dai'; if (fp.on) { fp.G.set(...(k === 'aud' ? AUD : DAI)); fp.ph = VW[k].ph; if (fp.k < 0.05 || snap) fp.E.copy(fp.G); } if (snap) fp.k = fp.on ? 1 : 0; v.setView(k, snap); }
 
 // ---------------------------------------------------------------- 数字と文
-const f1 = x => x.toFixed(1), HOWN = { num: '番号の順に入る', lr: '左右の順番を守る', near: '近い場所に入る（計算）' };
+const f1 = x => x.toFixed(1), HOWN = { num: '番号の順に入る', lr: '左の列から順に入る', near: '近い場所に入る（計算）' };
 const pace = s => s <= WALK ? '歩いて間に合う' : s <= FAST ? '早歩きで間に合う' : s <= 3 ? '小走りになる' : '走らないと間に合わない';
 const c8 = c => c === 8 ? '8カウント' : `8カウント×${c / 8}回`;
 function cmpTable() { const B = S.mode === 'move' ? next : null; if (!B) return ''; return `<table class="cmp"><tr><th>${NAME[nowNameOf()]} → ${NAME[nextName]}</th><th>いちばん遠い子</th><th>ぶつかりそう</th></tr>` + ['num', 'lr', 'near'].map(h => { const q = assign(h, from, B), d = Math.max(...walkD(from, B, q)), x = hits(from, B, q).length; return `<tr${h === S.how ? ' class="me"' : ''}><td>${HOWN[h]}</td><td>${f1(d)}m</td><td>${x}組</td></tr>`; }).join('') + '</table>'; }
@@ -194,7 +194,7 @@ const markForm = () => $('form') && $('form').querySelectorAll('button').forEach
 function pick(id, opts, key, cb) { const r = $(id); if (!r) return; r.innerHTML = opts.map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join(''); const m = () => r.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === String(S[key]))); r.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S[key] = typeof S[key] === 'number' ? +b.dataset.k : b.dataset.k; m(); cb(S[key]); }); m(); }
 pick('mode', [['move', '🏃 動き方'], ['view', '👀 客席から'], ['moji', '🔤 人文字']], 'mode', setMode);
 pick('form', ['circle', 'vee', 'rings', 'wave', 'cross', 'star', 'heart', 'zig', 'block'].map(k => [k, NAME[k]]), 'form', choose);
-pick('how', [['num', '番号の順に入る'], ['lr', '左右の順番を守る'], ['near', '近い場所に入る（計算）']], 'how', () => { const again = () => { plan(form(nextName), nextName); paint(); ui(); }; if (tour) stopAll(); if (st === 'done' || st === 'run') { run = null; rewind(again); } else if (st === 'plan') again(); });
+pick('how', [['num', '番号の順に入る'], ['lr', '左の列から順に入る'], ['near', '近い場所に入る（計算）']], 'how', () => { const again = () => { plan(form(nextName), nextName); paint(); ui(); }; if (tour) stopAll(); if (st === 'done' || st === 'run') { run = null; rewind(again); } else if (st === 'plan') again(); });
 pick('cnt', [[8, '8カウント'], [16, '×2回'], [24, '×3回'], [32, '×4回']], 'cnt', () => { if (st !== 'run') ui(); });
 pick('ksize', [1, 2, 3, 4].map(k => [k, `${k * CLSN}人（${k}学級）`]), 'k', () => { setMode(S.mode); });
 pick('dn', [[0, '全員立つ'], [1, '前の3分の1がひざをつく']], 'dn', () => { ui(); if (st === 'done') paint(); });
