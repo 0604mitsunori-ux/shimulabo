@@ -35,7 +35,7 @@ def changed_urls(since):
     urls = []
     for path in out.splitlines():
         path = path.strip().strip('"')
-        if not path.endswith('index.html') or path.startswith(('scripts/', 'api/')):
+        if not path.endswith('index.html') or path.startswith(('scripts/', 'api/')) or '/embed/' in path:
             continue
         d = path[:-len('index.html')]
         urls.append(f'https://{HOST}/{d}')
