@@ -98,6 +98,10 @@ EXTRA = [("tenkaizu-3d", "📦", "立体の展開図 3D", "小4〜6 算数・中
          ("takasa-kurabe-3d", "🗼", "高さ比べ 3D", "学級活動・総合", "世界の建物や山の高さをならべてくらべる。")]
 for e in EXTRA:
     assert os.path.isdir(os.path.join(ROOT, "sims", e[0])), e[0]
+# 先生の道具（scripts/3d_lists/04_sensei.json の順。使う場面はここに書く）2026-12-24
+SENSEI = json.load(io.open(os.path.join(HERE, "3d_lists", "04_sensei.json"), encoding="utf-8"))
+SCENE = {"kyoushitsu-3d": "板書・机間指導・席がえ", "class-gae-3d": "クラス替え・編成の会議", "kotoba-ai-3d": "生成AIの授業・校内研修", "koe-3d": "学級開き・話の聞かせ方・録音"}
+assert set(SCENE) == {x["slug"] for x in SENSEI}, "SCENE に使う場面を足してください"
 GRAD = "background:linear-gradient(135deg,#eef2ff,#e0e7ff)"
 TIPS = ["大型モニター・電子黒板に映して、予想 → 動かして確かめる → 言葉でまとめる、の流れで使えます。",
         "1人1台の端末（Chromebook・iPad・Windows）のブラウザでそのまま開けます。ログインもインストールもいりません。",
@@ -115,12 +119,14 @@ def card(slug, emoji, title, unit, use):
             f'<div class="body"><div class="cat">{esc(unit)}</div><h3>{esc(title)}</h3><p>{esc(use)}</p><span class="go">授業で使う →</span></div></a>')
 
 
-toc = "".join(f'<a class="rika-toc-item" href="#{k}">{ic} {esc(t)}</a>' for k, ic, t, _ in SUBJ) + '<a class="rika-toc-item" href="#extra">📚 ほかにも使えるページ</a>'
+toc = "".join(f'<a class="rika-toc-item" href="#{k}">{ic} {esc(t)}</a>' for k, ic, t, _ in SUBJ) + '<a class="rika-toc-item" href="#sensei">🏫 先生の道具</a><a class="rika-toc-item" href="#extra">📚 ほかにも使えるページ</a>'
 body = ""; part_ld = []
 for k, ic, t, note in SUBJ:
     ps = [p for p in P.PAGES if p["subj"] == k]
     body += f'\n  <h2 class="lab-h2" id="{k}">{ic} {esc(t)}</h2>\n  <p class="rika-note">{esc(note)}</p>\n  <div class="lab-grid">' + "".join(card(p["slug"], p["emoji"], p["name"], UNIT[p["slug"]], p["card"]) for p in ps) + "</div>"
     part_ld += [{"@type": "WebApplication", "name": p["name"], "url": f'{BASE}/sims/{p["slug"]}/'} for p in ps]
+body += '\n  <h2 class="lab-h2" id="sensei">🏫 先生の道具（学級づくり・校内研修）</h2>\n  <p class="rika-note">授業の教材ではなく、先生の仕事のための3Dです。後ろの席からの板書の見え方、クラス替えの分け方、声のとどき方などを、教室の3Dで確かめられます。</p>\n  <div class="lab-grid">' + "".join(card(x["slug"], x["emoji"], x["title"], SCENE[x["slug"]], x["desc"]).replace("授業で使う →", "ためす →") for x in SENSEI) + "</div>"
+part_ld += [{"@type": "WebApplication", "name": x["title"], "url": f'{BASE}/sims/{x["slug"]}/'} for x in SENSEI]
 body += '\n  <h2 class="lab-h2" id="extra">📚 ほかにも授業で使えるページ</h2>\n  <p class="rika-note">3Dではないページもふくみます。</p>\n  <div class="lab-grid">' + "".join(card(*e) for e in EXTRA) + "</div>"
 
 H1 = "授業で使える3D教材（算数・数学・社会・英語・技術・音楽・美術・体育・家庭科）"
