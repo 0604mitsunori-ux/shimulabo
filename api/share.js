@@ -177,6 +177,7 @@ const ALLOW = new Set([
   'pcr-hou',
   'tensha-honyaku-genkaku',
   'ryuseibin-shooting',
+  'hatsukoi-school',
   'gohan-tabekata',
   'kaji-nedan',
   'inshoku-keiei',

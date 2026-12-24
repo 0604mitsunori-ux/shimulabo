@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/hatsukoi-school/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/hatsukoi-school.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/hatsukoi-school.png">
+<title>初恋は実らない、らしい。｜学校の恋愛シミュレーションゲーム（無料・声つき・男女10人）｜シミュラボ</title>
+<meta name="description" content="桜の校門から卒業式の屋上まで。男の子5人・女の子5人から相手をえらび、4択の会話で仲良くなって告白する、学校の恋愛シミュレーションゲーム。無料・登録なし、声つき。最後は100点満点の「恋の通知表」が出ます。スマホでも遊べます。">
+<meta property="og:title" content="初恋は実らない、らしい。｜学校の恋愛シミュレーションゲーム">
+<meta property="og:description" content="男の子5人・女の子5人。4択の会話で仲良くなって、卒業式の屋上で告白。最後は「恋の通知表」が出ます。無料・声つき。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
+<link rel="stylesheet" href="style.css?v=ccaebb00">
+<script type="importmap">{"imports": {"./chars.js": "./chars.js?v=71631b1e", "./mino.js": "./mino.js?v=0431e191", "./card.js": "./card.js?v=cb16f1a7", "./stories/boys.js": "./stories/boys.js?v=dc3e1c17", "./stories/girls.js": "./stories/girls.js?v=1c42340f", "./stories/mino.js": "./stories/mino.js?v=27409a77", "./geo.js": "./geo.js?v=69dce822", "./decals.js": "./decals.js?v=953e2b2d", "./scenes.js": "./scenes.js?v=1afc6bf4", "./world.js": "./world.js?v=8a209ef6", "./chara.js": "./chara.js?v=aa8e633a", "./sound.js": "./sound.js?v=fed43aed", "./game.js": "./game.js?v=776585c4", "./main.js": "./main.js?v=60d7e725"}}</script>
+<link rel="modulepreload" href="../../assets/three/three.module.js">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/hatsukoi-school/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebApplication", "VideoGame"], "name": "初恋は実らない、らしい。", "url": "https://shimulabo.com/sims/hatsukoi-school/", "description": "桜の校門から卒業式の屋上まで。男の子5人・女の子5人から相手をえらび、4択の会話で仲良くなって告白する、学校の恋愛シミュレーションゲーム。無料・登録なし、声つき。最後は100点満点の「恋の通知表」が出ます。スマホでも遊べます。", "image": "https://shimulabo.com/ogp/hatsukoi-school.png", "applicationCategory": "GameApplication", "operatingSystem": "Any", "gamePlatform": ["パソコンのブラウザ", "スマートフォンのブラウザ"], "genre": ["恋愛シミュレーションゲーム", "学園"], "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "初恋は実らない、らしい。", "item": "https://shimulabo.com/sims/hatsukoi-school/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "無料ですか？登録はいりますか？", "acceptedAnswer": {"@type": "Answer", "text": "無料です。登録もアプリも要りません。「はじめる」をおすと、そのまま遊べます。1回は5〜8分くらいです（読む速さで変わります）。"}}, {"@type": "Question", "name": "スマホでも遊べますか？", "acceptedAnswer": {"@type": "Answer", "text": "遊べます。「はじめる」をおすと、画面いっぱいに広がります。縦でも横でも遊べます。"}}, {"@type": "Question", "name": "初恋が実る答えは、だれでも同じですか？", "acceptedAnswer": {"@type": "Answer", "text": "ちがいます。10人は性格がちがうので、よろこぶ言葉もちがいます。人物図鑑の「好き」「苦手」がヒントです。1回終わると、その子に効くヒントも出ます。"}}, {"@type": "Question", "name": "女の子でも、女の子の相手をえらべますか？", "acceptedAnswer": {"@type": "Answer", "text": "えらべます。遊ぶ人の性別は聞きません。10人の中から、好きな相手をえらんでください。"}}, {"@type": "Question", "name": "入れた名前は、どこかに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。名前は、あなたの端末の中だけに保存されます。友だちに送る挑戦状のURLにも、名前は入りません。"}}, {"@type": "Question", "name": "声や絵は、どうやって作ったのですか？", "acceptedAnswer": {"@type": "Answer", "text": "せりふは、このゲームのために書いた台本です。声と音楽はElevenLabs、人物の絵はChatGPTで作りました。教室や屋上などの背景は、プログラムで組み立てた3Dです。登場人物も学校も、実在しません。"}}, {"@type": "Question", "name": "データ通信量が気になります。", "acceptedAnswer": {"@type": "Answer", "text": "声と絵は、えらんだ相手の分だけを、必要なときに読みこみます。気になるときは、右上の音のボタンで「声なし」にできます。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>恋愛・相性<span>›</span><span class="cur">初恋は実らない、らしい。</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">恋愛・相性</div>
+    <h1>初恋は実らない、らしい。<small class="hk-h1">4択で進む、学校の恋愛シミュレーションゲーム</small></h1>
+    <p class="lead">相手は10人。桜の校門から、卒業式の屋上まで。あなたの初恋、実る？</p>
+  </div>
+
+  <div class="hk" id="hk" data-s="load">
+    <canvas class="hk-c" aria-hidden="true"></canvas>
+    <div class="hk-ui"></div>
+    <div class="hk-top"><div class="hk-mt" role="img" aria-label="みのり度"><div class="mi"></div><div><span>みのり度</span><br><b>0</b><em>%</em></div></div>
+      <div class="hk-bs"><button type="button" class="pl hk-b-auto" aria-label="自動で進める" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 5l7 7-7 7zM13 5l7 7-7 7z"/></svg></button><button type="button" class="pl hk-b-log" aria-label="これまでの会話"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg></button><button type="button" class="hk-b-snd" aria-label="音"></button><button type="button" class="hk-b-full" aria-label="画面を大きくする"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" class="hk-b-quit" aria-label="やめる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+    <div class="hk-bal" aria-live="polite"></div>
+    <div class="hk-ld"><div><i></i>桜を、さかせています…</div></div>
+  </div>
+
+  <div class="hk-share"><span id="shareCount" class="share-count" style="display:none"></span>
+    <div class="share-row"><button class="btn btn-x" id="shareBtn">𝕏 でシェア</button><button class="btn btn-ghost" id="copyBtn">URLをコピー</button></div></div>
+
+  <article class="article">
+
+    <h2>遊び方</h2>
+    <p>相手を1人えらんで、4月の桜から、3月の卒業式までをすごします。会話のとちゅうで、テスト用紙のような4択が10回出ます。相手の性格を考えて、言葉をえらんでください。最後は屋上で、心臓の音に合わせて5回タップしてから告白します。</p>
+    <div class="tbl-scroll"><table class="seo-table nw"><thead><tr><th>話</th><th>いつ・どこで</th><th>4択</th></tr></thead><tbody>
+      <tr><td>第一話</td><td>4月。桜の校門と、教室</td><td>2問</td></tr>
+      <tr><td>第二話</td><td>5月。その子の好きな場所と、夜のトーク</td><td>3問</td></tr>
+      <tr><td>第三話</td><td>11月。文化祭の夜</td><td>2問</td></tr>
+      <tr><td>第四話</td><td>12月。雪の帰り道と、夜のトーク</td><td>2問</td></tr>
+      <tr><td>最終話</td><td>3月。卒業式の日の屋上</td><td>告白の1問</td></tr>
+    </tbody></table></div>
+    <p>パソコンでは、クリックかスペースキーで進み、1〜4のキーで答えをえらべます。右上のボタンで、音・自動送り・会話の記録・大きな画面を切りかえられます。</p>
+
+    <h2>登場人物は10人</h2>
+    <p>みんな、私立 初実学園の生徒です（学校も人物も、実在しません）。下に書いていない「ひみつ」は、両思いになると人物図鑑で読めます。</p>
+    <h3 class="hk-gr">男の子</h3>
+    <ul class="hk-cast"><li style="--pc:#ff8a3d"><img src="img/c/hinata_i.webp" alt="春日 陽向（太陽みたいな人気者）" width="96" height="96" loading="lazy"><div><h3><ruby>春日 陽向<rt>かすが ひなた</rt></ruby></h3><p class="ty">太陽みたいな人気者</p><p>2年A組・サッカー部。7月22日生まれ（かに座）、174cm、O型。</p><p>好き：からあげ・雨上がりのグラウンド<br>苦手：テスト・静かな場所</p><p class="ct">となりにいると、だいたい晴れる。</p></div></li><li style="--pc:#5b8def"><img src="img/c/kanade_i.webp" alt="氷見 奏（塩対応の副会長）" width="96" height="96" loading="lazy"><div><h3><ruby>氷見 奏<rt>ひみ かなで</rt></ruby></h3><p class="ty">塩対応の副会長</p><p>2年A組・生徒会 副会長。1月13日生まれ（やぎ座）、178cm、A型。</p><p>好き：無糖の紅茶・整った本だな<br>苦手：大きな音・遅刻</p><p class="ct">笑った顔を見た人は、まだいないらしい。</p></div></li><li style="--pc:#8b7bd8"><img src="img/c/ritsu_i.webp" alt="久世 律（ねむそうな天才ギタリスト）" width="96" height="96" loading="lazy"><div><h3><ruby>久世 律<rt>くぜ りつ</rt></ruby></h3><p class="ty">ねむそうな天才ギタリスト</p><p>2年C組・軽音部（ギター）。11月2日生まれ（さそり座）、176cm、AB型。</p><p>好き：昼寝・メロンソーダ<br>苦手：早起き・せかされること</p><p class="ct">授業中は寝てる。でも、音だけは起きてる。</p></div></li><li style="--pc:#ff7fa8"><img src="img/c/minato_i.webp" alt="羽鳥 湊（あざとい後輩）" width="96" height="96" loading="lazy"><div><h3><ruby>羽鳥 湊<rt>はとり みなと</rt></ruby></h3><p class="ty">あざとい後輩</p><p>1年B組・写真部。3月3日生まれ（うお座）、166cm、B型。</p><p>好き：いちごミルク・先輩<br>苦手：子どもあつかい・ピーマン</p><p class="ct">かわいいのは、わかってやってます。</p></div></li><li style="--pc:#d8493f"><img src="img/c/taiga_i.webp" alt="鬼頭 大河（見た目こわいのに家庭的）" width="96" height="96" loading="lazy"><div><h3><ruby>鬼頭 大河<rt>きとう たいが</rt></ruby></h3><p class="ty">見た目こわいのに家庭的</p><p>2年C組・家庭科部 部長。5月5日生まれ（おうし座）、185cm、A型。</p><p>好き：特売日・うさぎ<br>苦手：ホラー映画・からい物</p><p class="ct">うわさでは、熊に勝ったことがある。（うそ）</p></div></li></ul>
+    <h3 class="hk-gr">女の子</h3>
+    <ul class="hk-cast"><li style="--pc:#ff9f1c"><img src="img/c/hiyori_i.webp" alt="葉山 ひより（元気な幼なじみ）" width="96" height="96" loading="lazy"><div><h3><ruby>葉山 ひより<rt>はやま ひより</rt></ruby></h3><p class="ty">元気な幼なじみ</p><p>2年A組・バスケ部。8月8日生まれ（しし座）、161cm、O型。</p><p>好き：たまごサンド・朝練<br>苦手：おばけ・「ただの幼なじみ」</p><p class="ct">10年間、いちばん近くにいる。</p></div></li><li style="--pc:#4b6cb7"><img src="img/c/mio_i.webp" alt="白鳥 澪（毒舌クールな図書委員）" width="96" height="96" loading="lazy"><div><h3><ruby>白鳥 澪<rt>しらとり みお</rt></ruby></h3><p class="ty">毒舌クールな図書委員</p><p>2年B組・天文部・図書委員。12月14日生まれ（いて座）、165cm、AB型。</p><p>好き：流れ星・ブラックコーヒー<br>苦手：うすっぺらいほめ言葉</p><p class="ct">話しかけると、だいたい刺さる。</p></div></li><li style="--pc:#ff5fa2"><img src="img/c/kirari_i.webp" alt="百瀬 きらり（だれにでもやさしいギャル）" width="96" height="96" loading="lazy"><div><h3><ruby>百瀬 きらり<rt>ももせ きらり</rt></ruby></h3><p class="ty">だれにでもやさしいギャル</p><p>2年C組・ダンス部。6月10日生まれ（ふたご座）、159cm、B型。</p><p>好き：プリ・新作フラペ<br>苦手：悪口・早口の先生</p><p class="ct">テンション高め、気づかい多め。</p></div></li><li style="--pc:#3fa7a0"><img src="img/c/shizuku_i.webp" alt="水野 しずく（人見知りの美術部員）" width="96" height="96" loading="lazy"><div><h3><ruby>水野 しずく<rt>みずの しずく</rt></ruby></h3><p class="ty">人見知りの美術部員</p><p>1年B組・美術部。9月27日生まれ（てんびん座）、153cm、A型。</p><p>好き：えのぐのにおい・すみっこの席<br>苦手：自己紹介・大きな声</p><p class="ct">目が合うと、3秒で消える。</p></div></li><li style="--pc:#c8323c"><img src="img/c/rin_i.webp" alt="冴木 凛（全力ツンデレの風紀委員）" width="96" height="96" loading="lazy"><div><h3><ruby>冴木 凛<rt>さえき りん</rt></ruby></h3><p class="ty">全力ツンデレの風紀委員</p><p>2年B組・風紀委員長。4月1日生まれ（おひつじ座）、157cm、O型。</p><p>好き：甘い卵焼き・ルール<br>苦手：遅刻・すなおになること</p><p class="ct">怒ってる。たぶん、照れてる。</p></div></li></ul>
+
+    <h2>点の付け方と、5つの結末</h2>
+    <p>100点満点です。答えの点（80点）、連続でときめかせた点（10点）、告白の前のタップの点（10点）を足します。点数と分け方は、ゲームの設定です。</p>
+    <div class="tbl-scroll"><table class="seo-table"><thead><tr><th>結末</th><th>点</th><th>どうなる？</th></tr></thead><tbody>
+      <tr><td>S 伝説の両思い</td><td>90点から</td><td>初恋が実る。特別な絵と、待ち受け画像がもらえる</td></tr>
+      <tr><td>A 両思い</td><td>72〜89点</td><td>初恋が実る。特別な絵と、待ち受け画像がもらえる</td></tr>
+      <tr><td>B あと一歩</td><td>50〜71点</td><td>友だち以上。あと少しだった</td></tr>
+      <tr><td>C いい人どまり</td><td>25〜49点</td><td>いい友だちになれる</td></tr>
+      <tr><td>D 黒歴史</td><td>24点まで</td><td>伝説になる。べつの意味で</td></tr>
+    </tbody></table></div>
+    <p>結末は1人に5つ、ぜんぶで50あります。見た結末は「黒歴史アルバム」にたまります。わざとボケつづけないと見られない結末も、かなり面白いです。</p>
+
+    <h2>勘だけで選ぶと、初恋が実るのは約85回に1回</h2>
+    <p>4択をぜんぶ勘で選び、タップも運まかせにしたらどうなるか。起こりうる場合を、ゲームと同じ点の付け方で、ぜんぶ計算しました。</p>
+    <div class="tbl-scroll"><table class="seo-table"><thead><tr><th>選び方</th><th>平均点</th><th>S・A（実る）</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>
+      <tr><td>ぜんぶ勘（いちばんいい答えを25%で選ぶ）</td><td>46点</td><td>1.2%</td><td>35.3%</td><td>61.3%</td><td>2.2%</td></tr>
+      <tr><td>いちばんいい答えを50%で選ぶ</td><td>62点</td><td>23.2%</td><td>62.4%</td><td>14.3%</td><td>0.1%</td></tr>
+      <tr><td>いちばんいい答えを80%で選ぶ</td><td>83点</td><td>87.3%</td><td>12.6%</td><td>0.2%</td><td>0%</td></tr>
+    </tbody></table></div>
+    <p id="hkA2">勘だけだと、6割は「いい人どまり」になります。相手をよく見て、10問のうち8問くらいで相手に合う言葉を選べると、9割近くが実ります。運より、相手をどれだけ見ているかで決まる作りです。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 相手に合う言葉を選べるほど、答案は「両思い」の山に積まれる</p><div class="fig3d-stage" role="img" aria-label="5つの結末の箱に、答案が積まれていく3Dの図。いちばんいい答えを選べる確率を上げると、両思いの山が高くなる"><div class="load">3Dの図を準備中…</div></div><figcaption>100枚の答案で、結末の割合を表しています。つまみを動かすたびに、ゲームと同じ点の付け方で、起こりうる場合をぜんぶ計算しています（タップの点は0〜10点のどれかが、同じ確率で出るとしました）。</figcaption></figure><!-- fig3d:end -->
+    <p class="note">タップの点は、0〜10点のどれかが同じ確率で出るとしました。50%と80%の行は、外したときに、のこり3つを同じ確率で選ぶとしました。四捨五入のため、合計が100%にならない行があります。</p>
+
+    <h2>「初恋は実らない」は、本当？</h2>
+    <p><b>初恋が実った人の割合を、全国で調べた数字は見つかりませんでした。</b>だから、「実らない」と言い切ることはできません。近いことを調べた数字なら、あります。</p>
+    <p id="hkA1">全国の高校生4,500人に聞いた2023年の調査では、いま恋をしている人（片思いをふくむ）は<b>43.3%</b>、いま恋人がいる人は<b>18.3%</b>でした。これまでに恋人がいたことがある人は<b>52.2%</b>です（<a href="https://www.atpress.ne.jp/releases/380458/att_380458_1.pdf" target="_blank" rel="noopener">ジブラルタ生命保険</a>）。恋をしていても、付き合っているとはかぎらない。片思いの人は、教室にたくさんいます。</p>
+    <p>20〜30代の女性332人に「初恋あるある」を聞いた2018年の調査では、1位は「席替えのとき、となりの席になるように願う」（217人）、2位は「目が合うだけで1日がハッピーになる」（200人）でした。初恋の相手に会いたいと思ったことがある人は、59.9%です（<a href="https://dime.jp/genre/628028" target="_blank" rel="noopener">DIME</a>）。実っても実らなくても、初恋はよく覚えているもののようです。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 高校生が100人いたら、恋をしているのは43人、恋人がいるのは18人</p><div class="fig3d-stage" role="img" aria-label="校庭にならんだ高校生100人の3Dの図。恋をしている43人、恋人がいる18人、恋人がいたことがある52人に、順番にハートがつく"><div class="load">3Dの図を準備中…</div></div><figcaption>ジブラルタ生命保険「高校生の意識に関する調査2023」（4,500人）の割合を、100人になおした絵です。だれにハートがつくかは、でたらめに決めています。</figcaption></figure><!-- fig3d:end -->
+
+    <h2>好きになるしくみ：会う回数と、ドキドキ</h2>
+    <h3>何度も会うと、好きになりやすい</h3>
+    <p>くり返し見たり会ったりしたものを、好きになりやすいことを<b>単純接触効果</b>といいます。心理学者のザイアンスが1968年の<a href="https://doi.org/10.1037/h0025848" target="_blank" rel="noopener">論文</a>で示しました。毎日同じ教室にいる、というだけで、恋が始まりやすいのかもしれません。ただし、はじめに苦手だと思ったものは、何度見ても好きになるとはかぎりません。</p>
+    <h3>つり橋のドキドキは、恋とまちがえる？</h3>
+    <p>高くてゆれる橋をわたったあとに会った人のほうが、相手にひかれやすかった、という1974年の<a href="https://doi.org/10.1037/h0037031" target="_blank" rel="noopener">実験</a>があります。こわいドキドキを、恋のドキドキとまちがえた、という説明で有名です。ただし、この実験のやり方や計算には、あとから疑問も出ています。告白の前に心臓がうるさいのは、まちがいではなく、緊張しているだけかもしれません。</p>
+    <h3>本物の恋は、4択じゃない</h3>
+    <p>ゲームでは、いちばんいい答えが決まっています。本物の相手には、正解の一覧も、みのり度のメーターもありません。だから、分からないときは相手に聞いてください。断られたら、「言ってくれてありがとう」と受けとめてください。それができる人は、何点でも、かっこいいです。</p>
+
+    <h2>よくある質問</h2>
+    <dl class="faq"><dt>無料ですか？登録はいりますか？</dt><dd>無料です。登録もアプリも要りません。「はじめる」をおすと、そのまま遊べます。1回は5〜8分くらいです（読む速さで変わります）。</dd><dt>スマホでも遊べますか？</dt><dd>遊べます。「はじめる」をおすと、画面いっぱいに広がります。縦でも横でも遊べます。</dd><dt>初恋が実る答えは、だれでも同じですか？</dt><dd>ちがいます。10人は性格がちがうので、よろこぶ言葉もちがいます。人物図鑑の「好き」「苦手」がヒントです。1回終わると、その子に効くヒントも出ます。</dd><dt>女の子でも、女の子の相手をえらべますか？</dt><dd>えらべます。遊ぶ人の性別は聞きません。10人の中から、好きな相手をえらんでください。</dd><dt>入れた名前は、どこかに送られますか？</dt><dd>送られません。名前は、あなたの端末の中だけに保存されます。友だちに送る挑戦状のURLにも、名前は入りません。</dd><dt>声や絵は、どうやって作ったのですか？</dt><dd>せりふは、このゲームのために書いた台本です。声と音楽はElevenLabs、人物の絵はChatGPTで作りました。教室や屋上などの背景は、プログラムで組み立てた3Dです。登場人物も学校も、実在しません。</dd><dt>データ通信量が気になります。</dt><dd>声と絵は、えらんだ相手の分だけを、必要なときに読みこみます。気になるときは、右上の音のボタンで「声なし」にできます。</dd></dl>
+
+    <h2>参考にした資料</h2>
+    <ul class="seo-refs"><li>ジブラルタ生命保険「高校生の意識に関する調査2023」（全国の15〜18歳の高校生4,500人・2023年11月）<br><a href="https://www.atpress.ne.jp/releases/380458/att_380458_1.pdf" target="_blank" rel="noopener">https://www.atpress.ne.jp/releases/380458/att_380458_1.pdf</a></li><li>DIME「「初恋」に関する実態調査」の記事（ウエディングパーク調べ・20〜30代の女性332人・2018年10月）<br><a href="https://dime.jp/genre/628028" target="_blank" rel="noopener">https://dime.jp/genre/628028</a></li><li>Zajonc, R. B. (1968) Attitudinal effects of mere exposure（くり返し見ると好きになりやすい、の元の論文）<br><a href="https://doi.org/10.1037/h0025848" target="_blank" rel="noopener">https://doi.org/10.1037/h0025848</a></li><li>Dutton, D. G. & Aron, A. P. (1974) Some evidence for heightened sexual attraction under conditions of high anxiety（つり橋の実験の論文）<br><a href="https://doi.org/10.1037/h0037031" target="_blank" rel="noopener">https://doi.org/10.1037/h0037031</a></li></ul>
+  </article>
+
+  <nav class="related" aria-label="related">
+    <h2>関連するシミュレーター</h2>
+    <div class="related-grid"><a class="related-card" href="../kokuhaku/"><span class="e">💌</span><span>告白成功率シミュレーター</span></a><a class="related-card" href="../renai-shindan/"><span class="e">💘</span><span>恋愛診断（恋愛傾向タイプ）</span></a><a class="related-card" href="../renai-kachikan/"><span class="e">💞</span><span>恋愛価値観診断</span></a><a class="related-card" href="../aisho-name/"><span class="e">💑</span><span>名前で相性占い</span></a><a class="related-card" href="../ryuseibin-shooting/"><span class="e">🚀</span><span>流星便 3D宇宙シューティング</span></a><a class="related-card" href="../juuoku-nengo/"><span class="e">🌏</span><span>10億年後の地球ですごす</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュレーターも見てみたい？</h2>
+    <p>あなたの「これシミュレーションしてみたい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:8px;font-size:.85em"><!-- footer-links --><a href="../../about/">運営者情報</a>　<a href="../../privacy/">プライバシーポリシー</a>　<a href="../../terms/">利用規約</a>　<a href="../../contact/">お問い合わせ</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script type="module">import './main.js';</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>(()=>{const u='https://shimulabo.com/sims/hatsukoi-school/',t='初恋は実らない、らしい。\n学校の恋愛シミュレーション（無料・声つき）\n#初恋は実らないらしい';document.getElementById('shareBtn').addEventListener('click',()=>open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t+'\n')+'&url='+encodeURIComponent(u),'_blank','noopener'));const c=document.getElementById('copyBtn');c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(u);c.textContent='コピーしました';setTimeout(()=>c.textContent='URLをコピー',1800);}catch(e){prompt('このURLをコピーしてください',u);}});})();
+ShareCounter.initSim({ simId:'hatsukoi-school', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=95566c70').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
+</body>
+</html>
