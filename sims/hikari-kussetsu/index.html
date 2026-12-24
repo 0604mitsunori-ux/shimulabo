@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/hikari-kussetsu.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/hikari-kussetsu/">
     <meta property="og:locale" content="ja_JP">
@@ -145,6 +146,7 @@ canvas.lab.light{background:#fff;}
 <li><b>全反射</b>とは、水やガラスから空気へ光が進むとき、入射角が臨界角より大きいと屈折する光がなくなり、光がすべて反射する現象のことです。</li>
 </ul>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>光の進み方</th><th>きまり</th></tr><tr><td>反射（鏡・水面・ガラスの表面）</td><td>入射角＝反射角</td></tr><tr><td>空気 → 水・ガラス</td><td>入射角＞屈折角（法線に近づくように曲がる）</td></tr><tr><td>水・ガラス → 空気</td><td>入射角＜屈折角（法線から遠ざかるように曲がる）</td></tr><tr><td>入射角が0°（境界面に垂直）</td><td>曲がらずにまっすぐ進む</td></tr><tr><td>水・ガラス → 空気で、入射角が臨界角より大きい</td><td>全反射（光はすべて反射する）</td></tr></table></div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 光が曲がるのは、水に先に入った側だけがおそくなるから</p><div class="fig3d-stage" role="img" aria-label="車輪の列がかたい道からすなへななめに入り、先に入った側がおそくなって向きが変わる3Dの図。光の波も同じように、空気から水へ入射角40°で入ると屈折角28.9°に曲がる。水面に垂直に入ると、波の間はせまくなるが曲がらない"><div class="load">3Dの図を準備中…</div></div><figcaption>水の中の光の速さは、空気中のおよそ1.33分の1（屈折率1.33）です。車輪の列も同じ割合でおそくしています。オレンジの面は、光の波の山がならぶ所のイメージで、波の間の長さは大きく強調しています。</figcaption></figure><!-- fig3d:end -->
 <h3>入射角と屈折角の早見表（空気から水・ガラスへ）</h3>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>入射角</th><th>空気→水の屈折角</th><th>空気→ガラスの屈折角</th></tr><tr><td>0°</td><td>0.0°</td><td>0.0°</td></tr><tr><td>10°</td><td>7.5°</td><td>6.6°</td></tr><tr><td>20°</td><td>14.9°</td><td>13.2°</td></tr><tr><td>30°</td><td>22.1°</td><td>19.5°</td></tr><tr><td>40°</td><td>28.9°</td><td>25.4°</td></tr><tr><td>45°</td><td>32.1°</td><td>28.1°</td></tr><tr><td>50°</td><td>35.2°</td><td>30.7°</td></tr><tr><td>60°</td><td>40.6°</td><td>35.3°</td></tr><tr><td>70°</td><td>45.0°</td><td>38.8°</td></tr><tr><td>80°</td><td>47.8°</td><td>41.0°</td></tr></table></div>
 <h3>入射角と屈折角の早見表（水・ガラスから空気へ）</h3>
@@ -155,6 +157,7 @@ canvas.lab.light{background:#fff;}
 <div class="note">n<sub>1</sub> × sin i ＝ n<sub>2</sub> × sin r<br>例：空気→水、入射角30° → sin r ＝ 1.00×0.5÷1.33 ＝ 0.376 → r ≒ 22.1°<br>臨界角 θ<sub>c</sub>（屈折率 n の物質→空気）：sin θ<sub>c</sub> ＝ 1÷n　→ 水：1÷1.33＝0.752 → 約48.8°／ガラス：1÷1.5＝0.667 → 約41.8°</div>
 <h3>水の中のコインが浮いて見える・ストローが曲がって見えるわけ</h3>
 <p>コインで反射した光は、水面で法線から遠ざかるように折れ曲がってから目に届きます。私たちの目は、光がまっすぐ進んできたと感じるので、目に届いた光を逆向きにのばした線の先（点線）にコインがあるように見えます。そのため、コインは実際より浅いところに浮き上がって見えます。ストローも、水の中の部分が浮き上がって見えるので、水面のところで折れ曲がっているように見えます。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 水を入れると、かくれていたコインが見えてくる</p><div class="fig3d-stage" role="img" aria-label="カップの底のコインを、ななめ上の目の位置から見る3Dの図。水がないとカップのふちにかくれて見えないが、水を入れると底が浮き上がってコインが見える。横から見ると、コインからの光が水面で折れ曲がって目にとどき、逆向きにのばした線の先の浅い所にコインがあるように見える"><div class="load">3Dの図を準備中…</div></div><figcaption>「水なし」「水を入れる」は、屈折の法則（水の屈折率1.33）で、見える位置を計算して描いています。オレンジの線が光の道すじ、点線は目がまっすぐだと感じてのばした線です。</figcaption></figure><!-- fig3d:end -->
 <div class="note">真上近くから見たとき：見かけの深さ ≒ 実際の深さ ÷ 1.33（約0.75倍）<br>例：深さ10 cmのコイン → 約7.5 cmの深さにあるように見える（ななめから見るほど、さらに浅く見える）</div>
 <p>作図の手順：①コインから水面までの光をかく → ②水面で法線から遠ざかるように折れ曲がって目に届く光をかく → ③目に届いた光を水の中へ逆向きにのばし（点線）、コインの真上を通る線と交わる点が見かけの位置です。このシミュレーションも、この作図のしかたで見かけの位置を描いています。</p>
 <h3>光ファイバー</h3>
@@ -493,5 +496,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'hikari-kussetsu', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=ddfedf6f').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

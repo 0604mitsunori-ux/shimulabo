@@ -19,6 +19,7 @@
 <meta property="og:description" content="直近24時間に日本で起きた地震の回数をリアルタイム集計。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/jishin-live/">
     <meta property="og:locale" content="ja_JP">
@@ -131,6 +132,7 @@
 <!-- improved-2026-10b -->
     <h2>震度とマグニチュードの違い</h2>
     <p><b>震度</b>は、その場所がどれだけ揺れたかを表す数字で、気象庁は震度0〜7の10段階（5と6は弱・強に分かれる）で発表します。<b>マグニチュード（M）</b>は、地震そのものの規模（放出されたエネルギーの大きさ）を表す数字です。1つの地震でマグニチュードは1つですが、震度は場所ごとに違います。マグニチュードが1大きくなると、エネルギーは約32倍、2大きくなると約1000倍になります。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 マグニチュードが2ちがうと、エネルギーは約1000倍ちがう</p><div class="fig3d-stage" role="img" aria-label="地震のエネルギーを小さな箱の数で表した3Dの図。マグニチュード5を箱1ことすると、マグニチュード6は32こ、マグニチュード7は縦・横・高さに10こずつ積んだ1000この大きな立方体になる"><div class="load">3Dの図を準備中…</div></div><figcaption>箱1こ＝マグニチュード5の地震1回分のエネルギーとしたときの、おおよその数です（1大きいと約32倍、2大きいと約1000倍）。</figcaption></figure><!-- fig3d:end -->
     <table>
       <tr><th></th><th>震度</th><th>マグニチュード</th></tr>
       <tr><td>表すもの</td><td>その場所の揺れの強さ</td><td>地震そのものの規模</td></tr>
@@ -150,6 +152,7 @@
   <p class="fig-note">図はタップすると大きく表示されます。資料やSNSに使うときは、出典「シミュラボ」とページのURLを添えてください。</p>
 </div>
 <!-- rika-figs:end -->
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 同じ大きさの地震でも、震源の深さで地上のゆれ方が変わる</p><div class="fig3d-stage" role="img" aria-label="地面を切った3Dの図。震源から波が丸く広がり、地上の家がゆれる。浅い地震では真上が強くゆれて遠くは弱く、同じマグニチュードの深い地震では真上も弱めで差が小さい。マグニチュードが1大きいと、強くゆれる範囲が広がる"><div class="load">3Dの図を準備中…</div></div><figcaption>色は、赤いほど強いゆれ、青や白は弱いゆれ。震源からのきょりと地震の大きさだけで決めた模式図で、震度の計算ではありません。実際は地盤でも変わります。とても深い地震では、海のプレートがゆれを遠くまで伝え、真上より太平洋側のほうが強くゆれることもあります（異常震域・気象庁）。</figcaption></figure><!-- fig3d:end -->
     <h2>地震の情報が出る順番</h2>
     <p>大きな揺れを観測すると、気象庁はおよそ次の順に情報を発表します。①<b>震度速報</b>（震度3以上の地域）→ ②<b>震源に関する情報</b>（震源・マグニチュード・津波の心配の有無）→ ③<b>震源・震度に関する情報</b>（各地の震度）。このページの「最新の地震」は、届いた情報をまとめて表示しているため、発生直後は震源やマグニチュードが「調査中」になり、数分後に埋まっていきます。</p>
     <div class="note">揺れを感じたら、まず身の安全を確保してください。津波の心配があるときは、このページを見るより先に、海岸や川から離れて高い所へ移動してください。</div>
@@ -329,5 +332,8 @@
 </script>
 <script src="../../assets/result-fx.js?v=4"></script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=3ba73843').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

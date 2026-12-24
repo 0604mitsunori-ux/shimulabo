@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/mendel-iden.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/mendel-iden/">
     <meta property="og:locale" content="ja_JP">
@@ -147,6 +148,7 @@ canvas.lab.light{background:#fff;}
 <h3>かけ合わせの表（子 Aa × 子 Aa → 孫）</h3>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>卵細胞＼精細胞</th><th>A</th><th>a</th></tr><tr><td>A</td><td>AA（丸）</td><td>Aa（丸）</td></tr><tr><td>a</td><td>Aa（丸）</td><td>aa（しわ）</td></tr></table></div>
 <p>卵細胞も精細胞も、Aをもつものとaをもつものが1：1の割合でつくられるので、4つのマスはどれも同じ確率（1/4）で起こります。そのため AA：Aa：aa＝1：2：1。Aが1つでもあれば丸になるので、丸：しわ＝（1＋2）：1＝<b>3：1</b>です。丸い種子のうちAaは2/3（約67％）、AAは1/3です。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 4とおりの組み合わせのうち、3つにAが入る。だから丸3：しわ1</p><div class="fig3d-stage" role="img" aria-label="子Aaどうしのかけ合わせの3Dの図。対になったAとaが分かれて、Aをもつ生殖細胞とaをもつ生殖細胞が1対1でできる。精細胞と卵細胞が1つずつ出会うとAA・Aa・Aa・aaの4とおりになり、Aが入る3つは丸い種子、aaの1つはしわのある種子になる"><div class="load">3Dの図を準備中…</div></div><figcaption>棒は遺伝子がのっている染色体を、帯の色と文字は遺伝子Aとaを表す模式図です。実際の種子では、どの組み合わせになるかは偶然で決まるので、数が少ないと3：1からずれます。</figcaption></figure><!-- fig3d:end -->
 <p><b>計算の例</b>：孫の種子が800個できたとき、しわはおよそ800×1/4＝200個、丸はおよそ600個です。丸600個のうち、AAはおよそ200個、Aaはおよそ400個です。</p>
 <h3>数が少ないと、なぜずれるのか</h3>
 <p>1つ1つの孫がどの組み合わせになるかは、コインを投げたときの表・裏のように偶然で決まります。そのため、調べる数が少ないと3：1から大きくずれることがあります。孫の数ごとに、しわの数がおよそ95％の確率で入る範囲を計算すると、次のようになります。</p>
@@ -367,5 +369,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'mendel-iden', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=c397077f').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

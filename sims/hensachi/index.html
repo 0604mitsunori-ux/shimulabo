@@ -19,6 +19,7 @@
 <meta property="og:description" content="点数・平均・標準偏差から偏差値と上位％を計算。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/hensachi/">
     <meta property="og:locale" content="ja_JP">
@@ -118,6 +119,7 @@
     <h2>偏差値の計算</h2>
     <div class="note"><strong>計算式</strong><br>偏差値 ＝ 50 ＋ 10 ×（点数 − 平均）÷ 標準偏差</div>
     <p>偏差値50が平均、60で上位約16％、70で上位約2％が目安。点数の分布が正規分布に近いほど精度が上がります。標準偏差が分からないときは15前後で概算を。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 同じ70点でも、山の広さと平均で偏差値は変わる</p><div class="fig3d-stage" role="img" aria-label="100人の点数を積み木の山で表した3Dの図。70点の人の偏差値は、平均60点で標準偏差15なら56.7、標準偏差10なら60、標準偏差5なら70。平均が75点で標準偏差10なら45になる。山がせまいほど70点より上の人がへる"><div class="load">3Dの図を準備中…</div></div><figcaption>積み木1こ＝1人（100人のテスト）。5点きざみで積んでいます。オレンジ＝70点より上の人。点数が正規分布にしたがうとして計算したもので、実際のテストでは少しずれます。</figcaption></figure><!-- fig3d:end -->
 <!-- rika-figs:start -->
 <div class="rika-figs">
   <figure class="rika-fig" id="zu1">
@@ -185,5 +187,8 @@
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'hensachi', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=06792c9e').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

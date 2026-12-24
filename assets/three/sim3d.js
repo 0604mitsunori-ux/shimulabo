@@ -66,7 +66,7 @@ export function createView(el, { views = {}, start, bg = COL.bg, fov = 35, near 
   const api = { THREE, scene, camera, renderer, sun, hemi, el, mobile, label, setView, cam, goal, onFrame: f => fns.push(f), views };
   function resize() { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
   new ResizeObserver(resize).observe(el); resize();
-  let visible = true; new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(el);
+  let visible = true; new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; }).observe(el);
   const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3(); let last = 0;
   function step(now) {
     const dt = Math.max(0, Math.min(0.1, (now - (last || now)) / 1000)); last = now;

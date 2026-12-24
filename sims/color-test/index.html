@@ -19,6 +19,7 @@
 <meta property="og:description" content="1つだけ違う色を探すゲーム。何レベルまでいける？ タイムアタック・色あわせ・グラデーション並べも遊べます。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/color-test/">
     <meta property="og:locale" content="ja_JP">
@@ -287,6 +288,7 @@
 <li><b>明度（めいど）</b>：明るさ。明度が低いと、黒に近づきます。</li>
 </ul>
 <p>「色のしくみ①」と「色あわせ」のスライダーは、この3つを1つずつ動かせる HSV（HSB）という表し方を使っています。色相は0〜360°の角度、あざやかさと明るさは0〜100%です。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 色は、3つの向きをもつ立体の中の「1つの場所」</p><div class="fig3d-stage" role="img" aria-label="円柱の形をした色の立体の3Dの図。ぐるっと回る向きが色相、まん中から外への向きが彩度、上下の向きが明度。印を動かすと、色相では赤・黄・緑・青と変わり、彩度では灰色から赤へ、明度では黒から赤へ変わる"><div class="load">3Dの図を準備中…</div></div><figcaption>このページのスライダーと同じ HSV（HSB）という表し方の立体です。色のならべ方はほかにもあり、立体の形もそれぞれちがいます。</figcaption></figure><!-- fig3d:end -->
 
 <h2>画面は、赤・緑・青の光で色を作っている（RGB）</h2>
 <p>スマホやパソコンの画面を虫めがねで大きくして見ると、赤（R）・緑（G）・青（B）の小さな光のつぶがならんでいます。この3色を<b>光の三原色</b>といいます。つぶはとても小さいので、はなれて見ると3つの光がまざって、1つの色に見えます。</p>
@@ -300,6 +302,7 @@
 <h2>人はどこまで色の差を見分けられる？</h2>
 <p>2つの色がどれくらいちがうかを数字にしたものを、<b>色差（しきさ）ΔE</b>（デルタ・イー）といいます。色差は、国際照明委員会（CIE）が決めた <b>CIELAB</b>（L*a*b*）という色の地図の上で計算します。L* は明るさ、a* は赤〜緑、b* は黄〜青の向きです。</p>
 <p>色の違いを見分けられる最小の差を<b>丁度可知差異（JND）</b>と呼びます。いちばんかんたんな CIE76 の式では、ΔE*ab がおよそ 2.3 のとき、ちょうど気づける差（JND）にあたるとされています（Sharma 2003）。ただし、これは色を見くらべる条件がそろった場合のめやすです。色の場所によって、同じ数字でも見分けやすさが変わることがわかり、それを直した式が CIEDE2000 です。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 色差は、色の立体の中での「2つの色のきょり」</p><div class="fig3d-stage" role="img" aria-label="CIELABという色の地図を立体にした3Dの図。上下が明るさ、左右が緑から赤、前後が青から黄。2つの玉のきょりが色差で、40だとちがう色、10だと似た色、2.3だとほとんど同じ色に見える"><div class="load">3Dの図を準備中…</div></div><figcaption>半透明の立体は、画面（sRGB）で出せる色のはんい。玉の色と板の色は、ページと同じ変換の式で計算しています（きょりは CIE76 の色差）。画面の色は256段階なので、小さい差は近い値での表示です。見え方は画面や部屋の明るさでも変わります。</figcaption></figure><!-- fig3d:end -->
 <ul>
 <li><b>CIE76</b>：ΔE*ab ＝ √( (ΔL*)² ＋ (Δa*)² ＋ (Δb*)² )。地図の上の、まっすぐな距離です。</li>
 <li><b>CIEDE2000</b>：ΔE00 ＝ √( (ΔL′/S<sub>L</sub>)² ＋ (ΔC′/S<sub>C</sub>)² ＋ (ΔH′/S<sub>H</sub>)² ＋ R<sub>T</sub>·(ΔC′/S<sub>C</sub>)·(ΔH′/S<sub>H</sub>) )。明るさ（L′）・あざやかさ（C′）・色相（H′）の差を、色の場所に合わせた重み（S<sub>L</sub>・S<sub>C</sub>・S<sub>H</sub>）でわり、青のあたりのずれを R<sub>T</sub> で直します。このページでは k<sub>L</sub>＝k<sub>C</sub>＝k<sub>H</sub>＝1 で計算しています。</li>
@@ -925,5 +928,8 @@
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'color-test', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=ef7785d7').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

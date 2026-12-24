@@ -19,6 +19,7 @@
 <meta property="og:description" content="12個の言葉、すぐあとと少しあとで、どれだけ残る？">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
 <!-- adsense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
      crossorigin="anonymous"></script>
@@ -150,12 +151,13 @@
     <p>2015年、オランダの研究者が<b>同じやり方で調べ直しました</b>。1人が70時間かけて言葉のリストを覚え、20分後・1時間後・9時間後・1日後・2日後・31日後に覚え直して、どれだけ楽になるかを測ったのです。結果は、140年前のエビングハウスのものとよく似ていました。そして、<b>1日（24時間）たったところで、カーブが少しだけ持ち直す</b>ことも分かりました（Murre・Dros 2015）。</p>
 
     <h2>「もう一度読む」より「思い出す」</h2>
-    <p>アメリカの研究では、学生に文章を読ませたあと、半分の人には<b>もう一度読ませ</b>、残りの人には<b>何も見ずに思い出して書かせ</b>ました（Roediger・Karpicke 2006）。</p>
+    <p>アメリカの研究では、学生に文章を2つ読ませ、1つは<b>もう一度読み</b>、もう1つは<b>何も見ずに思い出して書く</b>やり方で練習してもらいました（Roediger・Karpicke 2006）。</p>
     <ul>
-      <li>5分後のテストでは、もう一度読んだ人のほうがよく覚えていた</li>
-      <li>ところが、<b>2日後・1週間後</b>のテストでは、思い出す練習をした人のほうがよく覚えていた</li>
-      <li>もう一度読んだ人は、「覚えた」という自信だけは高かった</li>
+      <li>5分後のテストでは、もう一度読んだ文章のほうがよく覚えていた</li>
+      <li>ところが、<b>2日後・1週間後</b>のテストでは、思い出す練習をした文章のほうがよく覚えていた</li>
+      <li>同じ研究の別の実験では、くり返し読んだ人のほうが「よく覚えている」と自信をもっていたのに、1週間後のテストの点は低かった</li>
     </ul>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 5分後は「読む」が上。2日後には「思い出す」が追いこす</p><div class="fig3d-stage" role="img" aria-label="もう一度読んだ場合と、思い出して書いた場合の、覚えている量をブロックの高さで比べる3Dの図。5分後は読んだほうが少し高いが、2日後と1週間後は思い出して書いたほうが高い"><div class="load">3Dの図を準備中…</div></div><figcaption>青＝もう一度読んだ場合、オレンジ＝何も見ずに思い出して書いた場合。ブロックの高さは、上の研究（Roediger・Karpicke 2006）の実験1で思い出せた割合に合わせています。</figcaption></figure><!-- fig3d:end -->
     <p>すぐ忘れる人と覚えている人のちがいは、生まれつきの記憶力だけではなく、<b>覚え方</b>にもあるのかもしれません。</p>
 
     <h2>このテストで分かること</h2>
@@ -326,5 +328,8 @@ const NOU = (() => {
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'tango-kioku', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=c2e273f5').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

@@ -19,6 +19,7 @@
 <meta property="og:description" content="ボールが左右にランダムに落ちるだけで釣り鐘型が出現。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/galton/">
     <meta property="og:locale" content="ja_JP">
@@ -75,11 +76,13 @@
 
   <article class="article">
     <h2>なぜ釣り鐘型に？</h2>
-    <p>1個のボールがどこに落ちるかは完全にランダム。でも何千個も落とすと、中央が高く両端が低い「正規分布」になります。これは「たくさんの偶然が重なると安定した形が現れる（中心極限定理）」の visual な実例。自然界やデータの多くがこの形をしています。</p>
+    <p>1個のボールがどこに落ちるかは完全にランダム。でも何千個も落とすと、中央が高く両端が低い「正規分布」になります。これは「たくさんの偶然が重なると安定した形が現れる（中心極限定理）」を、目で見られる例です。自然界やデータの多くがこの形をしています。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 まん中が高いのは、そこへ行く道が多いから</p><div class="fig3d-stage" role="img" aria-label="くぎが4段あるガルトンボードの3Dの図。玉が通る道は全部で16本あり、いちばんはしへ行く道は1本、となりは4本、まん中は6本。どの道も同じ通りやすさなので、道の多いまん中に玉がたまり、1・4・6・4・1の山になる"><div class="load">3Dの図を準備中…</div></div><figcaption>くぎ4段の場合。道が重なって見えないように、前後にずらしてかいています。どの道も16分の1の同じ確率です。</figcaption></figure><!-- fig3d:end -->
     <!-- enriched-2026-09 -->
 <h2>二項分布が正規分布に化ける瞬間</h2>
 <p>釘が n 段あるとき、ボールが右に k 回それる確率は <b>C(n,k) ÷ 2ⁿ</b>（二項分布）。段数が増えると、この山の形は滑らかな釣り鐘型＝<b>正規分布</b>にどんどん近づきます（ド・モアブル＝ラプラスの定理）。山の幅は段数の平方根に比例して広がり、分散は n/4 になります。</p>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>段数</th><th>見え方</th></tr><tr><td>5段</td><td>山はカクカク。両端にもよく落ちる</td></tr><tr><td>10段</td><td>釣り鐘らしくなってくる</td></tr><tr><td>20段以上</td><td>ほぼ滑らかな正規分布。両端はめったに落ちない</td></tr></table></div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 段数をふやすと、山はなめらかな釣り鐘型に近づく</p><div class="fig3d-stage" role="img" aria-label="ガルトンボードの段数を5段・10段・20段と変えた3Dの図。5段では6本の柱のカクカクした山、10段で釣り鐘らしくなり、20段では正規分布の曲線とほとんど重なる"><div class="load">3Dの図を準備中…</div></div><figcaption>柱の高さ＝その場所に落ちる確率（C(n,k)÷2ⁿ）。赤い線は、平均 n/2・分散 n/4 の正規分布です。くぎの間かくはどれも同じで、段数がふえると山の幅も広がります。</figcaption></figure><!-- fig3d:end -->
 <h2>身の回りの“釣り鐘型”</h2>
 <p>身長、テストの点数、製品の寸法のばらつき、測定誤差——「たくさんの小さな偶然が足し合わさったもの」は正規分布になりやすい、というのが<b>中心極限定理</b>です。ガルトンボードはこの定理を目で見える形にした装置で、1889年にフランシス・ガルトンが考案しました。</p>
     <h2>よくある質問</h2><dl class="faq"><dt>毎回同じ形？</dt><dd>細部は違いますが、釣り鐘型に収束します。それが確率の不思議。</dd><dt>データは送信されますか？</dt><dd>いいえ。すべてブラウザ内で動きます。</dd><dt>釘の位置を偏らせるとどうなる？</dt><dd>右に行く確率が0.5からずれると、山の頂点が左右にずれます。形は釣り鐘のままです。</dd><dt>中心極限定理ってそんなに大事？</dt><dd>統計学の土台です。「平均を取ればばらつきが正規分布に近づく」という性質のおかげで、世論調査や品質管理の誤差を計算できます。</dd></dl>
@@ -142,5 +145,8 @@
 <script>ShareCounter.initSim({ simId:'galton', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/result-fx.js?v=4"></script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=50d65a0e').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

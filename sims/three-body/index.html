@@ -19,6 +19,7 @@
 <meta property="og:description" content="3つの星が引き合うだけで予測不能のカオス軌道に。三体問題を体感。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
 <!-- adsense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
      crossorigin="anonymous"></script>
@@ -74,11 +75,13 @@
   </section>
 
   <article class="article">
-    <div class="note" style="border-left:4px solid var(--teal)"><strong>結論</strong>：2つの天体の運動は数式できれいに解けますが（二体問題）、<b>3つになった瞬間、一般には解の公式が存在しない</b>ことが証明されています。わずかな初期条件の差が時間とともに爆発的に拡大する「カオス」のため、長期の未来は原理的に計算しきれません。</div>
+    <div class="note" style="border-left:4px solid var(--teal)"><strong>結論</strong>：2つの天体の運動は数式できれいに解けますが（二体問題）、<b>3つになった瞬間、ふつうの式や積分では、どんな場合にも使える解を書けない</b>ことが証明されています。わずかな初期条件の差が時間とともに爆発的に拡大する「カオス」のため、長期の未来は原理的に計算しきれません。</div>
     <h2>三体問題とは</h2>
     <p>三体問題とは、互いに重力をおよぼし合う3つの天体が、この先どう動くかを求める問題です。太陽・地球・月のような身近な組み合わせでもあります。ニュートン以来、多くの数学者が挑みましたが、19世紀末にポアンカレが「一般には解析的な解（きれいな数式の答え）は存在しない」ことを示しました。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 天体が2つなら同じ道、3つになると道が決まらない</p><div class="fig3d-stage" role="img" aria-label="宇宙に浮かぶ天体の3D図。天体が2つのときは、それぞれが同じ楕円の道を何度もくり返す。3つのときは、3本の道が立体の中でからみ合い、同じ道をくり返さない"><div class="load">3Dの図を準備中…</div></div><figcaption>どちらも、たがいに引き合う力（万有引力）だけで動きを計算した例です。明るい線は通った道、下の円の目盛りは奥行きの目安です。天体の大きさは強調しています。</figcaption></figure><!-- fig3d:end -->
     <h2>なぜ未来が計算できないのか（カオス）</h2>
     <p>三体問題は「決まった物理法則」で動くので、本来ランダムではありません。それでも、初期位置をほんの少し変えただけで、数ステップ後にはまったく違う軌道になります。この<strong>初期値鋭敏性（バタフライ効果）</strong>がカオスの正体です。コンピュータで数値計算はできますが、ごく小さな誤差が拡大するため、遠い未来ほど予測の信頼性は落ちます。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 はじめのほんの少しのずれが、やがて大きなちがいになる</p><div class="fig3d-stage" role="img" aria-label="3つの天体のうち1つを、出発の位置だけ約1000分の1ずらして2回動かした3D図。はじめは2本の道が重なっているが、時間がたつと急に別れて、まったくちがう場所へ進む"><div class="load">3Dの図を準備中…</div></div><figcaption>色のついた星が同じ1つの星の「1回目」と「2回目」です。灰色は残りの天体です（1回目と2回目の両方）。はじめのずれは、星どうしのきょりの約1000分の1です。ずれの倍率は、この例を計算した値です。</figcaption></figure><!-- fig3d:end -->
     <h2>身のまわりの三体問題</h2>
     <p>SF小説『三体』で広く知られるようになりましたが、現実の天文学でも重要です。人工衛星の軌道設計、連星まわりの惑星の安定性、ラグランジュ点（重力が釣り合う点）の計算など、応用は多岐にわたります。</p>
     <h2>よくある質問</h2><dl class="faq"><dt>三体問題は解けたのですか？</dt><dd>一般解（どんな初期条件にも効く数式の答え）は存在しないと証明済みです。特殊な初期条件での周期解（8の字解など）や、数値計算による近似は可能です。</dd><dt>ランダムに動かしているの？</dt><dd>いいえ。万有引力の法則どおりに計算しています。それでも予測が難しいのがカオスの面白さです。</dd><dt>星が画面外へ飛んでいくのは？</dt><dd>三体ではしばしば1つが弾き飛ばされます。実際の三体系でも起こる現象で、その時は新しい配置で再スタートします。</dd></dl><h2>参考</h2><ul class="seo-refs"><li>Poincaré, H. 「天体力学の新しい方法」（三体問題とカオスの先駆的研究）</li><li>Newton, I. 『プリンキピア』万有引力の法則</li><li>国立天文台「ラグランジュ点」解説</li></ul>
@@ -157,5 +160,8 @@
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'three-body', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=02421695').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/tsunami-kishi.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/tsunami-kishi/">
     <meta property="og:locale" content="ja_JP">
@@ -102,9 +103,11 @@ canvas.lab.light{background:#fff;}
 
   <article class="article">
 <div class="note" style="border-left:4px solid var(--teal)"><strong>ポイント</strong>：津波の速さは水深で決まります（<b>v = √(g × 水深)</b>）。水深4,000mでは時速約700km、水深10mでは時速約36km。岸に近づいて速度が落ちると、後ろから来る波が追いつき、エネルギーが縮んだ分だけ<b>高さが上がります</b>。沖で1mなら、岸で3〜5mになることも珍しくありません。</div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 浅くなると先頭がおそくなり、後ろが追いついて高くなる</p><div class="fig3d-stage" role="img" aria-label="沖から岸までの海を切って見せた3D図。水深4,000mでは時速約710kmで高さ1mの低く長い波が、水深100mでは時速約110kmで約2.5m、水深10mでは時速約36kmで約4.5mと、短く高い波になって岸に近づく"><div class="load">3Dの図を準備中…</div></div><figcaption>速さと高さは、下の表と同じ理論値です（沖で1mの場合）。水深・きょり・波の長さの比は、1枚に入るように変えています。実際の高さは、湾の形などでさらに変わります。</figcaption></figure><!-- fig3d:end -->
 <h2>この画面で解いている式</h2>
 <div class="note">∂h/∂t + ∂(hu)/∂x = 0　（水の量は保存する）<br>∂u/∂t + u ∂u/∂x + g ∂η/∂x = 0　（水は水面の傾きの方向に加速する）</div>
 <p>水深に比べて波長がはるかに長い波（津波の波長は数十〜数百km）は、この「浅水波方程式」で正確に記述できます。気象庁の津波予報も、この式を3次元の海底地形に適用して計算しています。本ページは1次元・有限差分法で、沖から岸までの断面を毎フレーム解いています。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 津波は、海底から海面まで水がまるごと動く</p><div class="fig3d-stage" role="img" aria-label="水の中の粒の動きをくらべる3D図。風でできるふつうの波は海面の近くの粒だけが小さな円をえがく。津波は海底から海面まで、全部の粒が同じ向きに行ったり来たりする"><div class="load">3Dの図を準備中…</div></div><figcaption>粒は水の動きを表しています。色が明るいほど、よく動いている所です。実際の津波は波の長さが数十〜数百kmもあるので、この図では海面がほぼ平らに見えます。</figcaption></figure><!-- fig3d:end -->
 <h2>グリーンの法則：高さは水深の4乗根に反比例</h2>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>水深</th><th>津波の速さ</th><th>高さ（沖で1mの場合の理論値）</th></tr><tr><td>4,000m</td><td>約710km/h</td><td>1.0m（基準）</td></tr><tr><td>1,000m</td><td>約360km/h</td><td>1.4m</td></tr><tr><td>100m</td><td>約110km/h</td><td>2.5m</td></tr><tr><td>10m</td><td>約36km/h</td><td>4.5m</td></tr></table></div>
 <p>エネルギーが保存されるとき、津波の高さは水深の1/4乗に反比例します（グリーンの法則）。水深が4,000mから10mに（400分の1に）なると、高さは 400^0.25 ≈ 4.5倍。実際には湾の形（V字湾で集中）や海底の摩擦、砕波でさらに変わりますが、この式が「沖で小さく岸で大きい」理由の本質です。</p>
@@ -211,5 +214,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'tsunami-kishi', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=ab22b043').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

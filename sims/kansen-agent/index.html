@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/kansen-agent.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/kansen-agent/">
     <meta property="og:locale" content="ja_JP">
@@ -112,12 +113,14 @@ canvas.lab.light{background:#fff;}
   <!-- yt-video:end -->
   <article class="article">
 <div class="note" style="border-left:4px solid var(--teal)"><strong>ポイント</strong>：感染の広がりを決めるのは<b>基本再生産数 R₀</b>＝1人の感染者が平均何人にうつすか。R₀が1を超えると流行し、1未満なら自然に収束します。ワクチンや外出制限は、感染の「山」を低く・遅くします。同じ最終感染者数でも、山を低くすれば医療が持ちこたえられる——これが「カーブをならす」の意味です。</div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 「1人が何人にうつすか」で、広がり方は大きく変わる</p><div class="fig3d-stage" role="img" aria-label="輪になってならぶ40人の3D図。真ん中の1人から感染が外側の輪へ広がる。1人が1人にうつすだけなら人数はふくらまない。2人にうつすと1、2、4、8人、3人にうつすと1、3、9、27人とふえていく"><div class="load">3Dの図を準備中…</div></div><figcaption>赤＝感染した人、灰色＝まだ感染していない人。3回うつるまでを表した模式図です。実際は、人によってうつす人数がちがい、R₀はその平均です。</figcaption></figure><!-- fig3d:end -->
 <h2>SIRモデルの3つの状態</h2>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>状態</th><th>意味</th><th>遷移</th></tr><tr><td>S（Susceptible）</td><td>まだ感染していない人</td><td>感染者と接触すると一定確率で I へ</td></tr><tr><td>I（Infectious）</td><td>感染中で、他人にうつす人</td><td>一定日数で R へ</td></tr><tr><td>R（Recovered）</td><td>回復して免疫を持つ人（ワクチン接種者も含む）</td><td>再感染しない</td></tr></table></div>
 <p>1927年にカーマックとマッケンドリックが提案した、感染症数理モデルの原点です。本ページは方程式ではなく、1人1人が街を動き回って接触する「エージェントベース」で同じ現象を再現しています。動き回る速さ・接触時の感染確率・回復日数が、実効的な R₀ を決めます。</p>
 <h2>集団免疫の閾値</h2>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>R₀</th><th>必要な免疫保有率（1 − 1/R₀）</th></tr><tr><td>R₀ = 1.5（季節性インフルエンザ級）</td><td>33%</td></tr><tr><td>R₀ = 2.5〜3</td><td>60〜67%</td></tr><tr><td>R₀ = 5〜6（新型コロナ変異株級）</td><td>80〜83%</td></tr><tr><td>R₀ = 12〜18（麻疹）</td><td>92〜95%</td></tr></table></div>
 <p>免疫を持つ人の割合が 1 − 1/R₀ を超えると、感染者が平均1人未満にしかうつせなくなり、流行は起きません。ワクチン接種率のスライダーを上げていくと、ある割合を境に「山が立たなくなる」ことが確認できます。麻疹のワクチン接種率が95%必要と言われるのはこの計算です。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 免疫のある人が、うつる道をふさぐ「かべ」になる</p><div class="fig3d-stage" role="img" aria-label="輪になってならぶ40人の3D図で、1人が3人にうつす場合。免疫のある人がいないと27人の輪まで広がる。3人に2人が免疫を持つと、うつるのは1人だけで感染中の人はふえない。さらに多いと途中でとまり、免疫のない人にもうつる道がとどかない"><div class="load">3Dの図を準備中…</div></div><figcaption>青いたて＝免疫のある人、赤＝感染した人、灰色＝免疫がなく、まだ感染していない人。「1 − 1/R₀」の考え方を表した模式図です。どれくらいで流行がとまるかは、人の集まり方などでも変わります。</figcaption></figure><!-- fig3d:end -->
 <h2>「動き回り」を減らす効果</h2>
 <p>外出しない人の割合を増やすと、接触の総数が減り、山は低く・遅くなります。ただし全員が家にいるわけにいかないため、実際には「一定期間だけ接触を減らして山をならし、その間にワクチンを行き渡らせる」戦略が取られました。本ページでも、外出制限とワクチンを組み合わせると、山を立てずに収束させられます。</p>
 
@@ -214,5 +217,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'kansen-agent', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=53882ab4').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

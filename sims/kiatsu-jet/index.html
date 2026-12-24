@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/kiatsu-jet.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/kiatsu-jet/">
     <meta property="og:locale" content="ja_JP">
@@ -89,7 +90,9 @@
   <article class="article">
     <h2>この指数について</h2>
     <p>天気の変わり目には気圧が数時間で数hPa単位で動きます。この指数は気象オープンデータAPI（Open-Meteo）から気圧（海面更正気圧）の推移を取得し、この先24時間の変化幅を表示するものです。変化幅が大きい日は、体調と相談しながら予定を組む目安にどうぞ。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 高気圧は空気が下りる所、低気圧は空気が上がる所</p><div class="fig3d-stage" role="img" aria-label="町の上を高気圧と低気圧が通る3D図。高気圧では空気が下りて外へ広がり、晴れやすい。低気圧ではまわりから集まった空気が上がり、雲ができて雨がふりやすい。高気圧がはなれて低気圧が近づくと、町の気圧計の針が低い方へ動く"><div class="load">3Dの図を準備中…</div></div><figcaption>北半球（日本）のようすを表した模式図です。青い矢じり＝高気圧の空気、オレンジの矢じり＝低気圧の空気。町にくらべて高気圧・低気圧はずっと大きいのですが、見やすいように小さくしています。</figcaption></figure><!-- fig3d:end -->
     <div class="note">気圧と体調の関係は個人差が大きく、このツールは医学的な診断・予測ではありません。つらい症状が続く場合は医療機関へ。</div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 「海面更正気圧」は、高い町の気圧を海面の高さにそろえた値</p><div class="fig3d-stage" role="img" aria-label="海ぞいの町と山の上の町にのっている空気の量をくらべる3D図。山の上の町は、上にのっている空気が少ないので気圧が低い。海面までの空気の分を足して計算すると、2つの町を同じ高さの値としてくらべられる"><div class="load">3Dの図を準備中…</div></div><figcaption>青いつぶ＝町の上にのっている空気、オレンジのつぶ＝計算で足す分です。山の高さと空気の量は大きく変えて描いた模式図です。海面にそろえる理由は、気象庁のページ「湿度・気圧・日照時間について」で確かめました。</figcaption></figure><!-- fig3d:end -->
     <h2>引用・転載について</h2>
     <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・社内資料への引用を歓迎します。事前連絡は不要です。</p>
     <div class="note">推奨クレジット表記：<code>出典：シミュラボ「気圧ジェットコースター指数」 https://shimulabo.com/sims/kiatsu-jet/</code><br>Webでご利用の際は上記URLへのリンク設置をお願いします。</div>
@@ -228,5 +231,8 @@
 <script src="../../assets/result-fx.js?v=4"></script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
 <script src="../../assets/live-remember.js?v=2"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=305c49ae').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

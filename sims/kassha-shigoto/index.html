@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/kassha-shigoto.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/kassha-shigoto/">
     <meta property="og:locale" content="ja_JP">
@@ -144,6 +145,7 @@ canvas.lab.light{background:#fff;}
 <li><b>定滑車</b>とは、天井などに固定されて回るだけの滑車で、力の向きを変えられますが、力の大きさは変わりません。</li>
 <li><b>動滑車</b>とは、物体といっしょに動く滑車で、2本のひもで物体を支えるので、ひもを引く力は半分になりますが、引く距離は2倍になります。</li>
 </ul>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 動滑車は、2本のひもで支えるから力が半分。そのかわり2倍の長さを引く</p><div class="fig3d-stage" role="img" aria-label="1000g（10N）の荷物を0.5m上げるようすの3Dの図。定滑車は10Nの力でひもを下に0.5m引く。動滑車は、荷物を左右2本のひもが5Nずつ支えるので引く力は5Nで、左右のひもを0.5mずつ短くするため、合わせて1.0m引く"><div class="load">3Dの図を準備中…</div></div><figcaption>赤い矢印が手で引く力、青い矢印がひもが荷物を支える力で、長さは力の大きさに合わせています。仕事はどちらも5J（10N×0.5m、5N×1.0m）。滑車とひもの重さ・まさつは考えない模式図です。</figcaption></figure><!-- fig3d:end -->
 <div class="note">仕事（J）＝ 力の大きさ（N）× 力の向きに動かした距離（m）<br>仕事率（W）＝ 仕事（J）÷ かかった時間（s）<br>物体を持ち上げる仕事 ＝ 物体にはたらく重力（N）× 持ち上げる高さ（m）<br>100gの物体にはたらく重力の大きさ ＝ 1N（教科書の約束。正確には約0.98N）</div>
 <h3>道具ごとの力・距離・仕事（早見表）</h3>
 <p>1000g（重力10N）の物体を50cm（0.5m）持ち上げるときの値です（滑車・ひも・棒の質量と摩擦は考えません）。</p>
@@ -371,5 +373,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'kassha-shigoto', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=13686eee').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

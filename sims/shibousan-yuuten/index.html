@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/shibousan-yuuten.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/shibousan-yuuten/">
     <meta property="og:locale" content="ja_JP">
@@ -133,8 +134,10 @@ canvas.lab.light{background:#fff;}
 </ul>
 <h3>3つの脂肪酸の比較</h3>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>脂肪酸</th><th>示性式</th><th>C=C 二重結合</th><th>鎖の形</th><th>融点</th></tr><tr><td>ステアリン酸</td><td>C₁₇H₃₅COOH</td><td>なし</td><td>まっすぐ伸びやすい</td><td>約70℃（69.6℃）</td></tr><tr><td>オレイン酸</td><td>C₁₇H₃₃COOH</td><td>シス型が1個</td><td>二重結合で折れ曲がる</td><td>約13℃（13.4℃）</td></tr><tr><td>エライジン酸</td><td>C₁₇H₃₃COOH</td><td>トランス型が1個</td><td>ほぼまっすぐ</td><td>約45℃</td></tr></table></div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 シス型の二重結合があると、鎖はそこで折れ曲がる</p><div class="fig3d-stage" role="img" aria-label="炭素18個の脂肪酸を3Dの分子模型で比べる図。ステアリン酸はまっすぐ、シス型のオレイン酸は二重結合の所で折れ曲がり、トランス型のエライジン酸はほぼまっすぐ"><div class="load">3Dの図を準備中…</div></div><figcaption>黒＝炭素、白＝水素、赤＝酸素、オレンジ＝C=C 二重結合とその炭素、ピンク＝二重結合の炭素についたH。原子の位置は、代表的な結合の長さと角度から組み立て、鎖をいちばんのばした形にしています。うすい色の筒は、鎖全体の形を見やすくしたものです。</figcaption></figure><!-- fig3d:end -->
 <h3>形と融点がつながる理由</h3>
 <p>分子と分子のあいだには、近づくほど強くはたらく弱い引力（ファンデルワールス力）があります。まっすぐな鎖どうしは、広い範囲で近づいて規則正しく並べるので、全体として引き合う力が大きく、その並びをくずすには高い温度（大きな熱運動）が必要です。シス型の二重結合で折れ曲がった鎖は、となりの分子と近づける部分が少なく、引き合う力が小さいため、低い温度で並びがくずれて液体になります。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 すき間なく並べる鎖ほど、強く引き合って融けにくい</p><div class="fig3d-stage" role="img" aria-label="左にまっすぐなステアリン酸、右に折れ曲がったオレイン酸の分子を12本ずつ立てて並べた3Dの図。0℃では両方が固体、30℃ではオレイン酸だけが液体、80℃では両方が液体になる。引き合っている所はステアリン酸のほうがずっと多い"><div class="load">3Dの図を準備中…</div></div><figcaption>1本の細長いかたまりが1分子で、赤い所がカルボキシ基です。融点は上の表の値（69.6℃と13.4℃）と同じです。並び方・すき間・動きは模式図で、実際の結晶の並び方はもっと複雑です。</figcaption></figure><!-- fig3d:end -->
 <div class="note" style="border-left:4px solid var(--teal)"><strong>ポイント</strong>：融解でくずれるのは「分子どうしの並び方」です。分子の中の共有結合（炭素の鎖や二重結合）は切れません。</div>
 <h3>生物や食品とのつながり</h3>
 <p>細胞膜をつくるリン脂質にも、飽和脂肪酸と不飽和脂肪酸がふくまれています。折れ曲がった不飽和脂肪酸が多いほど、膜の中の分子は密に並びにくく、低い温度でも膜のやわらかさ（流動性）が保たれます。食品では、不飽和脂肪酸を多くふくむ植物油は常温で液体、飽和脂肪酸を多くふくむ牛脂やバターは常温で固体です。植物油に水素を付加して二重結合を減らすと、融点が上がって固体になります（硬化油）。</p>
@@ -323,5 +326,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'shibousan-yuuten', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=2cc596c2').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

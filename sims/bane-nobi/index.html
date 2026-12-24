@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/bane-nobi.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/bane-nobi/">
     <meta property="og:locale" content="ja_JP">
@@ -146,6 +147,7 @@ canvas.lab.light{background:#fff;}
 <li><b>弾性</b>とは、変形した物体が元にもどろうとする性質のことです。力を加えすぎて元にもどらなくなる限度を<b>弾性の限界</b>といいます。</li>
 </ul>
 <div class="note">ばねののび〔cm〕＝ 1 Nあたりののび〔cm/N〕× ばねに加えた力〔N〕<br>おもりの重さ〔N〕≒ 質量〔g〕÷ 100（地球上）<br>月面での重さ ≒ 地球での重さ × 1/6（質量は同じ）</div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 月では「重さ」は約6分の1、でも「質量」は同じ</p><div class="fig3d-stage" role="img" aria-label="地球と月で同じおもりをはかる3D図。ばねにつるすと、300グラムのおもりで地球では15センチメートル、月では約2.5センチメートルのびる。てんびんではかると、地球でも月でも分銅とつり合い、質量は変わらない"><div class="load">3Dの図を準備中…</div></div><figcaption>ばねは早見表の「ばねA（1 Nで5 cm）」、赤い帯がのびた長さです。おもりの質量は、下のつまみで100〜300 gに変えられます。月の重力は地球の約6分の1として計算しています。</figcaption></figure><!-- fig3d:end -->
 <h3>早見表（おもりの質量と重さ・ばねののび）</h3>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>おもりの質量</th><th>重さ（地球）</th><th>ばねA（1 Nで5 cm）ののび</th><th>ばねB（1 Nで2.5 cm）ののび</th><th>月面での重さ</th></tr><tr><td>20 g</td><td>0.2 N</td><td>1.0 cm</td><td>0.5 cm</td><td>約0.03 N</td></tr><tr><td>40 g</td><td>0.4 N</td><td>2.0 cm</td><td>1.0 cm</td><td>約0.07 N</td></tr><tr><td>60 g</td><td>0.6 N</td><td>3.0 cm</td><td>1.5 cm</td><td>約0.1 N</td></tr><tr><td>80 g</td><td>0.8 N</td><td>4.0 cm</td><td>2.0 cm</td><td>約0.13 N</td></tr><tr><td>100 g</td><td>1 N</td><td>5.0 cm</td><td>2.5 cm</td><td>約0.17 N</td></tr><tr><td>200 g</td><td>2 N</td><td>10.0 cm</td><td>5.0 cm</td><td>約0.33 N</td></tr><tr><td>300 g</td><td>3 N</td><td>15.0 cm</td><td>7.5 cm</td><td>約0.5 N</td></tr></table></div>
 <h3>計算問題の解き方</h3>
@@ -358,5 +360,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'bane-nobi', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=7a21487c').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

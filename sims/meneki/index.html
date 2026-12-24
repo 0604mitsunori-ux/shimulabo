@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/meneki.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/meneki/">
     <meta property="og:locale" content="ja_JP">
@@ -154,6 +155,7 @@ canvas.lab.light{background:#fff;}
 <h3>3つの防御</h3>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>防御</th><th>はたらくもの</th><th>特徴</th><th>備わる時期</th></tr><tr><td>① 物理的・化学的防御</td><td>皮膚の角質層、粘膜の粘液、気管の繊毛／皮膚表面の弱酸性、汗・涙・だ液のリゾチーム、ディフェンシン、胃酸</td><td>異物を体内に入れない</td><td>生まれつき</td></tr><tr><td>② 自然免疫</td><td>好中球・マクロファージ・樹状細胞（食作用）、NK細胞（感染細胞などをこわす）、炎症</td><td>入ってきた異物を、種類を問わずすぐに取りのぞく</td><td>生まれつき</td></tr><tr><td>③ 獲得免疫（適応免疫）</td><td>T細胞（ヘルパーT細胞・キラーT細胞）、B細胞、抗体</td><td>特定の抗原だけに強く反応する。記憶が残る</td><td>抗原が入ってから</td></tr></table></div>
 <p>リゾチームは細菌の細胞壁を分解する酵素、ディフェンシンは細菌の細胞膜をこわすタンパク質です。傷口などで自然免疫がはたらくと、血管が広がって血液の成分や白血球が集まり、赤くはれて熱や痛みをもちます。これが<b>炎症</b>です。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 樹状細胞は病原体を包みこみ、かけらを表面に出して知らせる</p><div class="fig3d-stage" role="img" aria-label="緑色の樹状細胞が、うでのようにのびて病原体を包みこみ、中で分解し、そのかけらである抗原を表面に出して、形の合うT細胞に見せるまでを順に見せる3Dの図"><div class="load">3Dの図を準備中…</div></div><figcaption>緑＝樹状細胞、赤むらさき＝病原体、オレンジの ▲＝抗原、青＝T細胞。同じように食作用をする細胞には、好中球やマクロファージもあります。細胞・抗原の大きさと形は模式的です。</figcaption></figure><!-- fig3d:end -->
 <h3>獲得免疫のしくみ（②）</h3>
 <ol>
 <li>病原体を取りこんだ<b>樹状細胞</b>がリンパ節へ移動し、抗原の断片を細胞の表面に出します（抗原提示）。</li>
@@ -162,7 +164,9 @@ canvas.lab.light{background:#fff;}
 <li><b>細胞性免疫</b>：キラーT細胞が、感染細胞の表面に出ている抗原の断片を認識して、感染細胞をこわします。ヘルパーT細胞は、マクロファージなどを活性化して食作用をさかんにします。</li>
 <li>増えたT細胞・B細胞の一部は<b>記憶細胞</b>として残ります。</li>
 </ol>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 形の合うB細胞だけがふえて、合う抗体をたくさん出す</p><div class="fig3d-stage" role="img" aria-label="受容体の形がちがう3個のB細胞のうち、抗原▲と形の合う1個だけが選ばれ、ヘルパーT細胞に活性化されてふえ、形質細胞になってY字の抗体を放出し、抗体が▲をもつ病原体だけにくっつくまでを見せる3Dの図"><div class="load">3Dの図を準備中…</div></div><figcaption>黄＝B細胞、青＝ヘルパーT細胞、オレンジ＝形質細胞（抗体産生細胞）、青緑のY字＝抗体。抗体は2本のうでの先のくぼみで抗原と結合します。実際の抗体は細胞よりずっと小さく、数はずっと多いので、大きさ・数・形は模式的です。</figcaption></figure><!-- fig3d:end -->
 <div class="tbl-scroll"><table class="seo-table"><tr><th></th><th>体液性免疫</th><th>細胞性免疫</th></tr><tr><td>はたらくもの</td><td>形質細胞がつくる抗体</td><td>キラーT細胞、活性化したマクロファージ</td></tr><tr><td>おもな相手</td><td>体液中の病原体や毒素</td><td>ウイルスなどに感染した細胞、移植された他人の組織など</td></tr><tr><td>ヘルパーT細胞の役わり</td><td>B細胞を活性化する</td><td>キラーT細胞やマクロファージを活性化する</td></tr><tr><td>例</td><td>予防接種、血清療法</td><td>ツベルクリン反応、移植された臓器への拒絶反応</td></tr></table></div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-3"><p class="fig3d-t">🧊 キラーT細胞は、しるしの出た感染細胞だけをこわす</p><div class="fig3d-stage" role="img" aria-label="ウイルスのかけらを表面に出している感染細胞に、受容体の形が合うキラーT細胞がくっついてこわし、となりの健康な細胞はこわさないようすを見せる3Dの図"><div class="load">3Dの図を準備中…</div></div><figcaption>紫＝キラーT細胞、緑の多面体＝細胞の中のウイルス、緑の丸＝表面に出た抗原のかけら。抗体ではなく、細胞が直接はたらくのが細胞性免疫です。大きさ・こわれ方は模式的です。</figcaption></figure><!-- fig3d:end -->
 <h3>一次応答と二次応答（③のグラフの描き方）</h3>
 <p>初めての抗原が入ったときの免疫応答を<b>一次応答</b>、同じ抗原が2回目以降に入ったときの応答を<b>二次応答</b>といいます。一次応答では、抗原に合うリンパ球がごくわずかしかないので、増えて抗体が出てくるまでに日数がかかります。二次応答では、記憶細胞がすぐに増えて形質細胞になるので、抗体は短い時間で、一次応答よりずっと多くつくられます。別の抗原には別のリンパ球が反応するので、抗原Aの記憶細胞があっても、初めての抗原Bに対しては一次応答になります。</p>
 <p>③のグラフは、次の値をめやすにして描いた<b>模式図</b>です（特定の実験の測定値ではありません）。縦軸は対数目盛りで、一次応答の最大を1とした相対値です。</p>
@@ -768,5 +772,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'meneki', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=90a2d7fd').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

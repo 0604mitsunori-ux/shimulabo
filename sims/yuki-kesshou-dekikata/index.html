@@ -19,6 +19,7 @@
 <meta property="og:description" content="雲の中の小さなちりから、六角形の結晶が育つまで。気温と水蒸気の量を変えて、自分だけの雪の結晶を作ってみよう。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/yuki-kesshou-dekikata/">
     <meta property="og:locale" content="ja_JP">
@@ -214,6 +215,7 @@
 <div class="tbl-scroll"><table><thead><tr><th>気温</th><th>水蒸気が少ない（水飽和より下）<br>少ない順</th><th>水蒸気が多い（水飽和より上）</th></tr></thead><tbody><tr><td><b>0〜−4℃</b></td><td>―（このページでは角板）</td><td>角板</td></tr><tr><td><b>−4〜−10℃</b></td><td>角柱 → 骸晶角柱</td><td>針・さや</td></tr><tr><td><b>−10〜−22℃</b></td><td>厚角板 → 骸晶厚角板 → 角板</td><td>扇形・樹枝状（樹枝状は−12〜−15℃あたり）</td></tr><tr><td><b>−22℃より低い</b></td><td>角柱 → 骸晶角柱</td><td>さや</td></tr></tbody></table></div>
 <p>気温が下がるにつれて、<b>板→柱→板→柱</b>と入れかわるのが、雪の結晶のふしぎなところです。なぜ入れかわるのかは、今も研究が続いています。</p>
 <p>「骸晶（がいしょう）」は、ふちや角が先に育って、まん中がくぼんだ形のことです。「さや」は、中が空いた細長い柱のことです。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 板と柱は、育つ向きがちがう。水蒸気が多いと中がくぼむ</p><div class="fig3d-stage" role="img" aria-label="雪の結晶の形の3D図。角板は横へ育ったうすい六角形の板、角柱はたてに育った六角形の柱、骸晶角柱は柱の両はしのまん中がくぼんだ形、さやは中が空いた細長い柱"><div class="load">3Dの図を準備中…</div></div><figcaption>青い点は、くっついていく水蒸気のイメージです。指で回すと、上や下からも見られます。くぼみの深さや大きさの割合は模式的にかいています。</figcaption></figure><!-- fig3d:end -->
 
 <h2>このページの形の早見表</h2>
 <p>②のスライダーを次の数字に合わせると、同じ形になります。</p>
@@ -223,6 +225,7 @@
 <h2>どうして六角形になるの？</h2>
 <p>水の分子は、酸素1つと水素2つでできています。氷の中では、1つの水の分子が、となりの4つの分子と決まった角度（約109.5°）で手をつなぎます。こうしてできるならび方を上から見ると、ハチの巣のような六角形の輪がならんでいます。</p>
 <p>結晶は、このならび方をくり返して大きくなるので、六角形の板や六角形の柱になります。雪の結晶の枝が6本なのも、このためです。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 水の分子が4つの手でつながると、上から見て六角形になる</p><div class="fig3d-stage" role="img" aria-label="氷の中の水の分子の3D模型。1つの分子は約109.5度の角度で4つの分子とつながる。6つで少しでこぼこした輪ができ、それが横にも上にもくり返される。真上から見ると、ハチの巣のように六角形の輪がならぶ"><div class="load">3Dの図を準備中…</div></div><figcaption>赤が酸素、白が水素、水色の棒が分子どうしの手です。玉の大きさは小さめにかいています。水素の向きは、本当は分子ごとにばらばらです。</figcaption></figure><!-- fig3d:end -->
 
 <h2>雲の中の旅の場面</h2>
 <p>①では、4つの雲の場面を用意しました。地上の気温は-1℃、高さが1km上がるごとに気温が6.5℃下がる（国際標準大気と同じ割合）として、高さを計算しています。</p>
@@ -836,5 +839,8 @@
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'yuki-kesshou-dekikata', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=e1487a87').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

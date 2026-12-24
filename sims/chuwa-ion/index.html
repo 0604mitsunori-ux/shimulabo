@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/chuwa-ion.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/chuwa-ion/">
     <meta property="og:locale" content="ja_JP">
@@ -147,6 +148,7 @@ canvas.lab.light{background:#fff;}
 <li><b>指示薬</b>とは、液の性質によって色が変わる薬品で、リトマス紙・BTB溶液・フェノールフタレイン溶液などがあります。</li>
 </ul>
 <div class="note">塩酸と水酸化ナトリウム水溶液の中和<br>HCl ＋ NaOH → NaCl ＋ H₂O（塩化水素＋水酸化ナトリウム → 塩化ナトリウム＋水）<br>イオンで書くと：H⁺ ＋ Cl⁻ ＋ Na⁺ ＋ OH⁻ → Na⁺ ＋ Cl⁻ ＋ H₂O</div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 H⁺ と OH⁻ は水になり、残った Na⁺ と Cl⁻ が塩になる</p><div class="fig3d-stage" role="img" aria-label="水そうの中のイオンの3Dの図。しきりを上げてまぜると、H⁺ と OH⁻ が1こずつくっついて水の分子になる。Na⁺ と Cl⁻ ははなれたまま残り、水を蒸発させるとかわるがわる並んで食塩の結晶になる"><div class="load">3Dの図を準備中…</div></div><figcaption>イオンの数・大きさ・色は模式的です。もともとの水の分子は、かくしています。実際の中和は、まぜたとたんに、ほぼ一瞬で起こります。</figcaption></figure><!-- fig3d:end -->
 <h3>指示薬の色の早見表</h3>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>指示薬</th><th>酸性</th><th>中性</th><th>アルカリ性</th></tr><tr><td>青色リトマス紙</td><td>赤色に変わる</td><td>変化なし</td><td>変化なし</td></tr><tr><td>赤色リトマス紙</td><td>変化なし</td><td>変化なし</td><td>青色に変わる</td></tr><tr><td>BTB溶液</td><td>黄色</td><td>緑色</td><td>青色</td></tr><tr><td>フェノールフタレイン溶液</td><td>無色</td><td>無色</td><td>赤色（pH約8以上）</td></tr><tr><td>pH（参考）</td><td>7より小さい</td><td>7</td><td>7より大きい</td></tr></table></div>
 <h3>加えた量とイオンの数（モデル）</h3>
@@ -453,5 +455,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'chuwa-ion', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=ab4010c5').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

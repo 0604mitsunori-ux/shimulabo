@@ -1,0 +1,7 @@
+{
+  "cams": [["persp", "ななめから"], ["front", "正面から（上の図と同じ向き）"], ["top", "真上から"]],
+  "legend": "上の図の機構を、厚みのある模型にしています。回転角・直径・カムの形・掛け方は上の図と同じで、上の操作（スライダー・ボタン・ドラッグ）に合わせて動きます。ベルトとプーリ：ベルトのうすい色の面が、プーリに当たる面です。十字掛けでは、平ベルトを半回転（180°）ねじって掛けるので、交わる所でベルトどうしがすれちがいます（「真上から」で分かります）。カム機構：カムの板の厚みと軸、従動節をまっすぐ上下させるガイドの位置関係が分かります。右の目盛りは、従動節のいちばん下からの高さ（mm）です。板・軸・モーター・ガイドの形と大きさは模式です。",
+  "hook": ["  const h0=(location.hash||'').replace('#','');", "  window.__kamu={PV:PV,CP:CP,camR:camR,AX:AX,BX:BX,PY:PY,KS:KS,KC:KC,st:()=>({mode:mode,run:run,cross:cross,thA:thA,thB:thB,turnA:turnA,turnB:turnB,beltS:beltS,thC:thC})};\n  const h0=(location.hash||'').replace('#','');"],
+  "dark": false,
+  "anchor": null
+}

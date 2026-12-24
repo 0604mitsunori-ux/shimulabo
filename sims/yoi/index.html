@@ -19,6 +19,7 @@
 <meta property="og:description" content="飲んだ量と体重から、アルコールが抜けるまでの時間を概算。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/yoi/">
     <meta property="og:locale" content="ja_JP">
@@ -89,7 +90,9 @@
   <article class="article">
     <h2>計算方法</h2>
     <div class="note"><strong>計算式</strong><br>純アルコール量(g) ＝ 杯数 × 500ml × 5% × 0.8<br>分解時間(h) ＝ 純アルコール量 ÷（体重kg × 0.1）<br><span style="font-size:13px">※1時間に体重×約0.1gのアルコールを分解すると仮定</span></div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 お酒は血液に入り、肝臓が少しずつ分解する</p><div class="fig3d-stage" role="img" aria-label="体を正面からすき通して見た3Dの図。お酒が食道から胃と小腸に入り、アルコールが血液に吸収されて肝臓を通り、心臓から脳と全身へ回る。そのあと肝臓が一定の速さで少しずつ分解する"><div class="load">3Dの図を準備中…</div></div><figcaption>黄色の粒＝アルコール、水色の粒＝分解されたあとのもの（とちゅうの段階は省略）。体を正面から見ているので、肝臓は向かって左にあります。ほかの内臓や血管は省き、大きさや粒の数は模式的です。</figcaption></figure><!-- fig3d:end -->
     <p>ビール3杯（純アルコール約60g）を体重60kgの人が飲むと、抜けるまで約10時間。意外と長く、翌朝まで残ることも。飲酒後の運転は、時間が経っていても絶対に避けてください。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 1時間に分解できるのは、いつも同じ量だけ</p><div class="fig3d-stage" role="img" aria-label="体の中のアルコールを丸い板の積み重ねで表した3Dの図。1段が1時間に分解できる量で、1段ずつ肝臓へ運ばれて減っていく。飲む杯数がふえると段がふえ、体重が重いほど1段が厚くなって段の数がへる"><div class="load">3Dの図を準備中…</div></div><figcaption>上のシミュレーターと同じ計算です。1段の厚さ＝1時間に分解する量（体重×約0.1g）。分解の速さは個人差が大きく、この時間がたてば運転してよいという意味ではありません。</figcaption></figure><!-- fig3d:end -->
     <h2>よくある質問</h2><dl class="faq"><dt>これで運転して大丈夫か判断できますか？</dt><dd>いいえ。分解速度には大きな個人差があり、本ツールはあくまで概算です。少しでも不安があれば運転は控えてください。飲酒運転は法律で禁止されています。</dd><dt>データは送信されますか？</dt><dd>いいえ。計算はすべてブラウザ内で完結します。</dd></dl>
   </article>
 
@@ -141,5 +144,8 @@
 <script>ShareCounter.initSim({ simId:'yoi', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
 <script src="../../assets/result-fx.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=2b47b16a').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

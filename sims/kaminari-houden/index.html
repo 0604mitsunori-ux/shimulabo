@@ -19,6 +19,7 @@
 <meta property="og:description" content="先駆けの放電が枝分かれしながら伸び、地面に届くと一気に光る。建物や避雷針を置いて、落ちる場所の変化を数えよう。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/kaminari-houden/">
     <meta property="og:locale" content="ja_JP">
@@ -140,15 +141,18 @@
 </ul>
 
 <h2>本物では</h2>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 雷の電気は、雲の中で氷の粒がぶつかって分かれる</p><div class="fig3d-stage" role="img" aria-label="雷雲の中を透かして見せた3D図。小さな氷の粒とあられがぶつかり、氷の粒は＋、あられは−の電気をもつ。軽い氷の粒は雲の上へ、重いあられは下へ分かれ、地面には＋が集まる"><div class="load">3Dの図を準備中…</div></div><figcaption>粒の大きさは大きく誇張しています。電気の分かれ方は、代表的な考え方をかんたんにしたものです（雲のいちばん下に＋が少し集まることもあります）。</figcaption></figure><!-- fig3d:end -->
 <p>本物の雷でも、まず雲から弱い放電が、数十メートルずつ進んでは止まることをくり返しながら、枝分かれして地面へ近づきます。これが<b>ステップトリーダー</b>です。地面に近づくと、高い木や建物の先からも上向きの放電が伸びて、空中でつながります。</p>
 <p>つながった瞬間、その道すじを通って、地面側から雲へ向かって強い電流が流れます。これが<b>主雷撃（帰還雷撃）</b>で、電流は数万アンペアになることがあり、通り道の空気はおよそ3万℃まで熱くなるといわれています。この熱で空気が一気にふくらむ音が、雷鳴です。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 細い先がけが道をつくり、つながった瞬間に光る</p><div class="fig3d-stage" role="img" aria-label="夜の町と雷雲の3D図。雲から枝分かれした弱い放電がジグザグに進み、建物の先から上向きの放電がのびてつながると、その道すじだけに強い電流が流れて明るく光る"><div class="load">3Dの図を準備中…</div></div><figcaption>時間はとても引きのばしています。本物の先がけの放電は、およそ100分の数秒で地面に届きます。放電の太さや建物の大きさは誇張しています。</figcaption></figure><!-- fig3d:end -->
 <p>避雷針は、雷を遠ざけるものではありません。雷を先に受けとめて、電流を建物の外の導線から地面へ流すことで、建物を守る設備です。日本では、高さが20メートルをこえる建物には、原則として避雷設備をつけることが建築基準法で決められています。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-3"><p class="fig3d-t">🧊 避雷針は、雷の電流を建物の外から地面へ流す</p><div class="fig3d-stage" role="img" aria-label="ビルの屋上の避雷針に雷が落ちる3D図。電流が避雷針から建物の外を通る導線へ流れ、地面の中へ逃げていく"><div class="load">3Dの図を準備中…</div></div><figcaption>避雷針・導線・雷の太さは、見やすいように太くした模式図です。どこが安全かを示すものではありません。</figcaption></figure><!-- fig3d:end -->
 <p>このシミュレーターは、雷の形ができるしくみを見るためのもので、どこが安全かを教えるものではありません。雷から身を守る方法は、気象庁などの公的な情報を確認してください。</p>
 
     <h2>よくある質問</h2>
     <dl class="faq"><dt>雷はなぜジグザグに進むのですか？</dt><dd>先に伸びる放電は、まっすぐな一本道を最初から知っているわけではありません。少し進んでは、まわりの空気のうち電気が通りやすくなった方向へまた進む、ということをくり返します。そのたびに向きが少しずつ変わるので、折れ曲がったり枝分かれしたりした形になります。</dd><dt>先に伸びる細い光と、最後の明るい光は別のものですか？</dt><dd>はい。先に雲から伸びてくる弱い放電を「ステップトリーダー（先駆放電）」、それが地面とつながったあとに同じ道を流れる強い電流を「主雷撃（帰還雷撃）」といいます。目に見える強い光のほとんどは主雷撃のものです。</dd><dt>避雷針を置くと、かならずそこに落ちますか？</dt><dd>いいえ。このシミュレーターでも本物でも、高くとがったものに落ちやすくなるだけで、かならずそこに落ちるわけではありません。避雷針は雷をなくす道具ではなく、落ちた雷の電流を建物の外を通して地面へ流すための設備です。</dd><dt>「枝分かれの多さ」を変えると、中では何が変わっていますか？</dt><dd>次に伸びる場所を選ぶとき、電位の差が大きい場所をどれくらい強くひいきするか、という数字を変えています。ひいきを強くすると、いちばん有利な先端ばかりが伸びて枝が少なくなり、弱くすると、あちこちの先端が伸びて枝が多くなります。</dd><dt>このシミュレーターで、雷のときに安全な場所がわかりますか？</dt><dd>いいえ、わかりません。これは雷の道すじができるしくみを単純にして見せるもので、実際に落ちる場所や確率を予測するものではありません。雷から身を守る方法は、気象庁などの公的な情報を確認してください。</dd></dl>
     <h2>参考にした資料</h2>
-    <ul class="seo-refs"><li>Niemeyer, L., Pietronero, L. &amp; Wiesmann, H. J. (1984) Fractal dimension of dielectric breakdown. Physical Review Letters 52, 1033–1036.（誘電破壊モデル）</li><li>Rakov, V. A. &amp; Uman, M. A. (2003) Lightning: Physics and Effects. Cambridge University Press.</li><li>気象庁「雷から身を守るには」「雷とは」（気象庁ホームページ）</li><li>建築基準法 第33条（避雷設備）</li></ul>
+    <ul class="seo-refs"><li>Niemeyer, L., Pietronero, L. &amp; Wiesmann, H. J. (1984) Fractal dimension of dielectric breakdown. Physical Review Letters 52, 1033–1036.（誘電破壊モデル）</li><li>Rakov, V. A. &amp; Uman, M. A. (2003) Lightning: Physics and Effects. Cambridge University Press.</li><li>気象庁「雷から身を守るには」「雷とは」（気象庁ホームページ）</li><li>気象庁 はれるんランド「雲の中で、どうやってプラス・マイナスの電気に分かれるの？」（いくつかの説のうち、代表的なもの）</li><li>建築基準法 第33条（避雷設備）</li></ul>
   </article>
 
   <!-- piyo-rika:start -->
@@ -422,5 +426,8 @@
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'kaminari-houden', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=7f007b4e').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

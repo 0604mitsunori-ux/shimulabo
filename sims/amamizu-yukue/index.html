@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/amamizu-yukue.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/amamizu-yukue/">
     <meta property="og:locale" content="ja_JP">
@@ -137,6 +138,7 @@ canvas.lab.light{background:#fff;}
   <p class="fig-note">図はタップすると大きく表示されます。授業のプリント・スライド・板書計画に自由に使えます（出典「シミュラボ」とページのURLを添えてください）。</p>
 </div>
 <!-- rika-figs:end -->
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 雨水は、まわりの低い所をさがすように流れて集まる</p><div class="fig3d-stage" role="img" aria-label="でこぼこした校庭の一部を切り取った3D図。左おくが高く、右はしのみぞに向かって低くなっている。雨水は、それぞれの場所からいちばん低くなる向きへ流れ、2つのへこみに集まって水たまりになり、残りはみぞへ流れる"><div class="load">3Dの図を準備中…</div></div><figcaption>上のシミュは地面を横から切った図なので、ここでは前後左右に流れるようすを立体で見られるようにしました。高さは、分かりやすいように大きく強調しています。明るい所ほど高く、こい茶色の所ほど低い地面です。</figcaption></figure><!-- fig3d:end -->
 <h3>言葉の意味（1文で）</h3>
 <ul>
 <li><b>雨水のゆくえ</b>とは、地面にふった雨水が、流れたり、しみこんだりして、どこへ行くかということです。</li>
@@ -150,6 +152,7 @@ canvas.lab.light{background:#fff;}
 <p>カップに同じ量の土を入れ、水100 mLを同時に注いだときの目安です。土のつまり方やかわき方、カップの大きさで時間は大きく変わるので、実際の実験では「どれが速いか」の順番に注目しましょう。注いだ水の一部は土の中にたくわえられるので、下に出てくる水は100 mLより少なくなります。</p>
 <h3>なぜ、つぶが大きいと速くしみこむの？</h3>
 <p>つぶが大きいと、つぶとつぶの間のすき間も大きくなり、水が通りやすくなります。つぶが小さいと、すき間がとても小さくなり、水が通りにくくなります。すな場にすなが使われているのは、雨のあとでも水たまりができにくく、早く使えるようにするためでもあります。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 つぶが大きいほど、すき間が広くて水が通りやすい</p><div class="fig3d-stage" role="img" aria-label="土の前の面を切って、つぶとつぶのすき間を見せた3D図。左の大きいつぶは、すき間が広く、水がすぐに下まで通りぬける。右の小さいつぶは、すき間がせまく、水が少しずつしか進めないので上に残っている"><div class="load">3Dの図を準備中…</div></div><figcaption>つぶの大きさ・すき間は大きく描いた模式図です。水のしみこむ速さのちがいは、見やすいように小さくしています（めやすの時間は上の早見表のとおり、すな約10秒・ねん土っぽい土約14分）。</figcaption></figure><!-- fig3d:end -->
 <h3>雨の強さ（1時間にふる雨の量）</h3>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>1時間の雨の量</th><th>気象庁のよび方</th><th>ようす</th></tr><tr><td>10〜20 mm</td><td>やや強い雨</td><td>ザーザーとふる</td></tr><tr><td>20〜30 mm</td><td>強い雨</td><td>どしゃぶり</td></tr><tr><td>30〜50 mm</td><td>はげしい雨</td><td>バケツをひっくり返したようにふる</td></tr><tr><td>50〜80 mm</td><td>ひじょうにはげしい雨</td><td>たきのようにふる</td></tr><tr><td>80 mm以上</td><td>もうれつな雨</td><td>息苦しくなるような圧迫感がある</td></tr></table></div>
 <p>雨の量は、ふった雨がどこへも流れずにたまったときの深さ（mm）で表します。「1時間に30 mm」の雨が15分ふると、ふった雨は7.5 mmです。シミュレーターの「ふった雨のゆくえ」では、ふった雨のうち、しみこんだ水・みぞへ流れた水・地面に残っている水の割合がわかります。</p>
@@ -419,5 +422,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'amamizu-yukue', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=6df1bf39').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

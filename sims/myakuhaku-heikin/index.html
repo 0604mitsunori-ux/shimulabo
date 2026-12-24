@@ -19,6 +19,7 @@
 <meta property="og:description" content="安静時脈拍を年齢別の平均・正常範囲と比較して判定。測り方も解説。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
 <!-- adsense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
      crossorigin="anonymous"></script>
@@ -101,6 +102,7 @@
     <li>手首の親指側に人差し指・中指・薬指の3本を軽く当てる。</li>
     <li><b>15秒数えて4倍</b>する（スマートウォッチの安静時心拍でもOK）。</li>
     </ul>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 手首の「トン、トン」は、心臓からとどいた波</p><div class="fig3d-stage" role="img" aria-label="心臓から腕を通って手首までの血管をすき通して見た3Dの図。心臓が縮むと血管のかべがふくらみ、そのふくらみが波になって手首へ進む。手首の親指側に3本の指を当てると、とどいた波が脈として感じられる"><div class="load">3Dの図を準備中…</div></div><figcaption>黄色くふくらんだ所＝波。スライダーで1分間の脈拍を変えると、心臓と手首の動く速さが変わります。血管のふくらみは大きく見せ、ほかの血管は省いた模式図です。</figcaption></figure><!-- fig3d:end -->
     <div class="alert bad">※本ツールは一般的な目安による情報提供で、診断ではありません。安静時に脈が常に100超（頻脈）・50未満（徐脈）が続く、脈が飛ぶ・乱れる、動悸やめまいを伴う——といった場合は医療機関にご相談ください。</div>
     <p>運動時の目標心拍は、血圧が気になる方は<a href="/sims/ketsuatsu-check/">血圧チェック</a>もどうぞ。</p>
     <h2>よくある質問</h2><dl class="faq"><dt>脈拍と心拍数は同じ？</dt><dd>ほぼ同じ意味で使われます。厳密には心臓の拍動が心拍、手首などで触れる拍動が脈拍で、不整脈があるとズレることがあります。</dd><dt>低いほうが健康？</dt><dd>持久系の運動をしている人は低くなる傾向があり、一般に心肺機能の高さと関連します。ただし急に下がった・めまいを伴う場合は受診を。</dd><dt>緊張やカフェインで変わる？</dt><dd>変わります。緊張・カフェイン・睡眠不足・発熱などで上がるため、落ち着いた同じ条件で測りましょう。</dd><dt>データは送信されますか？</dt><dd>いいえ。計算はすべてブラウザ内で完結します。</dd></dl><h2>参考</h2><ul class="seo-refs"><li>安静時心拍数の一般的な正常範囲（成人60〜100bpm）</li><li>日本循環器学会等の一般向け解説（頻脈・徐脈の目安）</li></ul>
@@ -179,5 +181,8 @@
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'myakuhaku-heikin', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=91299f34').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

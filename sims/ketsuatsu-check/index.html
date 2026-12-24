@@ -19,6 +19,7 @@
 <meta property="og:description" content="上・下の血圧から高血圧学会基準の分類の目安を判定。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
 <!-- adsense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
      crossorigin="anonymous"></script>
@@ -89,6 +90,7 @@
     <div class="note"><strong>分類の基準（診察室血圧・日本高血圧学会）</strong><br>正常：上&lt;120 かつ 下&lt;80／正常高値：上120-129／高値血圧：上130-139 または 下80-89／I度高血圧：上140-159 または 下90-99／II度：上160-179 または 下100-109／III度：上≧180 または 下≧110</div>
     <h2>血圧の数値の見方</h2>
     <p>血圧は「上（収縮期）」と「下（拡張期）」の2つで評価し、どちらか高いほうの分類が適用されます。診察室で測る血圧と、家庭で測る血圧では基準が少し異なります（家庭血圧は5mmHgほど低い基準）。高血圧は自覚症状が出にくい一方、放置すると脳・心臓・腎臓の病気のリスクを高めます。継続的な測定と、気になる場合の受診が大切です。※あくまで一般的な目安です。診断・治療ではありません。気になる数値や症状がある場合は医療機関にご相談ください。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 血圧の「上」は心臓が縮む時、「下」はふくらむ時</p><div class="fig3d-stage" role="img" aria-label="心臓の左心室と大動脈を半分に切った3Dの図。左心室が縮んで血液を押し出すと大動脈が広がり、かべをおす力がいちばん強くなる（上の血圧）。左心室がふくらむ時は力が下がるが、広がった血管がもどるので0にはならない（下の血圧）"><div class="load">3Dの図を準備中…</div></div><figcaption>青い矢印と右のメーター＝血液が血管のかべをおす力。白い板は、血液の逆もどりをふせぐ弁です。体を正面から見た向きで、心臓は左心室と左心房だけをかいた模式図です。血管の広がり方は大きめに見せています。</figcaption></figure><!-- fig3d:end -->
     <h2>よくある質問</h2><dl class="faq"><dt>家庭で測ると基準が違う？</dt><dd>はい。家庭血圧は診察室より低めの基準（正常：上&lt;115/下&lt;75目安）です。本ツールは診察室血圧の基準です。</dd><dt>1回高かったら高血圧？</dt><dd>いいえ。緊張や測定環境で変動します。複数回・別日の測定で判断します。</dd><dt>データは送信されますか？</dt><dd>いいえ。判定はすべてブラウザ内で完結します。</dd></dl>
   </article>
 
@@ -145,5 +147,8 @@
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'ketsuatsu-check', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=db6f3c12').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

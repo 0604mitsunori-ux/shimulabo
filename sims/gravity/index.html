@@ -14,11 +14,12 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/gravity.png">
 <title>重力シミュレーター｜クリックで惑星を放り込むと軌道が生まれる｜シミュラボ</title>
-<meta name="description" content="画面をクリックすると小さな星が生まれ、中心の星の重力で公転したり、引き合ったりする様子を観察できる無料の重力シミュレーター。">
+<meta name="description" content="画面をクリックすると小さな星が生まれ、中心の星の重力で公転したり、飛び去ったりする様子を観察できる無料の重力シミュレーター。">
 <meta property="og:title" content="重力シミュレーター｜クリックで惑星を放り込む">
 <meta property="og:description" content="クリックで星を放つと重力で軌道が生まれる。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/gravity/">
     <meta property="og:locale" content="ja_JP">
@@ -69,7 +70,7 @@
       <canvas id="cv" width="640" height="440" style="width:100%;max-width:640px;height:auto;background:#0b1020;border:1px solid var(--line);border-radius:12px;cursor:crosshair;"></canvas>
       <div style="width:100%;max-width:560px;"><div class="share-row" style="margin-top:0;flex-wrap:wrap;"><button class="btn btn-primary" id="clear" style="padding:11px 18px;font-size:14px;">リセット</button></div></div>
     </div>
-    <p style="text-align:center;color:var(--ink-2);font-size:13px;margin-top:14px;">クリックで星を追加／重力で互いに引き合います。絶妙な速度だと安定した軌道に。</p>
+    <p style="text-align:center;color:var(--ink-2);font-size:13px;margin-top:14px;">クリックで星を追加／星は、中心の星の重力に引かれて動きます。ちょうどよい速さだと、安定した軌道に。</p>
     <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
     <div class="share-row"><button class="btn btn-x" id="shareBtn">𝕏 でシェア</button></div>
   </section>
@@ -77,6 +78,7 @@
   <article class="article">
     <h2>軌道が生まれるしくみ</h2>
     <p>星は中心の太陽に向かって落ちますが、横向きの速度があると「落ち続けながら回る」＝公転になります。速すぎると飛び去り、遅すぎると落下。地球が太陽を回るのも同じ原理です。万有引力（距離の2乗に反比例）で計算しています。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 公転は、太陽へ「落ち続けている」のに、ぶつからない動き</p><div class="fig3d-stage" role="img" aria-label="太陽と1つの星の3D図。引く力がなければ星はまっすぐ飛び去り、横向きの速さがなければ太陽へ落ちる。両方あると、まっすぐ進む道から太陽のほうへ少しずつ落ち続け、円をえがいて回る"><div class="load">3Dの図を準備中…</div></div><figcaption>黄色の矢印＝横向きの速さ、赤い矢印＝太陽が引く力。白い線は「引く力がなければ進むはずだった道」、赤い線は「そこから落ちた分」です。大きさときょりの比は、見やすく変えています。</figcaption></figure><!-- fig3d:end -->
     <!-- rika-figs:start -->
 <div class="rika-figs">
   <figure class="rika-fig" id="zu1">
@@ -94,6 +96,7 @@
 <h2>使っている式は「万有引力の法則」だけ</h2>
 <p>中心の太陽が星を引く力は <b>F = G·M·m ÷ r²</b>。距離が2倍になれば力は4分の1です。この加速度を毎フレーム速度に足し、速度を位置に足す——それだけで公転が生まれます。</p>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>条件</th><th>式</th><th>数値例</th></tr><tr><td>円軌道になる速さ</td><td>v = √(GM/r)</td><td>地球の場合 約7.9 km/s（第一宇宙速度）</td></tr><tr><td>脱出する速さ</td><td>円軌道速度の √2 倍</td><td>地球の場合 約11.2 km/s（第二宇宙速度）</td></tr><tr><td>それより遅い</td><td>楕円軌道→さらに遅いと落下</td><td>高度が下がるとやがて太陽に衝突</td></tr></table></div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 横向きに十分速いと、落ち続けても地面にぶつからない</p><div class="fig3d-stage" role="img" aria-label="地球の高い山の上から、横向きに玉を打ち出す3D図。秒速5kmではすぐ地面に落ち、約7.9kmでは地球のまわりを回り続け、9kmでは細長い楕円をえがいて戻り、約11.2kmでは飛び去って戻らない"><div class="load">3Dの図を準備中…</div></div><figcaption>赤い矢印＝地球が引く力です。空気がないものとして、上の表と同じ万有引力の式で計算した道すじです。山の高さは大きく描いています。人工衛星が落ちてこないのも、2番目と同じ「落ち続けながら回る」動きです。</figcaption></figure><!-- fig3d:end -->
 <h2>軌道の形は3種類</h2>
 <p>速さによって軌道は<b>楕円</b>（戻ってくる）・<b>放物線</b>（ぎりぎり戻らない）・<b>双曲線</b>（飛び去る）の3種類に分かれます。ハレー彗星は細長い楕円、太陽系外から来たオウムアムアは双曲線でした。クリック位置と初速を変えて、それぞれの形を作ってみてください。</p>
     <h2>よくある質問</h2><dl class="faq"><dt>安定した軌道を作るコツは？</dt><dd>中心から少し離れた場所をクリックすると、自動でほどよい初速がつきます。</dd><dt>データは送信されますか？</dt><dd>いいえ。すべてブラウザ内で動きます。</dd><dt>人工衛星はなぜ落ちてこない？</dt><dd>落ち続けていますが、横向きの速さが十分あるため「落ちても地面が離れていく」状態です。国際宇宙ステーションは秒速約7.7 kmで、90分で地球を1周しています。</dd><dt>星同士は引き合わない？</dt><dd>本シミュレーターでは太陽の重力だけを計算しています（星同士は無視）。星同士も計算すると三体問題になり、軌道はカオスになります。</dd></dl>
@@ -174,5 +177,8 @@
 <script>ShareCounter.initSim({ simId:'gravity', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/result-fx.js?v=4"></script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=fd9bb1ff').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

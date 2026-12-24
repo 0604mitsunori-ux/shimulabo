@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/teko-tsuriai.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/teko-tsuriai/">
     <meta property="og:locale" content="ja_JP">
@@ -149,8 +150,10 @@ canvas.lab.light{background:#fff;}
 <div class="tbl-scroll"><table class="seo-table"><tr><th>右の目盛り（きょり）</th><th>つり合うおもりの重さ</th><th>右のはたらき</th></tr><tr><td>1</td><td>120g（このシミュレーションでは1か所100gまで）</td><td>120×1＝120</td></tr><tr><td>2</td><td>60g</td><td>60×2＝120</td></tr><tr><td>3</td><td>40g</td><td>40×3＝120</td></tr><tr><td>4</td><td>30g</td><td>30×4＝120</td></tr><tr><td>5</td><td>24g（10gのおもりでは作れない）</td><td>24×5＝120</td></tr><tr><td>6</td><td>20g</td><td>20×6＝120</td></tr></table></div>
 <h3>身の回りのてこ</h3>
 <p>てこには、てこを支えるところ（<b>支点</b>）、力を加えるところ（<b>力点</b>）、ものに力がはたらくところ（<b>作用点</b>）があります。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 支点・力点・作用点のならび方は、道具でちがう</p><div class="fig3d-stage" role="img" aria-label="くぎぬき・せんぬき・ピンセットが動く3D図。くぎぬきは支点が真ん中、せんぬきは作用点が真ん中、ピンセットは力点が真ん中にあり、手の力の向きと、ものにはたらく力の向きを矢印で示す"><div class="load">3Dの図を準備中…</div></div><figcaption>青緑の矢印は手の力、赤い矢印はものにはたらく力の向きです。矢印の長さは力の大きさを正確に表したものではありません。道具の形は模式図です。</figcaption></figure><!-- fig3d:end -->
 <div class="tbl-scroll"><table class="seo-table"><tr><th>道具</th><th>支点</th><th>力点</th><th>作用点</th><th>ならび方</th></tr><tr><td>はさみ</td><td>刃をとめているねじ</td><td>指を入れる持ち手</td><td>紙を切る刃</td><td>支点が真ん中</td></tr><tr><td>くぎぬき</td><td>板にあたっているところ</td><td>手で持つ柄のはし</td><td>くぎをはさむところ</td><td>支点が真ん中</td></tr><tr><td>せんぬき</td><td>王冠の上にあたる先</td><td>手で持つところ</td><td>王冠のふちにかかるところ</td><td>作用点が真ん中</td></tr><tr><td>ピンセット</td><td>2本がつながった根もと</td><td>指でおさえるところ</td><td>ものをはさむ先</td><td>力点が真ん中</td></tr></table></div>
 <p>支点が真ん中の道具や、作用点が真ん中の道具は、支点から力点までのきょりを長くすると、小さな力で大きな力を出せます。ピンセットのように力点が真ん中の道具は、作用点にはたらく力が小さくなるので、小さなものや、こわれやすいものをやさしくつまむのに向いています。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 支点から遠い所をおすほど、小さな力でつり合う</p><div class="fig3d-stage" role="img" aria-label="棒の左に砂ぶくろをつるし、右を人が手でおさえている3D図。支点から手までのきょりが長くなるほど、必要な手の力の矢印が短くなる"><div class="load">3Dの図を準備中…</div></div><figcaption>砂ぶくろは支点から「2つ分」の所にあります。手の力は、砂ぶくろの重さとくらべた大きさです（重さ×きょりが左右で等しくなるように計算。棒の重さは考えていません）。</figcaption></figure><!-- fig3d:end -->
 <h3>このシミュレーションで単純にしていること</h3>
 <ul>
 <li>棒（てこ）の重さは計算に入れていません。支点が棒の真ん中にあるので、棒の重さは左右で同じになり、つり合いには関係しないからです。</li>
@@ -331,5 +334,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'teko-tsuriai', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=ec8e9185').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

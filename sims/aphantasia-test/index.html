@@ -19,6 +19,7 @@
 <meta property="og:description" content="頭の中に映像が浮かばない人は、およそ25人に1人。あなたの頭の中の映像の濃さは？">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
 <!-- adsense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
      crossorigin="anonymous"></script>
@@ -146,12 +147,14 @@
 
     <h2>アファンタジアとは</h2>
     <p>目を閉じて何かを思い浮かべても、映像がまったく、またはほとんど浮かばないことを「アファンタジア」と呼びます。2015年にイギリスの研究者が名前をつけました（Zeman ほか 2015）。反対に、本物のようにはっきり浮かぶことは「ハイパーファンタジア」と呼ばれます（Zeman ほか 2020）。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 「見る」と「思いうかべる」では、信号のおもな向きが逆</p><div class="fig3d-stage" role="img" aria-label="脳を半分に切って内側を見た3Dの図。りんごを目で見るときは、信号が目から脳の後ろの見る場所へ、そこから上のほうへ送られる。目を閉じてりんごを思いうかべるときは、上のほうから後ろの見る場所へもどる流れが強くなる"><div class="load">3Dの図を準備中…</div></div><figcaption>脳波で信号の流れを調べた研究（Dentico ほか 2014・NeuroImage）をもとにした模式図です。どちらのときも両方の向きの流れがあり、「おもな向き」を矢印にしました。アファンタジアの人を調べた研究ではなく、病気を表す図でもありません。</figcaption></figure><!-- fig3d:end -->
 
     <h2>どれくらいの人にある？</h2>
     <p>1,000人以上を調べた研究では、<b>3.9%</b>の人がアファンタジアにあてはまりました。<b>およそ25人に1人</b>です。男女の差はありませんでした（Dance ほか 2022）。この研究では、1973年に作られた「頭の中の映像の鮮明さ」の質問票（Marks 1973）が使われています。</p>
 
     <h2>体の反応でも、ちがいが分かる</h2>
     <p>明るいものを見ると、瞳（ひとみ）は小さくなります。実は、明るいものを<b>思い浮かべただけ</b>でも、瞳が小さくなる人がいます。オーストラリアの研究では、アファンタジアの人ではこの「思い浮かべたときの反応」が見られませんでした。実際に明るいものを見たときは、ほかの人と同じように反応しました（Kay ほか 2022）。頭の中の映像のちがいは、本人の感じ方だけでなく、体の反応にも出ていたのです。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 明るいものを思いうかべただけで、瞳が小さくなる人がいる</p><div class="fig3d-stage" role="img" aria-label="2つの目をならべた3Dの図。本当に明るいものを見ると、どちらの目も瞳が小さくなる。明るいものを思いうかべたときは、片方だけ瞳が少し小さくなり、アファンタジアの人の目では変わらない"><div class="load">3Dの図を準備中…</div></div><figcaption>Kay ほか（2022）の結果を絵にした模式図です。瞳の大きさの変わり方は、見やすく強調しています。この図や、鏡で見た自分の瞳で、アファンタジアかどうかを決めることはできません。</figcaption></figure><!-- fig3d:end -->
 
     <h2>浮かばない人・浮かぶ人の、それぞれの特徴</h2>
     <p>アファンタジアの2,000人と、ハイパーファンタジアの200人に質問した研究では、次のような傾向が報告されています（Zeman ほか 2020）。</p>
@@ -307,5 +310,8 @@ const NOU = (() => {
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'aphantasia-test', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=bc69acff').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

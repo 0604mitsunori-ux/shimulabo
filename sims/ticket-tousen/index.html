@@ -19,6 +19,7 @@
 <meta property="og:description" content="倍率と応募口数から、当選確率を計算。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/ticket-tousen/">
     <meta property="og:locale" content="ja_JP">
@@ -119,7 +120,8 @@
   <article class="article">
     <h2>計算方法</h2>
     <div class="note"><strong>計算式</strong><br>1口の当選率 ＝ 1 ÷ 倍率<br>少なくとも1当選 ＝ 1 −（1 − 当選率）^口数</div>
-    <p>口数を増やすほど当選確率は上がりますが、倍率が高いと頭打ちに。複数名義・複数公演・先行抽選の活用が当選への近道。ただしルールやマナーは守って楽しみましょう。</p>
+    <p>口数を増やすほど当選確率は上がりますが、倍率が高いほど、1口ふやしたときの上がり方は小さくなります。複数名義・複数公演・先行抽選の活用が当選への近道。ただしルールやマナーは守って楽しみましょう。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 10倍のチケットは、10口申しこんでも必ずは当たらない</p><div class="fig3d-stage" role="img" aria-label="申しこむ口数ごとに、全部外れる割合と当たる割合を積み重ねた柱の3Dの図。倍率10倍では、1口で当たるのが10%、2口で19%、3口で約27%、10口で約65%。1口ふやすたびに、まだ外れている分の1割だけがへるので、10口でも約35%は全部外れる"><div class="load">3Dの図を準備中…</div></div><figcaption>柱1本の高さが100%。灰色＝全部外れる、色つき＝1枚以上当たる。そのうち黄色が、その口で新しく当たった分です（倍率10倍・毎回べつべつに抽選する場合の計算）。</figcaption></figure><!-- fig3d:end -->
 <!-- rika-figs:start -->
 <div class="rika-figs">
   <figure class="rika-fig" id="zu1">
@@ -142,6 +144,7 @@
     <tr><td>20倍</td><td>5.0%</td><td>14.3%</td><td>22.6%</td><td>40.1%</td><td>64.2%</td></tr>
     <tr><td>50倍</td><td>2.0%</td><td>5.9%</td><td>9.6%</td><td>18.3%</td><td>33.2%</td></tr></table></div>
     <p>倍率が10倍なら、1口では10%でも、10口申し込めば約65%。ただし20倍・50倍の公演では、口数を増やしても確率の伸びはゆるやかです。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 100人が申しこむと、当たる人は何人くらい？</p><div class="fig3d-stage" role="img" aria-label="100人の人形をならべた3Dの図。倍率10倍のとき、1口ずつなら約10人、3口ずつなら約27人、10口ずつなら約65人、20口ずつなら約88人が1回は当たる。倍率を上げると、当たる人がへる"><div class="load">3Dの図を準備中…</div></div><figcaption>計算で出した平均の人数です。だれが当たるかは運なので、実際の人数は毎回少し変わります。口数＝1人が申しこんだ抽選の回数。申しこめる回数のルールは公演ごとにちがいます。</figcaption></figure><!-- fig3d:end -->
     <h2>倍率の出し方</h2>
     <p>倍率は「応募数 ÷ 座席数」です。座席数は会場の収容人数から、ステージの位置や機材席のぶんを引いた数になります。1回の申し込みで2枚まで申し込める公演では、当選の単位は「1申し込み」なので、座席数を半分にして計算すると実際に近くなります。</p>
     <div class="tbl-scroll"><table class="seo-table"><tr><th>会場の種類</th><th>収容人数の目安</th></tr>
@@ -208,5 +211,8 @@
 <script>ShareCounter.initSim({ simId:'ticket-tousen', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/result-fx.js?v=4"></script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=acd62138').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

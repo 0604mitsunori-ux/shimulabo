@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/rocket-uchiage.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/rocket-uchiage/">
     <meta property="og:locale" content="ja_JP">
@@ -85,6 +86,7 @@
     <h2>このカウントダウンについて</h2>
     <p>世界では年間200回を超えるロケットが打ち上がっており、もはや「打ち上げの無い週」はほぼありません。このカウントダウンは宇宙開発オープンデータベース（The Space Devs / Launch Library 2）から直近の打ち上げ予定を取得し、日本時間に変換して表示しています。打ち上げ時刻は天候や技術的な理由で直前に変わることがあります。</p>
     <div class="note">日本の種子島・内之浦からの打ち上げが入っている日は、射点近くの見学場所やライブ配信をチェックしてみてください。</div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 ロケットは、ガスをふき出す反動で進み、軽くなりながら速くなる</p><div class="fig3d-stage" role="img" aria-label="2段式ロケットの3D図。燃料を燃やしたガスを下へふき出し、その反動で上へ進む。燃料を使い切った1段目を切りはなして軽くなり、2段目がさらにガスをふき出して速くなる"><div class="load">3Dの図を準備中…</div></div><figcaption>しくみを表した模式図で、実際の機体の形や大きさではありません（オレンジ＝燃料など。中が見えるように手前を切っています）。打ち上げの配信で「1段目分離」と聞こえたら、2番目の場面です。参考：JAXA 宇宙科学研究所キッズサイト「ロケットはどうして飛べるんですか？」、JAXA「人工衛星を打ち上げるためのロケットが、1段目、2段目…と分かれているのはなぜでしょうか」</figcaption></figure><!-- fig3d:end -->
     <h2>引用・転載について</h2>
     <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・社内資料への引用を歓迎します。事前連絡は不要です。</p>
     <div class="note">推奨クレジット表記：<code>出典：シミュラボ「次のロケット打ち上げまで」 https://shimulabo.com/sims/rocket-uchiage/</code><br>Webでご利用の際は上記URLへのリンク設置をお願いします。</div>
@@ -163,5 +165,8 @@
 <script>ShareCounter.initSim({ simId:'rocket-uchiage', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/result-fx.js?v=4"></script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=50e56aa7').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

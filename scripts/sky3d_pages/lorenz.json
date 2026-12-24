@@ -1,0 +1,5 @@
+{"cams": [["persp","ななめから"],["front","正面から（蝶の形）"],["top","真上から"],["side","横から"]],
+ "legend": "上の図と同じ軌跡（同じ式・同じ計算）を、指で好きな向きに回せる立体の線にしています。新しいところほど明るく、先頭が光る点です。緑の線は、最初の位置を x の向きに 0.0001 だけずらした2本目で、はじめは重なっていますが、だんだん離れていきます（バタフライ効果）。上の「スピード」「最初から」と連動します。",
+ "hook": ["$('reset').addEventListener('click',reset);", "$('reset').addEventListener('click',reset);window.__lorenz={s:s,r:r,b:b,dt:dt,p0:[px,py,pz],st:()=>({pts:pts,px:px,py:py,pz:pz})};"],
+ "dark": true,
+ "anchor": "<p style=\"text-align:center;color:var\\(--ink-2\\);font-size:13px;margin-top:14px;\">.*?</p>"}

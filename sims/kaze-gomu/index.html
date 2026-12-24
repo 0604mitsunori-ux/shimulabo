@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/kaze-gomu.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/kaze-gomu/">
     <meta property="og:locale" content="ja_JP">
@@ -144,9 +145,11 @@ canvas.lab.light{background:#fff;}
 <li><b>だいたい</b>（先生向け：平均）とは、何回かの記ろくをならしたときの、まん中あたりの長さのことです。</li>
 <li><b>ぼうグラフ</b>とは、数の大きさをぼうの長さで表したグラフで、くらべやすくなります。</li>
 </ul>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 風は、動く空気が「ほ」に当たって車をおす力</p><div class="fig3d-stage" role="img" aria-label="送風機の風が車の「ほ」に当たる3Dの図。空気の粒が「ほ」に当たってわきへ流れ、「ほ」をおす。弱い風ではおす力が小さく2m10cmくらい、強い風では力が大きく4m89cmくらい進む"><div class="load">3Dの図を準備中…</div></div><figcaption>青い粒は、動く空気を表します。進むきょりは、下の早見表と同じめやすです。赤い矢印は、おす力の大きさのイメージです。車はメジャーより大きくかいています。</figcaption></figure><!-- fig3d:end -->
 <h3>進むきょり 早見表（このシミュレーションのめやす・ばらつきなし）</h3>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>ゴムの本数</th><th>5cmのばす</th><th>10cmのばす</th><th>15cmのばす</th></tr><tr><td>ゴム1本</td><td>90cm</td><td>2m55cm</td><td>4m68cm</td></tr><tr><td>ゴム2本</td><td>1m80cm</td><td>5m09cm</td><td>9m35cm</td></tr></table></div><div class="tbl-scroll"><table class="seo-table"><tr><th>送風機の風（口での風の速さ）</th><th>進むきょり</th></tr><tr><td>弱い風（約3 m/秒）</td><td>2m10cm</td></tr><tr><td>中くらいの風（約4 m/秒）</td><td>3m34cm</td></tr><tr><td>強い風（約5 m/秒）</td><td>4m89cm</td></tr></table></div>
 <p>実際には1回ごとに少しちがい、このシミュレーションでも同じやり方で、だいたい ±5〜10％ くらいばらつきます。ゴムは、のばす長さを2倍（5cm→10cm）にすると、きょりは約2.8倍になります。本数を2本にすると、きょりは約2倍になります。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 ゴムを長くのばすほど、もどる力が大きくなり、車は遠くまで進む</p><div class="fig3d-stage" role="img" aria-label="ゴムをのばして車を走らせる3Dの図。5cmのばすと90cm、10cmのばすと2m55cm、15cmのばすと4m68cmくらい進む。長くのばすほど、ゴムがもとにもどろうとする力が大きい"><div class="load">3Dの図を準備中…</div></div><figcaption>進むきょりは、上の早見表（ゴム1本）と同じめやすです。赤い矢印は、ゴムがもとにもどろうとする力の大きさのイメージです。車とゴムは、メジャーより大きくかいています。</figcaption></figure><!-- fig3d:end -->
 <h3>「だいたい」の考え方</h3>
 <p>同じやり方でも、車の置き方や手のはなし方、ゆかのようすで、進むきょりは少しずつかわります。1回だけの記ろくで決めずに、3回くらい走らせて、「だいたいこのあたり」と考えます。ぼうグラフのぼうは、何回かの記ろくをならした長さ（平均）です。</p>
 <div class="note"><b>先生向けの補足</b>：本シミュレーションの「だいたい」は算術平均を10cm単位にまるめた値です。平均は算数の第5学年で学ぶため、3年生には「記ろくの点が集まっているあたり」「いちばん長い記ろくと短い記ろくのあいだ」ととらえさせると無理がありません。本単元は第5学年「振り子の運動」（条件をそろえて何回か測る）につながります。</div>
@@ -388,5 +391,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'kaze-gomu', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=82dcd5f5').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

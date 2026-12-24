@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/shio-live.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/shio-live/">
     <meta property="og:locale" content="ja_JP">
@@ -121,7 +122,9 @@
   <p class="fig-note">図はタップすると大きく表示されます。資料やSNSに使うときは、出典「シミュラボ」とページのURLを添えてください。</p>
 </div>
 <!-- rika-figs:end -->
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 月の場所が変わると、大潮と小潮が入れかわる</p><div class="fig3d-stage" role="img" aria-label="太陽・地球・月の3D図。月と太陽と地球が一直線にならぶ新月と満月のころは力が重なって海面のもり上がりが大きい大潮、直角にずれる上弦と下弦のころは力が打ち消し合ってもり上がりが小さい小潮になる"><div class="load">3Dの図を準備中…</div></div><figcaption>スライダーで月を動かしてみてください。大きさ・きょり・海面のもり上がりは、見やすいように大きく変えた模式図です。右の青い柱は、満ち引きの差の大きさのめやすです。</figcaption></figure><!-- fig3d:end -->
 <div class="note">数値モデルの推定のため、公式の潮汐表と時刻が前後することがあります。航海・業務用途は海上保安庁の潮汐表を必ず使用してください。</div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 地球が回るので、1日に2回、満ち引きがある</p><div class="fig3d-stage" role="img" aria-label="北の上から見た地球の3D図。海面は月の側と反対側の2か所でもり上がっている。地球が回ると、港は満潮・干潮・満潮・干潮の順に、もり上がりを通りすぎる"><div class="load">3Dの図を準備中…</div></div><figcaption>海面のもり上がりと港・船の大きさは、大きく誇張しています。実際は月も動くので、次の満潮までは約12時間25分です。</figcaption></figure><!-- fig3d:end -->
     <h2>引用・転載について</h2>
     <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・社内資料への引用を歓迎します。事前連絡は不要です。</p>
     <div class="note">推奨クレジット表記：<code>出典：シミュラボ「今日の潮、いつ満ちる？」 https://shimulabo.com/sims/shio-live/</code><br>Webでご利用の際は上記URLへのリンク設置をお願いします。</div>
@@ -216,5 +219,8 @@
 <script src="../../assets/result-fx.js?v=4"></script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
 <script src="../../assets/live-remember.js?v=2"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=82e0036d').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

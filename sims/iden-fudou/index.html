@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/iden-fudou.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/iden-fudou/">
     <meta property="og:locale" content="ja_JP">
@@ -148,6 +149,7 @@ canvas.lab.light{background:#fff;}
 <li><b>自然選択</b>とは、生存や繁殖に有利な形質をもつ個体がより多くの子を残すことで、その形質の遺伝子の頻度が高まることです。</li>
 <li><b>ハーディー・ワインベルグの法則</b>とは、①集団が十分に大きい、②自由に交配が行われる、③突然変異が起こらない、④移入や移出がない、⑤自然選択がはたらかない、という条件のもとでは、遺伝子頻度が世代を経ても変化しないという法則です。</li>
 </ul>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 びん首効果：たまたま通った数個で、割合が決まる</p><div class="fig3d-stage" role="img" aria-label="さかさまのびんに黄色と青の玉が半分ずつ入った3Dの図。細い首を通って5個だけが皿に落ち、黄色4個・青1個にかたよる。そのあと数がふえても、黄色が約80%のまま、もとの割合にはもどらない"><div class="load">3Dの図を準備中…</div></div><figcaption>黄＝A、青＝a。玉の数は例です。首を通るのは「有利だから」ではなく、たまたまです。ふえるときにも、少しずつ偶然の変動は起こります。</figcaption></figure><!-- fig3d:end -->
 <h3>ハーディー・ワインベルグの法則の式</h3>
 <p>Aの頻度を p、aの頻度を q（p＋q＝1）とすると、配偶子の組み合わせ（下の表）から、次の世代の遺伝子型頻度は</p>
 <p style="text-align:center;font-weight:800;">(pA＋qa)² ＝ p² AA ＋ 2pq Aa ＋ q² aa</p>
@@ -163,6 +165,7 @@ canvas.lab.light{background:#fff;}
 </ol>
 <h3>遺伝的浮動の大きさの目安</h3>
 <p>このシミュレーターでは、N 個体の集団がもつ 2N 個の遺伝子を、親の世代の遺伝子プールから無作為に選び直して次の世代とします（ライト・フィッシャーのモデル）。1世代あたりの遺伝子頻度のゆれ（標準偏差）は √(pq／2N)、p＝0.5 から固定か消失が起こるまでの平均の世代数は約 4N×ln2 ≒ 2.8N 世代です。ヘテロ接合体の割合は、1世代ごとに平均して (1−1/2N) 倍に減っていきます。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 小さい集団ほど、くじ引きのかたよりが割合に出やすい</p><div class="fig3d-stage" role="img" aria-label="2色の丸い駒で遺伝子を表した3Dの図。20個の集団と200個の集団で、毎世代くじ引きのように遺伝子を選び直す。20個の集団ではAの割合が大きく動き、30世代ほどでAだけになる。200個の集団では、40世代たっても両方の遺伝子が残る"><div class="load">3Dの図を準備中…</div></div><figcaption>黄＝A、青＝a。どちらも有利・不利はありません。このページと同じモデルで計算した1回分の例で、くじ引きなので毎回ちがう結果になります（小さい集団でaがのこることもあります）。</figcaption></figure><!-- fig3d:end -->
 <div class="tbl-scroll"><table class="seo-table"><tr><th>N（個体数）</th><th>遺伝子の数 2N</th><th>1世代のゆれ（p＝0.5）</th><th>固定・消失までの平均（目安）</th><th>50世代後のヘテロ接合体（最初を1）</th></tr><tr><td>10</td><td>20</td><td>0.112</td><td>約28世代</td><td>0.08</td></tr><tr><td>20</td><td>40</td><td>0.079</td><td>約55世代</td><td>0.28</td></tr><tr><td>50</td><td>100</td><td>0.050</td><td>約140世代</td><td>0.61</td></tr><tr><td>100</td><td>200</td><td>0.035</td><td>約280世代</td><td>0.78</td></tr><tr><td>1000</td><td>2000</td><td>0.011</td><td>約2,800世代</td><td>0.98</td></tr></table></div>
 <p>中立な（有利でも不利でもない）対立遺伝子が最終的に固定する確率は、そのときの頻度 p と同じです。Aが有利なとき（このシミュレーターの「選択の強さ s」）の固定する確率の近似式は (1−e<sup>−4Nsp</sup>)／(1−e<sup>−4Ns</sup>) で、たとえば N＝20、s＝0.05、p＝0.1 では約34％です。有利な遺伝子でも、小さい集団では偶然に消失することがあります。木村資生が提唱した<b>中立説</b>では、分子レベルの変化の多くは自然選択に有利でも不利でもなく、遺伝的浮動によって集団に広まると考えます。</p>
 <div class="note" style="border-left:4px solid var(--teal)"><strong>ポイント</strong>：世代は重ならず、各世代の個体数は一定（びん首の5世代だけ減る）としています。自然選択は、Aの遺伝子が選ばれる確率を (1＋s) 倍に重みづけて表しています（解説のモデル実験で「一方の色がより多く選択されるような条件」にあたります）。突然変異・移入・移出は考えていません。乱数を「固定」にすると、同じ条件では同じ結果が再現されます。</div>
@@ -388,5 +391,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'iden-fudou', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=bcc1bab1').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

@@ -19,6 +19,7 @@
 <meta property="og:description" content="15個の振り子が波・らせん・整列をくり返す不思議。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/pendulum-wave/">
     <meta property="og:locale" content="ja_JP">
@@ -96,6 +97,7 @@
 <div class="tbl-scroll"><table class="seo-table"><tr><th>経過時間</th><th>見える模様</th></tr><tr><td>0秒</td><td>全員そろって出発</td></tr><tr><td>約7〜8秒</td><td>波打つ模様（進行波）</td></tr><tr><td>約15秒</td><td>2つのグループに分かれて交互に</td></tr><tr><td>20秒</td><td>3グループ</td></tr><tr><td>30秒</td><td>2グループが完全に逆向き（折り返し点）</td></tr><tr><td>60秒</td><td>再びぴったりそろう</td></tr></table></div>
 <h2>“波”に見えるのはなぜ？</h2>
 <p>隣同士の振り子の周期がわずかに違うため、時間がたつほど位相のずれが一定の割合で積み上がります。この「一定のずれ」が並ぶと、人間の目には進行する波や螺旋として見えます。本当は誰も隣を見ていないのに、全体が協調しているように見える——錯覚と数学の合わせ技です。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 真上から見ると、ずれが「波の形」になっている</p><div class="fig3d-stage" role="img" aria-label="奥から手前へ15個の振り子を並べた3Dの模型。出発・7.5秒後・15秒後・30秒後・60秒後のおもりの並び方を、ななめと真上から見せる図"><div class="load">3Dの図を準備中…</div></div><figcaption>周期は上のシミュレーターと同じです（60秒間に51回〜65回往復）。長さは同じ縮尺、おもりの大きさは大きめに描いています。指で回すと、真上・真横からも見られます。</figcaption></figure><!-- fig3d:end -->
     <h2>よくある質問</h2><dl class="faq"><dt>実際に作れる？</dt><dd>はい。科学館の展示でも人気です。長さの精密な調整がポイント。</dd><dt>データは送信されますか？</dt><dd>いいえ。すべてブラウザ内で動きます。</dd><dt>実物を作るには何が必要？</dt><dd>糸とナット、支柱だけで作れますが、長さの精度が命です。一番長い糸を1mにすると、一番短い糸は約61.6cmになります（周期比65:51の2乗）。</dd><dt>おもりを重くしても同じ？</dt><dd>はい。周期は長さだけで決まるので、重さを変えても模様は変わりません（空気抵抗を無視した場合）。</dd></dl>
   </article>
 
@@ -172,5 +174,8 @@
 <script>ShareCounter.initSim({ simId:'pendulum-wave', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/result-fx.js?v=4"></script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=c35fa55f').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

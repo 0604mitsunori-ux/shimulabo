@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/pcr-hou.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/pcr-hou/">
     <meta property="og:locale" content="ja_JP">
@@ -132,8 +133,10 @@ canvas.lab.light{background:#fff;}
 </ul>
 <h3>3つの段階</h3>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>段階</th><th>温度（代表的な例）</th><th>DNAに起きること</th></tr><tr><td>① 熱変性</td><td>約95℃</td><td>塩基対の水素結合が切れ、二本鎖DNAが2本の一本鎖に分かれる</td></tr><tr><td>② アニーリング</td><td>約50〜65℃</td><td>温度を下げると、プライマーが鋳型の相補的な配列に結合する</td></tr><tr><td>③ 伸長</td><td>約72℃</td><td>DNAポリメラーゼが、プライマーの3′端から新しい鎖を 5′→3′ の向きに合成する</td></tr></table></div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 1サイクルで、1本の二重らせんが2本になる</p><div class="fig3d-stage" role="img" aria-label="DNAの二重らせんが約95℃で2本の鎖に分かれ、約50〜65℃で2種類のプライマーがそれぞれの鎖につき、約72℃でDNAポリメラーゼが新しい鎖をのばして、二重らせんが2本になるまでを順に見せる3Dの図"><div class="load">3Dの図を準備中…</div></div><figcaption>紺＝もとの鎖、オレンジ＝新しい鎖、緑・紫＝プライマー、青緑＝DNAポリメラーゼ、黄色の塩基＝増やしたい領域。鎖とプライマーの長さは模式的に短くかいています。1サイクル目の新しい鎖は、もとの鎖の端までのびるので、増やしたい領域より長くなります。</figcaption></figure><!-- fig3d:end -->
 <h3>サイクルごとの本数</h3>
 <p>理想的な条件では、1サイクルごとにすべての鎖が鋳型になるので、二本鎖DNAは 1 → 2 → 4 → 8 … と2倍ずつ増え、n サイクル後には 2<sup>n</sup> 本になります。このうち、もとの長い鎖や、片側だけが長い鎖をふくむ二本鎖は 2n 本しかないので、両方の鎖が目的の長さである二本鎖は 2<sup>n</sup> − 2n 本です。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 くり返すほど、目的の長さのDNAばかりになる</p><div class="fig3d-stage" role="img" aria-label="サイクル数を0から10まで動かすと、床に立つ二重らせんの数が1、2、4、8と2倍ずつ増え、10サイクルでは1,024本のうち1,004本が目的の長さになることを見せる3Dの図"><div class="load">3Dの図を準備中…</div></div><figcaption>1本が二本鎖DNA1本です。緑（短い）＝目的の長さの二本鎖、紺（長い）＝もとの鎖や、片側だけ長い鎖をふくむ二本鎖。スライダーを動かして、まん中の紺が少しずつしか増えないことと比べてみてください。すべての鎖が毎回複製される理想の場合の本数で、らせんの大きさは模式的です。</figcaption></figure><!-- fig3d:end -->
 <div class="tbl-scroll"><table class="seo-table"><tr><th>サイクル数</th><th>二本鎖DNAの数</th><th>目的の長さの二本鎖</th><th>割合</th></tr><tr><td>1</td><td>2</td><td>0</td><td>0%</td></tr><tr><td>2</td><td>4</td><td>0</td><td>0%</td></tr><tr><td>3</td><td>8</td><td>2</td><td>25%</td></tr><tr><td>5</td><td>32</td><td>22</td><td>約69%</td></tr><tr><td>10</td><td>1,024</td><td>1,004</td><td>約98%</td></tr><tr><td>20</td><td>1,048,576</td><td>1,048,536</td><td>約99.996%</td></tr><tr><td>30</td><td>約10億7千万</td><td>約10億7千万</td><td>ほぼ100%</td></tr></table></div>
 <div class="note" style="border-left:4px solid var(--teal)"><strong>ポイント</strong>：2種類のプライマーの位置が、増えるDNAの両端を決めます。プライマーを設計することで、長いDNAの中の調べたい部分だけを選んで増やすことができます。</div>
 <h3>このシミュレーターのモデル</h3>
@@ -337,5 +340,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'pcr-hou', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=9d757291').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

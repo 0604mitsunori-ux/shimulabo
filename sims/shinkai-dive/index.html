@@ -19,6 +19,7 @@
 <meta property="og:description" content="スクロールするほど暗く、重くなる海。200mで光は1%、1万mで指先に約1トン。そこにも生き物がいる。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/shinkai-dive/">
     <meta property="og:locale" content="ja_JP">
@@ -117,9 +118,11 @@
 <tr><td>超深海層（6,000m〜）</td><td>まっ暗</td><td>601〜約1,100気圧</td><td>1〜2℃台</td><td>シンカイクサウオのなかま・ヨコエビのなかま</td></tr>
 </table></div>
 <p>深海の生き物の多くは、自分で光を出す<b>生物発光</b>のしくみをもっています。光の届かない世界で、えさをおびき寄せたり、仲間を見つけたり、敵から身を隠したりするために使われています。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 光が届くのは、海のいちばん上のうすい所だけ</p><div class="fig3d-stage" role="img" aria-label="海を平均の深さの約3700メートルまで四角く切り出した3D図。水面から200メートルまでは明るいが、200メートルで光は約1パーセントになり、1000メートルより下はほとんど光が届かずまっ暗で、自分で光る生き物が光っている"><div class="load">3Dの図を準備中…</div></div><figcaption>深さは本当の割合でかいています（光の弱まり方は、水深200mで約1%になる目安）。光る生き物の位置と大きさはイメージです。</figcaption></figure><!-- fig3d:end -->
 
 <h2>水圧は「10mで1気圧」</h2>
 <p>水の重さによる圧力（水圧）は、深さに比例して大きくなり、海水では10m深くなるごとに約1気圧ずつ増えます。左上の「指先にかかる重さ」は、指先の面積を1cm²として、そこにかかる力を重さ（kg）で表したものです。左上の風船は、中の空気が水圧で押し縮められる大きさ（体積が気圧に反比例する＝ボイルの法則）を表しています。深海の生き物は、体の中に空気のすき間がほとんどなく、まわりと同じ圧力で体の中も押しているため、つぶれずにくらせます。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 空気の風船はちぢむのに、深海の魚はつぶれない</p><div class="fig3d-stage" role="img" aria-label="水の中の風船と魚をくらべた3D図。深くなるほど水がおす力の矢印が長くなる。風船は中の空気がおしちぢめられ、10メートルで体積が2分の1、100メートルで11分の1になる。魚は体の中から同じ強さでおし返すので大きさが変わらない"><div class="load">3Dの図を準備中…</div></div><figcaption>スライダーで深くしてみてください。だいだい色の矢印は水がおす力、白い矢印は体の中からおし返す力です。矢印の長さはめやすで、気圧に比例していません。</figcaption></figure><!-- fig3d:end -->
 
 <h2>このシミュレーターの数値について</h2>
 <p>水圧は「1気圧（水面の大気圧）＋深さ÷10」、光は水面を100%として水深200mで約1%になるように減らした目安、水温は熱帯〜温帯の太平洋の例です。海域や季節によって大きく変わります。生き物の深さは、すんでいる深さのはんいの中の一例で、図の生き物の大きさは実際の比率ではありません。</p>
@@ -294,5 +297,8 @@
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'shinkai-dive', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=46654fa6').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

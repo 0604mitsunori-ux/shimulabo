@@ -1,0 +1,40 @@
+// 人のたんじょう：解説の3D図解（子宮を切って見た模型。たいばん・へそのお・羊水のはたらき）。流れの色は本文②と同じ
+import { THREE, figure, mat, add, flow } from '../../assets/three/fig3d.js';
+import { arrow } from '../../assets/three/anim3d.js';
+const PI = Math.PI, cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), v3 = p => new THREE.Vector3(...p);
+const smooth = (pts, n) => new THREE.SplineCurve(pts.map(p => new THREE.Vector2(...p))).getPoints(n);
+const K = matchMedia('(max-width:640px)').matches ? 1 : 1.17;   // PCは横長なので、少し引いて全体を入れる
+figure('fig3d-1', {
+  bg: 0xfbeeea, size: 6, fov: 30, hemi: 1.75, sunI: 1.9, swing: 0.13, phMin: -0.1, cam: { tgt: [0, -0.12, 0], dist: 9.8 * K, th: 0.12, ph: 0.1 }, auto: 8,
+  steps: [
+    { b: 'つくり', note: '子どもは、子宮の中の羊水にうかんで育ちます。へそのおで、子宮のかべの「たいばん」とつながっています。', cam: { tgt: [0, -0.12, 0], dist: 9.8 * K, th: 0.12, ph: 0.1 } },
+    { b: 'もらう', note: '母親からの養分（オレンジ）と酸素など（水色）が、たいばんからへそのおを通って、子どもへとどきます。', cam: { tgt: [0.3, 0.35, 0], dist: 8.6 * K, th: 0.1, ph: 0.12 } },
+    { b: 'わたす', note: '子どもの体でいらなくなった物（茶色）は、反対に、へそのおからたいばんへ運ばれ、母親にわたされます。', cam: { tgt: [0.3, 0.35, 0], dist: 8.6 * K, th: 0.1, ph: 0.12 } },
+    { b: '羊水', note: '外から子宮がゆれても、羊水がしょうげきをやわらげます。だから、中の子どもは大きくゆれません。', cam: { tgt: [0, -0.1, 0], dist: 10.6 * K, th: 0.05, ph: 0.1 } },
+  ],
+  build(s) {
+    const W = new THREE.Group(); s.scene.add(W);       // 子宮（うしろ半分だけ残して、切り口を見せる）
+    const inn = smooth([[0.0, 2.08], [0.95, 1.9], [1.68, 1.3], [1.95, 0.45], [1.82, -0.45], [1.32, -1.3], [0.62, -1.9], [0.16, -2.1]], 46), out = smooth([[0.0, 2.42], [1.12, 2.2], [1.98, 1.5], [2.27, 0.48], [2.12, -0.58], [1.6, -1.55], [0.95, -2.2], [0.62, -2.55], [0.6, -2.85]], 46);
+    const half = (p, c, side) => { const m = new THREE.Mesh(new THREE.LatheGeometry(p, 60, PI / 2, PI), mat(c, { side, roughness: 0.75 })); m.receiveShadow = true; W.add(m); return m; }; half(inn, 0xe9a0a0, THREE.DoubleSide); half(out, 0xd98a8c, THREE.DoubleSide);
+    const sh = new THREE.Shape(); out.forEach((p, i) => i ? sh.lineTo(p.x, p.y) : sh.moveTo(p.x, p.y)); sh.lineTo(0.13, -2.85); [...inn].reverse().forEach(p => sh.lineTo(p.x, p.y)); const fc = new THREE.ShapeGeometry(sh), fm = mat(0xf2b3b0, { side: THREE.DoubleSide, roughness: 0.7 }); for (const k of [1, -1]) { const m = new THREE.Mesh(fc, fm); m.scale.x = k; m.position.z = 0.004; m.receiveShadow = true; W.add(m); }
+    const fl = new THREE.Mesh(new THREE.LatheGeometry(inn.map(p => new THREE.Vector2(p.x * 0.985, p.y * 0.985)), 56), mat(0x8fd3ee, { transparent: true, opacity: 0.29, roughness: 0.1, depthWrite: false })); fl.scale.z = 0.86; fl.renderOrder = 5; W.add(fl);
+    // たいばん（子宮のかべの右上につく）
+    const pc = new THREE.Vector3(1.32, 1.2, -0.28), pn = new THREE.Vector3(-0.78, -0.6, 0.32).normalize(), PL = new THREE.Group(); PL.position.copy(pc); PL.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), pn); W.add(PL); const pm = mat(0xa5344b, { roughness: 0.6 }), disc = add(s, new THREE.SphereGeometry(0.86, 40, 20), pm, [0, -0.02, 0], PL); disc.scale.set(1, 0.27, 1); for (let i = 0; i < 14; i++) { const a = i * 2.4, r = 0.18 + 0.52 * Math.sqrt(i / 14), b = add(s, new THREE.SphereGeometry(0.2, 16, 10), pm, [r * Math.cos(a), 0.13 * (1 - r * 0.6), r * Math.sin(a)], PL); b.scale.set(1, 0.5, 1); }
+    // 子ども（頭を下にした、丸まったすがた。形は単純にした模型）
+    const B = new THREE.Group(); s.scene.add(B); const skin = mat(0xf2bd9f, { roughness: 0.62 }), ell = (r, p, sc, rot = 0) => { const m = add(s, new THREE.SphereGeometry(r, 36, 26), skin, p, B); m.scale.set(...sc); m.rotation.z = rot; return m; }, limb = (a, b, r) => { const A = v3(a), d = v3(b).sub(A), m = add(s, new THREE.CapsuleGeometry(r, d.length(), 8, 18), skin, A.clone().addScaledVector(d, 0.5).toArray(), B); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return m; };
+    ell(0.63, [-0.16, -0.98, 0], [1.02, 1, 0.92]); ell(0.55, [0.36, -0.12, 0], [0.92, 1.12, 0.92], 0.25); ell(0.52, [0.3, 0.52, 0], [1, 0.95, 0.95]); ell(0.3, [0.16, -0.52, 0], [1, 1, 1]);
+    for (const z of [0.3, -0.3]) { limb([0.12, 0.68, z * 0.85], [-0.62, 0.42, z * 1.15], 0.19); limb([-0.66, 0.42, z * 1.15], [-0.34, 0.98, z * 0.9], 0.14); limb([-0.34, 1.02, z * 0.9], [-0.56, 1.13, z * 0.9], 0.1); limb([0.1, -0.24, z * 1.35], [-0.42, -0.02, z * 1.5], 0.13); limb([-0.45, -0.04, z * 1.5], [-0.66, -0.38, z * 1.1], 0.11); ell(0.13, [-0.69, -0.45, z * 1.05], [1, 1, 0.8]); }
+    const dk = mat(0x8a5a48), fp = (a, b, r = 0.6) => [-0.16 - r * 1.02 * Math.cos(b) * Math.cos(a), -0.98 + r * Math.sin(b), r * 0.92 * Math.cos(b) * Math.sin(a)]; for (const k of [1, -1]) { const e = add(s, new THREE.TorusGeometry(0.075, 0.014, 8, 18, PI), dk, fp(k * 0.55, 0.02, 0.635), B); e.rotation.set(0, -PI / 2 + k * 0.55, 0); const er = add(s, new THREE.TorusGeometry(0.095, 0.04, 10, 22), skin, [0.02, -0.96, k * 0.56], B); er.scale.set(0.8, 1.15, 0.7); } add(s, new THREE.SphereGeometry(0.075, 14, 10), skin, [-0.8, -1.06, 0], B); const mo = add(s, new THREE.TorusGeometry(0.055, 0.012, 8, 14, PI), dk, fp(0, -0.42, 0.625).map((q, i) => i === 1 ? q - 0.0 : q), B); mo.rotation.y = -PI / 2;
+    // へそのお（中を流れるつぶが見えるように、すき通らせる）
+    const nav = [-0.12, 0.12, 0.42], pe = pc.clone().addScaledVector(pn, 0.26).toArray(), CP = [nav, [-0.42, 0.16, 0.78], [-0.98, 0.5, 0.86], [-1.12, 1.05, 0.62], [-0.72, 1.5, 0.45], [-0.12, 1.42, 0.5], [0.28, 1.12, 0.42], pe], cc = new THREE.CatmullRomCurve3(CP.map(v3)), cord = new THREE.Mesh(new THREE.TubeGeometry(cc, 150, 0.135, 18), mat(0xe9b9c6, { transparent: true, opacity: 0.5, roughness: 0.3, depthWrite: false })); cord.renderOrder = 3; s.scene.add(cord); const hx = new THREE.CatmullRomCurve3(Array.from({ length: 170 }, (_, i) => { const u = i / 169, p = cc.getPointAt(u), t = cc.getTangentAt(u), n = new THREE.Vector3(0, 0, 1).cross(t).normalize(), b = t.clone().cross(n), a = u * 38; return p.addScaledVector(n, 0.125 * Math.cos(a)).addScaledVector(b, 0.125 * Math.sin(a)); })), rope = new THREE.Mesh(new THREE.TubeGeometry(hx, 420, 0.022, 6), mat(0xcf8296)); s.scene.add(rope);
+    const rev = [...CP].reverse(), IN = [[2.75, 2.35, 0.3], [2.1, 1.85, 0.15], pc.clone().addScaledVector(pn, -0.1).toArray()], OU = [pc.clone().addScaledVector(pn, -0.1).toArray(), [2.3, 1.35, 0.25], [2.95, 1.55, 0.35]];
+    const F1 = [flow(s, rev, { n: 17, color: 0xf08a24, size: 0.062, speed: 0.13, spread: 0.07 }), flow(s, rev, { n: 17, color: 0x3fb6e8, size: 0.055, speed: 0.13, spread: 0.09 }), flow(s, IN, { n: 7, color: 0xf08a24, size: 0.07, speed: 0.33, spread: 0.12 }), flow(s, IN, { n: 7, color: 0x3fb6e8, size: 0.06, speed: 0.33, spread: 0.2 })], F2 = [flow(s, CP, { n: 26, color: 0x7a4a26, size: 0.062, speed: 0.13, spread: 0.08 }), flow(s, OU, { n: 11, color: 0x7a4a26, size: 0.07, speed: 0.33, spread: 0.14 })]; F1.concat(F2).forEach(f => { f.mesh.renderOrder = 2; f.mesh.castShadow = false; });
+    const a1 = arrow(0x37505c, 0.075), a2 = arrow(0x37505c, 0.075); s.scene.add(a1, a2); const top = [0, 0.9, 1.5];
+    const L = [s.label('子宮のかべ', [-1.95, 1.75, 0.1]), s.label('たいばん', [1.55, 1.62, 0.3], { acc: true }), s.label('へそのお', [-1.2, 0.62, 0.9], { acc: true }), s.label('羊水', [1.35, -0.85, 0.8]), s.label('子ども（胎児）', [-0.05, -1.95, 0.6])], lm = s.label('母親の体から', [2.5, 2.35, 0.3]), lo = s.label('母親の体へ', [2.5, 1.95, 0.3]), lq = s.label('ゆれる', [0, 2.62, 0], { acc: true }), lb = s.label('あまり動かない', [-0.05, -1.95, 0.6]); void top;
+    const cp0 = CP.map(v3); let q = 0;
+    return (t, dt) => {
+      const k = s.step; q += ((k === 3 ? 1 : 0) - q) * Math.min(1, dt * 3); const sx = q * 0.34 * Math.sin(t * 5.2), bx = q * 0.05 * Math.sin(t * 5.2 - 0.9); W.position.x = sx; W.rotation.z = -sx * 0.09; B.position.set(bx, 0.035 * Math.sin(t * 0.9), 0); B.rotation.z = 0.03 * Math.sin(t * 0.7); cord.position.x = rope.position.x = (sx + bx) / 2; void cp0;
+      F1.forEach(f => f.on = k === 1); F2.forEach(f => f.on = k === 2); L.forEach((l, i) => l.show = k === 0 || (k < 3 && (i === 1 || i === 2))); lm.show = k === 1; lo.show = k === 2; lq.show = lb.show = k === 3; a1.visible = a2.visible = q > 0.4; a1.set([-0.55 + sx, 2.72, 0], [-1.35 + sx, 2.72, 0]); a2.set([0.55 + sx, 2.72, 0], [1.35 + sx, 2.72, 0]);
+    };
+  },
+});

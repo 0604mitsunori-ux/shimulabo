@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/kuuki-mizu.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/kuuki-mizu/">
     <meta property="og:locale" content="ja_JP">
@@ -155,6 +156,7 @@ canvas.lab.light{background:#fff;}
 <p>実際の水も、ものすごく大きな力を加えるとほんのわずかにちぢみますが、その量はとても小さく、このシミュレーターの最大の力（12 kg）でおしても、40 mLの水は約0.004 mLしかちぢみません。注射器の目もりではまったく読み取れないので、「水はおしちぢめられない」と考えてよいのです。</p>
 <h3>空気でっぽうの玉が飛ぶしくみ</h3>
 <p>空気でっぽうは、つつの前と後ろを玉（前玉・後ろ玉）でふさいで、空気をとじこめた道具です。おしぼうで後ろ玉をおしこむと、とじこめた空気がおしちぢめられ、おし返す力が大きくなります。その力が、前玉をつつにとめている力より大きくなったとき、前玉が勢いよくおし出されて飛びます。つつの中に水を入れると、水はおしちぢめられないので、おし返す力をためることができず、前玉は勢いよくは飛びません（水がおし出されるだけです）。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 空気でっぽうは、ちぢんだ空気のおし返す力で玉を飛ばす</p><div class="fig3d-stage" role="img" aria-label="空気でっぽうの3D模型。つつの前と後ろを玉でふさぎ、後ろ玉をおすと、中の空気がおしちぢめられておし返す力が大きくなる。力が大きくなると前玉が勢いよく飛び出す。中が水だと、ちぢまないので力をためられず、前玉がおし出されて水がこぼれるだけ"><div class="load">3Dの図を準備中…</div></div><figcaption>つつを横から見た模型です。空気のつぶの数と大きさ、矢印の長さは模式的で、玉の動きはゆっくり見せています。人や動物に向けて玉を飛ばしてはいけません。</figcaption></figure><!-- fig3d:end -->
 <h3>身の回りの「とじこめた空気」</h3>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>道具</th><th>空気の性質の使い方</th></tr><tr><td>ボール</td><td>中の空気がおしちぢめられ、おし返す力ではずむ</td></tr><tr><td>自転車・自動車のタイヤ</td><td>おしちぢめた空気で重さを支え、でこぼこの衝撃をやわらげる</td></tr><tr><td>エアーマット・プチプチ（緩衝材）</td><td>空気のおし返す力で、物をやさしく受け止める</td></tr><tr><td>空気でっぽう・ペットボトルロケット</td><td>おしちぢめた空気がもとにもどろうとする力で、玉や水を飛ばす</td></tr></table></div>
 <h3>このシミュレーションで単純化していること</h3>
@@ -364,5 +366,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'kuuki-mizu', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=f6892b24').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

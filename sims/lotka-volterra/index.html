@@ -19,13 +19,14 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/lotka-volterra.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/lotka-volterra/">
     <meta property="og:locale" content="ja_JP">
     <meta name="robots" content="index,follow">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "キツネとウサギ 増減シミュレーター", "url": "https://shimulabo.com/sims/lotka-volterra/", "description": "捕食者と獲物が周期的に増減する理由を、数理生態学の方程式で体感。", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "シミュレーション・ラボ", "item": "https://shimulabo.com/lab/"}, {"@type": "ListItem", "position": 3, "name": "キツネとウサギ 増減シミュレーター", "item": "https://shimulabo.com/sims/lotka-volterra/"}]}</script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "なぜ平衡点に落ち着かないの？", "acceptedAnswer": {"@type": "Answer", "text": "ロトカ・ヴォルテラ方程式は摩擦にあたる項を持たないため、振り子と同じでエネルギーが保存され、永遠に振動します。現実には環境収容力（餌の上限）などの項が加わるため、実際の生態系では振動が徐々に小さくなったり、逆に周期が安定したりします。"}}, {"@type": "Question", "name": "キツネの平均数が「ウサギの増殖率」で決まるのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "式を解くと、キツネの平均数は α/β、ウサギの平均数は γ/δ になります。つまりキツネの数はキツネ自身の性質ではなく、餌であるウサギがどれだけ増えるかで決まります。生態系の“意外な連鎖”です。"}}, {"@type": "Question", "name": "数値は現実の個体数？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。単位は相対的なもので、表示は見やすさのために10倍しています。周期や増減のパターンを見る目的でお使いください。"}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "なぜ平衡点に落ち着かないの？", "acceptedAnswer": {"@type": "Answer", "text": "ロトカ・ヴォルテラ方程式は摩擦にあたる項を持たないため、振り子と同じでエネルギーが保存され、永遠に振動します。現実には環境収容力（餌の上限）などの項が加わるため、実際の生態系では振動が徐々に小さくなったり、逆に周期が安定したりします。"}}, {"@type": "Question", "name": "キツネの平均数が「ウサギの増殖率」で決まるのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "式を解くと、キツネの平均数は α/β、ウサギの平均数は γ/(δβ) になります。つまりキツネの数はキツネ自身の性質ではなく、餌であるウサギがどれだけ増えるかで決まります。生態系の“意外な連鎖”です。"}}, {"@type": "Question", "name": "数値は現実の個体数？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。単位は相対的なもので、表示は見やすさのために10倍しています。周期や増減のパターンを見る目的でお使いください。"}}]}</script>
     <!-- ga4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
@@ -102,11 +103,13 @@ canvas.lab.light{background:#fff;}
 
   <article class="article">
 <div class="note" style="border-left:4px solid var(--teal)"><strong>ポイント</strong>：キツネはウサギがいないと餓死し、ウサギはキツネがいないと増え続ける。この2つを式にしただけで、どちらも絶滅せず、<b>一定の周期で増減を繰り返す</b>ことが導けます。増減は「振り子」のように永遠に続き、平衡点に落ち着きません。</div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 ウサギがふえる→おくれてキツネがふえる、のくり返し</p><div class="fig3d-stage" role="img" aria-label="野原のウサギとキツネの数が変わっていく3D図。ウサギがふえる、おくれてキツネがふえる、キツネが多くなってウサギがへる、おくれてキツネがへる、の4つの場面が順番にくり返される。うしろの板のグラフでは、ウサギの山のあとにキツネの山が来る"><div class="load">3Dの図を準備中…</div></div><figcaption>数の動きは、上のシミュと同じ式と、はじめの設定で計算しています。絵の1匹は、シミュの2匹ぶんです。板のグラフは緑＝ウサギ、オレンジ＝キツネで、キツネの線は見やすいように縦に2.6倍にのばしています。</figcaption></figure><!-- fig3d:end -->
 <h2>この画面の裏で解いている式</h2>
 <div class="note">dR/dt = αR − βRF　（ウサギ：自然に増え、キツネに会うと減る）<br>dF/dt = δβRF − γF　（キツネ：ウサギを食べると増え、自然に減る）</div>
 <p>R がウサギ、F がキツネの数です。式の中身は「ウサギとキツネが出会う回数は R×F に比例する」というだけ。この“出会いの項”が2つの種を結びつけ、周期的な振動を生みます。本シミュレーターはこの式をルンゲ＝クッタ法で数値積分しています（δ＝0.1で固定）。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 「輪の図」と「波のグラフ」は、同じ1本の線を別の向きから見たもの</p><div class="fig3d-stage" role="img" aria-label="ウサギの数・キツネの数・時間の3つの向きを持つ箱の中に、らせんの線がえがかれた3D図。正面から見ると輪、横から見るとキツネの数の波、上から見るとウサギの数の波に見える"><div class="load">3Dの図を準備中…</div></div><figcaption>上のシミュのはじめの設定で、増減3回ぶんを計算した線です。白い玉が「いま」を表します。指で回して、好きな向きからも見られます。</figcaption></figure><!-- fig3d:end -->
 <h2>スライダーで何が起きるか</h2>
-<div class="tbl-scroll"><table class="seo-table"><tr><th>操作</th><th>起きること</th></tr><tr><td>ウサギの増殖率 α を上げる</td><td>波の山が高くなり、周期が短くなる。キツネの平均数（＝α/β）が増える</td></tr><tr><td>捕食率 β を上げる</td><td>キツネが効率よく食べるので、キツネの平衡数は減る（意外）。波が激しくなる</td></tr><tr><td>キツネの死亡率 γ を上げる</td><td>ウサギの平衡数（＝γ/δ）が増える。キツネが減りやすく、ウサギ天国に近づく</td></tr><tr><td>キツネを半分に減らす</td><td>ウサギが一時的に急増→餌が増えたキツネが元以上に増える→ウサギ激減。“駆除の逆効果”</td></tr></table></div>
+<div class="tbl-scroll"><table class="seo-table"><tr><th>操作</th><th>起きること</th></tr><tr><td>ウサギの増殖率 α を上げる</td><td>波の山が高くなり、周期が短くなる。キツネの平均数（＝α/β）が増える</td></tr><tr><td>捕食率 β を上げる</td><td>キツネが効率よく食べるので、キツネの平衡数は減る（意外）。波が激しくなる</td></tr><tr><td>キツネの死亡率 γ を上げる</td><td>ウサギの平衡数（＝γ/(δβ)）が増える。キツネが減りやすく、ウサギ天国に近づく</td></tr><tr><td>キツネを半分に減らす</td><td>ウサギが一時的に急増→餌が増えたキツネが元以上に増える→ウサギ激減。“駆除の逆効果”</td></tr></table></div>
 <h2>現実で観測された「10年周期」</h2>
 <p>カナダのハドソン湾会社が19世紀から残した毛皮の取引記録では、カンジキウサギとカナダオオヤマネコの捕獲数が<b>約10年周期</b>で増減しており、この方程式の予測と驚くほど一致します。第一次世界大戦中にアドリア海で漁獲が減った際、サメなど捕食魚の割合が増えた現象を説明するために、数学者ヴォルテラがこの式を導いたのが始まりです。</p>
 <p>害虫駆除で「殺虫剤を撒いたら害虫が前より増えた」という現象（駆除の逆効果）も、この式で説明できます。殺虫剤が害虫だけでなく天敵も減らすため、回復の早い害虫が先に増え、天敵が追いつく前に大発生するのです。</p>
@@ -114,7 +117,7 @@ canvas.lab.light{background:#fff;}
     <h2>引用・転載について</h2>
     <p>本ページのシミュレーション結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業や社内資料への引用を歓迎します。事前連絡は不要です。</p>
     <div class="note">推奨クレジット表記：<code>出典：シミュラボ「キツネとウサギ 増減シミュレーター」 https://shimulabo.com/sims/lotka-volterra/</code></div>
-    <h2>よくある質問</h2><dl class="faq"><dt>なぜ平衡点に落ち着かないの？</dt><dd>ロトカ・ヴォルテラ方程式は摩擦にあたる項を持たないため、振り子と同じでエネルギーが保存され、永遠に振動します。現実には環境収容力（餌の上限）などの項が加わるため、実際の生態系では振動が徐々に小さくなったり、逆に周期が安定したりします。</dd><dt>キツネの平均数が「ウサギの増殖率」で決まるのはなぜ？</dt><dd>式を解くと、キツネの平均数は α/β、ウサギの平均数は γ/δ になります。つまりキツネの数はキツネ自身の性質ではなく、餌であるウサギがどれだけ増えるかで決まります。生態系の“意外な連鎖”です。</dd><dt>数値は現実の個体数？</dt><dd>いいえ。単位は相対的なもので、表示は見やすさのために10倍しています。周期や増減のパターンを見る目的でお使いください。</dd></dl>
+    <h2>よくある質問</h2><dl class="faq"><dt>なぜ平衡点に落ち着かないの？</dt><dd>ロトカ・ヴォルテラ方程式は摩擦にあたる項を持たないため、振り子と同じでエネルギーが保存され、永遠に振動します。現実には環境収容力（餌の上限）などの項が加わるため、実際の生態系では振動が徐々に小さくなったり、逆に周期が安定したりします。</dd><dt>キツネの平均数が「ウサギの増殖率」で決まるのはなぜ？</dt><dd>式を解くと、キツネの平均数は α/β、ウサギの平均数は γ/(δβ) になります。つまりキツネの数はキツネ自身の性質ではなく、餌であるウサギがどれだけ増えるかで決まります。生態系の“意外な連鎖”です。</dd><dt>数値は現実の個体数？</dt><dd>いいえ。単位は相対的なもので、表示は見やすさのために10倍しています。周期や増減のパターンを見る目的でお使いください。</dd></dl>
   </article>
 
 <!-- rika-links:start -->
@@ -221,5 +224,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'lotka-volterra', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=ebbed02d').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

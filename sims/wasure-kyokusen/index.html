@@ -20,6 +20,7 @@
 <meta property="og:description" content="復習なし／ありで1ヶ月後の定着率を比較。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/wasure-kyokusen/">
     <meta property="og:locale" content="ja_JP">
@@ -93,7 +94,8 @@
 
   <article class="article">
     <h2>忘却曲線と分散学習</h2>
-    <div class="note"><strong>目安</strong><br>復習しないと1ヶ月後の定着は約2割。翌日・1週間後・1ヶ月後など間隔をあけて復習（分散学習）すると、約9割を保てると言われます。</div>
+    <div class="note"><strong>目安</strong><br>復習しないと1ヶ月後の定着は約2割。翌日・1週間後・1ヶ月後など間隔をあけて復習（分散学習）すると、約9割を保てると言われます（人や覚える内容で大きく変わる、おおよその目安です）。</div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 復習するたびに、忘れる坂がゆるやかになる</p><div class="fig3d-stage" role="img" aria-label="覚えている量を坂の高さで表した3Dの図。復習なしの坂は急に下がり1ヶ月後に約2割、翌日・1週間後・1ヶ月後に復習した坂は、そのたびに上にもどって下がり方がゆるやかになり、約9割が残る"><div class="load">3Dの図を準備中…</div></div><figcaption>横は時間（はじめの数日を広げてあります）、高さは覚えている量です。赤＝復習なし、黄＝翌日に1回だけ、緑＝翌日・1週間後・1ヶ月後の3回。復習なしの坂はエビングハウスの式で計算し、復習ありの坂は上の目安に合わせた模式図です。個人差や覚える内容で変わります。</figcaption></figure><!-- fig3d:end -->
     <p>「忘れる前に復習」より「忘れかけた頃に復習」が効果的。授業の最後の振り返り、翌日の小テスト、週末のまとめ——タイミングを設計すると定着がぐっと上がります。</p>
     <h2>よくある質問</h2><dl class="faq"><dt>正確な数値？</dt><dd>研究にもとづく目安です。個人差や内容で変わります。</dd><dt>データは送信されますか？</dt><dd>いいえ。計算はすべてブラウザ内で完結します。</dd></dl>
   </article>
@@ -146,5 +148,8 @@
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'wasure-kyokusen', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=082f4ea6').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

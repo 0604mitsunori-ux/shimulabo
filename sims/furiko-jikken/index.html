@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/furiko-jikken.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/furiko-jikken/">
     <meta property="og:locale" content="ja_JP">
@@ -144,6 +145,7 @@ canvas.lab.light{background:#fff;}
 <h3>振り子の長さと1往復の時間（早見表）</h3>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>振り子の長さ</th><th>10往復の時間</th><th>1往復の時間（10往復÷10）</th></tr><tr><td>10cm</td><td>6.35秒</td><td>0.64秒</td></tr><tr><td>20cm</td><td>8.98秒</td><td>0.90秒</td></tr><tr><td>25cm</td><td>10.04秒</td><td>1.00秒</td></tr><tr><td>30cm</td><td>10.99秒</td><td>1.10秒</td></tr><tr><td>40cm</td><td>12.69秒</td><td>1.27秒</td></tr><tr><td>50cm</td><td>14.19秒</td><td>1.42秒</td></tr><tr><td>60cm</td><td>15.55秒</td><td>1.56秒</td></tr><tr><td>70cm</td><td>16.79秒</td><td>1.68秒</td></tr><tr><td>75cm</td><td>17.38秒</td><td>1.74秒</td></tr><tr><td>80cm</td><td>17.95秒</td><td>1.80秒</td></tr><tr><td>90cm</td><td>19.04秒</td><td>1.90秒</td></tr><tr><td>100cm</td><td>20.07秒</td><td>2.01秒</td></tr></table></div>
 <p>このシミュレーションでは、高校の物理で学ぶ単振り子の式 <b>T＝2π√(L÷g)</b>（T：1往復の時間〔秒〕、L：振り子の長さ〔m〕、g：重力加速度 9.8m/s²）で時間を計算しています。この式には、おもりの重さも振れ幅も入っていません。長さを4倍にすると、1往復の時間は2倍になります。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 同時にふると、長さがちがうものだけ、ずれていく</p><div class="fig3d-stage" role="img" aria-label="3つの振り子を同時にふる3D図。おもりの重さや振れ幅を変えても、1往復はどれも1.42秒でそろったまま。長さを25cm・50cm・100cmに変えると、1.00秒・1.42秒・2.01秒とちがい、動きがずれていく"><div class="load">3Dの図を準備中…</div></div><figcaption>実際と同じ速さで動きます。重さと振れ幅をくらべるときの長さは50cmです。おもりは見やすいように大きめにかき、振れ幅によるごく小さな差は入れていません。</figcaption></figure><!-- fig3d:end -->
 <h3>振れ幅が大きいと、ほんの少し長くなる（高校で学ぶ内容）</h3>
 <p>上の式は、振れ幅が小さいときに成り立つ式です。くわしく計算すると、振れ幅が大きいほど1往復の時間はほんの少し長くなり、振れ幅30°では約1.7%長くなります（長さ1mの振り子なら、10往復で約0.35秒）。小学校の実験くらいの振れ幅では、手で計るずれと同じくらいの小さな差なので、「振れ幅では変わらない」と考えてよいです。このシミュレーションでは、振れ幅による差は入れていません。</p>
 <h3>このシミュレーションで単純にしていること・実験の注意</h3>
@@ -340,5 +342,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'furiko-jikken', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=1ca873a5').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

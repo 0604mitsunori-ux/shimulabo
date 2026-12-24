@@ -19,6 +19,7 @@
 <meta property="og:description" content="字の意味にひっぱられずに、インクの色を答えられる？頭のブレーキを時間で測る。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
 <!-- adsense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
      crossorigin="anonymous"></script>
@@ -146,9 +147,11 @@
     <h2>ストループ効果とは</h2>
     <p>字の意味と色がちがうと、色の名前を言うのが遅くなる現象です。1935年、アメリカのストループは、赤・青・緑・茶・紫の名前を、わざとちがう色のインクで印刷しました。大学生にインクの色を100個言ってもらうと、色の四角なら平均63.3秒だったのが、字と色がちがうと110.3秒、<b>74%も長く</b>なりました。一方、字を読むだけなら、色がちがっても2.3秒（5.6%）しか長くなりませんでした（Stroop 1935）。</p>
     <p>ストループは、字を読むことのほうが、色の名前を言うことより、ずっとたくさん練習してきたからだと考えました。8日間、1日200回の練習で、このじゃまは小さくなりましたが、なくなりはしませんでした。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 「読む」が先に着いて、「色」のじゃまをする</p><div class="fig3d-stage" role="img" aria-label="字を読む太い道と、色の名前を言う細い道の2本が、答えの出口でいっしょになる3Dの図。字と色が同じならすぐ答えられる。青いインクの「あか」では、読んだ「あか」が先に着いて出口をふさぎ、止めてから「青」を通すので答えがおそくなる"><div class="load">3Dの図を準備中…</div></div><figcaption>ストループの考え（読むほうが、ずっとたくさん練習してきた）を、道にたとえた図です。脳の中に本当の道があるわけではなく、道の太さや速さは模式的です。</figcaption></figure><!-- fig3d:end -->
 
     <h2>脳のブレーキ役と見張り役</h2>
     <p>色を言う準備をするときは、脳の前のほうの横（背外側前頭前野）が働き、字と色がちがう問題に答えるときは、前のほうの内側（前帯状皮質）が働くことが分かっています（MacDonald ほか 2000）。読むくせにブレーキをかける役と、まちがいそうなときに知らせる見張り役です。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 ブレーキ役は脳の外がわ、見張り役は内がわにある</p><div class="fig3d-stage" role="img" aria-label="脳の3Dの模型。ブレーキ役の背外側前頭前野は、脳の前のほうの横（外がわ）にある。左半分をはずすと、見張り役の前帯状皮質が、前のほうの内側に見える"><div class="load">3Dの図を準備中…</div></div><figcaption>色のついた所が、おおよその場所です（ブレーキ役＝背外側前頭前野、見張り役＝前帯状皮質）。脳の形と、色をつけた範囲は模式図。左を向いた人の脳を、左から見ています。</figcaption></figure><!-- fig3d:end -->
 
     <h2>ブレーキの力とIQ</h2>
     <p>頭をコントロールする力を「ブレーキ（つい出る反応を止める）」「切りかえ」「更新（覚えたものを入れかえる）」に分けると、IQと強くつながっていたのは「更新」で、ブレーキと切りかえは、ほかの力の分をそろえるとつながりが小さくなりました（Friedman ほか 2006）。頭のブレーキは、IQとは別の力なのです。</p>
@@ -307,5 +310,8 @@ const NOU = (() => {
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'stroop-test', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=9dc21c48').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

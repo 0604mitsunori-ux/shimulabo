@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/building-quake.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/building-quake/">
     <meta property="og:locale" content="ja_JP">
@@ -105,10 +106,12 @@ canvas.lab.light{background:#fff;}
 <h2>この画面のモデル</h2>
 <p>各階を「質点」、柱を「ばね」とみなし、階数分の質点をばねで直列につないだ「せん断型多質点モデル」で計算しています。地面を横に揺らすと、1階から順に力が伝わり、ビル全体がしなります。これは実際の耐震設計で最初に用いる標準的なモデルです。</p>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>階数（高さ）</th><th>固有周期の目安</th><th>揺れやすい地震</th></tr><tr><td>1〜5階（〜15m）</td><td>0.1〜0.5秒</td><td>直下型の短い周期の揺れに共振。ガタガタと激しく揺れる</td></tr><tr><td>10〜20階（30〜70m）</td><td>0.6〜2秒</td><td>多くの地震のエネルギーが集中する帯域</td></tr><tr><td>30〜60階（100〜250m）</td><td>3〜7秒</td><td>遠くの巨大地震の長周期地震動に共振。ゆっくり大きく、長く揺れる</td></tr></table></div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 地震のゆれの周期が合ったビルだけが、大きくゆれる</p><div class="fig3d-stage" role="img" aria-label="5階・15階・35階建てのビルを同じ地面の上でゆらす3D図。約0.4秒周期の速いゆれでは5階建てが、約1.3秒では15階建てが、約3秒のゆっくりしたゆれでは35階建てが共振して大きくゆれ、ほかのビルのゆれは小さい"><div class="load">3Dの図を準備中…</div></div><figcaption>固有周期は、本文と同じ「0.025秒×高さ（1階3.5m）」で計算（5階 約0.4秒・15階 約1.3秒・35階 約3秒）。赤い線は、共振した屋上のゆれ幅です。ゆれ幅は大きく描き、ビルのゆれ方は簡単な形にしています。</figcaption></figure><!-- fig3d:end -->
 <h2>長周期地震動：高層ビルが遠くの地震で揺れる理由</h2>
 <p>2011年の東北地方太平洋沖地震では、震源から700km離れた大阪の55階建てビルが最上階で<b>約2.7m</b>（片側1.3m超）揺れ、10分以上揺れ続けました。短い周期の揺れは距離とともに減衰しますが、周期数秒の長周期地震動は減衰しにくく、堆積盆地（関東平野・大阪平野）で増幅されます。それが高層ビルの固有周期と一致したのです。</p>
 <h2>制振ダンパーのはたらき</h2>
 <p>共振を防ぐには周期をずらすか、揺れのエネルギーを吸収する「減衰」を増やします。オイルダンパー・粘弾性ダンパー・屋上の巨大なおもり（同調質量ダンパー）などがこの役割で、台北101の660トンの鉄球が有名です。本ページの「制振ダンパーの効き」を上げると、共振時の増幅率が急激に下がることが確認できます。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 制振はゆれを吸いとり、免震はゆれを上に伝えにくくする</p><div class="fig3d-stage" role="img" aria-label="同じ高さのビル3つを同じゆれでくらべる3D図。そのままのビルは大きくゆれる。制振のビルは、中のダンパーがのびちぢみしてゆれを吸いとる。免震のビルは、下のゴムの層だけがずれて、上のビルはあまり動かない"><div class="load">3Dの図を準備中…</div></div><figcaption>しくみを表した模式図です。ビルの中が見えるように壁をすき通らせ、ゆれ幅は大きく描いています。実際の建物では、地震のゆれ方や建物のつくりで効き目が変わります。</figcaption></figure><!-- fig3d:end -->
 
     <h2>引用・転載について</h2>
     <p>本ページのシミュレーション結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業や社内資料への引用を歓迎します。事前連絡は不要です。</p>
@@ -206,5 +209,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'building-quake', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=fa967d80').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

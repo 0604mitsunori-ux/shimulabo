@@ -1,0 +1,5 @@
+{"cams": [["persp", "ななめから"], ["top", "真上から（上の図と同じ）"], ["side", "横から（波の高さが分かる）"]],
+ "legend": "上の図の色の濃淡（明るい＝高い、暗い＝低い）を、そのまま水面の高さにして立体で見せています。上の図をタップして波を起こすと、同じ波がここでも動きます。「自動でしずくを落とす」「静める」「水の粘り」とも連動します。高さは見やすいように大きく誇張しています。",
+ "hook": ["    let auto=false,f=0;", "    let auto=false,f=0;window.__ripple={GW:GW,GH:GH,st:()=>({h:prev})};"],
+ "dark": true,
+ "anchor": "<p style=\"text-align:center;color:var\\(--ink-2\\);font-size:13px;margin-top:14px;\">.*?</p>"}

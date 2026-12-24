@@ -19,6 +19,7 @@
 <meta property="og:description" content="モスキート音で聴力年齢をチェック。何kHzまで聞こえる？">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
 <!-- adsense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
      crossorigin="anonymous"></script>
@@ -103,6 +104,7 @@
     <div class="note"><strong>これは何？</strong>：だんだん高くなる音を再生し、聞こえる最高周波数で聴力年齢の目安を測ります。<br><b>※あくまで簡易的な目安です。聞こえに不安がある場合は耳鼻咽喉科を受診してください。音量は小さめから始めてください。</b></div>
     <h2>モスキート音と聴力年齢</h2>
     <p>人の可聴域は加齢とともに高音側から狭まり、若い人は20kHz近くまで聞こえても、年齢が上がると15kHz、12kHzと聞こえにくくなります。これを利用したのが「モスキート音」。スマホやPCのスピーカーでは高音が出にくいことがあるため、イヤホン・ヘッドホンの使用がおすすめです。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 高い音は、耳の奥の「うずまき」の入口で感じている</p><div class="fig3d-stage" role="img" aria-label="耳の穴から鼓膜、3つの小さな骨、うずまき形の蝸牛までの3Dの図。蝸牛の中の膜は、高い音では入口の近く、低い音では奥が大きくゆれる。年をとると入口側の細胞から弱りやすく、高い音から聞こえにくくなる"><div class="load">3Dの図を準備中…</div></div><figcaption>殻はすき通らせて、中の膜（基底板）を見せています。オレンジ＝大きくゆれている所、膜の上のつぶ＝ゆれを感じ取る細胞（有毛細胞）、灰色の短いつぶ＝弱った細胞。ゆれる場所は人の耳の研究の式（Greenwood 1990）で計算しました。ゆれの大きさ・速さ、細胞の数は模式的です。</figcaption></figure><!-- fig3d:end -->
     <!-- rika-figs:start -->
 <div class="rika-figs">
   <figure class="rika-fig" id="zu1">
@@ -192,5 +194,8 @@
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'mosquito-on', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=45a8419b').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/coriolis-henseifu.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/coriolis-henseifu/">
     <meta property="og:locale" content="ja_JP">
@@ -97,6 +98,14 @@ canvas.lab.light{background:#fff;}
       <div class="lab-stats"><div class="stat"><div class="k">円盤の1周</div><div class="v" id="s1">—</div></div><div class="stat"><div class="k">ふちに届くまで</div><div class="v" id="s2">—</div></div><div class="stat"><div class="k">曲がって見える角度</div><div class="v accent" id="s3">—</div></div><div class="stat"><div class="k">曲がる向き</div><div class="v" id="s4">—</div></div></div>
     </div>
     <p class="lab-legend">図の上のタブ（または「見るもの」）で3つの図を切りかえます。①左は外から見た円盤、右は円盤といっしょに回る人から見た円盤で、赤い線が玉の通り道、紫の矢印がコリオリの力です。円盤をタップしても玉を投げられます。②左は地球と緯度（赤い線）、f＝2Ωsinφ のグラフ、右は低気圧（L）と高気圧（H）のまわりの空気の動き（線は空気の通った跡）。地球やグラフをなぞると緯度が変わります。③左は地球の断面の3つの循環、右は地上の風の向き（年平均のモデル）。どちらもなぞると緯度が変わります。②③の空気の動きと速さは向きを示すためのモデルで、実際の値ではありません。</p>
+<!-- sky3d:start -->
+    <div class="v3d-block" style="width:100%;margin-top:18px;">
+      <h3 style="margin:0 0 8px;font-size:15px;">🧊 3Dで見る（ドラッグで回転・上の操作と連動）</h3>
+      <div class="view3d" id="view3d"><div class="load">3D模型を読み込み中…</div><div class="hud" id="hud3d" style="display:none"></div></div>
+      <div class="cam-row" id="camRow3d"><button data-v="out" class="on">外から（止まった視点）</button><button data-v="rot">いっしょに回る視点</button><button data-v="top">真上（北極の上）から</button></div>
+      <p class="lab-legend" style="margin-top:6px;">上の図と同じ設定・同じ動きを立体にしています。①は回る円盤（半径1 m）で、「外から（止まった視点）」では玉がまっすぐ進んで円盤が回り、「いっしょに回る視点」では円盤が止まって見え、玉が曲がって見えます（赤い線＝円盤の上に残る玉の跡、灰色の線＝外から見た玉の通り道、紫＝コリオリの力の向きと、それた角度）。②③は自転する地球儀で、赤い輪が選んだ緯度です。②は、その緯度の低気圧（青）と高気圧（オレンジ）のまわりの空気の動きで、上の図と同じ粒を地面に置いています。③の矢印は地上の風（貿易風・偏西風・極偏東風。年平均のモデル）、左右のふちの輪は大気の3つの循環で、どの向きから見ても断面が見える所に置いています。地球の自転は1日を16秒に早回しし、大気の厚さ・風の矢印・低気圧と高気圧の大きさは誇張しています。</p>
+    </div>
+<!-- sky3d:end -->
     <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
     <div class="share-row">
       <button class="btn btn-ghost" id="fsBtn" hidden>⛶ 全画面で表示</button>
@@ -426,6 +435,7 @@ canvas.lab.light{background:#fff;}
   $('ws').addEventListener('input',draw);
   $('throw').addEventListener('click',()=>{ if(mode!==0) setMode(0); newThrow(); });
   $('clr').addEventListener('click',()=>{ throws=[]; draw(); });
+  window.__cori={st:()=>({mode:mode,lat:lat,ang:ang,throws:throws,parts:parts,mparts:mparts,phase:phase}),om:om,vb:vb,uvw:uvw,band:band,fval:fval,latName:latName,sci:sci};
   latLabel(); instantThrow(); setMode(mode);
   function loop(ts){ const dt=Math.min(0.05,(ts-(last||ts))/1000); last=ts;
     if(mode===0){ const sd=dt*SLOW; ang=(ang+om()*sd)%(2*Math.PI*1000); throws.forEach(t=>stepThrow(t,sd)); } else if(mode===1) stepParts(dt); else stepMap(dt);
@@ -444,6 +454,9 @@ canvas.lab.light{background:#fff;}
   $('copyBtn').addEventListener('click', async () => { try{ await navigator.clipboard.writeText((SHARE||document.title)+'\n'+location.href); $('copyBtn').textContent='コピーしました ✓'; setTimeout(()=>$('copyBtn').textContent='結果をコピー',1600);}catch{alert(SHARE);} });
 })();
 </script>
+<!-- sky3d-loader:start -->
+<script>(()=>{const el=document.getElementById('view3d');if(!el)return;const go=()=>import('./view3d.js?v=1').catch(()=>{const l=el.querySelector('.load');if(l)l.textContent='3D表示を読み込めませんでした';});if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();go();}},{rootMargin:'300px'});io.observe(el);}else go();})();</script>
+<!-- sky3d-loader:end -->
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'coriolis-henseifu', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>

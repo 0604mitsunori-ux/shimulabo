@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/tensha-honyaku-genkaku.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/tensha-honyaku-genkaku/">
     <meta property="og:locale" content="ja_JP">
@@ -134,8 +135,10 @@ canvas.lab.light{background:#fff;}
 </ul>
 <h3>だれが、何を読んで、どちらへ進むか</h3>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>はたらくもの</th><th>読み取るもの</th><th>進む向き</th><th>合成するもの</th><th>どこで終わるか</th></tr><tr><td>RNAポリメラーゼ</td><td>DNAの鋳型鎖</td><td>鋳型鎖を 3′→5′ の向きに読む</td><td>mRNA（5′→3′ の向きに伸びる）</td><td>転写終結部位</td></tr><tr><td>リボソーム</td><td>mRNAのコドン</td><td>mRNAを 5′→3′ の向きに進む</td><td>ポリペプチド鎖</td><td>終止コドン</td></tr></table></div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 DNAは少しだけほどけ、片方の鎖だけが写し取られる</p><div class="fig3d-stage" role="img" aria-label="RNAポリメラーゼがDNAの二重らせんにつき、中の所だけ2本の鎖に分け、下の鋳型鎖に合うRNAの部品を1つずつつないでmRNAをのばしながら右へ進む3Dの図。通りすぎたうしろのDNAは、また二重らせんにもどる"><div class="load">3Dの図を準備中…</div></div><figcaption>うすい青＝もう一方の鎖、青＝鋳型鎖、オレンジ＝mRNA、紫＝RNAポリメラーゼ。鎖から出ている短い棒が塩基で、色は A赤・T黄・G緑・C水色・Uピンクです。らせんの向き（右まき）と1回転に約10塩基対という割合は実物に合わせ、太さや酵素の形は模式的にかいています。</figcaption></figure><!-- fig3d:end -->
 <h3>原核生物と真核生物のちがい</h3>
 <div class="tbl-scroll"><table class="seo-table"><tr><th></th><th>原核生物</th><th>真核生物</th></tr><tr><td>転写の場所</td><td>細胞質基質（核膜がない）</td><td>核の中</td></tr><tr><td>翻訳の場所</td><td>細胞質基質</td><td>細胞質基質（リボソーム）</td></tr><tr><td>転写と翻訳の関係</td><td>転写の途中で翻訳が始まる（同時に進む）</td><td>転写が終わり、mRNAが核の外へ出てから翻訳される</td></tr><tr><td>転写後の加工</td><td>ふつう行われない</td><td>スプライシングなどを受けてmRNAになる</td></tr></table></div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 核膜があるかどうかで、「写す」と「訳す」の順番が変わる</p><div class="fig3d-stage" role="img" aria-label="原核生物では、RNAポリメラーゼがmRNAをのばしている途中に、リボソームが次々とついてタンパク質をつくる。真核生物では、核の中でRNAがつくられ、核膜孔を通って外へ出たあとに、リボソームがついてタンパク質をつくる。この2つを切りかえて見せる3Dの図"><div class="load">3Dの図を準備中…</div></div><figcaption>紫＝RNAポリメラーゼ、オレンジ＝mRNA、茶色＝リボソーム、色のついた玉のつながり＝できていくタンパク質（ポリペプチド鎖）。同じmRNAからできるので、どの鎖も色の並びが同じです。大きさの比は模式的で、核は手前を切り取ってかいています。</figcaption></figure><!-- fig3d:end -->
 <div class="note" style="border-left:4px solid var(--teal)"><strong>ポイント</strong>：翻訳に必要なのは「mRNAの全部」ではなく、リボソームが結合する部分と開始コドンです。原核生物では核膜がなく、できたばかりのmRNAにすぐリボソームが近づけるので、転写が終わる前に翻訳を始められます。</div>
 <h3>このシミュレーターのモデル</h3>
 <p>mRNAは113塩基（翻訳される部分は26コドン）の、1つのタンパク質をコードする短い模式的な遺伝子です。塩基配列とアミノ酸の対応は遺伝暗号表にしたがっています（アミノ酸は Met＝メチオニン、Ala＝アラニン のように3文字の略号で表示）。細菌の開始コドンに対応するのは、正確にはホルミル基のついたメチオニンですが、ここではメチオニンとしています。実際の遺伝子はずっと長く、RNAポリメラーゼは1秒に数十塩基、リボソームは1秒に十数個のアミノ酸をつなぎます。DNAの二重らせんがほどける様子、リボソームの中の細かい構造、tRNAの立体的な形は省略しています。</p>
@@ -342,5 +345,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'tensha-honyaku-genkaku', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=bfe16c43').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/aurora-yohou.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/aurora-yohou/">
     <meta property="og:locale" content="ja_JP">
@@ -83,7 +84,9 @@
   <article class="article">
     <h2>このメーターについて</h2>
     <p>Kp指数は地磁気の乱れを0〜9で表す国際指標で、数字が大きいほどオーロラが低緯度まで降りてきます。ふだんの日本では無縁ですが、Kp8〜9級の巨大磁気嵐が起きると、北海道でも地平線が赤く染まる「低緯度オーロラ」が観測されることがあります。実際に2024年5月の巨大磁気嵐では、北海道各地で赤いオーロラが撮影されました。このメーターは米海洋大気庁（NOAA）の公開データをそのまま表示しています。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 地磁気が荒れるほど、オーロラの輪は低い緯度まで広がる</p><div class="fig3d-stage" role="img" aria-label="太陽の風と地球の磁場の3D図。太陽から飛んできた粒は地球の磁場に受け流される。夜の側にたまった粒が磁力線にそって北極と南極のまわりへおり、輪の形に光る。Kpの数字が大きくなると、輪が低い緯度へ広がって北海道に近づく"><div class="load">3Dの図を準備中…</div></div><figcaption>磁場の形、粒、輪の高さは、見やすいように大きくした模式図です。輪の大きさは、米NOAAの目安（Kpが1上がると、磁気の緯度で約2度ずつ低くなる）で動かしています。</figcaption></figure><!-- fig3d:end -->
     <div class="note">Kpが高い夜に狙うなら、北の空が開けた暗い場所で「地平線近くの赤い光」を探すのがコツです。肉眼より先にスマホの夜景モードに写ることが多いです。</div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 遠くのオーロラは、高い所の赤い光が地平線の上に残る</p><div class="fig3d-stage" role="img" aria-label="地球を切った3D図。オーロラの下の方は緑、約300キロメートルより上は赤く光る。北海道から約1600キロメートル先のオーロラを見ると、地球が丸いため低い所は地平線の下にかくれ、高い所の赤い光が北の地平線の近くに見える"><div class="load">3Dの図を準備中…</div></div><figcaption>地球の丸みとオーロラの高さは同じ縮尺です（人の大きさは強調）。色の高さは米NOAAの解説、北海道からのきょり（約1,600km）はKp8のときの計算のめやすです。</figcaption></figure><!-- fig3d:end -->
     <h2>引用・転載について</h2>
     <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・社内資料への引用を歓迎します。事前連絡は不要です。</p>
     <div class="note">推奨クレジット表記：<code>出典：シミュラボ「オーロラ予報メーター」 https://shimulabo.com/sims/aurora-yohou/</code><br>Webでご利用の際は上記URLへのリンク設置をお願いします。</div>
@@ -165,5 +168,8 @@
 <script>ShareCounter.initSim({ simId:'aurora-yohou', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/result-fx.js?v=4"></script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=e00248bc').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

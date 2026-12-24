@@ -19,6 +19,7 @@
 <meta property="og:description" content="食べて、増えて、突然変異。エサ・天敵・寒さを変えると、残る「速さ」「大きさ」「視野」が変わっていく様子を観察。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/shinka-sim/">
     <meta property="og:locale" content="ja_JP">
@@ -197,6 +198,7 @@
 <p>このシミュレーターのプログラムは、どの形質が「良い」かをいっさい知りません。決まりにしているのは、ダーウィンが『種の起源』（1859年）で説明した自然選択の、3つの要素だけです。</p>
 <div class="note"><strong>自然選択の3要素（このシミュレーターの中心になる決まり）</strong><br>①<b>変異</b>：子の形質（速さ・大きさ・視野）は、親からほんの少し、でたらめにずれることがある<br>②<b>遺伝</b>：そのずれは、子に受けつがれる<br>③<b>選択</b>：エサを見つけられない生き物や、天敵からにげられない生き物は、子を残す前に死ぬ</div>
 <p>たったこれだけで、環境に合った形質が世代を追うごとに「勝手に」増えていきます。グラフの線が動いていくなら、それは、だれも設計していない進化が、今あなたのブラウザの中で起きているということです。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 変わるのは1ぴきの体ではなく、世代ごとの群れ</p><div class="fig3d-stage" role="img" aria-label="ひれの長さが少しずつちがう12ひきの生き物の3Dの図。天敵が来ると、おそい子ほど食べられやすく、ひれの長い子が多めに残る。残った子が自分に似た子を産み、何世代もくり返すと、群れのほとんどがひれの長い子になる"><div class="load">3Dの図を準備中…</div></div><figcaption>青いほどひれが短く、赤いほどひれが長い生き物です。天敵がいる場合の例で、数やひれの長さは、しくみを見せるための模式です。</figcaption></figure><!-- fig3d:end -->
 
 <h2>環境を変えると、残る形質が変わる</h2>
 <p>6つの世界と氷河期を、それぞれ20回ずつ、14,000コマ（およそ59世代）動かして、最後の平均を出しました。数字は、はじめを×1としたときの倍率です。</p>
@@ -243,6 +245,7 @@
 <p>2004年の日照りでは、逆のことが起きました。大きな種をめぐって、体の大きい別の種類のフィンチ（オオガラパゴスフィンチ）と取り合いになり、ガラパゴスフィンチは、くちばしの小さい鳥のほうが生き残りました（Grant &amp; Grant 2006）。環境が変わると、残る形質の向きも変わるのです。</p>
 <h3>オオシモフリエダシャクの工業暗化</h3>
 <p>イギリスのガの一種、オオシモフリエダシャクには、白っぽい型と黒い型があります。生きた黒い型がはじめてつかまったのは、1848年のマンチェスターです。工場のけむりで木の幹が黒くなった地域で黒い型が増え、1895年までに、マンチェスターでは98%が黒い型になりました。その後、空気がきれいになるにつれて、黒い型は1962年ごろからへり続けています。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 木の色が変わると、残りやすいガの色も変わる</p><div class="fig3d-stage" role="img" aria-label="木の幹にとまった白っぽいガと黒いガの3Dの図。明るい幹では黒いガが目立って鳥に食べられやすく、けむりで黒くなった幹では白っぽいガが目立って食べられやすい。世代が進むと、群れのほとんどが黒いガになる"><div class="load">3Dの図を準備中…</div></div><figcaption>ガの大きさ・数・とまる場所は、見やすくした模式図です。1ぴきのガの色が変わったのではなく、黒いガの割合が増えました。</figcaption></figure><!-- fig3d:end -->
 <p>マジェラスは2001年から2007年にケンブリッジで、4,864ひきのガを使った実験をしました。その結果は2012年に発表され、鳥に食べられやすさのちがい（見つかりにくい色のガが生き残る）が、黒い型の増減の原因であることを支える、いちばん直接的な証拠とされています（Cook ほか 2012）。</p>
 <h3>寒い地域の動物は体が大きい（ベルクマンの法則）</h3>
 <p>このシミュレーターの「寒いと大きい体が有利」という決まりは、ベルクマンの法則をもとにしています。ドイツの生物学者ベルクマンが1847年にまとめたもので、近いなかまの動物では、寒い地域にすむものほど体が大きいことが多い、という決まりです。大きい動物は、体の体積にくらべて表面積が小さいので、熱がにげにくいと説明されます。ほ乳類や鳥類の多くで当てはまりますが、例外もあり、この法則には反対の意見もあります。</p>
@@ -942,5 +945,8 @@
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'shinka-sim', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=3593cea3').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

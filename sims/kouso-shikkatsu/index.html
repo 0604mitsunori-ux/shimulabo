@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/kouso-shikkatsu.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/kouso-shikkatsu/">
     <meta property="og:locale" content="ja_JP">
@@ -108,6 +109,7 @@ canvas.lab.light{background:#fff;}
 
 <h2>このシミュレーションでわかること</h2>
 <p>酵素はタンパク質でできていて、1本のポリペプチド鎖が決まった形に折りたたまれることで、基質がちょうどはまる<b>活性部位</b>ができています。このシミュレーターでは、温度とpHを変えると、立体構造を支えている相互作用と、タンパク質全体の形、活性部位の形・電荷がどう変わり、それが酵素のはたらきにどうつながるかを見ることができます。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 くぼみの形に合う基質だけが、はまって変化する</p><div class="fig3d-stage" role="img" aria-label="青い酵素のくぼみ（活性部位）に、形の合うオレンジの基質がぴったりはまって2つの緑の生成物に変わり、形の合わない物質ははまらないことを見せる3Dの図"><div class="load">3Dの図を準備中…</div></div><figcaption>青＝酵素、オレンジ＝基質、緑＝生成物、黒いふちの丸＝反応に必要な活性部位のアミノ酸。くぼみと基質の形は、「形が合う」ことを分かりやすくするための模式図です。</figcaption></figure><!-- fig3d:end -->
 <div class="note"><b>対応する単元</b>：高等学校「生物」（2）生命現象と物質 ア（ｱ）細胞と分子「㋑生命現象とタンパク質」。学習指導要領では、酵素について「その働きとタンパク質の立体構造との関連」を扱うこととされ、解説ではタンパク質の立体構造や熱による変性の資料を使うことが例に挙げられています。「生物基礎」の酵素（最適温度・最適pH）の発展としても使えます。</div>
 <h2>授業での使い方</h2>
 <h3>導入：立体構造は何で支えられているか</h3>
@@ -134,6 +136,7 @@ canvas.lab.light{background:#fff;}
 <div class="tbl-scroll"><table class="seo-table"><tr><th>相互作用</th><th>どこにできるか</th><th>特徴</th></tr><tr><td>水素結合</td><td>主鎖や側鎖の −NH と C=O などのあいだ</td><td>弱い。熱運動が激しくなると切れやすい</td></tr><tr><td>イオン結合（静電的な相互作用）</td><td>＋の電荷をもつ側鎖と −の電荷をもつ側鎖のあいだ</td><td>pHが変わって電荷がなくなると失われる</td></tr><tr><td>疎水性相互作用</td><td>疎水性の側鎖が水をさけて内側に集まる</td><td>形がくずれると疎水性の部分が外に出る</td></tr><tr><td>ジスルフィド結合（S−S結合）</td><td>システインの側鎖の −SH どうし</td><td>共有結合で強い。熱やpHだけではふつう切れない</td></tr></table></div>
 <h3>温度と酵素活性</h3>
 <p>温度が上がると、酵素と基質の分子の動きが激しくなり、反応は速くなります（このモデルでは10℃で約2倍）。一方、温度が高くなりすぎると、立体構造を支える弱い相互作用が保てなくなり、変性して失活します。この2つのかね合いで、反応速度が最大になる最適温度が決まります。低温で反応がおそいのは分子の動きがおそいためで、立体構造は保たれているので、温度を上げれば再びはたらきます。熱で変性した酵素は、多くの場合、温度を下げても元の立体構造にはもどりません。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 熱で折りたたみがほどけると、活性部位もなくなる</p><div class="fig3d-stage" role="img" aria-label="アミノ酸59個のつながりが折りたたまれた酵素の3Dの図。37℃では基質がはまって反応が進み、5℃では形はそのままで反応がおそく、70℃では鎖がほどけて活性部位がなくなり、37℃にもどしても元の形にもどらない"><div class="load">3Dの図を準備中…</div></div><figcaption>丸1個がアミノ酸で、色は ピンク＝らせん（αヘリックス）、青緑＝シート（βシート）、灰色＝つなぎの部分。細い青緑の線が水素結合です。上のシミュレーターと同じ59個のモデルを、立体の模式図にしました。形・ほどけ方・時間は、特定の酵素のものではありません。</figcaption></figure><!-- fig3d:end -->
 <h3>pHと酵素活性</h3>
 <p>アミノ酸の側鎖には、まわりの H⁺ の濃度によって H⁺ を受け取ったり放したりするものがあります（−COOH ⇄ −COO⁻、−NH₃⁺ ⇄ −NH₂ など）。pHが変わると側鎖の電荷が変わるため、①活性部位で基質の結合や反応に必要な電荷の状態がくずれる、②側鎖どうしの引き合い・反発が変わって立体構造がくずれる、という2つのことが起こります。最適pHから少しはずれたときは主に①が起こり、pHをもどせば活性ももどります。極端なpHでは②によって変性します。</p>
 <div class="note" style="border-left:4px solid var(--teal)"><strong>ポイント</strong>：最適pHは酵素によってちがいます。だ液アミラーゼは約7、胃ではたらくペプシンは約2、すい液のトリプシンは約8です。このシミュレーターは最適pHが7付近、最適温度が40℃すぎの酵素をモデルにしています。</div>
@@ -421,5 +424,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'kouso-shikkatsu', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=e0836a66').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

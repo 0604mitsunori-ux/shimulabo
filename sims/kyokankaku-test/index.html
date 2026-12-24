@@ -19,6 +19,7 @@
 <meta property="og:description" content="文字に色が見える人は100人に1〜2人。同じ文字に3回とも同じ色を選ぶか、約2分で試せます。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
 <!-- adsense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
      crossorigin="anonymous"></script>
@@ -143,6 +144,7 @@
     <p>共感覚は、ある感覚がはたらくと、別の感覚もいっしょに起きる体験のことです。たとえば、文字や数字を見ると色が浮かぶ、音を聞くと色が見える、といったものです。</p>
     <p>このページで試すのは、そのうちの「文字や数字に色を感じる」タイプです。</p>
     <p style="font-size:13px;color:var(--ink-3);">※「あは赤」「7は緑」などの色の例はイメージです。どの文字が何色になるかは人によって違います。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 文字の場所が働くと、となりの「色の場所」もいっしょに働く、という説がある</p><div class="fig3d-stage" role="img" aria-label="横顔の中に脳を透かして見せた3Dの図。黒い7を見ると、信号が目から脳のうしろの見る場所へ、そして文字の場所へ進む。多くの人ではとなりの色の場所はあまり働かないが、共感覚の人では文字の場所といっしょに色の場所も働き、7に緑色が浮かぶと考えられている"><div class="load">3Dの図を準備中…</div></div><figcaption>研究で有力とされる考え方の1つ（脳の活動を調べた Hubbard ほか 2005 など）で、くわしいしくみはまだ研究中です。「7が緑」は例。脳の中の場所の位置と大きさは、見やすくした模式図です。このテストや図で、共感覚かどうかを決めることはできません。</figcaption></figure><!-- fig3d:end -->
 
     <h2>どれくらいの人にある？</h2>
     <p>文字や数字に色を感じる人は、<b>100人に1〜2人ほど</b>と報告されています。</p>
@@ -378,5 +380,8 @@
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'kyokankaku-test', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=b72fb137').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

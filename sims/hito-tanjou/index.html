@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/hito-tanjou.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/hito-tanjou/">
     <meta property="og:locale" content="ja_JP">
@@ -145,6 +146,7 @@ canvas.lab.light{background:#fff;}
 <div class="tbl-scroll"><table class="seo-table"><tr><th>ことば</th><th>意味・はたらき</th></tr><tr><td>受精卵</td><td>育ち始める最初のたまご。人の受精卵の直径は、約0.1mmです。</td></tr><tr><td>子宮</td><td>母親の体の中にあり、受精卵が育つところ。子どもは、生まれるまでここで育ちます。</td></tr><tr><td>たいばん</td><td>母親からの養分などと、子どもがいらなくなった物を交かんするところ。子宮のかべについています。</td></tr><tr><td>へそのお</td><td>たいばんと子どもをつなぐ管。養分などを子どもに運び、いらなくなった物をたいばんへ運ぶ通り道です。</td></tr><tr><td>羊水</td><td>子宮の中をみたしている液体。外からのしょうげきをやわらげて、子どもを守ります。</td></tr><tr><td>胎児（たい児）</td><td>母親の子宮の中で育っている子どものこと。へそのおを通して、養分などをもらって育ちます。</td></tr></table></div>
 <p>たいばんでは、母親の体から運ばれてきた養分などと、子どもの体でいらなくなった物が交かんされます。へそのおは、その通り道です。名古屋市科学館の展示解説は、たいばんで「栄養と酸素」をもらい、「不要なものと二酸化炭素」をわたすと説明しています。このシミュレーションの②では、たいばんから子どもへ向かう流れを「養分」（オレンジ）と「酸素など」（水色）、子どもからたいばんへ向かう流れを「いらなくなった物」（茶色）のつぶで表しています。</p>
 <div class="note">母親の血液と子どもの血液は、たいばんの中でまざり合うのではなく、うすいまくをへだてて、養分などをやりとりしています（名古屋市科学館の展示解説による）。</div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 へそのおは、養分をもらい、いらない物をわたす通り道</p><div class="fig3d-stage" role="img" aria-label="子宮をたてに切って中を見せた3Dの模型。子どもは羊水の中にいて、へそのおで子宮のかべのたいばんとつながっている。養分と酸素は、たいばんからへそのおを通って子どもへ、いらなくなった物は反対に子どもからたいばんへ運ばれる。子宮がゆれても、羊水がやわらげて子どもは大きくゆれない"><div class="load">3Dの図を準備中…</div></div><figcaption>形を単純にした模型です。大きさの比や体の向きは、本物とちがいます。たいばんの位置は、人によってちがいます。へそのおのすじは、ねじれた形を表したもので、中の血管は描いていません。</figcaption></figure><!-- fig3d:end -->
 <h3>週数の数え方（受精してから約38週）</h3>
 <p>小学校の理科では、「<b>受精してから</b>」の週数で表します。受精してから生まれるまでは、およそ38週間（38×7＝266日）です。病院などで使われる「妊娠週数」は、受精より約2週間前の日から数え始めるので、同じ時期でも約2週多い数になります（受精後38週＝妊娠40週）。このシミュレーションの週数は、すべて「受精してから」の週数です。</p>
 <h3>育ちのようす（早見表）</h3>
@@ -560,5 +562,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'hito-tanjou', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=0b3945fa').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/tenki-kion.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/tenki-kion/">
     <meta property="og:locale" content="ja_JP">
@@ -152,6 +153,7 @@ canvas.lab.light{background:#fff;}
 <div class="tbl-scroll"><table class="seo-table"><tr><th>気をつけること</th><th>正しいはかり方</th><th>理由</th></tr><tr><td>高さ</td><td>地面から1.2〜1.5 m</td><td>地面の近くは、昼は地面の熱で高く、朝は低くなりやすい</td></tr><tr><td>日光</td><td>直接当てない（日かげ・百葉箱の中）</td><td>晴れた日の昼に日光が当たると、気温より数℃高く出る</td></tr><tr><td>風通し</td><td>風通しのよい所</td><td>熱がこもると正しい気温にならない</td></tr><tr><td>場所・時こく</td><td>同じ場所で、決めた時こくにはかる</td><td>くらべられるように（定点で観測）</td></tr><tr><td>目もりの読み方</td><td>液の先と目の高さを同じにして真横から読む</td><td>目もりの間のときは近い方を読む</td></tr></table></div>
 <h3>先生向けの補足：最高気温が午後2時ごろになるわけ</h3>
 <p>太陽の高さがいちばん高くなるのは正午ごろですが、太陽の光はまず地面をあたため、あたためられた地面が空気をあたためます。地面から空気へ熱が伝わるのに時間がかかり、また正午を過ぎても、しばらくは地面が受け取る熱の方が出ていく熱より多いため、気温は午後1〜2時ごろに最も高くなります。最低気温は、夜の間に地面から熱がにげ続けるため、日の出前後になります。このシミュレーターでは、午前6時に最低、午後2時に最高になるなめらかな曲線（目安）で表しています。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 日光が地面を、地面が空気をあたためるから、気温はおくれて上がる</p><div class="fig3d-stage" role="img" aria-label="晴れとくもりの日をならべた3D模型。晴れの日は日光が地面をあたため、あたたまった地面が空気をあたためるので、正午の約21度より午後2時の約23度のほうが高くなる。くもりの日は雲が日光をさえぎり、地面があまりあたたまらないので、午後2時でも約18度"><div class="load">3Dの図を準備中…</div></div><figcaption>スライダーを正午から午後2時へ動かしてみてください。日光は正午がいちばん強いのに、気温はそのあとも上がります。気温は上のシミュレーターと同じ目安の値、大きな温度計は、百葉箱の中の気温を大きく見せたものです。地面の色と赤いつぶ（熱）はイメージです。</figcaption></figure><!-- fig3d:end -->
 <h3>水のゆくえ（じょう発）の早見表</h3>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>置く場所</th><th>はじめ</th><th>3日後</th><th>5日後</th><th>10日後</th><th>ふたあり（ラップ）</th></tr><tr><td>日なた（まどぎわ）</td><td>80 mm</td><td>68 mm</td><td>60 mm</td><td>40 mm</td><td>ほとんどへらない</td></tr><tr><td>日かげ（ろうか）</td><td>80 mm</td><td>76 mm</td><td>73 mm</td><td>65 mm</td><td>ほとんどへらない</td></tr></table></div>
 <p>ふたなしの入れ物は、日なたで1日に約4 mm、日かげで約1.5 mm 水面が下がるとした目安です。じょう発する量は、気温・日光・風・空気のしめり具合・水面の広さによって変わります。ふたをした入れ物では、じょう発した水じょう気が外に出られず、ラップの内側で冷やされて水てきにもどるので、水の量はほとんど変わりません。</p>
@@ -470,5 +472,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'tenki-kion', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=5cdad0de').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

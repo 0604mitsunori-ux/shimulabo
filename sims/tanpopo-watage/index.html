@@ -19,6 +19,7 @@
 <meta property="og:description" content="ふーっとふくと綿毛がいっせいに飛ぶ。風の強さや上昇気流で、どこまで飛ぶかが変わる。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/tanpopo-watage/">
     <meta property="og:locale" content="ja_JP">
@@ -139,6 +140,7 @@
 <h2>綿毛の上にできる「空気のうず」</h2>
 <p>2018年に科学雑誌 Nature に発表された研究（Cummins ほか）では、落ちていく綿毛の<b>すぐ上に、輪の形をした空気のうず</b>ができることが報告されました。うずは綿毛にくっついているのではなく、少しはなれた位置に安定してとどまるため、「分離した渦輪（かりん）」とよばれています。</p>
 <p>冠毛はすきまだらけですが、毛と毛のあいだを通りぬける空気の流れが、このうずを安定させています。このうずのおかげで、綿毛は少ない材料でも大きな抵抗を受けて、ゆっくり落ちることができると考えられています。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 綿毛のすぐ上に、輪の形をした空気のうずがとどまる</p><div class="fig3d-stage" role="img" aria-label="落ちていく綿毛のまわりの空気の3D図。空気は下から上へ流れ、一部は冠毛の毛のあいだを通りぬける。綿毛のすぐ上に、少しはなれて、ドーナツのような輪の形の空気のうずがとどまっている"><div class="load">3Dの図を準備中…</div></div><figcaption>Cummins ほか（2018年・Nature）が報告した「分離した渦輪」をもとにした模式図です。うずの大きさ、毛の太さ、空気のつぶは、見やすいようにかいています。</figcaption></figure><!-- fig3d:end -->
 <p>このシミュレーターでは、うずそのものは計算していません。「綿毛はゆっくり一定の速さで落ちる」として、風に運ばれるようすをえがいています。</p>
 
     <h2>よくある質問</h2>
@@ -387,5 +389,8 @@
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'tanpopo-watage', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=c96c014f').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

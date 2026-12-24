@@ -19,6 +19,7 @@
 <meta property="og:description" content="夏は湿度、冬は風速から体感温度の目安を計算。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
 <!-- adsense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
      crossorigin="anonymous"></script>
@@ -91,7 +92,9 @@
 <div class="note" style="border-left:4px solid var(--teal)"><strong>結論</strong>：体感温度は、夏は<b>湿度</b>（汗が蒸発しにくいと暑い）、冬は<b>風速</b>（風が体温を奪う）で変わります。風速1m/sにつき体感は約1℃下がるとされます。</div>
     <h2>体感温度のしくみ</h2>
     <p>気温が同じでも、人が感じる暑さ・寒さは湿度や風で変わります。夏は湿度が高いと汗が蒸発できず暑く感じ（ミスナールの式）、冬は風が強いと体の熱が奪われて寒く感じます（ウインドチル）。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 湿度が高いと、汗がかわかず、熱がにげない</p><div class="fig3d-stage" role="img" aria-label="夏の人の3D図。湿度が低いと、汗がかわくときに体の熱がたくさんにげて涼しく感じる。湿度が高いと、空気に水じょう気が多くて汗がかわかず体に残り、暑く感じる"><div class="load">3Dの図を準備中…</div></div><figcaption>体感の数字は、下の「夏（湿度）」の式で気温30℃を計算した目安です。オレンジの粒＝汗がかわいてにげる熱、水色の粒＝空気の中の水じょう気、青い粒＝体に残る汗のイメージです。</figcaption></figure><!-- fig3d:end -->
     <div class="note"><strong>計算式（目安）</strong><br>夏（湿度）：体感 ＝ 気温 − 1/2.3 ×（気温−10）×（0.8 − 湿度/100）<br>冬（風速）：風速1m/sごとに体感が約1℃低下</div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 風は、体のまわりのあたたかい空気をはがす</p><div class="fig3d-stage" role="img" aria-label="冬の人の3D図。風がないと、体のまわりにあたたかい空気の層がある。風が強くなるほど、その層がはがされて風下へ流れ、体の熱がうばわれて寒く感じる"><div class="load">3Dの図を準備中…</div></div><figcaption>オレンジの粒は、体の熱であたたまった空気のイメージです。体感は「風速1m/sごとに約1℃低い」という目安で表しています。</figcaption></figure><!-- fig3d:end -->
     <p>蒸し暑い日は熱中症に、風の強い寒い日は低体温・凍傷に注意。体感に合わせた服装・冷暖房を心がけましょう。本ツールは目安です。</p>
     <h2>よくある質問</h2><dl class="faq"><dt>湿度が高いとなぜ暑い？</dt><dd>汗が蒸発するときに体の熱を奪いますが、湿度が高いと汗が蒸発しにくく、熱がこもって暑く感じます。</dd><dt>風速1mで何℃下がる？</dt><dd>体感温度はおおむね風速1m/sにつき約1℃低く感じるとされます。</dd><dt>データは送信されますか？</dt><dd>いいえ。計算はすべてブラウザ内で完結します。</dd></dl><h2>参考</h2><ul class="seo-refs"><li>ミスナールの体感温度式</li><li>気象庁 ウインドチル（風冷)</li></ul>
   </article>
@@ -146,5 +149,8 @@
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'taikan-ondo', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=c96057e4').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

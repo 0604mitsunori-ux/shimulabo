@@ -19,6 +19,7 @@
 <meta property="og:description" content="粒子を1個ずつ撃つだけで干渉縞が現れる二重スリット実験を再現。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
 <!-- adsense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
      crossorigin="anonymous"></script>
@@ -77,8 +78,10 @@
     <div class="note" style="border-left:4px solid var(--teal)"><strong>結論</strong>：粒子を1個ずつ撃っても、両方のスリットを開けておくと、当たった点が積み重なって<b>縞模様（干渉縞）</b>になります。まるで1個の粒が「両方のすき間を同時に通った波」のように振る舞う――これが量子力学の最大の謎です。片方を閉じると縞は消えます。</div>
     <h2>ダブルスリット実験とは</h2>
     <p>ダブルスリット実験（二重スリット実験）は、2本の細いすき間に向けて光や電子を当て、その先のスクリーンにできる模様を見る実験です。19世紀にトマス・ヤングが光で行い、光が波であることを示しました。20世紀には電子1個ずつでも同じ縞ができることが確かめられ、量子力学を象徴する実験になりました。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 2つのすき間から出た波が重なると、縞ができる</p><div class="fig3d-stage" role="img" aria-label="波がかべのすき間を通ってスクリーンに向かう3D図。すき間が1つのときは波が丸く広がるだけ。2つのときは波が重なり、強め合う所が明るく、打ち消し合う所が暗い縞になる"><div class="load">3Dの図を準備中…</div></div><figcaption>波の高さは強調してかいています。すき間のはばや波長は、見やすい大きさにした模式図です。</figcaption></figure><!-- fig3d:end -->
     <h2>なぜ1個ずつなのに縞ができるのか</h2>
     <p>粒子を1個だけ撃つと、スクリーンには1点だけ記録されます。どこに当たるかはランダムです。ところが何千個も積み重ねると、当たりやすい場所と当たらない場所が縞状に分かれます。これは、1個の粒子が「両方のスリットを通る波」として広がり、自分自身と干渉して、当たる確率に濃淡ができるためと説明されます。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 1個ずつの点でも、たまると縞が見えてくる</p><div class="fig3d-stage" role="img" aria-label="粒を1個ずつ撃つ装置・すき間のあるかべ・スクリーンの3D図。点が10個ではばらばら、200個でまとまりが見え、3000個ではっきりした縞になる。片方のすき間を閉じると縞はできない"><div class="load">3Dの図を準備中…</div></div><figcaption>点の位置は、上の図と同じ波の重なりから求めた「当たりやすさ」どおりに、くじ引きで決めています。弧は、粒が波のように広がりながら進むことを表したイメージです。</figcaption></figure><!-- fig3d:end -->
     <div class="note"><strong>もっと不思議なこと</strong><br>「どちらのスリットを通ったか」を観測しようとすると、とたんに縞模様は消え、ただの2本の帯になります。見るか見ないかで結果が変わる――これが「観測問題」と呼ばれる謎です。</div>
     <h2>よくある質問</h2><dl class="faq"><dt>粒子なのに波って、どういうこと？</dt><dd>量子の世界では、電子や光は「粒」と「波」の両方の性質を持ちます（波と粒子の二重性）。状況によってどちらの顔を見せるかが変わります。</dd><dt>片方を閉じると縞が消えるのはなぜ？</dt><dd>干渉は2つの経路の波が重なって初めて起こります。経路が1つになると重ね合わせがなくなり、縞も消えます。</dd><dt>これは本物の物理ですか？</dt><dd>干渉縞の現れ方を確率モデルで再現した可視化です。考え方は実際の二重スリット実験に基づいています。</dd></dl><h2>参考</h2><ul class="seo-refs"><li>Young, T. (1804) 光の干渉実験（ヤングの実験）</li><li>Feynman, R. 『ファインマン物理学』二重スリットの章</li><li>Tonomura, A. ほか (1989) 電子1個ずつの二重スリット実験（日立）</li></ul>
   </article>
@@ -165,5 +168,8 @@
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'double-slit', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=b64bfc5a').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

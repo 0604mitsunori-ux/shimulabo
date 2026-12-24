@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/kamu-pulley.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/kamu-pulley/">
     <meta property="og:locale" content="ja_JP">
@@ -97,6 +98,14 @@ canvas.lab.light{background:#fff;}
       <div class="lab-stats"><div class="stat"><div class="k">速度伝達比</div><div class="v accent" id="s1">—</div></div><div class="stat"><div class="k">原動プーリの回転数</div><div class="v" id="s2">—</div></div><div class="stat"><div class="k">従動プーリの回転数</div><div class="v" id="s3">—</div></div><div class="stat"><div class="k">回る向き</div><div class="v" id="s4">—</div></div></div>
     </div>
     <p class="lab-legend">ベルトとプーリ：青＝原動プーリ、オレンジ＝従動プーリ。赤い●で回った数を数えられます。ベルトはすべらないものとしています。カム機構：グラフの横軸はカムの回転角、縦軸は従動節のいちばん下からの高さです。プーリとカムは指でドラッグして回せます。</p>
+<!-- sky3d:start -->
+    <div class="v3d-block" style="width:100%;margin-top:18px;">
+      <h3 style="margin:0 0 8px;font-size:15px;">🧊 3Dで見る（ドラッグで回転・上の操作と連動）</h3>
+      <div class="view3d" id="view3d"><div class="load">3D模型を読み込み中…</div><div class="hud" id="hud3d" style="display:none"></div></div>
+      <div class="cam-row" id="camRow3d"><button data-v="persp" class="on">ななめから</button><button data-v="front">正面から（上の図と同じ向き）</button><button data-v="top">真上から</button></div>
+      <p class="lab-legend" style="margin-top:6px;">上の図の機構を、厚みのある模型にしています。回転角・直径・カムの形・掛け方は上の図と同じで、上の操作（スライダー・ボタン・ドラッグ）に合わせて動きます。ベルトとプーリ：ベルトのうすい色の面が、プーリに当たる面です。十字掛けでは、平ベルトを半回転（180°）ねじって掛けるので、交わる所でベルトどうしがすれちがいます（「真上から」で分かります）。カム機構：カムの板の厚みと軸、従動節をまっすぐ上下させるガイドの位置関係が分かります。右の目盛りは、従動節のいちばん下からの高さ（mm）です。板・軸・モーター・ガイドの形と大きさは模式です。</p>
+    </div>
+<!-- sky3d:end -->
     <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
     <div class="share-row">
       <button class="btn btn-ghost" id="fsBtn" hidden>⛶ 全画面で表示</button>
@@ -369,6 +378,7 @@ canvas.lab.light{background:#fff;}
   function loop(now){ const dt=Math.min(0.05,Math.max(0,(now-last)/1000)); last=now;
     if(run){ if(mode==='P') rotP(2*Math.PI*(+$('n1').value)/60*dt); else thC+=2*Math.PI*(+$('cr').value)/60*dt; }
     draw(); requestAnimationFrame(loop); }
+  window.__kamu={PV:PV,CP:CP,camR:camR,AX:AX,BX:BX,PY:PY,KS:KS,KC:KC,st:()=>({mode:mode,run:run,cross:cross,thA:thA,thB:thB,turnA:turnA,turnB:turnB,beltS:beltS,thC:thC})};
   const h0=(location.hash||'').replace('#','');
   setMode(h0==='cam'?'C':'P'); draw(); requestAnimationFrame(loop);
 
@@ -384,6 +394,9 @@ canvas.lab.light{background:#fff;}
   $('copyBtn').addEventListener('click', async () => { try{ await navigator.clipboard.writeText((SHARE||document.title)+'\n'+location.href); $('copyBtn').textContent='コピーしました ✓'; setTimeout(()=>$('copyBtn').textContent='結果をコピー',1600);}catch{alert(SHARE);} });
 })();
 </script>
+<!-- sky3d-loader:start -->
+<script>(()=>{const el=document.getElementById('view3d');if(!el)return;const go=()=>import('./view3d.js?v=1').catch(()=>{const l=el.querySelector('.load');if(l)l.textContent='3D表示を読み込めませんでした';});if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();go();}},{rootMargin:'300px'});io.observe(el);}else go();})();</script>
+<!-- sky3d-loader:end -->
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'kamu-pulley', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>

@@ -19,6 +19,7 @@
 <meta property="og:description" content="原因がなくても渋滞は生まれる。混雑度を少し上げた瞬間、渋滞の波が走り出す様子を見てみよう。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/jutai/">
     <meta property="og:locale" content="ja_JP">
@@ -99,6 +100,7 @@
     <h2>なぜ原因がないのに渋滞するのか</h2>
     <p>渋滞というと「事故」や「工事」を思い浮かべますが、実は高速道路の渋滞の多くは、はっきりした原因のない<strong>「自然渋滞」</strong>です。車の数がある密度を超えると、誰か一人のわずかなブレーキが後ろの車に次々と伝わり、その「ブレーキの波」が後方へ広がっていきます。これが渋滞の正体です。</p>
     <p>このシミュレーターでは、すべての車が同じシンプルなルール（前の車との距離が近ければ緩め、遠ければ加速する）で動いています。それでも混雑度を上げると、誰も悪くないのに渋滞の波が生まれます。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 1台の小さなブレーキが、後ろへ伝わって渋滞になる</p><div class="fig3d-stage" role="img" aria-label="道路を走る車の列の3D図。車の間がせまいと、1台が少しブレーキをふんだだけで、後ろの車が次々と強くブレーキをふみ、赤い渋滞のかたまりができて後ろへ進んでいく。車の間が広いと、ブレーキの波は後ろへ行くほど弱くなって消える"><div class="load">3Dの図を準備中…</div></div><figcaption>車の色は速さです（緑＝スムーズ、黄＝減速中、赤＝渋滞）。車の動きは、上のシミュと同じ形の式で計算し、波が早く育つように調整しています。車の大きさと車間の比は、見やすく変えています。</figcaption></figure><!-- fig3d:end -->
 
     <!-- rika-figs:start -->
 <div class="rika-figs">
@@ -294,5 +296,8 @@
 </script>
 <script src="../../assets/result-fx.js?v=4"></script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=3369d01c').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

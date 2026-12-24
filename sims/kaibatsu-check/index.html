@@ -19,6 +19,7 @@
 <meta property="og:description" content="住所や駅名から海抜を国土地理院データで即計算。津波の高さとの比較も。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/kaibatsu-check/">
     <meta property="og:locale" content="ja_JP">
@@ -128,6 +129,7 @@
 <!-- rika-figs:end -->
     <h2>海抜ゼロメートル地帯とは</h2>
     <p>地面の高さが満潮時の海面より低い土地のことです。東京の江東区・墨田区・江戸川区の一部や、大阪湾・伊勢湾の沿岸などに広がっています。堤防で守られていますが、いったん浸水すると水が自然には引かないため、長い間水につかる想定になっている地域があります。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 海面より低い土地に入った水は、自然には引かない</p><div class="fig3d-stage" role="img" aria-label="堤防で守られた海抜ゼロメートル地帯の断面の3D図。ふだんは堤防が海の水を止めている。水が堤防をこえると低い土地にたまり、海面が下がっても堤防にかこまれて出ていけない"><div class="load">3Dの図を準備中…</div></div><figcaption>高さの方向を大きく誇張した模式図です。赤い線は満潮の海面の高さです。</figcaption></figure><!-- fig3d:end -->
     <h2>海抜を調べたあとにやること</h2>
     <ol>
     <li>結果の「この場所のハザードマップを開く」から、<b>洪水・高潮・津波・土砂災害</b>の想定を確認する</li>
@@ -135,10 +137,11 @@
     <li>お住まいの自治体の指定緊急避難場所・避難所と、そこまでの道を確認する</li>
     <li>家族の人数分の水（1人1日3L）と食料を、最低3日分そなえる</li>
     </ol>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 海抜だけでは決まらない：災害ごとに、水や土砂の来る所がちがう</p><div class="fig3d-stage" role="img" aria-label="海・低い土地・川・斜面のある町の3D図。津波と高潮は海抜の低い土地へ、洪水は川のそばへ、土砂災害は斜面の下の家へ来るので、海抜だけでは安全かどうか決まらない"><div class="load">3Dの図を準備中…</div></div><figcaption>場所によるちがいを見せるための模式図で、実際の町や想定ではありません。お住まいの場所は、必ずハザードマップで確認してください。</figcaption></figure><!-- fig3d:end -->
     <h2>引用・転載について</h2>
     <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・社内資料への引用を歓迎します。事前連絡は不要です。</p>
     <div class="note">推奨クレジット表記：<code>出典：シミュラボ「うちの海抜チェッカー」 https://shimulabo.com/sims/kaibatsu-check/</code><br>Webでご利用の際は上記URLへのリンク設置をお願いします。</div>
-    <h2>よくある質問</h2><dl class="faq"><dt>標高データの出典は？</dt><dd>国土地理院の標高API（公式オープンデータ）をその場で参照しています。地点によって5m/10mメッシュ等の精度が異なり、結果に精度も表示されます。</dd><dt>入力した住所は保存されますか？</dt><dd>いいえ。住所検索と標高取得は国土地理院のAPIに直接問い合わせるだけで、当サイトが入力内容を保存することはありません。</dd><dt>「東日本大震災の最大津波遡上高」とは？</dt><dd>2011年の東日本大震災で記録された、津波が陸地を駆け上がった最大の高さ（岩手県宮古市で約40.1m）です。海岸からの距離や地形で実際の到達高は大きく変わるため、あくまで「高さの感覚」をつかむ比較として表示しています。</dd><dt>海抜と標高の違いは？</dt><dd>日本ではどちらも東京湾の平均海面を0mとして測った同じ高さです。地図や登山では「標高」、沿岸部の看板や防災の場面では「海抜」と書かれることが多いという違いです。</dd><dt>海抜何メートルなら安全？</dt><dd>海抜だけで安全かどうかは決まりません。津波・高潮は海抜が低い場所ほど影響を受けやすい一方、洪水は川との位置関係、土砂災害はむしろ高い場所の斜面で起きます。結果の「ハザードマップを開く」でその地点の想定を確認してください。</dd><dt>海抜ゼロメートル地帯とは？</dt><dd>地面の高さが満潮時の海面より低い土地のことです。堤防で守られていますが、浸水すると水が引きにくいのが特徴です。</dd></dl>
+    <h2>よくある質問</h2><dl class="faq"><dt>標高データの出典は？</dt><dd>国土地理院の標高API（公式オープンデータ）をその場で参照しています。地点によって5m/10mメッシュ等の精度が異なり、結果に精度も表示されます。</dd><dt>入力した住所は保存されますか？</dt><dd>いいえ。住所検索と標高取得は国土地理院のAPIに直接問い合わせるだけで、当サイトが入力内容を保存することはありません。</dd><dt>「東日本大震災の最大津波遡上高」とは？</dt><dd>2011年の東日本大震災で記録された、津波が陸地を駆け上がった最大の高さ（岩手県大船渡市の綾里湾で約40.1m）です。海岸からの距離や地形で実際の到達高は大きく変わるため、あくまで「高さの感覚」をつかむ比較として表示しています。</dd><dt>海抜と標高の違いは？</dt><dd>日本ではどちらも東京湾の平均海面を0mとして測った同じ高さです。地図や登山では「標高」、沿岸部の看板や防災の場面では「海抜」と書かれることが多いという違いです。</dd><dt>海抜何メートルなら安全？</dt><dd>海抜だけで安全かどうかは決まりません。津波・高潮は海抜が低い場所ほど影響を受けやすい一方、洪水は川との位置関係、土砂災害はむしろ高い場所の斜面で起きます。結果の「ハザードマップを開く」でその地点の想定を確認してください。</dd><dt>海抜ゼロメートル地帯とは？</dt><dd>地面の高さが満潮時の海面より低い土地のことです。堤防で守られていますが、浸水すると水が引きにくいのが特徴です。</dd></dl>
   </article>
 
 <!-- rika-links:start -->
@@ -261,5 +264,8 @@
 <script>ShareCounter.initSim({ simId:'kaibatsu-check', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/result-fx.js?v=4"></script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=2f4d8d40').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

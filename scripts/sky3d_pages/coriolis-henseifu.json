@@ -1,0 +1,23 @@
+{
+ "cams": [
+  [
+   "out",
+   "外から（止まった視点）"
+  ],
+  [
+   "rot",
+   "いっしょに回る視点"
+  ],
+  [
+   "top",
+   "真上（北極の上）から"
+  ]
+ ],
+ "legend": "上の図と同じ設定・同じ動きを立体にしています。①は回る円盤（半径1 m）で、「外から（止まった視点）」では玉がまっすぐ進んで円盤が回り、「いっしょに回る視点」では円盤が止まって見え、玉が曲がって見えます（赤い線＝円盤の上に残る玉の跡、灰色の線＝外から見た玉の通り道、紫＝コリオリの力の向きと、それた角度）。②③は自転する地球儀で、赤い輪が選んだ緯度です。②は、その緯度の低気圧（青）と高気圧（オレンジ）のまわりの空気の動きで、上の図と同じ粒を地面に置いています。③の矢印は地上の風（貿易風・偏西風・極偏東風。年平均のモデル）、左右のふちの輪は大気の3つの循環で、どの向きから見ても断面が見える所に置いています。地球の自転は1日を16秒に早回しし、大気の厚さ・風の矢印・低気圧と高気圧の大きさは誇張しています。",
+ "hook": [
+  "  latLabel(); instantThrow(); setMode(mode);",
+  "  window.__cori={st:()=>({mode:mode,lat:lat,ang:ang,throws:throws,parts:parts,mparts:mparts,phase:phase}),om:om,vb:vb,uvw:uvw,band:band,fval:fval,latName:latName,sci:sci};\n  latLabel(); instantThrow(); setMode(mode);"
+ ],
+ "dark": false,
+ "anchor": null
+}

@@ -19,6 +19,7 @@
 <meta property="og:description" content="16枚の中から1枚だけ違う色を探す。赤〜緑・青〜黄、どこまで見分けられる？">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
 <!-- adsense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
      crossorigin="anonymous"></script>
@@ -146,6 +147,7 @@
 
     <h2>「何色型」とは</h2>
     <p>目の奥（網膜）には、色を感じる細胞が並んでいます。多くの人はこの細胞が3種類あり、その組み合わせで色を見分けています。これを「3色型」と呼びます。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 目の奥の網膜に、3種類の「色を感じる細胞」が並んでいる</p><div class="fig3d-stage" role="img" aria-label="半分に切った目の3Dの図。光が水晶体を通って奥の網膜に集まる。網膜を大きくすると、L錐体・M錐体・S錐体という3種類の細胞がまざって並び、赤い光ではL錐体が、青い光ではS錐体が強く反応するようすが分かる"><div class="load">3Dの図を準備中…</div></div><figcaption>赤＝L錐体、緑＝M錐体、青＝S錐体（見分けるための色分けで、本当にこの色がついているわけではありません）。すき間の細い灰色は、暗い所で働く桿体です。細胞の大きさは強調し、光の通り道にある神経の細胞の層は省いた模式図です。</figcaption></figure><!-- fig3d:end -->
     <p>細胞の種類が少ない人は「2色型」、4種類ある人は「4色型」と呼ばれます。同じ景色を見ていても、頭の中に届く色の数は人によってちがうかもしれない、ということです。</p>
 
     <h2>4色型の人は本当にいる？</h2>
@@ -158,6 +160,7 @@
 
     <h2>2つの向きに分けて数える理由</h2>
     <p>色の見分け方を調べる研究では、「赤〜緑の向き」と「青〜黄の向き」に分けて点数を出すことがあります（Kinnear・Sahraie 2002 など）。このテストでも、問題を2つの向きに分けて、それぞれ10問ずつ数えています。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 働きがちがう錐体によって、区別しにくい色の向きが変わる</p><div class="fig3d-stage" role="img" aria-label="3種類の錐体と、赤から緑へ、青から黄へ並べた5個ずつの色の玉の3Dの図。L錐体かM錐体の働きがちがうと赤〜緑の列が似た色になり、S錐体の働きがちがうと青〜黄の列の差が小さくなる"><div class="load">3Dの図を準備中…</div></div><figcaption>玉の色は、その錐体がまったく働かない場合を研究の計算式（Machado ほか 2009）で作ったイメージです。実際の見え方や程度は人によってちがい、この図やテストで型を決めることはできません。気になるときは眼科で調べられます。</figcaption></figure><!-- fig3d:end -->
 
     <h2>見分ける力は、年齢で変わる</h2>
     <p>5歳から70代まで382人を調べた研究では、色を見分ける力は年齢によって変わり、<b>19歳ごろがいちばん細かく</b>、そこから先はゆるやかに下がっていくU字の形になりました（Kinnear・Sahraie 2002）。家族や友だちと結果を比べると、ちがいが出るかもしれません。</p>
@@ -323,5 +326,8 @@ const NOU = (() => {
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'shikikaku-test', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=c2ae5fcf').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

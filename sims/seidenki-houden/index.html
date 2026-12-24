@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/seidenki-houden.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/seidenki-houden/">
     <meta property="og:locale" content="ja_JP">
@@ -147,6 +148,7 @@ canvas.lab.light{background:#fff;}
 <p>電気の力は、帯電した物どうしが近いほど大きくなります。このシミュレーションでは、きょりが半分になると力が4倍になる関係（高校で学ぶクーロンの法則）で計算し、「10 cmのときの何倍か」をめやすとして表示しています。</p>
 <h3>放電</h3>
 <p>たまっていた電気が流れ出す現象や、電気が空間を移動する現象を<b>放電</b>といいます。冬にドアノブにさわろうとしたときの「パチッ」や、<b>雷</b>も放電です。雷は、雲にたまった静電気が、雲と地面の間などで一気に流れる現象です。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 たまった電子が、すき間の空気を一気に飛ぶのが「パチッ」の正体</p><div class="fig3d-stage" role="img" aria-label="歩く人の体に、ゆかから電子（−）がうつってたまる3Dの図。手を金属のドアノブに近づけると、ドアノブの手前に＋が集まって引き合い、すき間がせまくなると火花が飛んで電子が一気に流れる。空気に水が多い日は電子が少しずつ逃げて、たまりにくい"><div class="load">3Dの図を準備中…</div></div><figcaption>体が −になる場合の例です（くつとゆかの材質の組み合わせによっては、体が＋になることもあります）。電子の大きさ・数、火花の長さは強調した模式図です。湿度が低いほど電気が逃げにくくなることは、大阪産業技術研究所の技術資料でも紹介されています。</figcaption></figure><!-- fig3d:end -->
 <p>帯電した物にネオン管や蛍光灯を近づけると、一瞬だけ光ります。これは、静電気でも、電池から流れる電流と同じはたらきをすることを示しています。ただし、たまっていた電気がなくなると流れは止まるので、光り続けることはありません。ネオン管は、2つの電極のうち −極側の電極のまわりが光ります。−に帯電した物に近づけたときは、帯電した物に近い側の電極が光ります。</p>
 <h3>真空放電と電子線（陰極線）</h3>
 <p>ガラス管の中の空気をぬいて圧力を小さくし、誘導コイルなどで高い電圧をかけると、空気がうすくても電流が流れます。これを<b>真空放電</b>といいます。真空放電管（クルックス管）では、−極から＋極に向かって、目に見えない何かが飛び出していることがわかります。これが<b>電子線（陰極線）</b>です。</p>
@@ -648,5 +650,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'seidenki-houden', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=0abe7d06').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

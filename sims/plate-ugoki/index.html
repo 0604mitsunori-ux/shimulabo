@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/plate-ugoki.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/plate-ugoki/">
     <meta property="og:locale" content="ja_JP">
@@ -146,6 +147,7 @@ canvas.lab.light{background:#fff;}
 <li>ひずみにたえられなくなると、大陸プレートの先がはね上がる。これが海溝型地震（プレートの境目で起こる地震）。</li>
 <li>このとき海底がもち上がったり沈んだりすると、その上の海水全体が動かされて津波が発生する。</li>
 </ol>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 引きずりこまれた陸のプレートが、はね上がって津波になる</p><div class="fig3d-stage" role="img" aria-label="海のプレートが陸のプレートの下に沈みこむ断面の3D図。境目がくっついて陸のプレートの先が引きずりこまれ、限界になるとはね上がり、その上の海水がもち上げられて津波が両側へ広がる"><div class="load">3Dの図を準備中…</div></div><figcaption>高さの方向と、引きずりこまれる量・波の高さは、実際より大きく誇張しています。実際は、ひずみがたまるのに何百年もかかることがあります。</figcaption></figure><!-- fig3d:end -->
 <p>たとえば2011年3月11日の東北地方太平洋沖地震（マグニチュード9.0）では、プレートの境目が最大で50m以上ずれ動いたと推定されています。この型の地震の平均の発生間隔は550〜600年程度とされています（地震調査研究推進本部）。年に約8cmで550〜600年たつと、プレートが動く長さは 8cm×550〜600年＝44〜48m になり、ずれ動いた量とおよそ合います。</p>
 <div class="note" style="border-left:4px solid var(--teal)"><strong>ポイント</strong>：このシミュレーターのモデル：プレートの速さ × 年数 ＝ たまったずれ。ずれが44〜48mのどこか（毎回ランダムに決まる）に達すると地震が起こる、と仮定しています。</div><div class="tbl-scroll"><table class="seo-table"><tr><th>プレートの速さ</th><th>ずれが44〜48mたまるまでの年数（このモデル）</th></tr><tr><td>年に2cm</td><td>約2,200〜2,400年</td></tr><tr><td>年に4cm</td><td>約1,100〜1,200年</td></tr><tr><td>年に6cm</td><td>約730〜800年</td></tr><tr><td>年に8cm</td><td>約550〜600年</td></tr><tr><td>年に10cm</td><td>約440〜480年</td></tr></table></div><div class="note">これは「1つのばね」に置きかえた単純なモデルです。実際のプレートの境目では、くっつき方が場所によってちがい、マグニチュード7〜8クラスの地震がもっと短い間隔でくり返し起きています。たとえば南海トラフでは、大きな地震がおおむね100〜150年の間隔でくり返し発生しています（気象庁）。地震の起こる間隔は一定ではなく、次の地震の日時を正確に知ることはできません。</div>
 <h3>3つのタイプの地震と震源の深さ</h3>
@@ -154,6 +156,7 @@ canvas.lab.light{background:#fff;}
 <p>活断層は、くり返しずれ動いてきて、今後もずれ動くと考えられる断層です。1つの活断層が大きな地震を起こす間隔は1000年〜数万年と長いのが特徴です（国土地理院）。このシミュレーターでは「活断層の地震」ボタン（または図の活断層をタップ）で起こします。</p>
 <h3>マグマと火山</h3>
 <p>沈みこんだ海洋プレートが深さ約100kmに達すると、プレートからしぼり出された水のはたらきで、その上のマントルの一部がとけてマグマができると考えられています。マグマは上がってマグマだまりにたまり、地表にふき出すと火山になります。そのため火山は海溝とほぼ平行にならび、この列を火山フロントといいます。海溝と火山フロントの間には火山がほとんどありません。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 火山は、プレートが深さ約100kmに沈んだ所の真上にならぶ</p><div class="fig3d-stage" role="img" aria-label="沈みこむプレートを立体の断面で見せた3D図。深さ約100kmでプレートから水が出て、上のマントルの一部がとけてマグマになり、火山をつくる。火山は海溝と平行に3つならび、震源は海溝の近くで浅く大陸側ほど深い"><div class="load">3Dの図を準備中…</div></div><figcaption>地形の高さと火山の大きさは誇張しています。水やマグマの粒と震源の点は、場所を表すイメージです（点の色：オレンジ＝プレートの境目、むらさき＝沈みこむプレートの中、黄色＝内陸の浅い地震）。</figcaption></figure><!-- fig3d:end -->
 <h3>海嶺：プレートが生まれる所</h3>
 <p>海嶺（かいれい）は海底の山脈で、プレートがはなれていく境目です。下からマグマが上がってきて冷え固まり、新しい海洋プレートになって両側に広がっていきます。そのため、海底の岩石の年代は海嶺で新しく、海溝に近いほど古くなっています。海洋プレートの年代は古いものでも2億年ほどです。プレートを動かす力については、マントルの対流などが考えられていますが、はっきりとはわかっていません。</p>
 <div class="note">図は、深さ（高さ）の方向を横の方向にくらべて大きく誇張しています。プレートの厚さ・海溝の深さ・引きずりこまれる量・しまもようの流れる速さも、見やすいように実際とは大きく変えています。「① しずみこみ帯」では、海溝と海嶺の間を省略して1枚にまとめています（実際の海嶺は日本からはるかに遠い所にあります）。震源の点は、起こりやすい場所を表すイメージで、実際の観測記録ではありません。「③」の地図は位置関係を表す模式図です。</div>
@@ -700,5 +703,8 @@ window.__t = { step:function(sec){ let r=sec; while(r>1e-9){ const d=Math.min(0.
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'plate-ugoki', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=2509a920').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

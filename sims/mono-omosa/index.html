@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/mono-omosa.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/mono-omosa/">
     <meta property="og:locale" content="ja_JP">
@@ -146,9 +147,11 @@ canvas.lab.light{background:#fff;}
 <h3>同じ大きさ（1辺3cmの立方体）の重さ 早見表</h3>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>物（ブロック）</th><th>1 cm³ あたりの重さ（先生向け）</th><th>1辺3cm（27 cm³）の重さ</th><th>木を1としたとき</th></tr><tr><td>木</td><td>0.5 g</td><td>13.5 g</td><td>1.0倍</td></tr><tr><td>プラスチック（アクリル）</td><td>1.19 g</td><td>32.1 g</td><td>2.4倍</td></tr><tr><td>ゴム</td><td>1.3 g</td><td>35.1 g</td><td>2.6倍</td></tr><tr><td>ガラス</td><td>2.5 g</td><td>67.5 g</td><td>5.0倍</td></tr><tr><td>アルミニウム</td><td>2.7 g</td><td>72.9 g</td><td>5.4倍</td></tr><tr><td>鉄</td><td>7.87 g</td><td>212.5 g</td><td>15.7倍</td></tr><tr><td>どう（銅）</td><td>8.96 g</td><td>241.9 g</td><td>17.9倍</td></tr></table></div>
 <p>どれも同じ大きさなのに、いちばん軽い木といちばん重いどうでは、約18倍もちがいます。プラスチックとゴム（約3 gちがい）、ガラスとアルミニウム（約5 gちがい）は、手で持つと区別しにくいですが、てんびんにのせるとはっきり分かります。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 鉄1こと同じ重さにするには、同じ大きさの木が約16こいる</p><div class="fig3d-stage" role="img" aria-label="てんびんの右の皿に鉄のブロック1こ、左の皿に同じ大きさの木のブロックをのせる3D図。木1こと8こでは鉄のほうが重く、木を16このせると216 gになり、鉄1この212.5 gとほとんど同じになる"><div class="load">3Dの図を準備中…</div></div><figcaption>ブロックはどれも1辺3cmの立方体で、重さは上の表の値です（木 13.5 g、鉄 212.5 g）。木は種類によって重さがちがいます。</figcaption></figure><!-- fig3d:end -->
 
 <h3>形をかえたときの重さ（このシミュレーションの記ろく）</h3>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>物</th><th>形のかえ方</th><th>重さ</th></tr><tr><td>ねん土</td><td>丸めた・平らにした・ほそ長くした・細かく分けた</td><td>100 g（どれも同じ）</td></tr><tr><td>アルミはく（30cm×1m）</td><td>広げた・丸めた・おりたたんだ・細かくちぎった</td><td>8.9 g（どれも同じ）</td></tr><tr><td>細かく分けたかけらを1つ外に出す</td><td>はかりにのっている分だけになる</td><td>軽く見える（全部のせると元にもどる）</td></tr></table></div><div class="note"><b>先生向けの補足</b>：重さ（質量）は、物をつくっている粒の量で決まります。形をかえても、物を足したりへらしたりしなければ重さは変わりません。これは学習指導要領の「粒子の保存性」にかかわる内容で、第5学年「物の溶け方」（水に溶かしても全体の重さは変わらない）につながります。1 cm³あたりの重さ（密度）は中学1年で学ぶ考え方で、3年では「同じ大きさでも物によって重さがちがう」ととらえれば十分です。</div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 形をかえても重さが同じなのは、つぶの数がかわらないから</p><div class="fig3d-stage" role="img" aria-label="100このつぶの集まりとして描いたねん土を、はかりにのせる3D図。丸い形・平らな形・細かく分けた形のどれも、つぶは100こで100 g。かけらを1つ外に出すと、つぶが90こになり90 gにへる"><div class="load">3Dの図を準備中…</div></div><figcaption>100 gのねん土を、1つぶ1 gの大きなつぶ100こで表した模型です。本物のつぶは、目に見えないほど小さく、数もずっと多くあります。</figcaption></figure><!-- fig3d:end -->
 <h3>このシミュレーションで単純にしていること</h3>
 <ul>
 <li>ブロックの重さは、理科年表などにある1 cm³あたりの重さ（密度）から計算した目安です。木は種類によって約0.3〜0.8 g、ゴムやプラスチック、ガラスも種類によって重さがちがいます（木は0.5 g、ゴムは1.3 g、プラスチックはアクリル、ガラスはふつうの板ガラスとして計算）。</li>
@@ -472,5 +475,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'mono-omosa', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=4e4acf85').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

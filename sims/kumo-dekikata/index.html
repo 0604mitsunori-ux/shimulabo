@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/kumo-dekikata.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/kumo-dekikata/">
     <meta property="og:locale" content="ja_JP">
@@ -139,7 +140,9 @@ canvas.lab.light{background:#fff;}
 <h2>しくみ・解説</h2>
 <h3>上昇→膨張→温度が下がる→露点で雲</h3>
 <p>上空ほど気圧は低いので、上昇した空気のかたまりは膨張します。膨張するとき、かたまりは自分のもつエネルギーを使って外の空気を押し広げるため、温度が下がります。これを<b>断熱膨張</b>といいます（高校で詳しく学びます）。雲ができる前の空気は、<b>100 m上がるごとに約1℃</b>下がります。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 空気がふくらむと、粒がおそくなって温度が下がる</p><div class="fig3d-stage" role="img" aria-label="注射器のような入れ物に空気の粒をとじこめた3Dの図。空気がふくらんでピストンを押すと、粒がおそくなって温度計が下がる。反対におしちぢめると、粒が速くなって温度が上がる"><div class="load">3Dの図を準備中…</div></div><figcaption>外と熱のやりとりがない場合の模式図です。粒の大きさ・数・速さと、ふくらみ方・温度の変わり方は、大きく強調しています。粒の色は、赤いほど温度が高いことを表します。</figcaption></figure><!-- fig3d:end -->
 <p>温度が下がると飽和水蒸気量が小さくなり、やがて空気にふくまれる水蒸気量と等しくなります。このときの温度が露点です。さらに上昇すると、ふくみきれない水蒸気が、空気中のちりなど（<b>凝結核</b>）を中心に水滴になります。これが雲の粒です。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 上がった空気はふくらんで冷え、露点になると雲になる</p><div class="fig3d-stage" role="img" aria-label="地面から空気のかたまりが上がっていく3Dの図。上ほどまわりの空気の粒が少なく、かたまりはふくらんで25℃から下がっていく。約1,100mで露点になると水のつぶができて白い雲になり、さらに上がるとつぶがふえる"><div class="load">3Dの図を準備中…</div></div><figcaption>地上の気温25℃・湿度60%（露点 約16℃）の空気の例です。上がると露点も100 mで約0.2℃下がるので、約14℃で雲になります（下の「雲底の求め方」と同じ計算）。実際のふくらみ方はもっと小さく、粒の大きさも強調しています。</figcaption></figure><!-- fig3d:end -->
 <div class="tbl-scroll"><table class="seo-table"><tr><th>上昇・下降</th><th>温度の変わり方（目安）</th><th>理由</th></tr><tr><td>雲ができる前（乾いた空気）</td><td>100 mで約1℃下がる</td><td>膨張して温度が下がる</td></tr><tr><td>雲ができてから（湿った空気）</td><td>100 mで約0.5℃下がる</td><td>水蒸気が水滴になるときに熱を出すので、下がり方が小さくなる</td></tr><tr><td>下降するとき（雲がない）</td><td>100 mで約1℃上がる</td><td>圧縮されて温度が上がる</td></tr></table></div>
 <h3>雲ができ始める高さ（雲底）の求め方</h3>
 <p>上昇する空気は、膨張すると1 m³あたりの水蒸気量も少し減るので、露点も100 mで約0.2℃下がります。気温は100 mで1℃、露点は0.2℃下がるので、その差は100 mで0.8℃ずつ縮まります。そのため、</p>
@@ -472,5 +475,8 @@ window.__kd={sat:sat,dew:dew,get base(){return base;},get Td0(){return Td0;},foe
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'kumo-dekikata', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=f392f813').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

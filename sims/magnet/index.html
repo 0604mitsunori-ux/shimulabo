@@ -19,6 +19,7 @@
 <meta property="og:description" content="方位磁針が磁力の向きにそろう様子を可視化。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/magnet/">
     <meta property="og:locale" content="ja_JP">
@@ -93,10 +94,12 @@
 <!-- enriched-2026-09 -->
 <h2>磁力線の3つのルール</h2>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>ルール</th><th>意味</th></tr><tr><td>向き</td><td>N極から出てS極に入る（磁石の内部ではS→N）</td></tr><tr><td>交わらない</td><td>1点での磁場の向きは1つに決まるため、線は交差しない</td></tr><tr><td>密度＝強さ</td><td>線が密なほど磁場が強い（磁石の両端が最も強い）</td></tr></table></div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 磁力線は、磁石のまわりをぐるりと包み、中を通ってつながっている</p><div class="fig3d-stage" role="img" aria-label="丸い棒磁石のまわりの磁力線の3Dの図。紙の上の平らな面だけでなく、上下・手前・奥にも同じように広がり、外側ではN極からS極へ、磁石の中ではS極からN極へ向かって、切れ目のない輪になっている"><div class="load">3Dの図を準備中…</div></div><figcaption>丸い棒磁石がつくる磁場を計算して、線をたどって描いています。赤っぽい所がN極の近く、青っぽい所がS極の近くです。線の数は見やすいように選んだもので、線と線の間にも磁場はあります。</figcaption></figure><!-- fig3d:end -->
 <p>本シミュレーターは、各方位磁針の位置で棒磁石の作る磁場ベクトルを計算し、針をその向きに揃えています。針をたくさん置くと、磁力線が“見える”のはこのためです。</p>
 <h2>地球という巨大な磁石</h2>
 <p>方位磁針が北を指すのは、地球が磁石だからです。ただし針のN極が引かれるのは磁石のS極。つまり<b>地球の北極付近にあるのは磁石としてのS極</b>です。しかも地磁気の極は地理上の極とずれていて、日本では方位磁針が真北から西へ約7〜9°ずれます（偏角）。さらに磁極は毎年数十kmも移動しており、数十万年ごとに南北が入れ替わる「地磁気逆転」も起きています。</p>
     <h2>よくある質問</h2><dl class="faq"><dt>地球も磁石？</dt><dd>はい。地球も巨大な磁石で、だから方位磁針は北を指します。</dd><dt>データは送信されますか？</dt><dd>いいえ。すべてブラウザ内で動きます。</dd><dt>磁力線は実在する？</dt><dd>磁力線は磁場の向きを表す“描き方”であって、実体のある線ではありません。ただし砂鉄を撒くと本当に線状に並ぶため、目で見える現象として扱えます。</dd><dt>磁石を切ると極はどうなる？</dt><dd>N極だけ・S極だけの磁石は作れません。どんなに小さく切っても、それぞれの破片がN極とS極を持ちます。</dd></dl>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 磁石を切ると、切り口に新しいN極とS極があらわれる</p><div class="fig3d-stage" role="img" aria-label="鉄の中の小さな磁石の向きを表した3Dの図。ばらばらだと磁石にならず、向きがそろうと両はしがN極とS極になる。まん中で切っても、もう一度切っても、どのかけらにもN極とS極ができる"><div class="load">3Dの図を準備中…</div></div><figcaption>赤がN極、青がS極の側です。中の小さな磁石は、ごく小さなつくりを大きく、数を少なくして表した模式図です。実際の鉄は、磁気の向きがそろった小さな区画（磁区）に分かれています。</figcaption></figure><!-- fig3d:end -->
   </article>
 
 <!-- rika-links:start -->
@@ -175,5 +178,8 @@
 <script>ShareCounter.initSim({ simId:'magnet', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/result-fx.js?v=4"></script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=193a8b97').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

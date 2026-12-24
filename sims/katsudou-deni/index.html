@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/katsudou-deni.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/katsudou-deni/">
     <meta property="og:locale" content="ja_JP">
@@ -154,6 +155,7 @@ canvas.lab.light{background:#fff;}
 </ul>
 <h3>活動電位の4つの段階</h3>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>段階</th><th>膜電位</th><th>電位依存性チャネル</th><th>イオンの動き</th></tr><tr><td>① 静止電位</td><td>約 −70 mV</td><td>どちらも閉じている</td><td>ナトリウムポンプが濃度差を保つ。K⁺ が、いつも開いているカリウムチャネルから少しずつ外へもれ出て、細胞内が負になる</td></tr><tr><td>② 脱分極</td><td>−70 → 約 +35 mV</td><td>Na⁺チャネルが開く</td><td>Na⁺ が細胞内へ流れこむ（濃度の高い細胞外から低い細胞内へ）</td></tr><tr><td>③ 再分極</td><td>約 +35 → −70 mV</td><td>Na⁺チャネルが閉じ（不活性化）、K⁺チャネルが開く</td><td>K⁺ が細胞外へ流れ出る</td></tr><tr><td>④ 過分極</td><td>約 −81 mV まで下がる</td><td>K⁺チャネルがおくれて閉じる</td><td>K⁺ の流出が続き、静止電位より低くなる。そのあと静止電位にもどる</td></tr></table></div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 2種類のチャネルが順に開いて、膜の＋と−が入れかわる</p><div class="fig3d-stage" role="img" aria-label="細胞膜を切り取って横から見た3Dの図。静止のときはどちらのチャネルも閉じ、脱分極ではナトリウムチャネルが開いてNa⁺が中へ、再分極ではナトリウムチャネルがふさがれカリウムチャネルが開いてK⁺が外へ出る。膜の両側の＋と−が入れかわって、もとにもどる"><div class="load">3Dの図を準備中…</div></div><figcaption>紫の丸＝Na⁺、オレンジの四角＝K⁺、青い玉と黄色い足＝細胞膜のリン脂質。チャネルは手前をすき通らせて、穴の中を見せています。電位は上の表の値です。いつも開いているカリウムチャネルとナトリウムポンプは省き、イオンの数・大きさ・時間は模式的にかいています。</figcaption></figure><!-- fig3d:end -->
 <p>活動電位1回で出入りする Na⁺ と K⁺ は、細胞の中と外にあるイオン全体のごくわずかです。そのため、活動電位が起こっても細胞内外の濃度はほとんど変わりません。流れこんだ Na⁺ と流れ出た K⁺ は、ナトリウムポンプが ATP のエネルギーを使ってもとにもどします（Na⁺ を3個外へ、K⁺ を2個中へ）。</p>
 <h3>このシミュレーターの計算（①・②）</h3>
 <p>①と②の膜電位は、<b>ホジキンとハクスリーの式</b>（1952年。ヤリイカの巨大軸索で測った Na⁺ と K⁺ の流れやすさを表す式）をそのまま計算しています。もとの式は静止電位が約 −65 mV なので、教科書の図に多い −70 mV になるよう、電位の基準を 5 mV ずらしています（温度は 6.3℃）。この式から出てくる値は次のとおりです。</p>
@@ -170,6 +172,7 @@ canvas.lab.light{background:#fff;}
 <h3>興奮の伝導と跳躍伝導（③）</h3>
 <p>軸索の一部が興奮すると、興奮している部分（内側が＋）と、となりの静止している部分（内側が−）のあいだに<b>活動電流</b>が流れ、となりの部分が脱分極して興奮します。これがくり返されて、興奮は軸索を伝わっていきます。軸索の途中を刺激すると、興奮は両方向に伝わります。</p>
 <p>脊椎動物の多くの神経繊維は、軸索のまわりを<b>髄鞘</b>（シュワン細胞などの細胞膜が何重にも巻きついたもの）がとり巻いています。髄鞘は電気を通しにくいので、活動電流は髄鞘の切れ目である<b>ランビエ絞輪</b>から次のランビエ絞輪へ流れ、興奮はとびとびに伝わります（<b>跳躍伝導</b>）。このため、有髄神経繊維は無髄神経繊維より伝導の速さが大きくなります。伝導の速さは、軸索が太いほど、また温度が高いほど大きくなります。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 髄鞘は巻きついた膜。興奮は切れ目から切れ目へとぶ</p><div class="fig3d-stage" role="img" aria-label="軸索のまわりに膜がうず巻きに巻きついて髄鞘ができるようす、髄鞘の切れ目であるランビエ絞輪の場所、興奮がランビエ絞輪から次のランビエ絞輪へとびとびに伝わるようすを見せる3Dの図"><div class="load">3Dの図を準備中…</div></div><figcaption>クリーム色＝髄鞘、ピンク＝シュワン細胞の細胞体、赤く光る所＝興奮しているランビエ絞輪、紫の丸＝流れこむ Na⁺、オレンジの粒＝軸索の中を流れる電流の向き。巻く回数・太さ・切れ目の間隔・速さは模式的です。</figcaption></figure><!-- fig3d:end -->
 <div class="tbl-scroll"><table class="seo-table"><tr><th>神経繊維</th><th>例</th><th>軸索の太さ</th><th>伝導の速さ</th></tr><tr><td>有髄（太い）</td><td>骨格筋を動かす運動神経など</td><td>約15 µm</td><td>約100 m/s</td></tr><tr><td>有髄（細い）</td><td>皮膚の痛覚・温度覚の一部</td><td>約3 µm</td><td>約15 m/s</td></tr><tr><td>無髄</td><td>皮膚の痛覚・温度覚の一部、交感神経の節後繊維</td><td>約0.5 µm</td><td>約1 m/s</td></tr><tr><td>無髄（ヤリイカの巨大軸索）</td><td>外とう膜を動かす</td><td>約0.5 mm（約500 µm）</td><td>約20 m/s</td></tr></table></div>
 <p>ヤリイカの巨大軸索は、髄鞘がないかわりに軸索を太くすることで速さをかせいでいます。それでも、太さが30分の1ほどしかない哺乳類の有髄神経繊維のほうが速く伝わります。③のアニメは、有髄を無髄の6倍の速さにした模式で、実際の速さの比を表したものではありません。</p>
 <h3>シナプスでの伝達（④）</h3>
@@ -668,5 +671,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'katsudou-deni', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=81db7ee3').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

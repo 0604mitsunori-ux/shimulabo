@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/nagareru-mizu.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/nagareru-mizu/">
     <meta property="og:locale" content="ja_JP">
@@ -145,6 +146,7 @@ canvas.lab.light{background:#fff;}
 <p>シミュレーションの上に出る「けずられた土 ＝ 運ばれている土 ＋ 積もった土」は、けずられた土が運ばれて、やがてどこかに積もることを表しています（数は、シミュレーションの中の土のつぶの数です）。水の量を「多い」や「大雨」にしたり、「早送り」にしたりすると、数のふえ方が速くなります。</p>
 <h3>曲がって流れている所（外側と内側）</h3>
 <p>川が曲がっている所では、水が外側におしつけられるように流れるので、<b>外側の流れが速く</b>なります。そのため外側では、川岸や川底がけずられて、がけになったり深くなったりします。<b>内側は流れがおそい</b>ので、運ばれてきた石やすなが積もって、川原ができます。シミュレーションでも、外側の岸が少しずつけずられてこい茶色の「がけ」の線がのび、内側に土のつぶが積もっていきます。長い年月のあいだに、これがくり返されて、川の曲がり方は少しずつ大きくなっていきます。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 外側がけずられ、内側に積もって、川の曲がりが大きくなる</p><div class="fig3d-stage" role="img" aria-label="川の曲がった所を切り取った3D模型。手前の面が川の断面。曲がりの外側は流れが速く、岸と川底がけずられて深い川と急ながけになる。内側は流れがおそく、石やすなが積もってゆるやかな川原になる。これがくり返されて、川の曲がり方が大きくなっていく"><div class="load">3Dの図を準備中…</div></div><figcaption>川の奥（上流）から手前（下流）へ流れています。手前の面は、曲がった所を切った断面です。形の変わり方と速さは、見やすいように大げさにした模式図です。</figcaption></figure><!-- fig3d:end -->
 <h3>上流・中流・下流のちがい</h3>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>場所</th><th>土地のかたむき</th><th>流れの速さ</th><th>川はば</th><th>川原の石</th><th>土地のようす</th></tr><tr><td><span style="white-space:nowrap">上流</span></td><td>大きい（急）</td><td>速い</td><td>せまい</td><td>大きくて角ばった石が多い</td><td>深い谷（V字のような谷）</td></tr><tr><td><span style="white-space:nowrap">中流</span></td><td>中くらい</td><td>中くらい</td><td>広くなる</td><td>角がとれて丸みのある石</td><td>曲がって流れる所、川原</td></tr><tr><td><span style="white-space:nowrap">下流</span></td><td>小さい（ゆるやか）</td><td>おそい</td><td>広い</td><td>小さくて丸い石、すな、どろ</td><td>平地、河口（すなやどろが積もる）</td></tr></table></div>
 <p>上流の石が大きくて角ばっているのは、山の岩がくずれてできたばかりの石だからです。石は、流れる水に運ばれるあいだに、ほかの石や川底とぶつかったりこすれたりして、角がとれて丸くなり、小さくなっていきます。また、大きくて重い石は、流れが速くないと運ばれないので、上流に多く残ります。</p>
@@ -456,5 +458,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'nagareru-mizu', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=24608be3').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

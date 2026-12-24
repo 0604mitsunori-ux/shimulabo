@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/shokumotsu-rensa.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/shokumotsu-rensa/">
     <meta property="og:locale" content="ja_JP">
@@ -132,8 +133,10 @@ canvas.lab.light{background:#fff;}
 <div class="tbl-scroll"><table class="seo-table"><tr><th>役割</th><th>おもな生物</th><th>はたらき</th></tr><tr><td>生産者</td><td>植物（緑色の植物・植物プランクトン）</td><td>光合成で、無機物（二酸化炭素・水）から有機物（デンプンなど）をつくる</td></tr><tr><td>消費者</td><td>草食動物・肉食動物</td><td>ほかの生物を食べて、有機物をとり入れる</td></tr><tr><td>分解者</td><td>菌類（カビ・キノコ）・細菌類、ミミズ・ダンゴムシなどの土の中の小動物</td><td>死がいやふんなどの有機物を、無機物に分解する（分解者も消費者の一部）</td></tr></table></div>
 <p><strong>数量のピラミッド</strong>：食べられる側の生物は、食べる側よりも数が多いのがふつうです。そのため、生物の数（または量）を積み上げると、植物を底辺とするピラミッドの形になります。このシミュレーションでは、つり合っているときの数を、植物1,000・草食動物100・肉食動物10として表示しています（数は説明のための目安です）。</p>
 <p><strong>つり合いがもどるしくみ</strong>：たとえば草食動物が減ると、①食べられる植物は増え、②えさが減った肉食動物は減ります。③すると草食動物は、えさが多く・天敵が少ない状態になるので増えはじめ、④やがて植物は減り、肉食動物は増えて、もとの数の近くにもどります。グラフでは、数が上下にゆれながら、だんだんもとの線（100%）に近づいていきます。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 1つの段がへると、下の段はふえ、上の段はへる</p><div class="fig3d-stage" role="img" aria-label="植物・草食動物・肉食動物の3段のピラミッドの3D図。草食動物が半分にへると、食べられる植物はふえ、えさがへった肉食動物はへる。そのあと草食動物がふえもどり、3つの段がもとの数に近づいていく"><div class="load">3Dの図を準備中…</div></div><figcaption>数は、上のシミュと同じ式で「草食動物を半分に」したときの計算です。段の細い輪は、はじめの大きさ。絵の生き物は、見やすく数をへらして描いています。</figcaption></figure><!-- fig3d:end -->
 <div class="note" style="border-left:4px solid var(--teal)"><strong>ポイント</strong>：つり合いがもどるのは、一時的な増減の場合です。ある生物が完全にいなくなる・外から別の生物が入ってくる・土の養分がなくなるなど、大きな変化があると、もとの数にはもどらず、新しいつり合いになったり、全体が崩れたりします。</div>
 <p><strong>分解者と物質の循環</strong>：分解者は、死がいやふんにふくまれる有機物を、二酸化炭素や水、窒素をふくむ物質などの無機物に分解します。植物はそれを根から吸収したり、光合成に使ったりします。画面の下の土の部分では、死がい・ふんが土に落ち（茶色のつぶ）、分解者のはたらきで養分になって植物にもどる（緑のつぶ）ようすを表しています。「分解者を止める」と養分がもどらなくなり、植物が育つ上限が下がって、植物を食べる動物から順に減っていきます。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 分解者がいるから、死がいやふんが、植物の養分にもどる</p><div class="fig3d-stage" role="img" aria-label="草原と土の断面の3D図。植物・草食動物・肉食動物から出た死がいやふんの茶色のつぶが土に入り、菌類や細菌類が養分の緑のつぶに変えて、植物の根にもどす。分解者がいないと、死がいやふんがたまり、植物と動物がへっていく"><div class="load">3Dの図を準備中…</div></div><figcaption>つぶの流れを表した模式図です。細菌類は、本当は目に見えない大きさなので、とても大きく描いています。二酸化炭素や水の出入りは、はぶいています。</figcaption></figure><!-- fig3d:end -->
 <div class="tbl-scroll"><table class="seo-table"><tr><th>操作</th><th>そのあとの変化</th><th>結果</th></tr><tr><td>草食動物を半分に</td><td>植物が増え、肉食動物が減る → 草食動物が増えもどる</td><td>ゆれながら、もとのつり合いにもどる</td></tr><tr><td>草食動物を2倍に</td><td>植物が減り、肉食動物が増える → 草食動物が減る</td><td>ゆれながら、もとのつり合いにもどる</td></tr><tr><td>植物を半分に（日照り）</td><td>草食動物が減り、そのあと肉食動物が減る</td><td>もとのつり合いにもどる</td></tr><tr><td>肉食動物を0に</td><td>草食動物が増え、植物が減る</td><td>もとにはもどらない（草食動物が約1.4倍・植物が約0.6倍の新しいつり合い）</td></tr><tr><td>草食動物を0に</td><td>えさがなくなった肉食動物もいなくなる。植物は増える</td><td>崩れる（動物がいなくなる）</td></tr><tr><td>分解者を止める</td><td>養分が減って植物が減り、草食動物・肉食動物も減る</td><td>崩れる</td></tr></table></div><div class="note">このシミュレーションは、生物の数の増え方・減り方を簡単な式（ロトカ・ヴォルテラ型の式に、植物の育つ上限と肉食動物どうしの競争を加えたもの）で計算した模型です。実際の自然では、季節・天気・病気・生物の移動などが重なるので、グラフのようにきれいにはもどりません。1目盛りの「年」も目安です。</div>
 
 <h2>参考</h2>
@@ -319,5 +322,8 @@ reset(); requestAnimationFrame(loop);
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'shokumotsu-rensa', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=a4d8fc18').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

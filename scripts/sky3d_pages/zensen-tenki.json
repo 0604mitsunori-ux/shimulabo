@@ -1,0 +1,23 @@
+{
+ "cams": [
+  [
+   "persp",
+   "ななめ上から"
+  ],
+  [
+   "south",
+   "横から（上の断面図と同じ向き）"
+  ],
+  [
+   "top",
+   "真上から（天気図と同じ）"
+  ]
+ ],
+ "legend": "上の天気図を地表にして、高さ約11kmまでの大気を箱にした模型です（高さは約100倍に強調。上の断面図の2倍）。青い面＝寒冷前線の前線面（寒気が暖気の下にもぐりこむ急な面）、赤い面＝温暖前線の前線面（暖気が寒気の上にはい上がるゆるやかな面）。「ななめ上から」と「横から」では、観測地点を通る東西の線で切って、上の断面図と同じ面を手前に見せています。寒冷前線には積乱雲とせまい範囲の強い雨、温暖前線には乱層雲と広い範囲の弱い雨ができます。うすい青＝寒気、うすいだいだい＝暖気。上の「時刻」「観測地点の位置」「低気圧の進む速さ」と連動します。雲の形と前線面は説明のためのモデルです。",
+ "hook": [
+  "  btnVis(); compute(); tog(); syncT(); draw(0); requestAnimationFrame(frame);",
+  "  window.__zensen={xwf:xwf,xcf:xcf,rain:rain,wind:wind,ss:ss,GX0:GX0,GY0:GY0,GS:GS,NX:NX,NY:NY,RC:RC,ISO:ISO,WFL:WFL,CFL:CFL,LOWP:LOWP,HIGHS:HIGHS,st:()=>({t:t,ys:ys,U:U,x0:x0,twf:twf,tcf:tcf,quiz:quiz,rev:rev,playing:playing})};\n  btnVis(); compute(); tog(); syncT(); draw(0); requestAnimationFrame(frame);"
+ ],
+ "dark": false,
+ "anchor": null
+}

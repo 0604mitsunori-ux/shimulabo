@@ -19,6 +19,7 @@
 <meta property="og:description" content="光の束がねじ曲がり、巻き付き、吸い込まれる。指で狙って撃てる。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/black-hole/">
     <meta property="og:locale" content="ja_JP">
@@ -94,6 +95,7 @@
   <article class="article">
     <h2>光は「曲がる」のではなく、まっすぐ進んでいる</h2>
     <p>アインシュタインの一般相対性理論によると、重い天体のまわりでは<b>空間そのものが曲がっています</b>。光はその曲がった空間を「まっすぐ」進んでいるだけ——それが、私たちには「光が曲がった」ように見えます。この現象は<b>重力レンズ</b>と呼ばれ、遠くの銀河が輪っか状に見える「アインシュタインリング」として実際に観測されています。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 真後ろの光は、まわり全部から回りこんで輪に見える</p><div class="fig3d-stage" role="img" aria-label="銀河・ブラックホール・地球が一直線にならんだ3D図。銀河の光がブラックホールの上下左右すべてで曲げられて地球に集まり、地球から見ると光の輪に見える"><div class="load">3Dの図を準備中…</div></div><figcaption>光の曲がり方は一般相対性理論の式で計算しています。きょりは、しくみが見やすいように実際よりずっと短くした模式図です。</figcaption></figure><!-- fig3d:end -->
     <div class="note"><strong>このシミュの仕組み</strong><br>光子をひとつずつ飛ばし、ブラックホールに近いほど強く曲がる加速度（擬ニュートン近似：a = GM/(r−Rs)²）で毎フレーム積分しています。中心の黒い円が「事象の地平線」、その外側の破線が「光子球」。厳密な一般相対論の測地線ではなく、ふるまいを再現した近似です。</div>
     <h2>3つの運命：逃げる・巻く・落ちる</h2>
     <ul>
@@ -101,6 +103,7 @@
     <li><b>ぎりぎりを通る光</b>……<b>光子球</b>（中心から1.5 Rs）の付近では、光がブラックホールのまわりを何周も回り込みます。うまく狙うと、光が輪を描く瞬間が見られます。2019年にイベント・ホライズン・テレスコープが撮影した「黒い穴のまわりの光の輪」は、これに深く関係しています。</li>
     <li><b>近づきすぎた光</b>……<b>事象の地平線</b>（半径Rs＝シュヴァルツシルト半径）を越えた光は、二度と外へ出られません。光速をもってしても脱出できない——だからブラックホールは黒いのです。</li>
     </ul>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 光の運命は、どれだけ近くを通るかで決まる</p><div class="fig3d-stage" role="img" aria-label="黒い球のブラックホールの横を通る光の3D図。遠くを通る光は少し曲がって飛び去り、ぎりぎりを通る光は光子球のそばで回りこんでから出ていき、近すぎる光は事象の地平線の中へ落ちる"><div class="load">3Dの図を準備中…</div></div><figcaption>黒い球が事象の地平線（半径Rs）、オレンジ色のうすい球が光子球（1.5 Rs）です。白い粒は光の進む向き。光の道は一般相対性理論の式で計算したもので、上のシミュレーター（近似）とは少しちがいます。</figcaption></figure><!-- fig3d:end -->
     <h2>遊びかたのコツ</h2>
     <p>「タップで狙う」モードにして、ブラックホールの<b>すこし上や下</b>を狙ってみてください。中心を直撃させると吸い込まれるだけですが、少しズラすと光が大きくフックして反対側へ抜けたり、ぐるりと1回転してから逃げたりします。「重さ」を上げるほど曲がりは劇的になります。吸い込まれた光と逃げた光のカウントを見ながら、ちょうど境目のねらい所（臨界パラメータ）を探すのが通の遊びかたです。</p>
     <h2>よくある質問</h2><dl class="faq"><dt>ブラックホールはなぜ黒い？</dt><dd>事象の地平線の内側からは光さえ脱出できないためです。光が出てこない領域は、観測のしようがなく黒く見えます。</dd><dt>光子球って何？</dt><dd>光がブラックホールを周回できる、ぎりぎりの軌道（1.5 Rs）です。ここに近い光は何周も巻き付いてから逃げるか、落ちるかが決まります。</dd><dt>吸い込まれたら中はどうなってるの？</dt><dd>地平線の内側は外から観測できないため、確かめる方法がありません。理論上は中心に密度が無限大に近づく「特異点」があるとされています。</dd><dt>データは送信されますか？</dt><dd>いいえ。計算はすべてブラウザ内で完結します。</dd></dl>
@@ -292,5 +295,8 @@
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'black-hole', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=287b9b64').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

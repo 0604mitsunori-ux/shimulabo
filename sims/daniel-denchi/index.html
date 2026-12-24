@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/daniel-denchi.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/daniel-denchi/">
     <meta property="og:locale" content="ja_JP">
@@ -130,6 +131,7 @@ canvas.lab.light{background:#fff;}
 <p style="text-align:center;font-weight:700">Cu²⁺ ＋ 2e⁻ → Cu</p>
 <p>亜鉛は銅よりイオンになりやすいので、亜鉛が電子を出す側（−極）になります。電子は導線の中を−極から＋極へ流れ、<b>電流の向きはその逆（＋極から−極）</b>です。</p>
 <p><b>セロハン（素焼きの板）の役目</b>：2つの水溶液がすぐにまざらないようにしながら、小さな穴を通してイオンが少しずつ移動できるようにしています。−極側では陽イオン（Zn²⁺）が増え、＋極側では陽イオン（Cu²⁺）が減るので、そのままでは電気のかたよりが生じます。硫酸イオン SO₄²⁻ が＋極側から−極側へ、Zn²⁺ が−極側から＋極側へセロハンを通って移動することで、電気のかたよりが打ち消され、電流が流れ続けます。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 電子は導線を、イオンはセロハンを通って、ぐるりとつながる</p><div class="fig3d-stage" role="img" aria-label="ダニエル電池の3D図。左の亜鉛板から亜鉛イオンがとけ出し、残った電子が導線とモーターを通って右の銅板へ流れる。銅板では銅イオンが電子を受け取って銅になる。まん中のセロハンを、硫酸イオンは亜鉛板の側へ、亜鉛イオンは銅板の側へ通る"><div class="load">3Dの図を準備中…</div></div><figcaption>イオンの色は上のシミュレーターと同じです。粒の大きさと数は見やすいように変えた模式図で、水の分子はかいていません。</figcaption></figure><!-- fig3d:end -->
 <p>セロハンがないと、銅イオンが亜鉛板に直接ふれて、亜鉛板の上で銅が付く反応が起こります。このとき電子は導線を通らずに移るので、電流として取り出せる量が減ってしまいます。</p>
 <div class="tbl-scroll"><table class="seo-table"><tr><th>金属の組み合わせ</th><th>−極</th><th>＋極</th><th>電圧（目安）</th></tr><tr><td>亜鉛と銅（ダニエル電池）</td><td>亜鉛</td><td>銅</td><td>約1.1 V</td></tr><tr><td>マグネシウムと銅</td><td>マグネシウム</td><td>銅</td><td>約2.7 V（理論値）</td></tr><tr><td>マグネシウムと亜鉛</td><td>マグネシウム</td><td>亜鉛</td><td>約1.6 V（理論値）</td></tr><tr><td>亜鉛と亜鉛／銅と銅</td><td>—</td><td>—</td><td>0 V（電流は流れない）</td></tr></table></div><div class="note">電圧は、それぞれの金属の標準電極電位の差から求めた理論値（25℃・濃さ1 mol/L のとき）です。実際の実験では、水溶液の濃さや金属の表面の状態（マグネシウムの表面の酸化など）によって、これより小さくなることがあります。図のイオンや原子の数・大きさは、見やすくするために実際とは大きく変えています。</div><div class="note" style="border-left:4px solid var(--teal)"><strong>ポイント</strong>：2種類の金属のうち、<b>イオンになりやすい方が−極</b>になります（中学校で調べる順：マグネシウム＞亜鉛＞銅）。</div>
 
@@ -344,5 +346,8 @@ canvas.lab.light{background:#fff;}
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'daniel-denchi', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=ddfc61d2').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>

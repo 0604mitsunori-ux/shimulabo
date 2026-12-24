@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shimulabo.com/ogp/hiruma-nagasa.png">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/hiruma-nagasa/">
     <meta property="og:locale" content="ja_JP">
@@ -61,7 +62,7 @@
   <div class="sim-head">
     <div class="cat">季節・行事</div>
     <h1>昼の長さメーター</h1>
-    <p class="lead">気づかないうちに、昼は毎日1〜2分ずつ伸び縮みしています。今日の昼の長さと「昨日との差」を秒単位で表示して、季節が動く速度を体感します。</p>
+    <p class="lead">気づかないうちに、昼の長さは毎日少しずつ変わり、春と秋には1日に約2分も伸び縮みしています。今日の昼の長さと「昨日との差」を秒単位で表示して、季節が動く速度を体感します。</p>
   </div>
 
   <section class="panel">
@@ -89,7 +90,8 @@
 
   <article class="article">
     <h2>このメーターについて</h2>
-    <p>昼の長さ（日の出から日の入りまで）は夏至と冬至で5時間近く違い、その間を毎日少しずつ移動しています。変化がいちばん速いのは春分・秋分のころで、1日に2分以上変わることも。このメーターは気象オープンデータAPI（Open-Meteo）から日照時間・日の出・日の入りの天文計算値を取得しています。</p>
+    <p>昼の長さ（日の出から日の入りまで）は夏至と冬至で5時間近く違い、その間を毎日少しずつ移動しています。変化がいちばん速いのは春分・秋分のころで、1日に2分以上変わることも。このメーターは気象オープンデータAPI（Open-Meteo）から昼の長さ・日の出・日の入りの天文計算値を取得しています。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 昼が長い日は、太陽が空を通る道も長い</p><div class="fig3d-stage" role="img" aria-label="家のまわりの空をドームで表した3D図。夏至の太陽は北寄りの東からのぼって高い道を長く通り、春分・秋分は真東から真西へ、冬至は南寄りの東からのぼって低い道を短く通る"><div class="load">3Dの図を準備中…</div></div><figcaption>東京の緯度（北緯35.7°）から見た太陽の道です。昼の長さは東京のおよその値で、太陽や家の大きさは見やすいように変えています。</figcaption></figure><!-- fig3d:end -->
     <!-- rika-figs:start -->
 <div class="rika-figs">
   <figure class="rika-fig" id="zu1">
@@ -103,7 +105,8 @@
   <p class="fig-note">図はタップすると大きく表示されます。資料やSNSに使うときは、出典「シミュラボ」とページのURLを添えてください。</p>
 </div>
 <!-- rika-figs:end -->
-<div class="note">「最近日が短くなったな」と感じたら、それは気のせいではなく毎日約1〜2分ずつ確実に短くなっています。夕方の散歩の時刻を数字で調整するのにもどうぞ。</div>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 地球がかたむいているから、日なたにいる時間が変わる</p><div class="fig3d-stage" role="img" aria-label="太陽の光が左から当たる地球の3D図。地軸がかたむいたまま自転し、東京が1日で回る道のうち、昼の部分は夏至に長く、春分・秋分にほぼ半分、冬至に短くなる"><div class="load">3Dの図を準備中…</div></div><figcaption>金色の点は東京の道の昼の部分、青い点は夜の部分です。白い輪が昼と夜の境目。北極の上あたりから見て、太陽がいつも左になるように向きをそろえた模式図です。</figcaption></figure><!-- fig3d:end -->
+<div class="note">「最近日が短くなったな」と感じたら、それは気のせいではありません。秋分のころは、1日に約2分ずつ短くなっています（夏至・冬至のころは、ほとんど変わりません）。夕方の散歩の時刻を数字で調整するのにもどうぞ。</div>
     <h2>引用・転載について</h2>
     <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・社内資料への引用を歓迎します。事前連絡は不要です。</p>
     <div class="note">推奨クレジット表記：<code>出典：シミュラボ「昼の長さメーター」 https://shimulabo.com/sims/hiruma-nagasa/</code><br>Webでご利用の際は上記URLへのリンク設置をお願いします。</div>
@@ -113,7 +116,7 @@
 <!-- rika-links:start -->
   <section class="rika-box" aria-label="理科の授業で使うとき" style="margin:28px 0;padding:18px 18px 14px;border:1px solid var(--line,#e3ded3);border-radius:12px;">
     <h2 style="margin-top:0;">🔬 理科の授業で使うとき</h2>
-    <ul style="margin:0 0 12px;padding-left:1.2em;line-height:1.7;"><li><b>中3 天体の動きと地球の自転・公転（季節）</b>　昼の長さが季節で変わり、毎日1〜2分ずつ伸び縮みしていることを地域別に（ライブ）。</li></ul>
+    <ul style="margin:0 0 12px;padding-left:1.2em;line-height:1.7;"><li><b>中3 天体の動きと地球の自転・公転（季節）</b>　昼の長さが季節で変わり、毎日少しずつ伸び縮みしていることを地域別に（ライブ）。</li></ul>
     <p style="font-size:13.5px;font-weight:700;margin:0 0 8px;">同じ単元の授業向けシミュ</p><div class="related-grid"><a class="related-card" href="../kougousei/"><span class="e">🔬</span><span>光合成と呼吸のシミュレーター（気体の出入り・BTB溶液・ヨウ素液・蒸散）</span></a><a class="related-card" href="../saibou-bunretsu/"><span class="e">🔬</span><span>細胞分裂シミュレーター（体細胞分裂・減数分裂と受精）</span></a><a class="related-card" href="../chisou/"><span class="e">🔬</span><span>地層のでき方と柱状図シミュレーター（鍵層・化石・断層・しゅう曲）</span></a><a class="related-card" href="../kazan-kaseigan/"><span class="e">🔬</span><span>火山の形と火成岩シミュレーター（マグマのねばりけ・冷え方）</span></a></div>
     <p style="margin:12px 0 0;"><a href="../../rika/#chu">中学校の単元から授業向けシミュを探す（小学校〜高校・103本）→</a></p>
   </section>
@@ -242,5 +245,8 @@
 <script src="../../assets/result-fx.js?v=4"></script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
 <script src="../../assets/live-remember.js?v=2"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=d9ecaa16').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
 </body>
 </html>
