@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/koe-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/koe-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/koe-3d.png">
+<title>声のとどき方3D｜どなるより待つほうがとどく？ 教室の声とまわりの音を見えるようにした（教員向け）｜シミュラボ</title>
+<meta name="description" content="先生の声が教室のどの席までとどくかを、3Dで見られる無料の教員向けシミュレーター。声の大きさ、教室のさわがしさ、立つ場所を変えて、席ごとの聞き取りやすさをくらべられます。どなる場合と静かになるのを待つ場合のちがいや、音声入力・録音でのマイクのきょりもためせます。">
+<meta property="og:title" content="声のとどき方3D｜どなるより待つほうがとどく？ 教室の声とまわりの音を見えるようにした（教員向け）">
+<meta property="og:description" content="ざわざわした教室でさけぶのと、静かになるのを待つの、どちらが後ろの席までとどく？ 音を「水面」で見る3D。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/sim3d.css?v=1">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/koe-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "声のとどき方3D（声の大きさ・まわりの音・マイクのきょり）", "url": "https://shimulabo.com/sims/koe-3d/", "description": "先生の声が教室のどの席までとどくかを、3Dで見られる無料の教員向けシミュレーター。声の大きさ、教室のさわがしさ、立つ場所を変えて、席ごとの聞き取りやすさをくらべられます。どなる場合と静かになるのを待つ場合のちがいや、音声入力・録音でのマイクのきょりもためせます。", "applicationCategory": "EducationalApplication", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "声のとどき方3D（声の大きさ・まわりの音・マイクのきょり）", "item": "https://shimulabo.com/sims/koe-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "教室の後ろまで声をとどかせるには、どうすればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "まず、まわりの音を下げます。このページの計算では、班で話し合っている教室でさけんでも、後ろの席ではまわりの音より3dB大きいだけですが、全員が静かになってから少し張った声で話すと15dB大きくなります。"}}, {"@type": "Question", "name": "dB（デシベル）とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "音の大きさを表す単位です。同じ音が2つになると約3dB、口からのきょりが半分になると約6dB（反射のない所）大きくなります。足し算や割り算がそのまま使えないので、人数が半分になっても、大きさは半分になりません。"}}, {"@type": "Question", "name": "自分の教室の音を測れますか？", "acceptedAnswer": {"@type": "Answer", "text": "このページには測る機能はありません。マイクも使いません。学校には騒音計があることが多いので、実際の大きさは騒音計で確かめてください。"}}, {"@type": "Question", "name": "無料で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "無料で、ログインもいりません。校内研修や学級開きの準備にも使えます。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+<style>#big{font-size:clamp(30px,8vw,56px);line-height:1.15}.pick-row.mode-row{display:grid;grid-template-columns:repeat(3,1fr)}.mode-row button{font-size:clamp(12px,3.3vw,15px);padding:11px 3px}.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--ink-2);margin-top:9px;min-height:18px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid rgba(0,0,0,.18);vertical-align:-2px;margin:0 5px 0 0}.legend span{white-space:nowrap}.btn:disabled{cursor:default}.stepb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}@media (max-width:640px){#view{aspect-ratio:1/1}}.cmp{width:100%;border-collapse:collapse;margin:0 0 8px;font-size:14px}.cmp th{text-align:left;font-size:12px;color:var(--ink-2);font-weight:700}.cmp td,.cmp th{border-bottom:1px solid var(--line);padding:6px 4px;line-height:1.45}.cmp td:last-child{text-align:right;font-weight:800;white-space:nowrap}@media (max-width:640px){#view{aspect-ratio:1/1}}</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>先生の道具<span>›</span><span class="cur">声のとどき方3D（声の大きさ・まわりの音・マイクのきょり）</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">先生の道具 ／ 3D</div>
+    <h1>声のとどき方3D（声の大きさ・まわりの音・マイクのきょり）</h1>
+    <p class="lead">教室にたまった「まわりの音」を水面、先生の声を席ごとの玉で表しました。玉が水面より高いほど、声がはっきり聞き取れます。声を大きくするのと、水面を下げる（静かになるのを待つ）のと、どちらが効くでしょう。</p>
+  </div>
+
+  <section class="panel">
+    <h2>🧊 3Dの教室（ドラッグで回転・席をおすとえらべる）</h2>
+    
+    <div class="view3d" id="view">
+      <div class="load">3D模型を読み込み中…</div>
+      
+    </div>
+    <div class="cam-row" id="camRow"><button data-v="persp" class="on">ななめから</button><button data-v="top">真上から</button><button data-v="front">黒板の側から</button></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="panel">
+    <h2>🗣️ ためすこと</h2>
+    <div class="pick-row mode-row" id="mode"></div><div class="mm" data-m="matsu"><div style="margin:0 0 10px"><button type="button" class="btn btn-primary" id="waitBtn" style="width:100%;padding:11px 10px;font-size:15px">✋ 手をあげて、静かになるのを待つ</button></div></div><div class="mm" data-m="matsu"><div class="field"><div class="slider-head"><label for="talk">まだ話している子</label><span class="val" id="talkL"></span></div><input type="range" id="talk" min="0" max="35" step="1" value="35"></div></div><div class="mm" data-m="mic"><div class="field"><div class="slider-head"><label for="dist">口からマイクまでのきょり</label><span class="val" id="distL"></span></div><input type="range" id="dist" min="10" max="300" step="5" value="30"></div></div><div class="field"><label>先生の声の大きさ</label><div class="pick-row" id="voice"></div></div><div class="mm" data-m="koe mic"><div class="field"><label>教室のようす（まわりの音）</label><div class="pick-row" id="state"></div></div></div><div class="mm" data-m="koe"><div class="field"><label>先生の立つ場所（床をおしても動きます）</label><div class="pick-row" id="pos"></div></div></div><div class="mm" data-m="koe matsu"><div class="field"><label>どの席で聞く？（席をおしてもえらべます）</label><div class="pick-row" id="spot"><button type="button" data-k="f">いちばん前</button><button type="button" data-k="m">まん中</button><button type="button" data-k="b">いちばん後ろ</button></div></div></div><div class="mm" data-m="koe matsu"><div class="field"><label>見せ方</label><div class="pick-row" id="look"></div></div></div>
+  </section>
+
+  <section class="panel" id="resultPanel">
+    <div class="result">
+      <div class="label" id="resLabel">この席にとどく声は、まわりの音より</div>
+      <div class="big"><span id="big">—</span><span class="unit" id="bigUnit">dB</span></div>
+      <div class="sub" id="sub">—</div>
+      <div class="statline"><div class="stat"><div class="k">—</div><div class="v" id="s1">—</div></div><div class="stat"><div class="k">—</div><div class="v" id="s2">—</div></div><div class="stat"><div class="k">—</div><div class="v accent" id="s3">—</div></div></div>
+      <div class="note" id="resNote" style="margin-top:14px;text-align:left;"></div>
+      <div style="text-align:center;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+      <div class="share-row">
+        <button class="btn btn-x" id="shareBtn">𝕏 で結果をシェア</button>
+        <button class="btn btn-ghost" id="copyBtn">結果をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <article class="article">
+    <h2>さけぶより、静かになるのを待つほうが声はとどく</h2>
+    <p>声が聞き取れるかどうかは、声の大きさだけでなく、<b>まわりの音との差</b>で決まります。差が大きいほど聞き取りやすく、アメリカの言語聴覚の学会（ASHA）は、教室では声がまわりの音より15dB以上大きいことをすすめています。</p>
+    <p>いちばん後ろの席（先生から約6.8m）にとどく声が、まわりの音より何dB大きいかを計算しました。</p>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>先生の声</th><th>静かに聞いている（46dB）</th><th>読書・テスト（56dB）</th><th>1人ずつ作業（65dB）</th><th>班で話し合い（73dB）</th></tr><tr><td>ふつうの声</td><td>+9dB</td><td>−1dB</td><td>−9dB</td><td>−18dB</td></tr><tr><td>少し張った声</td><td><b>+15dB</b></td><td>+5dB</td><td>−3dB</td><td>−12dB</td></tr><tr><td>大きい声</td><td>+21dB</td><td>+11dB</td><td>+3dB</td><td>−6dB</td></tr><tr><td>さけぶ声</td><td>+30dB</td><td>+20dB</td><td>+12dB</td><td><b>+3dB</b></td></tr></table></div>
+    <p>班で話し合っている教室では、さけんでも+3dB。全員が静かになってからなら、少し張った声で+15dBになります。声をいちばん大きくするより、まわりの音を下げるほうが、差は大きく開きます。</p>
+    <h2>「あと3人」でも、まわりの音はなかなか下がらない</h2>
+    <p>音の大きさ（dB）は、話している人数が半分になっても、約3dBしか下がりません。全員が同じ大きさで話しているとして計算すると、次のようになります。</p>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>まだ話している子</th><th>まわりの音</th><th>少し張った声の、後ろの席での差</th></tr><tr><td>35人</td><td>73dB</td><td>−12dB</td></tr><tr><td>18人</td><td>70dB</td><td>−9dB</td></tr><tr><td>10人</td><td>67dB</td><td>−6dB</td></tr><tr><td>3人</td><td>62dB</td><td>−1dB</td></tr><tr><td>1人</td><td>58dB</td><td>+3dB</td></tr><tr><td>0人</td><td>46dB</td><td>+15dB</td></tr></table></div>
+    <p>ほとんどの子が静かになっても、数人が話しているうちは、後ろの席まで声がとどきにくいままです。「話を聞く合図」を決めておき、最後の1人が静かになるまで待ってから話しはじめると、同じことを何度も言わずにすみます。</p>
+    <h2>さけぶ声は、言葉が聞き取りにくい</h2>
+    <p>国際規格のISO 9921-1には、とても大きな声やさけび声は、ふつうの声より言葉が聞き取りにくいと書かれています。この3Dでは、規格に合わせて、さけぶ声は3dB、とても大きい声は1dB引いて計算しています。また、まわりがさわがしいと、人は自分の声も大きくします（ロンバード効果）。先生が声を張り上げるほど、教室全体の音も大きくなりやすいと考えられます。</p>
+    <h2>音声入力や録音では、マイクを近づける</h2>
+    <p>「🎙️ マイクのきょり」では、口からマイクまでのきょりを変えられます。ふつうの声（1mで60dB）が、まわりの音より何dB大きく入るかの計算です。</p>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>口からマイクまで</th><th>静かな部屋（56dB）</th><th>作業中の教室（65dB）</th><th>話し合い中の教室（73dB）</th></tr><tr><td>10cm</td><td>+24dB</td><td>+15dB</td><td>+7dB</td></tr><tr><td>30cm</td><td>+14dB</td><td>+6dB</td><td>−2dB</td></tr><tr><td>50cm</td><td>+10dB</td><td>+2dB</td><td>−6dB</td></tr><tr><td>1m</td><td>+5dB</td><td>−3dB</td><td>−11dB</td></tr><tr><td>3m</td><td>+1dB</td><td>−8dB</td><td>−16dB</td></tr></table></div>
+    <p>会議の録音で、機械をはしの席に置くと、遠い人の声はまわりの音にうもれます。話す人から同じくらいのきょりになるように、机のまん中に置くのが基本です。</p>
+    <h2>この3Dの決めごと（めやす）</h2>
+    <ul><li>声の大きさ：口から1mで、ふつうの声60dB、少し張った声66dB、大きい声72dB、とても大きい声78dB、さけぶ声84dB（ISO 9921-1:1996の表1）。</li>
+    <li>まわりの音：ロンドンの小学校で測った研究（Shield・Dockrell、2004年）の値です。読書・テスト56dB、1人ずつ作業65dB、班の話し合い73dB、立ち歩きのある班活動77dB。「静かに聞いている」は、1人が話しているときの、いちばん静かなあたりの音（46dB）を使いました。</li>
+    <li>とどき方：口から直接とどく声と、かべや天井ではね返る声を足しています。教室は8m×8m×高さ3m、残響時間（音がひびく時間）は0.6秒としました。声が向く方向のちがいは入れていません。</li>
+    <li>色分け：+15dB以上はASHAのめやす、+10dBは、アメリカ音響学会の人たちが作った教室の音の冊子にある、聞き取りやすさのめやすです。きこえにくさのある子や、小さい子には、もっと大きな差がいります。</li>
+    <li>実際の教室では、窓の外の音、エアコン、床やかべの材料で変わります。文部科学省の「学校環境衛生基準」は、だれもいない教室の音を、窓を閉じて50dB以下、開けて55dB以下がのぞましいとしています。</li></ul>
+    <h2>研修や学級での使い方（例）</h2>
+    <div class="tbl-scroll"><table class="seo-table"><tr><th>場面</th><th>使い方</th></tr><tr><td>初任者研修・教育実習</td><td>「どなる？ 待つ？」で、さけんだときと待ったときの差を見てから、自分の「聞く合図」を決めて練習する。</td></tr><tr><td>学級開きの前</td><td>先生の立つ場所を変え、どこから話すと、どの席にとどきにくいかを確かめる。</td></tr><tr><td>子どもといっしょに</td><td>「あと3人」で水面がどこまで下がるかを予想させ、聞く合図の意味を話し合う。</td></tr><tr><td>校内のICT研修</td><td>マイクのきょりを変え、音声入力や会議の録音で、機械をどこに置くかを決める。</td></tr></table></div>
+
+    <h2>引用・転載について</h2>
+    <p>本ページの計算結果・数値は、<b>出典を明記いただければ</b>ブログ・ニュース記事・SNS・授業資料への引用を歓迎します。</p>
+    <div class="note">推奨クレジット表記：<code>出典：シミュラボ「声のとどき方3D（声の大きさ・まわりの音・マイクのきょり）」 https://shimulabo.com/sims/koe-3d/</code><br>声の大きさ：ISO 9921-1:1996／まわりの音：Shield &amp; Dockrell「External and internal noise surveys of London primary schools」（2004）／教室の音の基準：文部科学省「学校環境衛生基準」。とどき方の計算はシミュラボによる</div>
+    <h2>よくある質問</h2><dl class="faq"><dt>教室の後ろまで声をとどかせるには、どうすればいいですか？</dt><dd>まず、まわりの音を下げます。このページの計算では、班で話し合っている教室でさけんでも、後ろの席ではまわりの音より3dB大きいだけですが、全員が静かになってから少し張った声で話すと15dB大きくなります。</dd><dt>dB（デシベル）とは何ですか？</dt><dd>音の大きさを表す単位です。同じ音が2つになると約3dB、口からのきょりが半分になると約6dB（反射のない所）大きくなります。足し算や割り算がそのまま使えないので、人数が半分になっても、大きさは半分になりません。</dd><dt>自分の教室の音を測れますか？</dt><dd>このページには測る機能はありません。マイクも使いません。学校には騒音計があることが多いので、実際の大きさは騒音計で確かめてください。</dd><dt>無料で使えますか？</dt><dd>無料で、ログインもいりません。校内研修や学級開きの準備にも使えます。</dd></dl>
+  </article>
+
+  <section class="series3d" aria-label="3Dシリーズ">
+    <h2>🧊 3Dで触れるシリーズ</h2>
+    <div class="related-grid"><a class="related-card" href="../rippoutai-setsudan-3d/"><span class="e">🧊</span><span>立方体の切断 3D</span></a><a class="related-card" href="../eigo-zenchishi-3d/"><span class="e">🐈</span><span>英語の前置詞 3D（in・on・under）</span></a><a class="related-card" href="../zukei-idou-3d/"><span class="e">🔁</span><span>図形の移動 3D（平行・回転・対称）</span></a><a class="related-card" href="../saikoro-2ko-3d/"><span class="e">🎲</span><span>2つのさいころの確率 3D（36通りの表）</span></a><a class="related-card" href="../enshukaku-3d/"><span class="e">⭕</span><span>円周角の定理 3D（点Pを動かす）</span></a><a class="related-card" href="../nenpyou-3d/"><span class="e">📜</span><span>時代の長さ 3D年表（縄文から令和まで）</span></a><a class="related-card" href="../waon-kenban-3d/"><span class="e">🎹</span><span>音階と和音 3D（けんばんで見る）</span></a></div>
+  </section>
+
+  <nav class="related" aria-label="related">
+    <h2>ほかのシミュレーション</h2>
+    <div class="related-grid"><a class="related-card" href="../kyoushitsu-3d/"><span class="e">🏫</span><span>教室まるごと3D</span></a><a class="related-card" href="../class-gae-3d/"><span class="e">👟</span><span>クラス替え3D</span></a><a class="related-card" href="../kotoba-ai-3d/"><span class="e">🤖</span><span>ことばのAI 3D</span></a><a class="related-card" href="../oto-gassei/"><span class="e">🎵</span><span>音の合成</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュも見てみたい？</h2>
+    <p>あなたの「これ数字で見たい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+    <div style="margin-top:12px;"><a href="../../board/" style="font-size:13px;font-weight:800;">📋 みんなのリクエストと進み具合を見る →</a></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script>
+window.SHARE = '';
+document.getElementById('shareBtn').addEventListener('click', () => window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(window.SHARE) + '&url=' + encodeURIComponent(location.href) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'));
+document.getElementById('copyBtn').addEventListener('click', async () => { const b = document.getElementById('copyBtn'); try { await navigator.clipboard.writeText(window.SHARE + '\n' + location.href); b.textContent = 'コピーしました ✓'; setTimeout(() => b.textContent = '結果をコピー', 1600); } catch { alert(window.SHARE); } });
+</script>
+<script type="module">
+import { THREE, createView } from '../../assets/three/sim3d.js';
+import { animator, ease, clamp, lerp } from '../../assets/three/anim3d.js';
+import { stage, merge, T, M, VC, bx, ball, canvas, tex, textSprite } from '../../assets/three/people3d.js';
+import { classroom, seated, teacherFig, rows } from '../../assets/three/class3d.js';
+const $ = id => document.getElementById(id), PI = Math.PI, Q = new URLSearchParams(location.search);
+
+/*CORE*/
+// 声の大きさ：口から1mでの値（dB）。ISO 9921-1:1996 の表1。3つ目は「とても大きい声・さけぶ声は聞き取りにくくなる」分として引く値（同規格の注4）
+const VOICE = { normal: ['ふつうの声', 60, 0], raised: ['少し張った声', 66, 0], loud: ['大きい声', 72, 0], very: ['とても大きい声', 78, 1], shout: ['さけぶ声', 84, 3] };
+// 教室のまわりの音（dB）：Shield & Dockrell (2004) ロンドンの小学校の実測。listen は「1人が話しているとき」のいちばん静かなあたりの音（LA90）、ほかは平均（LAeq）
+const STATE = { listen: ['みんなが静かに聞いている', 45.8], read: ['静かに読書・テスト', 56.3], solo: ['1人ずつ作業', 64.7], group: ['班で話し合い', 72.9], move: ['班の活動と立ち歩き', 76.8] };
+const NK = 35, VOL = 8 * 8 * 3, RT = 0.6, ABS = 0.161 * VOL / RT, KR = 16 * Math.PI / (2 * ABS);     // 残響時間0.6秒の教室。口の前の向きへは、全方向の平均の2倍の音が出るとする
+const db = x => 10 * Math.log10(x), pw = d => Math.pow(10, d / 10);
+const fall = r => db(1 / (r * r) + KR * Math.exp(-0.04 * r / RT));                                     // 1mの直接の声を0dBとして、直接とどく声＋はね返った声
+const noiseOf = m => db(pw(STATE.listen[1]) + m * (pw(STATE.group[1]) - pw(STATE.listen[1])) / NK);    // m人が話しているときのまわりの音
+const talkers = d => clampN(Math.round((pw(d) - pw(STATE.listen[1])) * NK / (pw(STATE.group[1]) - pw(STATE.listen[1]))), 0, NK);
+const clampN = (x, a, b) => Math.max(a, Math.min(b, x));
+const snrAt = (r, vk, n) => VOICE[vk][1] + fall(r) - VOICE[vk][2] - n;
+const BAND = [[15, '#2f7fb5', '+15dB以上（聞き取りやすい）', 'よく聞き取れる'], [10, '#8cc8de', '+10〜15dB', 'だいたい聞き取れる'], [0, '#f0a24c', '0〜+10dB（聞き取りにくい）', '聞き取りにくい'], [-99, '#c8432f', 'マイナス（まわりの音にうもれる）', 'まわりの音にうもれる']];
+const bandOf = s => BAND.find(b => s >= b[0]);
+/*END*/
+
+// ---------------------------------------------------------------- 舞台
+const S = { mode: 'koe', voice: 'raised', state: 'listen', pos: 'front', look: 'water', talk: NK, dist: 30, sel: 0 };
+const NR = $('view').clientWidth < 480 ? 0.9 : 1, VW = { persp: { tgt: [0, 0.75, 0.2], dist: 13.6 * NR, th: 0.72, ph: 0.46 }, top: { tgt: [0, 0, 0], dist: 15.4 * NR, th: 0, ph: 1.45 }, front: { tgt: [0, 0.7, 0.4], dist: 14.4 * NR, th: PI - 0.35, ph: 0.42 }, mic: { tgt: [0.62, 1.12, -3.1], dist: 5.9, th: 0.1, ph: 0.2 } };
+const v = createView($('view'), { views: VW, camRow: '#camRow', bg: 0xe9ebe8, minDist: 2.4, maxDist: 34, near: 0.05, far: 200 });
+const { scene, camera } = v, A = animator(v); stage(v, { size: 8, sun: [-0.72, 0.66, -0.2], power: 2.9, hemi: 0.35, exposure: 1.1 });
+const R = classroom(v), seats = rows(NK), K = seated(scene, seats, { Havg: 1.34 }), Te = teacherFig(scene);
+{ // 黒板
+  const g = R.boardCv.getContext('2d'), w = R.boardCv.width, h = R.boardCv.height, F = '"UD Digi Kyokasho N-R","UD デジタル 教科書体 N-R","Klee One","YuKyokasho","Hiragino Maru Gothic ProN","Meiryo",sans-serif';
+  g.fillStyle = '#22503f'; g.fillRect(0, 0, w, h); for (let i = 0; i < 40; i++) { g.strokeStyle = `rgba(235,245,235,${0.01 + (i % 5) * 0.003})`; g.lineWidth = 30; g.beginPath(); g.moveTo((i * 137) % w, (i * 91) % h); g.lineTo((i * 137) % w + 260, (i * 91) % h + 30); g.stroke(); }
+  g.font = '600 104px ' + F; g.fillStyle = '#f5f5ee'; g.fillText('めあて', 90, 165); g.strokeStyle = '#ffe15a'; g.lineWidth = 7; g.strokeRect(66, 62, 350, 134); g.fillText('とどく声で 話そう', 470, 165); g.font = '600 88px ' + F; g.fillText('・声の大きさ', 110, 350); g.fillText('・きょり', 110, 480); g.fillStyle = '#ffe15a'; g.fillText('・まわりの音', 110, 610); R.boardTex.needsUpdate = true;
+}
+const head = seats.map((_, i) => K.head(i)), AX = (8 - 7 * 0.65) / 8 / 2 + 0.325;                   // AX: まん中の列のとなりの通路
+const POS = { front: ['前（黒板の前）', AX, -2.95], mid: ['教室のまん中', AX, 0.3], back: ['教室の後ろ', AX, 3.3] };
+const MP = { x: 2.15, z: -2.95 };                                                                    // マイクの場面で先生が立つ所（窓のほうを向く）
+const tp = { x: AX, z: -2.95, ry: PI }, mouth = () => [tp.x - Math.sin(tp.ry) * 0.1, Te.mouth, tp.z - Math.cos(tp.ry) * 0.1];
+
+// ---------------------------------------------------------------- まわりの音の水面と、声の玉
+const Y = d => Math.max(0.02, (d - 40) * 0.05);                                                       // 40dB を床、1dB を5cmの高さにする
+const wat = new THREE.Group(); scene.add(wat);
+const wcol = 0x6d78a8, wbox = new THREE.Mesh(bx(7.96, 1, 7.96), [0, 1, 2, 3, 4, 5].map(i => i === 2 || i === 3 ? new THREE.MeshBasicMaterial({ visible: false }) : new THREE.MeshBasicMaterial({ color: wcol, transparent: true, opacity: 0.26, depthWrite: false }))); wat.add(wbox); wbox.renderOrder = 2;
+const U = { time: { value: 0 }, m: { value: new THREE.Vector3() }, lv: { value: 66 }, no: { value: 46 }, k: { value: KR }, base: { value: 1 }, wave: { value: 1 }, col: { value: new THREE.Color(wcol) }, rough: { value: 0 } };
+const surf = new THREE.Mesh(new THREE.PlaneGeometry(7.96, 7.96, 1, 1), new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+  vertexShader: 'varying vec3 p;void main(){vec4 w=modelMatrix*vec4(position,1.);p=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+  fragmentShader: `varying vec3 p;uniform float time,lv,no,k,base,wave,rough;uniform vec3 m,col;
+  void main(){float r=max(.3,distance(p,m)),l=lv+10./log(10.)*log(1./(r*r)+k*exp(-r/15.)),s=l-no;
+   float w=pow(.5+.5*sin(r*7.5-time*7.),5.)*wave*clamp((s+1.)/15.,0.,1.);
+   float n=sin(p.x*9.+time*3.1)*sin(p.z*8.-time*2.7)+sin(p.x*4.3-time*2.)*sin(p.z*5.1+time*2.4);
+   vec3 c=mix(col*(1.+.16*n*rough),vec3(1.,.93,.55),w);float a=base*(.42+.07*n*rough);gl_FragColor=vec4(c,max(a,w*.85));
+   #include <colorspace_fragment>
+  }` })); surf.rotation.x = -PI / 2; surf.renderOrder = 3; scene.add(surf);
+const lNoise = v.label('', [0, 0, 0]);
+const balls = new THREE.InstancedMesh(ball(0.105, 22, 16), new THREE.MeshStandardMaterial({ roughness: 0.35, envMapIntensity: 0.9, emissive: 0xffffff, emissiveIntensity: 0 }), NK), poles = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.011, 0.011, 1, 8), M(0x5b6470), NK);
+for (const o of [balls, poles]) { o.frustumCulled = false; o.castShadow = o === balls; scene.add(o); } balls.renderOrder = 4;
+const by = seats.map(() => 0.1), bc = seats.map(() => new THREE.Color(BAND[0][1])), bg = seats.map(() => new THREE.Color(BAND[0][1]));
+const pick0 = v.label('', [0, 0, 0], { accent: true });
+const ring = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.018, 10, 36), M(0xe0442e, { emissive: 0x7a1a0c, emissiveIntensity: 0.4 })); scene.add(ring);
+// 話している子のふきだし
+const bub = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.34, 0.27), new THREE.MeshBasicMaterial({ map: tex(canvas(160, 128, g => { g.fillStyle = '#fff'; g.strokeStyle = '#6a7079'; g.lineWidth = 6; g.beginPath(); g.roundRect(6, 6, 148, 90, 34); g.fill(); g.stroke(); g.beginPath(); g.moveTo(58, 93); g.lineTo(66, 122); g.lineTo(88, 93); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.fillRect(58, 84, 32, 10); g.fillStyle = '#e07b39'; for (const x of [46, 80, 114]) { g.beginPath(); g.arc(x, 51, 10, 0, 7); g.fill(); } })), transparent: true, depthWrite: false, toneMapped: false }), NK); bub.frustumCulled = false; bub.renderOrder = 5; scene.add(bub);
+const order = seats.map((_, i) => i).sort((a, b) => ((a * 17) % 35) - ((b * 17) % 35)), rank = []; order.forEach((s, r) => rank[s] = r); const bk = seats.map(() => 0);   // 静かになっていく順
+// 先生の口
+const mo = new THREE.Mesh(ball(0.014, 14, 10), M(0x7a2b2b)); mo.position.set(0, 0.098, -0.091); Te.head.add(mo);
+// マイク（床に立てる）と、2本の柱
+const mic = new THREE.Group(); scene.add(mic);
+mic.add(new THREE.Mesh(merge([[new THREE.CylinderGeometry(0.13, 0.14, 0.025, 28), 0x2d3238, T(0, 0.013, 0)], [new THREE.CylinderGeometry(0.011, 0.011, 1.44, 10), 0x8b9299, T(0, 0.73, 0)], [new THREE.CylinderGeometry(0.02, 0.016, 0.13, 14), 0x2d3238, T(0, 1.45, 0.05, PI / 2 - 0.25)], [ball(0.033, 18, 14), 0x4b525a, T(0, 1.488, -0.02)]]), VC({ metalness: 0.4, roughness: 0.4 }))); mic.children[0].castShadow = true;
+const barM = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.45, envMapIntensity: 0.8 }), barV = new THREE.Mesh(bx(0.2, 1, 0.2), barM(BAND[0][1])), barN = new THREE.Mesh(bx(0.2, 1, 0.2), barM(wcol)); for (const b of [barV, barN]) { b.castShadow = true; scene.add(b); }
+const tV = textSprite('声', { h: 0.2, bg: 'rgba(255,255,255,.95)' }), tN = textSprite('音', { h: 0.2, bg: 'rgba(255,255,255,.95)' }); scene.add(tV, tN);
+const dl = new THREE.Mesh(bx(0.012, 0.012, 1), new THREE.MeshBasicMaterial({ color: 0xe0442e })), tD = textSprite('30cm', { h: 0.17, color: '#c23a24' }); scene.add(dl, tD);
+
+// ---------------------------------------------------------------- 計算して、ぬる
+let info = [], N0 = 45.8, wn = 45.8, talkN = 0, busy = false;
+const micL = () => VOICE[S.voice][1] + fall(S.dist / 100);
+function compute() {
+  N0 = S.mode === 'matsu' ? noiseOf(S.talk) : STATE[S.state][1]; talkN = S.mode === 'matsu' ? S.talk : talkers(N0); const m = mouth();
+  info = head.map(h => { const r = Math.max(0.4, Math.hypot(h.x - m[0], h.y - m[1], h.z - m[2])), lv = VOICE[S.voice][1] + fall(r), eff = lv - VOICE[S.voice][2]; return { r, lv, eff, snr: eff - N0 }; });
+}
+const pm = x => { const q = Math.round(x); return (q < 0 ? '−' : q > 0 ? '+' : '±') + Math.abs(q); }, rd = x => Math.round(x) + 'dB', cm = x => x < 100 ? x + 'cm' : (x / 100).toFixed(1) + 'm';
+const stat = (i, k, val) => { const e = $(['s1', 's2', 's3'][i]); e.textContent = val; e.previousElementSibling.textContent = k; };
+const place = i => { const s = seats[i], a = ['いちばん前', '前から2番目', 'まん中の段', '後ろから2番目', 'いちばん後ろ'][s.row - 1]; return a + (s.row === 3 ? '' : '') + 'の席'; };
+function refresh() {
+  compute(); const M0 = S.mode === 'mic', q = info[S.sel], good = info.filter(p => p.snr >= 15).length, ok10 = info.filter(p => p.snr >= 10).length;
+  info.forEach((p, i) => { const c = bandOf(p.snr)[1]; bg[i].set(c); K.top(i, M0 ? null : c); });
+  let lab, big, unit = 'dB', sub, note, share; const vn = VOICE[S.voice][0], pen = VOICE[S.voice][2];
+  if (S.mode === 'koe') {
+    lab = place(S.sel) + 'にとどく声は、まわりの音より'; big = pm(q.snr); sub = bandOf(q.snr)[3] + '（' + vn + '・先生から' + q.r.toFixed(1) + 'm）';
+    stat(0, 'この席にとどく声', rd(q.lv)); stat(1, 'まわりの音', rd(N0)); stat(2, '+15dB以上の席', good + ' / ' + NK + '席');
+    const far = info.reduce((a, p) => p.r > a.r ? p : a), near = info.reduce((a, p) => p.r < a.r ? p : a);
+    note = '<strong>' + (good === NK ? 'どの席にも、よく聞き取れるめやす（+15dB）で声がとどいています。' : good ? '+15dB以上でとどくのは、' + NK + '席のうち' + good + '席です。' : ok10 ? '+15dB以上の席は0。+10dB以上なら' + ok10 + '席です。' : 'どの席にも、+10dBのゆとりをもって声がとどいていません。') + '</strong><br>いちばん近い席（' + near.r.toFixed(1) + 'm）は' + rd(near.lv) + '、いちばん遠い席（' + far.r.toFixed(1) + 'm）は' + rd(far.lv) + '。教室では声がかべや天井ではね返るので、きょりの差は' + Math.round(near.lv - far.lv) + 'dBほどです。<b>それより、まわりの音が' + rd(STATE.listen[1]) + 'から' + rd(STATE.group[1]) + 'へ変わる差（' + Math.round(STATE.group[1] - STATE.listen[1]) + 'dB）のほうが、ずっと大きい</b>ことが分かります。' + (pen ? '<br>※ ' + vn + 'は、ふつうの声より言葉が聞き取りにくくなるので、' + pen + 'dB引いて計算しています。' : '');
+    share = vn + 'は、いちばん後ろの席で、まわりの音より' + pm(far.snr) + 'dB。まわりの音は「' + STATE[S.state][0] + '」のとき🗣️';
+  } else if (S.mode === 'matsu') {
+    const r = q.r, now = snrAt(r, 'raised', N0), sh = snrAt(r, 'shout', N0), quiet = snrAt(r, 'raised', noiseOf(0));
+    lab = 'いま' + vn + 'で話すと、' + place(S.sel) + 'では、まわりの音より'; big = pm(q.snr); sub = S.talk ? 'まだ' + S.talk + '人が話しています（' + bandOf(q.snr)[3] + '）' : '全員が静かになりました（' + bandOf(q.snr)[3] + '）';
+    stat(0, 'この席にとどく声', rd(q.lv)); stat(1, 'まわりの音', rd(N0)); stat(2, '+15dB以上の席', good + ' / ' + NK + '席');
+    note = '<table class="cmp"><tr><th>この席にとどく声（まわりの音とくらべて）</th><th></th></tr><tr><td>いまのまま、少し張った声で話す</td><td style="color:' + ink(now) + '">' + pm(now) + 'dB</td></tr><tr><td>いまのまま、さけぶ</td><td style="color:' + ink(sh) + '">' + pm(sh) + 'dB</td></tr><tr><td><b>全員が静かになってから、少し張った声で話す</b></td><td style="color:' + ink(quiet) + '"><b>' + pm(quiet) + 'dB</b></td></tr></table>' + (S.talk > 0 && S.talk < 12 ? '<strong>あと' + S.talk + '人でも、まわりの音は' + rd(N0) + '。</strong>人数が半分になっても、音は約3dBしか下がりません。最後の1人が静かになるまで待つと、ぐっと下がります。' : S.talk ? '<strong>さけんでも、まわりの音との差は少ししか開きません。</strong>「✋ 手をあげて、静かになるのを待つ」をおして、水面がどう下がるかを見てください。' : '<strong>さけぶより、待つほうがとどきます。</strong>声を張り上げなくても、全員が静かになってから話せば、後ろの席まで聞き取りやすくなります。');
+    share = 'ざわざわした教室でさけぶと、後ろの席では' + pm(snrAt(r, 'shout', noiseOf(NK))) + 'dB。静かになるのを待って話すと' + pm(quiet) + 'dB✋';
+  } else {
+    const L = micL(), d = L - N0, half = VOICE[S.voice][1] + fall(S.dist / 200) - L;
+    lab = 'マイクに入る声は、まわりの音より'; big = pm(d); sub = 'マイクまで' + cm(S.dist) + '・' + vn + '（' + STATE[S.state][0] + 'の教室）';
+    stat(0, '口からマイクまで', cm(S.dist)); stat(1, 'マイクに入る声', rd(L)); stat(2, 'まわりの音', rd(N0));
+    const at = c => pm(VOICE[S.voice][1] + fall(c / 100) - N0) + 'dB'; note = '<strong>マイクまでのきょりを半分にすると、声は約' + half.toFixed(0) + 'dB大きく入ります。</strong>まわりの音の大きさは変わらないので、近づけた分だけ、声がはっきり残ります。<br>いまの声と教室のまま、きょりだけを変えると、10cmで' + at(10) + '、30cmで' + at(30) + '、1mで' + at(100) + '、3mで' + at(300) + 'です。';
+    share = 'マイクは近いほど強い。口から1mで' + at(100) + '、10cmなら' + at(10) + '（まわりの音との差）🎙️';
+  }
+  $('resLabel').textContent = lab; if ($('big').textContent !== big) $('big').textContent = big; $('bigUnit').textContent = unit; $('sub').textContent = sub; $('resNote').innerHTML = note; window.SHARE = share + '\n声のとどき方を3Dで見る👇';
+  pick0.set(pm(q.snr) + 'dB'); lNoise.set('まわりの音 ' + rd(N0)); $('talkL').textContent = S.talk + ' 人'; $('distL').textContent = cm(S.dist); $('talk').value = S.talk;
+  $('legend').innerHTML = M0 ? '<span><i style="background:' + BAND[0][1] + '"></i>マイクに入る声（色は、まわりの音との差）</span><span><i style="background:#6d78a8"></i>まわりの音</span>' : (S.look === 'water' ? '<span><i style="background:#6d78a8"></i>水面＝まわりの音</span>' : '') + '<span><b>玉・机の色＝声とまわりの音の差</b></span>' + BAND.map(b => '<span><i style="background:' + b[1] + '"></i>' + b[2] + '</span>').join('');
+}
+const ink = s => ({ '#8cc8de': '#22708f', '#f0a24c': '#b0600c' })[bandOf(s)[1]] || bandOf(s)[1];
+
+// ---------------------------------------------------------------- 毎コマ
+const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), p4 = new THREE.Vector3(), s4 = new THREE.Vector3(), I4 = new THREE.Quaternion(); let hand = 0, first = true;
+v.onFrame((t, dt) => {
+  if (!info.length) return; dt = Math.min(dt, 0.1); const M0 = S.mode === 'mic', water = !M0 && S.look === 'water', f = first ? 1 : 1 - Math.pow(0.004, dt); first = false;
+  wn = lerp(wn, N0, f); const yN = Y(wn); wat.visible = water; wbox.scale.y = yN; wbox.position.y = yN / 2;
+  surf.visible = !M0; surf.position.y = water ? Math.max(yN + 0.004, 0.02) : 1.3; const m = mouth(); U.time.value = t; U.m.value.set(m[0], surf.position.y, m[2]); U.lv.value = VOICE[S.voice][1]; U.no.value = N0; U.base.value = water ? 1 : 0; U.wave.value = busy ? 0 : 1; U.rough.value = clamp((wn - 44) / 28);
+  lNoise.show = water; lNoise.at(2.1, yN + 0.1, -3.9);
+  seats.forEach((s, i) => {
+    by[i] = lerp(by[i], Y(info[i].eff), f); bc[i].lerp(bg[i], f); const k = water ? 1 : 0.0001; balls.setMatrixAt(i, m4.compose(p4.set(s.x, by[i], s.z - 0.12), I4, s4.set(k, k, k))); balls.setColorAt(i, bc[i]); poles.setMatrixAt(i, m4.compose(p4.set(s.x, by[i] / 2, s.z - 0.12), I4, s4.set(k, by[i] * k, k)));
+    const on = rank[i] < talkN; bk[i] = lerp(bk[i], on ? 1 : 0, 1 - Math.pow(0.01, dt)); const kd = K.kids[i], h = head[i], z = Math.max(0.0001, bk[i] * (0.9 + 0.12 * Math.sin(t * 6 + i)) * (M0 ? 0.6 : 1));
+    bub.setMatrixAt(i, m4.compose(p4.set(h.x + 0.1, h.y + 0.34 + Math.sin(t * 4 + i * 1.7) * 0.02, h.z), camera.quaternion, s4.set(z, z, z)));
+    const aim = M0 ? Math.atan2(-(MP.x - h.x), -(MP.z - h.z)) : Math.atan2(-(tp.x - h.x), -(tp.z - h.z)), look = clamp(Math.atan2(Math.sin(aim), Math.cos(aim)), -1.2, 1.2), tw = (s.col % 2 ? -1 : 1) * (s.col === 7 ? -1 : 1) * -0.95; kd.turn = lerp(kd.turn, on ? tw : S.state === 'read' && S.mode !== 'matsu' ? 0 : look, 1 - Math.pow(0.05, dt)); kd.pit = lerp(kd.pit, !on && (S.state === 'read' || S.state === 'solo') && S.mode !== 'matsu' ? -0.42 : 0.05, 1 - Math.pow(0.05, dt)); kd.nod = on ? Math.sin(t * 7 + i * 2) * 0.05 : 0;
+  });
+  for (const o of [balls, poles, bub]) o.instanceMatrix.needsUpdate = true; balls.instanceColor.needsUpdate = true; K.place(t);
+  ring.visible = pick0.show = !M0; const s = seats[S.sel]; ring.position.set(s.x, water ? by[S.sel] : 1.35, s.z - 0.12); ring.quaternion.copy(camera.quaternion); pick0.at(s.x, (water ? by[S.sel] : 1.35) + 0.24, s.z - 0.12);
+  // 先生
+  const lvK = (VOICE[S.voice][1] - 54) / 30, talk = busy ? 0 : Math.abs(Math.sin(t * 8.5)) * (0.6 + 0.4 * Math.sin(t * 2.3)); mo.scale.set(1.1 + lvK * 0.9, 0.25 + talk * (0.7 + lvK * 2.2), 0.7);
+  hand = lerp(hand, busy ? 1 : 0, 1 - Math.pow(0.01, dt)); const sh = S.voice === 'shout' && !busy ? 1 : 0; Te.aR.rotation.set(hand * 2.95 + sh * 1.0 * (1 - hand), 0, hand * 0.12); Te.aL.rotation.set(sh * 1.0, 0, 0); Te.head.rotation.set(0.02 + sh * 0.1 * Math.abs(Math.sin(t * 5)), Math.sin(t * 0.9) * 0.12 * (M0 ? 0 : 1), 0);
+  const st = M0 ? MP : tp, face = M0 ? PI / 2 : tp.ry; let d = face - Te.g.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); Te.g.rotation.y += d * (1 - Math.pow(0.002, dt)); Te.g.position.x = st.x; Te.g.position.z = st.z;
+  // マイク
+  mic.visible = barV.visible = barN.visible = tV.visible = tN.visible = dl.visible = tD.visible = M0;
+  if (M0) { const x0 = MP.x - 0.1, xm = x0 - S.dist / 100 - 0.053, x = mic.position.x = lerp(mic.position.x, xm, f); mic.position.z = MP.z; mic.rotation.y = -PI / 2; const L = micL();
+    for (const [b, h, dx, l, txt] of [[barV, Y(L), 0.42, tV, '声 ' + rd(L)], [barN, Y(N0), 0.72, tN, 'まわりの音 ' + rd(N0)]]) { b.scale.y = lerp(b.scale.y, h, f); b.position.set(x - dx, b.scale.y / 2, MP.z - 0.35); l.userData.set(txt); l.position.set(x - dx - (b === barN ? l.userData.w / 2 - 0.1 : 0), b.scale.y + 0.16 + (b === barV && Math.abs(barV.scale.y - barN.scale.y) < 0.26 ? 0.24 : 0), MP.z - 0.35); }
+    const l = Math.max(0.02, x0 - x - 0.053); dl.rotation.y = PI / 2; dl.scale.z = l; dl.position.set(x0 - l / 2, 1.7, MP.z); tD.userData.set(cm(S.dist)); tD.position.set(x0 - l / 2, 1.84, MP.z); barV.material.color.set(bandOf(L - N0)[1]); }
+  R.ceil.visible = camera.position.y < 2.9;
+});
+
+// ---------------------------------------------------------------- 動かす
+const pick = (id, obj, key, fn) => { const e = $(id); if (!e) return; e.innerHTML = Object.entries(obj).map(([k, o]) => '<button type="button" data-k="' + k + '"' + (S[key] === k ? ' class="on"' : '') + '>' + (Array.isArray(o) ? o[0] : o) + '</button>').join(''); e.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; S[key] = b.dataset.k; mark(id, S[key]); fn(S[key]); }); };
+const mark = (id, k) => { const e = $(id); if (e) e.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.k === k)); };
+const faceSel = () => { const s = head[S.sel]; tp.ry = tp.z < -2.6 ? PI : Math.atan2(-(s.x - tp.x), -(s.z - tp.z)); };
+function walk(x, z) { const a = { ...tp }, l = Math.hypot(x - a.x, z - a.z); A.run(Math.max(0.3, Math.min(1.6, l / 2.6)), k => { tp.x = lerp(a.x, x, k); tp.z = lerp(a.z, z, k); const w = k * l * 5.2, q = Math.sin(w) * 0.5 * (k < 1 ? 1 : 0); Te.lL.rotation.x = q; Te.lR.rotation.x = -q; faceSel(); refresh(); }, { e: ease.io }); }
+const BEST = { f: [1, 4], m: [3, 4], b: [5, 1] }, seatAt = (r, c) => seats.findIndex(s => s.row === r && s.col === c);
+function stopWait() { if (busy) { A.stop(); busy = false; } }
+function setMode(m) {
+  stopWait(); S.mode = m; document.querySelectorAll('.mm').forEach(e => { e.style.display = e.dataset.m.split(' ').includes(m) ? '' : 'none'; }); mark('mode', m);
+  if (m === 'matsu') { S.talk = NK; tp.x = AX; tp.z = -2.95; S.pos = 'front'; mark('pos', 'front'); } if (m === 'mic' && !qv) { S.voice = 'normal'; mark('voice', 'normal'); }
+  faceSel(); refresh(); v.setView(m === 'mic' ? 'mic' : 'persp');
+}
+const MODES = { koe: '🗣️ どこまでとどく？', matsu: '✋ どなる？ 待つ？', mic: '🎙️ マイクのきょり' };
+if ($('mode')) { $('mode').innerHTML = Object.entries(MODES).map(([k, t]) => '<button type="button" data-k="' + k + '">' + t + '</button>').join(''); $('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.k); }); }
+const qv = VOICE[Q.get('voice')] ? Q.get('voice') : ''; if (qv) S.voice = qv; if (STATE[Q.get('state')]) S.state = Q.get('state'); if (+Q.get('dist') >= 10 && +Q.get('dist') <= 300) S.dist = +Q.get('dist'); if (Q.get('look') === 'desk') S.look = 'desk';
+pick('voice', VOICE, 'voice', refresh); pick('state', STATE, 'state', refresh); pick('pos', POS, 'pos', k => walk(POS[k][1], POS[k][2])); pick('look', { water: '水面と玉で見る', desk: '机の色だけ' }, 'look', refresh);
+$('spot').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.sel = seatAt(...BEST[b.dataset.k]); mark('spot', b.dataset.k); faceSel(); refresh(); });
+$('talk').addEventListener('input', e => { stopWait(); S.talk = +e.target.value; refresh(); }); $('dist').value = S.dist; $('dist').addEventListener('input', e => { S.dist = +e.target.value; refresh(); });
+$('waitBtn').onclick = () => { // 手をあげて待つ：はじめは早く、最後の数人に時間がかかる
+  stopWait(); if (['very', 'shout', 'loud'].includes(S.voice)) { S.voice = 'raised'; mark('voice', 'raised'); } busy = true; const from = S.talk || NK; S.talk = from; refresh();
+  A.run(7.5, k => { const n = Math.round(from * Math.pow(1 - k, 2.1)); if (n !== S.talk) { S.talk = n; refresh(); } if (k >= 1) { S.talk = 0; busy = false; refresh(); } }, { e: x => x });
+};
+{ // 席をタップしてえらぶ。床をタップすると先生がそこへ歩く（動かしたときは回転）
+  const rc = new THREE.Raycaster(), m = new THREE.Vector2(), fl = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hp = new THREE.Vector3(); let dn = null; const el = $('view');
+  el.addEventListener('pointerdown', e => { dn = [e.clientX, e.clientY]; });
+  el.addEventListener('pointerup', e => { if (!dn || Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 6 || e.target.closest('button') || S.mode === 'mic') return; const r = el.getBoundingClientRect(); m.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); rc.setFromCamera(m, camera); let best = null; for (const o of [balls, K.I.top, K.I.shirt, K.I.head, K.I.chair]) { if (o === balls && S.look !== 'water') continue; o.boundingSphere = null; for (const h of rc.intersectObject(o)) if (!best || h.distance < best.distance) best = h; }
+    if (best) { S.sel = best.instanceId; mark('spot', ''); faceSel(); refresh(); return; }
+    if (S.mode === 'koe' && rc.ray.intersectPlane(fl, hp) && Math.abs(hp.x) < 3.7 && hp.z > -3.4 && hp.z < 3.45) { S.pos = ''; mark('pos', ''); walk(hp.x, hp.z); } });
+}
+S.sel = seatAt(5, 1); mark('spot', 'b'); { const m = Q.get('mode'); setMode(MODES[m] ? m : 'koe'); } mic.position.set(MP.x - 0.6, 0, MP.z); barV.scale.y = barN.scale.y = 0.5;
+window.__koe = { S, get info() { return info; }, refresh, setMode, tp };
+
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'koe-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/result-fx.js?v=4"></script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>

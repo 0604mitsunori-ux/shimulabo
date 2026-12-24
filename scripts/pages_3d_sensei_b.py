@@ -95,3 +95,55 @@ PAGES_B += [dict(
     emb=dict(short="ことばのAI 3D", blocks=KA, show=dict(lie=["start", "auto", "next"], five=["start", "how", "five"], copy=["nword", "books", "auto"]), more=dict(lie=["five", "nword", "how", "books"], five=["auto", "next", "nword", "books"], copy=["start", "next", "how", "five"]),
              css=".emb .view3d{background:#15263a}.emb .res .b{font-size:clamp(16px,4.4vw,20px);line-height:1.9}.emb [data-c=auto],.emb [data-c=next]{grid-column:span 3;margin:2px 0 8px}.emb [data-c=auto] button,.emb [data-c=next] button{font-size:13px!important;height:100%}.emb #ctlB>div{margin-bottom:6px}.emb [data-c=five]{margin:2px 0 8px}.emb #fiveOut{max-height:230px;overflow:auto}"),
 )]
+
+# ------------------------------------------------------------------ 声のとどき方（表の数字は、JS の CORE と同じ計算。いちばん後ろ・窓側の席＝先生から約6.8m）
+mm = lambda m, h: '<div class="mm" data-m="%s">%s</div>' % (m, h)
+KO = dict(voice=P % ("先生の声の大きさ", "voice"), state=mm("koe mic", P % ("教室のようす（まわりの音）", "state")), pos=mm("koe", P % ("先生の立つ場所（床をおしても動きます）", "pos")),
+          spot=mm("koe matsu", '<div class="field"><label>どの席で聞く？（席をおしてもえらべます）</label><div class="pick-row" id="spot"><button type="button" data-k="f">いちばん前</button><button type="button" data-k="m">まん中</button><button type="button" data-k="b">いちばん後ろ</button></div></div>'),
+          wait=mm("matsu", '<div style="margin:0 0 10px">' + B % ("btn-primary", "waitBtn", "✋ 手をあげて、静かになるのを待つ") + "</div>"), talk=mm("matsu", rng("talk", "まだ話している子", 0, 35, 1, 35)),
+          dist=mm("mic", rng("dist", "口からマイクまでのきょり", 10, 300, 5, 30)), look=mm("koe matsu", P % ("見せ方", "look")))
+PAGES_B += [dict(
+    slug="koe-3d", ogp_title="先生の声、後ろの席にとどいてる？", name="声のとどき方3D（声の大きさ・まわりの音・マイクのきょり）", catname=SENSEI, emoji="🗣️",
+    card="ざわざわした教室でさけぶのと、静かになるのを待つの、どちらが声はとどく？ 音を「水面」で見る教室3D。",
+    title="声のとどき方3D｜どなるより待つほうがとどく？ 教室の声とまわりの音を見えるようにした（教員向け）",
+    desc="先生の声が教室のどの席までとどくかを、3Dで見られる無料の教員向けシミュレーター。声の大きさ、教室のさわがしさ、立つ場所を変えて、席ごとの聞き取りやすさをくらべられます。どなる場合と静かになるのを待つ場合のちがいや、音声入力・録音でのマイクのきょりもためせます。",
+    ogd="ざわざわした教室でさけぶのと、静かになるのを待つの、どちらが後ろの席までとどく？ 音を「水面」で見る3D。",
+    lead="教室にたまった「まわりの音」を水面、先生の声を席ごとの玉で表しました。玉が水面より高いほど、声がはっきり聞き取れます。声を大きくするのと、水面を下げる（静かになるのを待つ）のと、どちらが効くでしょう。",
+    viewh="3Dの教室（ドラッグで回転・席をおすとえらべる）", cams=[("persp", "ななめから"), ("top", "真上から"), ("front", "黒板の側から")],
+    css="#big{font-size:clamp(30px,8vw,56px);line-height:1.15}.pick-row.mode-row{display:grid;grid-template-columns:repeat(3,1fr)}.mode-row button{font-size:clamp(12px,3.3vw,15px);padding:11px 3px}" + LEG + ".cmp{width:100%;border-collapse:collapse;margin:0 0 8px;font-size:14px}.cmp th{text-align:left;font-size:12px;color:var(--ink-2);font-weight:700}.cmp td,.cmp th{border-bottom:1px solid var(--line);padding:6px 4px;line-height:1.45}.cmp td:last-child{text-align:right;font-weight:800;white-space:nowrap}@media (max-width:640px){#view{aspect-ratio:1/1}}",
+    hud="", below='<div class="legend" id="legend"></div>',
+    ctlh="🗣️ ためすこと", ctl='<div class="pick-row mode-row" id="mode"></div>' + KO["wait"] + KO["talk"] + KO["dist"] + KO["voice"] + KO["state"] + KO["pos"] + KO["spot"] + KO["look"],
+    reslabel="この席にとどく声は、まわりの音より", unit="dB", stats=[("s1", "—"), ("s2", "—"), ("s3", "—")],
+    article="""    <h2>さけぶより、静かになるのを待つほうが声はとどく</h2>
+    <p>声が聞き取れるかどうかは、声の大きさだけでなく、<b>まわりの音との差</b>で決まります。差が大きいほど聞き取りやすく、アメリカの言語聴覚の学会（ASHA）は、教室では声がまわりの音より15dB以上大きいことをすすめています。</p>
+    <p>いちばん後ろの席（先生から約6.8m）にとどく声が、まわりの音より何dB大きいかを計算しました。</p>
+    """ + TBL % (th("先生の声", "静かに聞いている（46dB）", "読書・テスト（56dB）", "1人ずつ作業（65dB）", "班で話し合い（73dB）") + tr("ふつうの声", "+9dB", "−1dB", "−9dB", "−18dB") + tr("少し張った声", "<b>+15dB</b>", "+5dB", "−3dB", "−12dB") + tr("大きい声", "+21dB", "+11dB", "+3dB", "−6dB") + tr("さけぶ声", "+30dB", "+20dB", "+12dB", "<b>+3dB</b>")) + """
+    <p>班で話し合っている教室では、さけんでも+3dB。全員が静かになってからなら、少し張った声で+15dBになります。声をいちばん大きくするより、まわりの音を下げるほうが、差は大きく開きます。</p>
+    <h2>「あと3人」でも、まわりの音はなかなか下がらない</h2>
+    <p>音の大きさ（dB）は、話している人数が半分になっても、約3dBしか下がりません。全員が同じ大きさで話しているとして計算すると、次のようになります。</p>
+    """ + TBL % (th("まだ話している子", "まわりの音", "少し張った声の、後ろの席での差") + tr("35人", "73dB", "−12dB") + tr("18人", "70dB", "−9dB") + tr("10人", "67dB", "−6dB") + tr("3人", "62dB", "−1dB") + tr("1人", "58dB", "+3dB") + tr("0人", "46dB", "+15dB")) + """
+    <p>ほとんどの子が静かになっても、数人が話しているうちは、後ろの席まで声がとどきにくいままです。「話を聞く合図」を決めておき、最後の1人が静かになるまで待ってから話しはじめると、同じことを何度も言わずにすみます。</p>
+    <h2>さけぶ声は、言葉が聞き取りにくい</h2>
+    <p>国際規格のISO 9921-1には、とても大きな声やさけび声は、ふつうの声より言葉が聞き取りにくいと書かれています。この3Dでは、規格に合わせて、さけぶ声は3dB、とても大きい声は1dB引いて計算しています。また、まわりがさわがしいと、人は自分の声も大きくします（ロンバード効果）。先生が声を張り上げるほど、教室全体の音も大きくなりやすいと考えられます。</p>
+    <h2>音声入力や録音では、マイクを近づける</h2>
+    <p>「🎙️ マイクのきょり」では、口からマイクまでのきょりを変えられます。ふつうの声（1mで60dB）が、まわりの音より何dB大きく入るかの計算です。</p>
+    """ + TBL % (th("口からマイクまで", "静かな部屋（56dB）", "作業中の教室（65dB）", "話し合い中の教室（73dB）") + tr("10cm", "+24dB", "+15dB", "+7dB") + tr("30cm", "+14dB", "+6dB", "−2dB") + tr("50cm", "+10dB", "+2dB", "−6dB") + tr("1m", "+5dB", "−3dB", "−11dB") + tr("3m", "+1dB", "−8dB", "−16dB")) + """
+    <p>会議の録音で、機械をはしの席に置くと、遠い人の声はまわりの音にうもれます。話す人から同じくらいのきょりになるように、机のまん中に置くのが基本です。</p>
+    <h2>この3Dの決めごと（めやす）</h2>
+    <ul><li>声の大きさ：口から1mで、ふつうの声60dB、少し張った声66dB、大きい声72dB、とても大きい声78dB、さけぶ声84dB（ISO 9921-1:1996の表1）。</li>
+    <li>まわりの音：ロンドンの小学校で測った研究（Shield・Dockrell、2004年）の値です。読書・テスト56dB、1人ずつ作業65dB、班の話し合い73dB、立ち歩きのある班活動77dB。「静かに聞いている」は、1人が話しているときの、いちばん静かなあたりの音（46dB）を使いました。</li>
+    <li>とどき方：口から直接とどく声と、かべや天井ではね返る声を足しています。教室は8m×8m×高さ3m、残響時間（音がひびく時間）は0.6秒としました。声が向く方向のちがいは入れていません。</li>
+    <li>色分け：+15dB以上はASHAのめやす、+10dBは、アメリカ音響学会の人たちが作った教室の音の冊子にある、聞き取りやすさのめやすです。きこえにくさのある子や、小さい子には、もっと大きな差がいります。</li>
+    <li>実際の教室では、窓の外の音、エアコン、床やかべの材料で変わります。文部科学省の「学校環境衛生基準」は、だれもいない教室の音を、窓を閉じて50dB以下、開けて55dB以下がのぞましいとしています。</li></ul>
+    <h2>研修や学級での使い方（例）</h2>
+    """ + TBL % (th("場面", "使い方") + tr("初任者研修・教育実習", "「どなる？ 待つ？」で、さけんだときと待ったときの差を見てから、自分の「聞く合図」を決めて練習する。") + tr("学級開きの前", "先生の立つ場所を変え、どこから話すと、どの席にとどきにくいかを確かめる。") + tr("子どもといっしょに", "「あと3人」で水面がどこまで下がるかを予想させ、聞く合図の意味を話し合う。") + tr("校内のICT研修", "マイクのきょりを変え、音声入力や会議の録音で、機械をどこに置くかを決める。")) + """
+""",
+    src="声の大きさ：ISO 9921-1:1996／まわりの音：Shield &amp; Dockrell「External and internal noise surveys of London primary schools」（2004）／教室の音の基準：文部科学省「学校環境衛生基準」。とどき方の計算はシミュラボによる",
+    faq=[("教室の後ろまで声をとどかせるには、どうすればいいですか？", "まず、まわりの音を下げます。このページの計算では、班で話し合っている教室でさけんでも、後ろの席ではまわりの音より3dB大きいだけですが、全員が静かになってから少し張った声で話すと15dB大きくなります。"),
+         ("dB（デシベル）とは何ですか？", "音の大きさを表す単位です。同じ音が2つになると約3dB、口からのきょりが半分になると約6dB（反射のない所）大きくなります。足し算や割り算がそのまま使えないので、人数が半分になっても、大きさは半分になりません。"),
+         ("自分の教室の音を測れますか？", "このページには測る機能はありません。マイクも使いません。学校には騒音計があることが多いので、実際の大きさは騒音計で確かめてください。"),
+         ("無料で使えますか？", "無料で、ログインもいりません。校内研修や学級開きの準備にも使えます。")],
+    related=[("kyoushitsu-3d", "🏫", "教室まるごと3D"), ("class-gae-3d", "👟", "クラス替え3D"), ("kotoba-ai-3d", "🤖", "ことばのAI 3D"), ("oto-gassei", "🎵", "音の合成")],
+    emb=dict(short="声のとどき方3D", blocks=KO, show=dict(matsu=["voice", "wait", "talk"], koe=["voice", "state"], mic=["dist", "state"]), more=dict(matsu=["spot", "look"], koe=["spot", "pos", "look"], mic=["voice"]),
+             css=".emb .cmp{font-size:12.5px;margin:0 0 6px}.emb .cmp td,.emb .cmp th{padding:4px 2px}.emb [data-c=wait]{margin:2px 0 6px}"),
+)]
