@@ -90,3 +90,8 @@ def _tbl():
 
 
 PAGES[0]["article"] = PAGES[0]["article"].replace("%s", _tbl(), 1)
+PAGES[0]["emb"] = dict(short="教室まるごと3D", blocks=EMB_BLOCKS, hidden='<div id="mode"></div><div id="mSeat"></div><div id="mWalk"></div><div id="mLay"></div>',
+                       show=dict(seat=["spot", "sit", "size", "vis"], walk=["route", "play", "eye"], layout=["lay", "num"]),
+                       more=dict(seat=["paint", "chalk", "cvd", "stand", "lay", "num", "room", "grade"], walk=["reach", "sec", "lay", "num", "room"], layout=["room", "grade", "desk"]))
+import pages_3d_sensei_b as _b  # noqa: E402
+PAGES += _b.PAGES_B
