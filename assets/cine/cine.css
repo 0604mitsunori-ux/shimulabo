@@ -1,0 +1,11 @@
+/* シミュラボ cine：3Dの画面まわり */
+.cine{position:relative;overflow:hidden;isolation:isolate;border-radius:18px;background:#0e1420;width:100%;height:min(74vh,640px);min-height:420px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.cine .cine-cv{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab}.cine .cine-cv:active{cursor:grabbing}
+.cine .load{position:absolute;inset:0;z-index:4;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;transition:opacity .6s;background:inherit}.cine .load.off{opacity:0;pointer-events:none}
+.cine-l{position:absolute;left:0;top:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .25s;will-change:transform}.cine-l.on{opacity:1}
+.cine-l span{position:absolute;left:0;bottom:0;transform:translateX(-50%);white-space:nowrap;padding:.28em .7em;border-radius:99px;font-size:13px;line-height:1.35;font-weight:700;color:#fff;background:rgba(10,16,28,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cine-l.ln span{bottom:24px}.cine-l.ln::after{content:"";position:absolute;left:-1px;bottom:0;width:2px;height:24px;background:linear-gradient(#fff,rgba(255,255,255,0));opacity:.8}
+.cine-l.hot span{background:#e8452f}.cine-l.lt span{background:rgba(255,255,255,.9);color:#1c2430}.cine-l.big span{font-size:17px}.cine-l.bare span{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:0 1px 8px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.6)}
+.cine-zoom{position:absolute;right:12px;top:12px;z-index:3;display:grid;gap:6px}.cine-zoom button{width:40px;height:40px;border:0;border-radius:50%;font-size:18px;font-weight:700;color:#fff;background:rgba(10,16,28,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}.cine-zoom button:hover{background:rgba(10,16,28,.72)}
+@media (max-width:640px){.cine{border-radius:14px;height:min(78vh,600px)}.cine-l span{font-size:12px}}
+.cine-lost{position:absolute;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:12px;background:rgba(10,18,34,.86);color:#fff;font-weight:700}.cine-lost p{margin:0;color:#fff}.cine-lost button{border:0;border-radius:999px;padding:12px 22px;min-height:44px;background:#fff;color:#12203a;font-weight:800;font-size:15px;cursor:pointer}
