@@ -13,4 +13,5 @@
   };
   addEventListener('popstate', close); addEventListener('hashchange', close);
   document.addEventListener('click', e => { const t = e.target.closest('[data-gt-play],#gakkyuTop a[href$="#play"]'); if (!t) return; e.preventDefault(); open(t.className || 'poster'); });
+  if (location.hash === '#play') open('link'); // ほかの記事やトップの「ゲームをはじめる」から来たら、そのまま始める
 })();
