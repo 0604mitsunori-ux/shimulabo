@@ -16,7 +16,8 @@
 <div id="gt" class="g-root"></div>
 <script type="module">
 import { Game } from './game.js';
-const g = window.__g = new Game(document.getElementById('gt'), { solo: 1, links: '<a href="https://piyopiyo-teacher.com/gakkyu-tannin-simulation/" target="_top">学級崩壊を防ぐ考え方は、ひよっこ教員向上委員会で</a>' });
+const P = 'https://piyopiyo-teacher.com/gakkyu-tannin-simulation/', piyo = location.search.includes('from=piyo');
+const g = window.__g = new Game(document.getElementById('gt'), { solo: 1, links: piyo ? '<a href="' + P + '#ugoki" target="_top">このあと：学級崩壊を防ぐ、4月からの動き方を読む</a>' : '<a href="' + P + '" target="_top">学級崩壊を防ぐ考え方は、ひよっこ教員向上委員会で</a>' });
 g.run(g.title);
 </script>
 </body>

@@ -1,6 +1,6 @@
 """トップの大きな告知「担任、はじめました。」を作る。
   python -X utf8 scripts/gakkyu_tannin/build_top.py          … シミュラボの index.html に入れる（何度でも同じ結果）
-  python -X utf8 scripts/gakkyu_tannin/build_top.py --piyo F … ひよっこ用のHTML（絵は shimulabo.com から読む）を F に書き出す
+  ひよっこ教員向上委員会の特設ページとトップも、この block() を呼んで同じ枠を作る（案件/piyopiyo-teacher/tannin/publish_tannin.py）
 """
 import hashlib, html, json, re, sys, urllib.parse
 from pathlib import Path
@@ -39,7 +39,7 @@ def sprites():
             if not p.exists(): Image.open(R / f'sims/gakkyu-tannin/img/c/{k}_{f}.webp').convert('RGBA').resize((420, 717), Image.LANCZOS).save(p, quality=82, method=6)
     for p in A.glob('*_*.webp'):
         if p.name not in keep: p.unlink()
-def block(base, game, links, tag='h2', js=True):
+def block(base, game, links, tag='h2', js=True, at=''):
     V = lambda n: f'{base}{n}?v={ver(A / n)}'
     e = html.escape; d0 = Q[0]
     ks = ''.join(f'<img data-k="{k}" src="{base}{k}_{f}.webp" alt="{ALT[k]}" width="420" height="717" loading="lazy" decoding="async" style="--x:{x}%;--h:{h}%;--b:0;z-index:{i + 1}">' for i, (k, f, x, h) in enumerate(KS))
@@ -49,25 +49,22 @@ def block(base, game, links, tag='h2', js=True):
     <div class="gk-box">
       <picture class="gk-bg"><source media="(max-width:820px)" srcset="{V('bg-s.webp')}"><img src="{V('bg.webp')}" alt="" width="1800" height="900" decoding="async"></picture>
       <div class="gk-in"><p class="gk-k">学級担任シミュレーションゲーム</p>
-        <{tag} id="gakkyuTopT">担任、<b>はじめました。</b></{tag}>
+        <{tag} class="gk-t" id="gakkyuTopT">担任、<b>はじめました。</b></{tag}>
         <p class="gk-l">くじ引きで決まった30人。<br>学級崩壊させずに、3月まで行けるか。</p>
-        <div class="gk-a"><a class="gk-go" href="{game}">ゲームをはじめる</a><small>無料・登録なし<br>{links}</small></div></div>
+        <div class="gk-a"><a class="gk-go" href="{game}"{at}>ゲームをはじめる</a><small>無料・登録なし<br>{links}</small></div></div>
       <div class="gk-ks">{ks}</div>
       <div class="gk-q"><div><small>ためしに1問</small><h3>{e(d0['t'])}</h3><p class="gk-s">{e(d0['s'])}</p></div>
         <div class="gk-c">{bs}</div>
-        <div class="gk-r" aria-live="polite"><div><p class="gk-o"></p><div class="gk-e"></div></div><div class="gk-b"><a href="{game}">この続きを、1年分</a><button type="button" class="gk-nx">べつの子の1問</button></div></div></div>
+        <div class="gk-r" aria-live="polite"><div><p class="gk-o"></p><div class="gk-e"></div></div><div class="gk-b"><a href="{game}"{at}>この続きを、1年分</a><button type="button" class="gk-nx">べつの子の1問</button></div></div></div>
       <script type="application/json">{data}</script>
     </div>
   </div>'''
     return out + (f'\n  <script src="{V("top.js")}" defer></script>' if js else '')
-def font_url():
-    s = ''.join(re.findall(r'[^\x00-\x20]', '学級担任シミュレーションゲームはじめました。、くじ引きで決まった30人学級崩壊させずに月まで行けるか。をはじめるためしに1問この続きを、年分べつの子の' + json.dumps(Q, ensure_ascii=False)))
+def font_url(more=''):
+    s = ''.join(re.findall(r'[^\x00-\x20]', more + '学級担任シミュレーションゲームはじめました。、くじ引きで決まった30人学級崩壊させずに月まで行けるか。をはじめるためしに1問この続きを、年分べつの子の' + json.dumps(Q, ensure_ascii=False)))
     return 'https://fonts.googleapis.com/css2?family=Klee+One:wght@600&display=swap&text=' + urllib.parse.quote(''.join(sorted(set(s))))
 if __name__ == '__main__':
     sprites()
-    if '--piyo' in sys.argv:
-        Path(sys.argv[sys.argv.index('--piyo') + 1]).write_text(block('https://shimulabo.com/assets/gakkyu-top/', '/gakkyu-tannin-simulation/', 'スマホでも遊べる', js=False), encoding='utf-8', newline='\n')
-        print(len(font_url())); sys.exit()
     p = R / 'index.html'; h = p.read_text(encoding='utf-8')
     h = re.sub(r'  <!-- gakkyu-top:start -->.*?<!-- gakkyu-top:end -->\n', '', h, flags=re.S); h = re.sub(r'<link rel="stylesheet" href="assets/gakkyu-top/top\.css[^>]*>\n<link rel="stylesheet" href="https://fonts\.googleapis\.com/css2\?family=Klee[^>]*data-gk>\n', '', h)
     m = '  <!-- hatsukoi-top:start -->\n'; assert h.count(m) == 1
