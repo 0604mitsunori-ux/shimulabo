@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/gakkyu-tannin/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/gakkyu-tannin.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/gakkyu-tannin.png">
+<title>学級崩壊シミュレーションゲーム「担任、はじめました。」（無料・ブラウザで遊べる）｜シミュラボ</title>
+<meta name="description" content="くじ引きで決まった5年2組の担任になって、1年をすごす学級担任シミュレーションゲーム。掲示物、毎週の出来事、放課後の使い方を選んで、信頼・学力・道徳を守ります。選び方をまちがえると、生活指導の案件、残業、そして学級崩壊。無料・登録なし、スマホでも遊べます。">
+<meta property="og:title" content="担任、はじめました。｜学級担任シミュレーションゲーム">
+<meta property="og:description" content="30人の1年を、あずかる。学級崩壊させずに、3月まで行けるか。無料・登録なし、ブラウザで遊べます。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="style.css?v=3f666352">
+<link rel="stylesheet" href="page.css?v=32525239">
+<script type="importmap">{"imports": {"./core.js": "./core.js?v=ed161535", "./data/ev_fixed.js": "./data/ev_fixed.js?v=0e92ae4e", "./data/ev_chara.js": "./data/ev_chara.js?v=eae703fa", "./data/ev_pool.js": "./data/ev_pool.js?v=df533166", "./data/cast.js": "./data/cast.js?v=9686f045", "./data/boards.js": "./data/boards.js?v=af9c497e", "./data/weeks.js": "./data/weeks.js?v=18a1d77f", "./data/texts.js": "./data/texts.js?v=2dfb4d24", "./art.js": "./art.js?v=7526fb19", "./decals.js": "./decals.js?v=2bf0d977", "./geo.js": "./geo.js?v=c895f980", "./world.js": "./world.js?v=3fafc8a1", "./scenes.js": "./scenes.js?v=18c90778", "./sound.js": "./sound.js?v=48f42b96", "./card.js": "./card.js?v=20f318bc", "./font.js": "./font.js?v=4e2dcb20", "./game.js": "./game.js?v=2b803a07"}}</script>
+<link rel="modulepreload" href="../../assets/three/three.module.js">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/gakkyu-tannin/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebApplication", "VideoGame"], "name": "担任、はじめました。", "alternateName": "学級担任シミュレーションゲーム", "url": "https://shimulabo.com/sims/gakkyu-tannin/", "description": "くじ引きで決まった5年2組の担任になって、1年をすごす学級担任シミュレーションゲーム。掲示物、毎週の出来事、放課後の使い方を選んで、信頼・学力・道徳を守ります。選び方をまちがえると、生活指導の案件、残業、そして学級崩壊。無料・登録なし、スマホでも遊べます。", "image": "https://shimulabo.com/ogp/gakkyu-tannin.png", "applicationCategory": "GameApplication", "operatingSystem": "Any", "gamePlatform": ["パソコンのブラウザ", "スマートフォンのブラウザ"], "genre": ["シミュレーションゲーム", "学校"], "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "学級担任シミュレーションゲーム", "item": "https://shimulabo.com/sims/gakkyu-tannin/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "無料ですか？登録はいりますか？", "acceptedAnswer": {"@type": "Answer", "text": "無料です。登録もアプリも要りません。「はじめる」をおすと、そのまま遊べます。"}}, {"@type": "Question", "name": "1回、どのくらいかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "1年間（24週）で45〜60分くらい、「1学期だけ」（10週）なら20分くらいです。読む速さで変わります。1週ごとに自動で保存されるので、とちゅうでやめても、つづきから遊べます。"}}, {"@type": "Question", "name": "スマホでも遊べますか？", "acceptedAnswer": {"@type": "Answer", "text": "遊べます。縦でも横でも遊べます。「はじめる」をおすと、画面いっぱいに広がります。"}}, {"@type": "Question", "name": "学級崩壊したら、最初からやり直しですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。通知表に「分かれ道だった、3つの選択」が出ます。その週から、やり直せます。"}}, {"@type": "Question", "name": "先生になったことがなくても、遊べますか？", "acceptedAnswer": {"@type": "Answer", "text": "遊べます。学校の言葉は、せりふの中で分かるように書いています。子どもの側から見ていた教室が、教卓の側からどう見えるかを、ためしてみてください。"}}, {"@type": "Question", "name": "この選び方をすれば、本当の学級もうまくいきますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。ゲームなので、出来事も点数も、分かりやすくしてあります。本当の学級には、正解の一覧はありません。気になることがあるときは、同じ学年の先生や管理職に、早めに相談してください。"}}, {"@type": "Question", "name": "登場する学校や子どもは、本物ですか？", "acceptedAnswer": {"@type": "Answer", "text": "本物ではありません。学校も、子どもも、先生も、出来事も、このゲームのために作りました。人物の絵はChatGPT、音楽はElevenLabsで作り、教室や校庭は、プログラムで組み立てた3Dです。"}}, {"@type": "Question", "name": "入れた名前は、どこかに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。名前も、遊んだ記録も、あなたの端末の中だけに保存されます。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>教員・先生<span>›</span><span class="cur">学級担任シミュレーションゲーム</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">教員・先生</div>
+    <h1>担任、はじめました。<small class="gtp-h1">学級崩壊させずに1年をすごす、学級担任シミュレーションゲーム</small></h1>
+    <p class="lead">くじ引きで決まった30人。あなたは、今日から5年2組の担任です。</p>
+  </div>
+
+  <div class="g-root gtp-box" id="gt"></div>
+
+  <div class="gtp-share"><span id="shareCount" class="share-count" style="display:none"></span>
+    <div class="share-row"><button class="btn btn-x" id="shareBtn">𝕏 でシェア</button><button class="btn btn-ghost" id="copyBtn">URLをコピー</button></div></div>
+
+  <article class="article">
+
+    <h2>遊び方</h2>
+    <p>3月31日の職員室で、3つの封筒から1つを選ぶところから始まります。どのクラスになるかは、くじ引きです。リーダー役の子も、クラスのようすも、毎回ちがいます。</p>
+    <div class="tbl-scroll"><table class="seo-table gtp-nw"><thead><tr><th>いつ</th><th>すること</th><th>ポイント</th></tr></thead><tbody>
+      <tr><td>月曜日</td><td>教室のうしろにはる掲示物を、1つ選ぶ</td><td>5週間、じわじわ効く。逆効果のものもある</td></tr>
+      <tr><td>1週間</td><td>クラスで起きた出来事に、答えを選ぶ</td><td>小さな選択が、何週間もあとに返ってくる</td></tr>
+      <tr><td>放課後</td><td>授業の準備、保護者への電話、相談、帰る、から2つ</td><td>生活指導の案件が入った日は、1つだけ</td></tr>
+      <tr><td>金曜日</td><td>1週間のふりかえり。何時に学校を出たかも出る</td><td>月の時間外が45時間をこえると、体力がけずられる</td></tr>
+    </tbody></table></div>
+    <figure class="gtp-f"><img src="img/ss/board.webp" alt="教室のうしろの壁に、今週の掲示物を1つ選ぶ画面。忘れ物チェック表、声のものさし、学級目標がならぶ" width="1280" height="720" loading="lazy"><figcaption>月曜日の画面。名前入りの「忘れ物チェック表」を、はるか、はらないか。</figcaption></figure>
+    <p>1年間は24週です。時間がないときは、4月から7月までの「1学期だけ」も選べます。パソコンでは、クリックかスペースキーで進み、数字のキーで答えを選べます。</p>
+
+    <h2>何をまちがえると、学級崩壊する？</h2>
+    <p>画面の左の色えんぴつが、5年2組のいまのようすです。<b>信頼・学力・道徳のどれかが赤い線（15）まで減るか、「ギスギス」が92をこえると、学級崩壊です。</b>1回だけ、立て直しの話し合いが開かれます。そこから、もう一度くずれると、終わりです。</p>
+    <div class="tbl-scroll"><table class="seo-table"><thead><tr><th>はかるもの</th><th>減る・ふえるきっかけ</th><th>くずれると</th></tr></thead><tbody>
+      <tr><td>信頼</td><td>話を聞かずに決めつける、約束を忘れる</td><td>学級崩壊</td></tr>
+      <tr><td>学力</td><td>授業の準備をしない週がつづく</td><td>学級崩壊</td></tr>
+      <tr><td>道徳</td><td>いやな言葉や、仲間はずれを見すごす</td><td>学級崩壊</td></tr>
+      <tr><td>ギスギス</td><td>怒鳴る、比べる、後回しにする</td><td>案件がふえる。92で学級崩壊</td></tr>
+      <tr><td>保護者の信頼</td><td>連絡がおそい、悪いことだけ電話する</td><td>臨時の保護者会</td></tr>
+      <tr><td>体力</td><td>残業、一人でかかえこむ</td><td>先生が、休むことになる</td></tr>
+    </tbody></table></div>
+    <figure class="gtp-f"><img src="img/ss/choice.webp" alt="9月1日の教室。空いたままの席を見て、どう動くかを選ぶ画面。4枚の付箋に、4つの答えがならぶ" width="1280" height="720" loading="lazy"><figcaption>9月1日。空いたままの席が、一つだけある。先生は、どう動く？</figcaption></figure>
+    <figure class="gtp-f"><img src="img/ss/after.webp" alt="放課後の画面。生活指導の案件が入ったため、できることは1つだけで、「帰る」が選べない" width="1280" height="720" loading="lazy"><figcaption>案件が入った日の放課後。もう18時をすぎていて、「帰る」は選べない。</figcaption></figure>
+
+    <h2>12人の子どもたち</h2>
+    <figure class="gtp-f"><img src="img/ss/roster.webp" alt="くじ引きで決まった5年2組の名簿。6人の子どもの顔と、去年の担任のメモがならぶ" width="1280" height="720" loading="lazy"><figcaption>くじ引きのあとに出る名簿。去年の担任のメモが、空白のこともある。</figcaption></figure>
+    <p>5年2組は30人です。くじ引きのたびに、下の12人の中から何人かが入ります。上の5人は、クラスの空気を動かすリーダー役です。</p>
+    <ul class="gtp-cast"><li style="--pc:#4d9ed0"><img src="img/c/aoi_n.webp" alt="水野 あおい（まとめ役）" width="150" height="256" loading="lazy"><div><h3><ruby>水野 あおい<rt>みずの</rt></ruby></h3><b>まとめ役</b><p>しっかり者。「だいじょうぶです」が口ぐせ。</p><p class="hi">助けを求めるのが、いちばん苦手。</p></div></li><li style="--pc:#e2a91f"><img src="img/c/hayato_n.webp" alt="大森 はやと（ムードメーカー）" width="150" height="256" loading="lazy"><div><h3><ruby>大森 はやと<rt>おおもり</rt></ruby></h3><b>ムードメーカー</b><p>教室を1秒で笑わせる。授業も1秒で止める。</p><p class="hi">静かな日ほど、よく見てあげたい。</p></div></li><li style="--pc:#8a6cc4"><img src="img/c/rio_n.webp" alt="神崎 りお（空気をにぎる人）" width="150" height="256" loading="lazy"><div><h3><ruby>神崎 りお<rt>かんざき</rt></ruby></h3><b>空気をにぎる人</b><p>一言も言わずに、クラスの空気を変える。</p><p class="hi">強く見える子ほど、こわがっている。</p></div></li><li style="--pc:#cf3f3a"><img src="img/c/taiga_n.webp" alt="鬼塚 たいが（力のリーダー）" width="150" height="256" loading="lazy"><div><h3><ruby>鬼塚 たいが<rt>おにづか</rt></ruby></h3><b>力のリーダー</b><p>カッとなる。でも、情にあつい。</p><p class="hi">怒りの下に、いつも理由がある。</p></div></li><li style="--pc:#2f6db5"><img src="img/c/natsuki_n.webp" alt="早川 なつき（運動のエース）" width="150" height="256" loading="lazy"><div><h3><ruby>早川 なつき<rt>はやかわ</rt></ruby></h3><b>運動のエース</b><p>負けずぎらい。全力しか知らない。</p><p class="hi">「勝つ」以外の役わりを、わたしてみる。</p></div></li><li style="--pc:#3aa0c8"><img src="img/c/sora_n.webp" alt="小野寺 そら" width="150" height="256" loading="lazy"><div><h3><ruby>小野寺 そら<rt>おのでら</rt></ruby></h3><p>じっとしていられない。ひらめきは天才的。</p><p class="hi">注意の回数より、仕組みを一つ。</p></div></li><li style="--pc:#3b4a7a"><img src="img/c/shun_n.webp" alt="佐伯 しゅん" width="150" height="256" loading="lazy"><div><h3><ruby>佐伯 しゅん<rt>さえき</rt></ruby></h3><p>塾で夜がおそい優等生。98点で落ちこむ。</p><p class="hi">「まちがい」を、おもしろがってみせる。</p></div></li><li style="--pc:#8b97a6"><img src="img/c/yuki_n.webp" alt="白川 ゆき" width="150" height="256" loading="lazy"><div><h3><ruby>白川 ゆき<rt>しらかわ</rt></ruby></h3><p>朝、教室に入れない日がある。</p><p class="hi">急がせない。安心できる場所を、一つ。</p></div></li><li style="--pc:#e07b2c"><img src="img/c/linh_n.webp" alt="グエン・リン" width="150" height="256" loading="lazy"><div><h3>グエン・リン</h3><p>ベトナムから転入。日本語は勉強中。</p><p class="hi">話せることと、教科書がわかることは、べつ。</p></div></li><li style="--pc:#c4485b"><img src="img/c/misaki_n.webp" alt="高木 みさき" width="150" height="256" loading="lazy"><div><h3><ruby>高木 みさき<rt>たかぎ</rt></ruby></h3><p>「先生、あのね！」と、何でも知らせに来る。</p><p class="hi">正しさを、やさしさに変える手つだいを。</p></div></li><li style="--pc:#7a5a44"><img src="img/c/kei_n.webp" alt="森下 けい" width="150" height="256" loading="lazy"><div><h3><ruby>森下 けい<rt>もりした</rt></ruby></h3><p>本ばかり読む、もの静かな観察者。</p><p class="hi">一人でいる時間を、守る。</p></div></li><li style="--pc:#9c4a52"><img src="img/c/yuta_n.webp" alt="春日 ゆうた" width="150" height="256" loading="lazy"><div><h3><ruby>春日 ゆうた<rt>かすが</rt></ruby></h3><p>弟と妹を送ってから来る。よく遅刻する。</p><p class="hi">「おそい」の前に、「来てくれた」。</p></div></li></ul>
+    <h3>学校の大人たち</h3>
+    <ul class="gtp-cast"><li style="--pc:#a8434f"><img src="img/c/tadokoro_n.webp" alt="田所先生（学年主任）" width="150" height="256" loading="lazy"><div><h3>田所先生</h3><b>学年主任</b><p>こまったときの味方。金曜日に、一言くれる。</p></div></li><li style="--pc:#5f6b7a"><img src="img/c/hasumi_n.webp" alt="蓮見教頭（教頭）" width="150" height="256" loading="lazy"><div><h3>蓮見教頭</h3><b>教頭</b><p>締め切りと、大事な話を、いっしょに持ってくる。</p></div></li><li style="--pc:#2f5f9a"><img src="img/c/aizawa_n.webp" alt="相沢先生（となりの1組）" width="150" height="256" loading="lazy"><div><h3>相沢先生</h3><b>となりの1組</b><p>同じ学年の担任。となりの教室は、いつも楽しそう。</p></div></li><li style="--pc:#5b9fb8"><img src="img/c/mishima_n.webp" alt="三島先生（保健室）" width="150" height="256" loading="lazy"><div><h3>三島先生</h3><b>保健室</b><p>子どもの顔色も、あなたの顔色も、見ている。</p></div></li><li style="--pc:#2b4a86"><img src="img/c/gouda_n.webp" alt="剛田先生（生活指導主任）" width="150" height="256" loading="lazy"><div><h3>剛田先生</h3><b>生活指導主任</b><p>廊下から声がする。じつは、涙もろい。</p></div></li></ul>
+
+    <h2>「きびしいだけの先生」は、平均7週で学級崩壊した</h2>
+    <p>選び方のくせを決めて、コンピューターに1年間を2,000回ずつ遊ばせました。3月の修了式まで行けた割合は、こうなりました。</p>
+    <div class="tbl-scroll"><table class="seo-table"><thead><tr><th>選び方</th><th>3月まで行けた</th><th>学級崩壊</th><th>先生が休む</th><th>つづいた週（平均）</th></tr></thead><tbody>
+      <tr><td>きびしく叱る答えばかり選ぶ</td><td>0%</td><td>99.2%</td><td>0.8%</td><td>6.8週</td></tr>
+      <tr><td>一人でかかえこむ答えばかり選ぶ</td><td>0%</td><td>89.5%</td><td>10.4%</td><td>8.0週</td></tr>
+      <tr><td>何でも許す答えばかり選ぶ</td><td>0%</td><td>92.1%</td><td>7.9%</td><td>9.3週</td></tr>
+      <tr><td>でたらめに選ぶ</td><td>0.5%</td><td>86.9%</td><td>12.7%</td><td>10.5週</td></tr>
+      <tr><td>2回に1回、いい答えを選ぶ</td><td>67.8%</td><td>7.8%</td><td>24.4%</td><td>21.7週</td></tr>
+      <tr><td>10回に3回、まちがえる</td><td>95.9%</td><td>0.1%</td><td>4.0%</td><td>23.7週</td></tr>
+      <tr><td>10回に1回、まちがえる</td><td>100%</td><td>0%</td><td>0%</td><td>24週</td></tr>
+    </tbody></table></div>
+    <p>まちがえない先生でなくても、だいじょうぶです。3割まちがえても、ほとんどの場合、3月まで行けました。あぶないのは、同じくせで選びつづけることです。</p>
+    <p class="note">このゲームの設定で計算した結果です。本当の学級で起こる割合ではありません。「いい答え」は、そのときのクラスのようすに合わせて、点がいちばん高くなる答えです。くせで選ぶ先生も、10回に2回くらいは、ほかの答えを選びます。</p>
+
+    <h2>背景は、ぜんぶ3Dの学校</h2>
+    <p>教室、職員室、保健室、体育館。机も、桜も、散らかったプリントも、プログラムで組み立てた3Dです。クラスのギスギスが上がると、教室の机は乱れ、掲示物には落書きがふえていきます。</p>
+    <div class="gtp-sc"><figure><img src="img/ss/gate.webp" alt="4月、桜の校門（3D）" width="960" height="540" loading="lazy"><figcaption>4月、桜の校門</figcaption></figure><figure><img src="img/ss/staffn.webp" alt="夜の職員室。机の上は、紙の山（3D）" width="960" height="540" loading="lazy"><figcaption>夜の職員室。机の上は、紙の山</figcaption></figure><figure><img src="img/ss/ground.webp" alt="運動会の運動場（3D）" width="960" height="540" loading="lazy"><figcaption>運動会の運動場</figcaption></figure><figure><img src="img/ss/hall.webp" alt="朝の廊下（3D）" width="960" height="540" loading="lazy"><figcaption>朝の廊下</figcaption></figure><figure><img src="img/ss/hoken.webp" alt="保健室（3D）" width="960" height="540" loading="lazy"><figcaption>保健室</figcaption></figure><figure><img src="img/ss/camp.webp" alt="林間学校の、キャンプファイヤー（3D）" width="960" height="540" loading="lazy"><figcaption>林間学校の、キャンプファイヤー</figcaption></figure><figure><img src="img/ss/gym.webp" alt="体育館。6年生を送る会（3D）" width="960" height="540" loading="lazy"><figcaption>体育館。6年生を送る会</figcaption></figure><figure><img src="img/ss/lot.webp" alt="金曜日の夜。車が、1台だけ（3D）" width="960" height="540" loading="lazy"><figcaption>金曜日の夜。車が、1台だけ</figcaption></figure><figure><img src="img/ss/bad.webp" alt="荒れてしまった、5年2組（3D）" width="960" height="540" loading="lazy"><figcaption>荒れてしまった、5年2組</figcaption></figure></div>
+
+    <h2>本当の学級崩壊は、どんなときに起きる？</h2>
+    <p>国の委託で、学級がうまく機能しなくなった小学校の<b>150学級</b>をくわしく調べた研究があります（2000年に最終報告）。担任の性別・学年・学級の人数とのはっきりした関係は、見つかりませんでした。150学級の内わけでは、5年生が43学級で、いちばん多くなっています。</p>
+    <div class="tbl-scroll"><table class="seo-table"><thead><tr><th>見られた要因（1学級に平均3つほど）</th><th>学級の数</th></tr></thead><tbody>
+      <tr><td>教師の学級経営が、柔軟性を欠いている</td><td>104</td></tr>
+      <tr><td>授業の内容と方法に、不満をもつ子がいる</td><td>96</td></tr>
+      <tr><td>いじめなどへの対応がおくれた</td><td>51</td></tr>
+      <tr><td>校長のリーダーシップや、校内の連携ができていない</td><td>51</td></tr>
+      <tr><td>学校と家庭の対話が足りず、対応がおくれた</td><td>47</td></tr>
+      <tr><td>特別な配慮や支援が必要な子がいる</td><td>37</td></tr>
+    </tbody></table></div>
+    <p>報告書は、「先生の責任が7割」という意味ではない、とことわっています。ほかの先生が担当しても、立て直しがとてもむずかしかった例が、3割ほどありました。大切だとされたのは、早めの対応と、校内や家庭との協力です。ゲームで「一人でかかえこむ」がいちばん損になるのは、この研究を手がかりにしています。</p>
+    <p>「大声で怒鳴る」は、国の手引き「生徒指導提要」で、不適切な指導と考えられ得る例にあげられています。いじめが疑われるときは、学校が事実を確かめ、教育委員会などの設置者に報告することが、法律で決まっています。担任が一人で決めることでは、ありません。</p>
+
+    <h2>先生の1日は、10時間45分</h2>
+    <p>国の調査では、小学校の先生が平日に学校で働く時間は、平均<b>10時間45分</b>でした（2022年度の10・11月）。6年前より30分へっています。それでも、決まった勤務時間の7時間45分より、3時間長くなっています。ゲームの金曜日に出る退勤時刻は、この数字に近くなるように決めました。</p>
+    <figure class="gtp-f"><img src="img/ss/friday.webp" alt="金曜日のふりかえりの画面。退勤は19時11分。駐車場に、車が1台" width="1280" height="720" loading="lazy"><figcaption>金曜日の画面。夜の駐車場に、自分の車だけがのこっている。</figcaption></figure>
+
+    <h2>6つの結末と、6つの先生タイプ</h2>
+    <p>最後に、1年の成績が通知表になって出ます。S「伝説の5年2組」、A「笑い声のする教室」、B「でこぼこの、ゴール」、C「毎日が、綱わたり」、それに「学級崩壊」と「先生の、お休み」の6つです。選び方のくせから、「号令一発タイプ」「ぜんぶ背負うタイプ」など、6つの先生タイプも分かります。通知表は、画像で保存できます。</p>
+    <p>子どもとのきずなが深まっていると、修了式の日に、手紙がとどきます。</p>
+
+    <h2>はじめて担任をもつ先生へ</h2>
+    <p>4月の前に、一度くずしてみてください。失敗しても、だれも傷つかない場所で、「あ、これは早く相談するやつだ」と気づけます。学年の先生と見くらべながら遊ぶと、選び方のちがいが、そのまま話のたねになります。ゲームの出来事を、実際の学級ではどう考えるかは、先生向けサイトでくわしく説明しています。</p>
+    <a class="gtp-pi" href="https://piyopiyo-teacher.com/gakkyu-tannin-simulation/" target="_blank" rel="noopener"><b>学級崩壊を防ぐ、4月からの動き方</b><small>ひよっこ教員向上委員会（先生向けサイト）</small></a>
+
+    <h2>よくある質問</h2>
+    <dl class="faq"><dt>無料ですか？登録はいりますか？</dt><dd>無料です。登録もアプリも要りません。「はじめる」をおすと、そのまま遊べます。</dd><dt>1回、どのくらいかかりますか？</dt><dd>1年間（24週）で45〜60分くらい、「1学期だけ」（10週）なら20分くらいです。読む速さで変わります。1週ごとに自動で保存されるので、とちゅうでやめても、つづきから遊べます。</dd><dt>スマホでも遊べますか？</dt><dd>遊べます。縦でも横でも遊べます。「はじめる」をおすと、画面いっぱいに広がります。</dd><dt>学級崩壊したら、最初からやり直しですか？</dt><dd>いいえ。通知表に「分かれ道だった、3つの選択」が出ます。その週から、やり直せます。</dd><dt>先生になったことがなくても、遊べますか？</dt><dd>遊べます。学校の言葉は、せりふの中で分かるように書いています。子どもの側から見ていた教室が、教卓の側からどう見えるかを、ためしてみてください。</dd><dt>この選び方をすれば、本当の学級もうまくいきますか？</dt><dd>いいえ。ゲームなので、出来事も点数も、分かりやすくしてあります。本当の学級には、正解の一覧はありません。気になることがあるときは、同じ学年の先生や管理職に、早めに相談してください。</dd><dt>登場する学校や子どもは、本物ですか？</dt><dd>本物ではありません。学校も、子どもも、先生も、出来事も、このゲームのために作りました。人物の絵はChatGPT、音楽はElevenLabsで作り、教室や校庭は、プログラムで組み立てた3Dです。</dd><dt>入れた名前は、どこかに送られますか？</dt><dd>送られません。名前も、遊んだ記録も、あなたの端末の中だけに保存されます。</dd></dl>
+
+    <h2>参考にした資料</h2>
+    <ul class="seo-refs"><li>埼玉県教育委員会「学級運営等の改善を図るための指導事例集」（国の委託研究「学級経営の充実に関する調査研究」2000年の要点をのせた資料）<br><a href="https://www.pref.saitama.lg.jp/documents/26960/419854.pdf" target="_blank" rel="noopener">https://www.pref.saitama.lg.jp/documents/26960/419854.pdf</a></li><li>文部科学省「教員勤務実態調査（令和4年度）集計【確定値】」<br><a href="https://www.mext.go.jp/content/000289497.pdf" target="_blank" rel="noopener">https://www.mext.go.jp/content/000289497.pdf</a></li><li>文部科学省「生徒指導提要（改訂版）」（不適切な指導と考えられ得る例・105ページ）<br><a href="https://www.mext.go.jp/content/20230220-mxt_jidou01-000024699-201-1.pdf" target="_blank" rel="noopener">https://www.mext.go.jp/content/20230220-mxt_jidou01-000024699-201-1.pdf</a></li><li>文部科学省「いじめ防止対策推進法」（第22条・第23条）<br><a href="https://www.mext.go.jp/a_menu/shotou/seitoshidou/1337278.htm" target="_blank" rel="noopener">https://www.mext.go.jp/a_menu/shotou/seitoshidou/1337278.htm</a></li></ul>
+  </article>
+
+  <nav class="related" aria-label="related">
+    <h2>関連するシミュレーター</h2>
+    <div class="related-grid"><a class="related-card" href="../sensei-ni-nattara/"><span class="e">🏫</span><span>先生になったらどうなる？</span></a><a class="related-card" href="../class-gae-3d/"><span class="e">👟</span><span>クラス替え3D（くじ引きと蛇行配分をくらべる）</span></a><a class="related-card" href="../kyoushitsu-3d/"><span class="e">🏫</span><span>教室まるごと3D（板書の見え方・机間指導・机のならべ方）</span></a><a class="related-card" href="../gakkou-tsukuru/"><span class="e">🏫</span><span>自分だけの学校を作るシミュレーター</span></a><a class="related-card" href="../hatsukoi-school/"><span class="e">🌸</span><span>初恋は実らない、らしい。学校の恋愛ゲーム</span></a><a class="related-card" href="../ryuseibin-shooting/"><span class="e">🚀</span><span>流星便｜重力で弾が曲がる宇宙シューティング</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュレーターも見てみたい？</h2>
+    <p>あなたの「これシミュレーションしてみたい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:8px;font-size:.85em"><!-- footer-links --><a href="../../about/">運営者情報</a>　<a href="../../privacy/">プライバシーポリシー</a>　<a href="../../terms/">利用規約</a>　<a href="../../contact/">お問い合わせ</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script type="module">
+import { Game } from './game.js';
+const g = new Game(document.getElementById('gt'), { links: '<a href="https://piyopiyo-teacher.com/gakkyu-tannin-simulation/" target="_blank" rel="noopener">学級崩壊を防ぐ考え方は、ひよっこ教員向上委員会で</a>' });
+g.run(g.title);
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>(()=>{const u='https://shimulabo.com/sims/gakkyu-tannin/',t='担任、はじめました。\n学級崩壊させずに、3月まで行けるか。学級担任シミュレーションゲーム\n#担任はじめました';document.getElementById('shareBtn').addEventListener('click',()=>open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t+'\n')+'&url='+encodeURIComponent(u),'_blank','noopener'));const c=document.getElementById('copyBtn');c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(u);c.textContent='コピーしました';setTimeout(()=>c.textContent='URLをコピー',1800);}catch(e){prompt('このURLをコピーしてください',u);}});})();
+ShareCounter.initSim({ simId:'gakkyu-tannin', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>
