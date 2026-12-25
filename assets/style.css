@@ -823,3 +823,13 @@ a { color: var(--teal-d); text-underline-offset: .18em; }
 .burn { transition: color .2s; }
 .burning .big, .big.burning { animation: pulse 1s infinite; }
 @keyframes pulse { 0%,100%{ filter: brightness(1) } 50%{ filter: brightness(1.25) } }
+
+/* tenpo-band:start */
+/* 「この店、あと3ヶ月でつぶれます。」の帯（assets/tenpo-band/band.js）の場所。先にあけておき、読みこみのあとで画面がずれないようにする */
+:root{--tkbn:52px;--tkbh:150px}
+@media(min-width:1000px){:root{--tkbn:78px;--tkbh:172px}}
+html[lang="ja"]:has(link[rel="canonical"][href*="/sims/"]) main.wrap:has(>.sim-head):not(.tkb-off):not(:has(#hk,.rs-wrap,#gt))::before{content:"";display:block;height:var(--tkbh);margin:-28px 0 28px;border-image:linear-gradient(#a92415 0,#c5301d 34%,#17110e 34%) fill 0//0 100vw}
+.tkb-slot{height:var(--tkbh);background:linear-gradient(#a92415 0,#c5301d 34%,#17110e 34%)}
+@media print{html[lang="ja"]:has(link[rel="canonical"][href*="/sims/"]) main.wrap:has(>.sim-head):not(.tkb-off):not(:has(#hk,.rs-wrap,#gt))::before{content:none}.tkb-slot{display:none}}
+@media(scripting:none){html[lang="ja"]:has(link[rel="canonical"][href*="/sims/"]) main.wrap:has(>.sim-head):not(.tkb-off):not(:has(#hk,.rs-wrap,#gt))::before{content:none}.tkb-slot{display:none}}
+/* tenpo-band:end */

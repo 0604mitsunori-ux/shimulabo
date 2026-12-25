@@ -138,5 +138,11 @@
     var m = document.createElement('script');
     m.src = me.src.replace(/share-counter\.js.*$/, 'mk-bar.js?v=1'); m.async = true;
     document.head.appendChild(m);
+    // 「この店、あと3ヶ月でつぶれます。」の帯（assets/tenpo-band/band.js）
+    var k = document.createElement('script');
+    k.src = me.src.replace(/share-counter\.js.*$/, 'tenpo-band/band.js?v=41e9b98a'); k.async = true;
+    document.head.appendChild(k);
+    // 「かくす」を押した人には、場所もあけない
+    var h = +localStorage.getItem('simulab:tenpoband'), w = h && Date.now() - h < 2592e6 && document.querySelector('main.wrap'); if (w) w.classList.add('tkb-off');
   } catch (e) {}
 })();
