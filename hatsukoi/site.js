@@ -14,6 +14,7 @@ const lite = calm || (navigator.connection && navigator.connection.saveData);
 const vd = v => { const el = $('video', v), src = here(el.dataset[port.matches ? 'p' : 'l']); if (el._s !== src) { el._s = src; el.classList.remove('on'); el.src = src; el.addEventListener('playing', () => el.classList.add('on'), { once: true }); } return el; };
 const run = (v, on) => { if (lite) return; if (on) { const p = vd(v).play(); p && p.catch(() => { }); } else { const e = $('video', v); if (e._s) e.pause(); } };
 const vio = new IntersectionObserver(es => es.forEach(e => { e.target._v = e.isIntersecting; run(e.target, e.isIntersecting); }), { rootMargin: '15% 0px' }); $$('.vd:not(.nv)').forEach(v => vio.observe(v));
+const pio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('nr'); pio.unobserve(e.target); } }), { rootMargin: '150% 0px' }); $$('.nv,.en .vd').forEach(v => pio.observe(v));
 port.addEventListener('change', () => $$('.vd').forEach(v => { if (v._v) run(v, true); }));
 
 // ── 上の帯・下のボタン
@@ -23,7 +24,7 @@ new IntersectionObserver(e => { fx._b = e[0].isIntersecting; fix(); }, { thresho
 const nio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) nav.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50%' }); $$('main>section').forEach(s => nio.observe(s));
 
 // ── 表紙：おすと、その子がタイトルを読む
-const hx = $('.hx'); void hx.offsetWidth; setTimeout(() => { hx.classList.add('go1'); setTimeout(() => hx.classList.add('go2'), 2200); }, 60);
+const hx = $('.hx');
 $$('.hc').forEach(b => { b.onclick = () => { $$('.hc.sp').forEach(x => x.classList.remove('sp')); b.classList.add('sp'); voice(G + `voice/${b.dataset.c}/title.m4a`, () => setTimeout(() => b.classList.remove('sp'), 500)); }; });
 if (!calm) hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') hx.style.setProperty('--px', ((e.clientX / innerWidth - .5) * -2).toFixed(3)); }, { passive: true });
 
