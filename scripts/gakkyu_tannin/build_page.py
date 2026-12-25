@@ -43,6 +43,9 @@ def kid(i, n, y, lead, c, d, hint):
     return f'<li style="--pc:{c}"><img src="img/c/{i}_n.webp" alt="{n}{"（" + lead + "）" if lead else ""}" width="150" height="256" loading="lazy"><div><h3>{nm}</h3>{f"<b>{lead}</b>" if lead else ""}<p>{d}</p><p class="hi">{hint}</p></div></li>'
 def ad(i, n, r, c, d): return f'<li style="--pc:{c}"><img src="img/c/{i}_n.webp" alt="{n}（{r}）" width="150" height="256" loading="lazy"><div><h3>{n}</h3><b>{r}</b><p>{d}</p></div></li>'
 MODS = ['core.js', 'data/ev_fixed.js', 'data/ev_chara.js', 'data/ev_pool.js', 'data/cast.js', 'data/boards.js', 'data/weeks.js', 'data/texts.js', 'art.js', 'decals.js', 'geo.js', 'world.js', 'scenes.js', 'sound.js', 'card.js', 'font.js', 'game.js']
+# 読みこみ中の画面（ゲームが動きだすまでの間も出す）と、部品の先読み
+LD = re.search(r'<div class="g-ld">.*?</div></div>', (D / 'game.js').read_text(encoding='utf-8'))[0]
+PRE = '<link rel="modulepreload" href="../../assets/three/three.module.js">' + ''.join(f'<link rel="modulepreload" href="{m}?v={h(m)}">' for m in ('game.js', 'world.js', 'scenes.js', 'geo.js', 'core.js'))
 imap = {'imports': {'./' + m: f'./{m}?v={h(m)}' for m in MODS}}
 ld = lambda o: '    <script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + '</script>\n'
 APP = {'@context': 'https://schema.org', '@type': ['WebApplication', 'VideoGame'], 'name': NAME, 'alternateName': '学級担任シミュレーションゲーム', 'url': U, 'description': DESC, 'image': 'https://shimulabo.com/ogp/gakkyu-tannin.png', 'applicationCategory': 'GameApplication', 'operatingSystem': 'Any', 'gamePlatform': ['パソコンのブラウザ', 'スマートフォンのブラウザ'], 'genre': ['シミュレーションゲーム', '学校'], 'inLanguage': 'ja', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'JPY'}, 'publisher': {'@type': 'Organization', 'name': 'シミュラボ', 'url': 'https://shimulabo.com/'}}
@@ -75,6 +78,7 @@ html = f'''<!DOCTYPE html>
 <link rel="stylesheet" href="style.css?v={h('style.css')}">
 <link rel="stylesheet" href="page.css?v={h('page.css')}">
 <script type="importmap">{json.dumps(imap)}</script>
+{PRE}
 <link rel="modulepreload" href="../../assets/three/three.module.js">
     <!-- seo-internal -->
     <link rel="canonical" href="{U}">
@@ -101,7 +105,7 @@ html = f'''<!DOCTYPE html>
     <p class="lead">くじ引きで決まった30人。あなたは、今日から5年2組の担任です。</p>
   </div>
 
-  <div class="g-root gtp-box" id="gt"></div>
+  <div class="g-root gtp-box" id="gt">{LD}</div>
 
   <div class="gtp-share"><span id="shareCount" class="share-count" style="display:none"></span>
     <div class="share-row"><button class="btn btn-x" id="shareBtn">𝕏 でシェア</button><button class="btn btn-ghost" id="copyBtn">URLをコピー</button></div></div>
@@ -220,5 +224,6 @@ html = html.replace('__REL__', ''.join(f'<a class="related-card" href="../{k}/">
 # play.html（埋めこみ用）の ?v= もそろえる
 p = (D / 'play.html').read_text(encoding='utf-8')
 p = re.sub(r'<link rel="stylesheet" href="style\.css[^"]*">(\n<script type="importmap">.*?</script>)?', f'<link rel="stylesheet" href="style.css?v={h("style.css")}">\n<script type="importmap">{json.dumps(imap)}</script>', p, count=1, flags=re.S)
+p = re.sub(r'(?:<link rel="modulepreload"[^>]*>)+\n', '', p); p = p.replace('</script>\n<style>', '</script>\n' + PRE + '\n<style>', 1); p = re.sub(r'<div id="gt" class="g-root">.*?</div>\n(?=<script type="module">)', lambda m: '<div id="gt" class="g-root">' + LD + '</div>\n', p, flags=re.S)
 (D / 'play.html').write_text(p, encoding='utf-8', newline='\n')
 print('ok', len(html), 'rel', want)

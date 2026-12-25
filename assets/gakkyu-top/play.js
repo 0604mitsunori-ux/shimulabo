@@ -1,7 +1,7 @@
 // ひよっこ教員向上委員会の特設ページで、「担任、はじめました。」をその場で開く。PCは枠の中、スマホは画面いっぱい
 (() => {
   const SRC = new URL('../../sims/gakkyu-tannin/play.html?from=piyo', document.currentScript.src).href, box = document.querySelector('.gts-box'), poster = box ? box.innerHTML : ''; let full = null;
-  const frame = () => { const f = document.createElement('iframe'); f.src = SRC; f.title = '学級担任シミュレーションゲーム「担任、はじめました。」'; f.allow = 'fullscreen; autoplay'; f.allowFullscreen = true; return f; };
+  const frame = () => { const f = document.createElement('iframe'); f.src = SRC; f.title = '学級担任シミュレーションゲーム「担任、はじめました。」'; f.allow = 'fullscreen; autoplay'; return f; };
   const track = w => { try { gtag('event', 'gakkyu_play', { where: w }); } catch (e) {} };
   const close = () => { if (!full) return; full.remove(); full = null; document.documentElement.style.overflow = ''; };
   const open = where => {
