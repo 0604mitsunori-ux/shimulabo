@@ -7,7 +7,7 @@ export const man = n => { const a = Math.abs(n), s = a >= 1e8 ? (Math.round(a / 
 export const pct = x => Math.round(x * 100) + '%', last = S => S.hist[S.hist.length - 1], cl = G.clamp;
 export const dateOf = m => `${G.year(m)}年${G.month(m)}月`;
 export const PT = (k, c = '') => `<span class="pt ${c}" style="background-image:url(img/${k}.webp)"></span>`;
-export const FACE = { sales: 'v1_0', sales2: 'v1_1', phone: 'v1_2', news: 'v1_3', hokenjo: 'v1_4', kouko: 'v1_5', customer: 'v2_0', student: 'v2_1', senpai: 'v2_2', ooya: 'v2_3', influ: 'v2_4', tv: 'v2_5', family: 'ow_5' };
+export const FACE = { sales: 'v1_0', sales2: 'v1_1', phone: 'v1_2', news: 'v1_3', hokenjo: 'v1_4', kouko: 'v1_5', customer: 'v2_0', student: 'v2_1', senpai: 'v2_2', ooya: 'v2_3', influ: 'v2_4', tv: 'v2_5', family: 'ow_5', nz0: 'nz_0', nz1: 'nz_1', nz2: 'nz_2', nz3: 'nz_3', nz4: 'nz_4', nz5: 'nz_5' };
 export const ownerFace = S => { const l = last(S); return S.cash < 0 ? 'ow_3' : S.own.hp < 14 ? 'ow_4' : S.own.hp < 42 ? 'ow_2' : l && l.net > 150000 ? 'ow_1' : 'ow_0'; };
 const F = 'さくら,みゆ,ゆい,ななみ,ことね,えみ,よしこ,ともこ'.split(','), N = 'れん,ひなた,あおい,まお,かずみ'.split(',');
 export const staffFace = s => { const g = s.name.split(' ')[1], f = F.includes(g), n = N.includes(g), a = s.age; return 'st_' + (f ? (a < 34 ? 0 : a < 53 ? 5 : 7) : n ? (a < 30 ? 2 : a < 53 ? 4 : 6) : a < 23 ? 1 : a < 31 ? 3 : a < 46 ? 4 : 6); };

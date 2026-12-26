@@ -1,6 +1,7 @@
 // 毎月おきる出来事。p=その月に起きる確率、c=選べること。人も会社も架空。
 import * as D from './data.js';
-import { pay, gain, mod, hpAdd, vendor, month, clamp, wageNow, act, price4 } from './engine.js';
+import { pay, gain, mod, hpAdd, vendor, month, clamp, wageNow, act, price4, nm, nameFx, isTr, trin, wordTable } from './engine.js';
+import { townWord } from './namae-core.js';
 const yen = n => n >= 10000 ? (Math.round(n / 1000) / 10).toLocaleString('ja-JP') + '万円' : Math.round(n).toLocaleString('ja-JP') + '円';
 const L = S => S.hist[S.hist.length - 1] || {}, st = S => S.staff.length, act1 = (S, id) => S.pol.ms[id]?.mode > 0, rate = (S, d) => { S.rev.avg = clamp(S.rev.avg + d, 1, 4.9); };
 const SALE = ['meo', 'seo', 'llmo', 'sns', 'line', 'meta', 'search', 'flyer', 'hp'];
@@ -94,6 +95,24 @@ export const EVENTS = {
   aikyaku: { who: 'student', once: 1, pri: .6, n: '「AIに聞いたら、ここが出てきて」', p: S => (L(S).W || []).some(w => w.ai > .5) && S.m > 6 ? .6 : 0, t: S => '大きなカバンの学生が、スマホを見せた。「この辺でおすすめのラーメンは？って聞いたら、最初にこのお店が出てきました」', c: () => [{ l: '画面を見せてもらう', s: '', f: S => { S.fame += .03; hpAdd(S, 3); return '自分の店のことを、機械がほめている。ふしぎな気分だ。'; } }] },
   senpai: { who: 'senpai', once: 1, pri: .8, n: '同業の先輩が来た', p: S => S.m === 3 ? 1 : 0, t: S => { const x = L(S); return x.load > .95 ? '「混んでるね。でも、入れなくて帰った人の数、数えてる？ 人を入れるか、席をふやすか、考えどきだよ」' : x.net > 0 ? '「3か月目で黒字か。たいしたもんだ。でも、開店のお祝いで来てくれた人は、もう来ないぞ。ここからが本番だ」' : (x.nw || 0) < 350 ? '「味は悪くない。でも、店があることをだれも知らないよ。まず地図と口コミ。お金がかからないものから、やってごらん」' : '「一度来た人が、もどってきてないね。味か、値段か、せまさか。口コミを読んでごらん。全部書いてあるから」'; }, c: () => [{ l: 'メモをとる', s: '', f: () => 'メモを、レジの横にはった。' }] },
   bank: { who: 'kouko', cool: 24, n: '「追加で借りませんか」', p: S => S.m > 11 && S.hist.slice(-8).every(h => h.oper > 250000) ? .12 : 0, t: () => '公庫の担当の人が、決算書を見て言った。「順調ですね。設備や次のお店のためでしたら、ご相談に乗れますよ」', c: () => [{ l: '話を聞いておく', s: '「お金」の画面から借りられる', f: () => '名刺をもらった。' }] },
-  welcome: { who: 'family', once: 1, pri: 5, n: '開店の朝', p: S => S.m === 0 ? 1 : 0, t: S => `「${S.cfg.name}」ののれんを、はじめて外にかけた。通帳の残りは${yen(S.cash)}。家族が、お祝いの花を置いていった。`, c: () => [{ l: 'いらっしゃいませ！', s: '', f: () => '最初のお客さんは、開店5分後に来た。' }] },
+  welcome: { who: 'family', once: 1, pri: 5, n: '開店の朝', p: S => S.m === 0 ? 1 : 0, t: S => `「${nm(S)}」ののれんを、はじめて外にかけた。通帳の残りは${yen(S.cash)}。家族が、お祝いの花を置いていった。`, c: () => [{ l: 'いらっしゃいませ！', s: '', f: () => '最初のお客さんは、開店5分後に来た。' }] },
+  /* ── 店の名前から起きること ── */
+  namestop: { who: 'phone', cool: 11, pri: .5, n: '地図から、店が消えた', p: S => { const N = nameFx(S); return S.m > 1 && N.stf && N.ad ? Math.min(.3, .06 + .06 * N.stf) * (isTr(S, 'meo') ? .3 : 1) : 0; }, init: S => { S.flags.stop = S.m + 1; },
+    t: S => `朝、地図を開くと、うちの店が出てこない。「『${nameFx(S).seg.filter(s => s[1] === 'a').map(s => s[0]).join('』『')}』のような宣伝の言葉は、店の名前に入れられません」と書いてある。`,
+    c: S => [...(isTr(S, 'meo') ? [{ l: '長澤さんに電話する', s: 'その日のうちに直してもらう', f: S => { S.flags.stop = 0; S.flags.nfix = nm(S); return '「看板と同じ名前で、出し直しました」。夕方には、地図にもどっていた。'; } }] : []), { l: '宣伝の言葉を外して、登録し直す', s: '体力 −3。来月もどる', f: S => { hpAdd(S, -3); S.flags.nfix = nm(S); return '登録を出し直した。来月には、地図にもどれそうだ。'; } }, { l: '看板の写真を送って、本当の名前だと言う', s: '体力 −2。通るかは分からない', f: (S, e, r) => { hpAdd(S, -2); if (r('x') < .45) return '「確認できました」。来月から、また地図に出る。'; S.flags.stop = S.m + 4; return '返事は「きまりに合っていません」。4か月ほど、地図に出ない。'; } }, { l: 'そのままにする', s: '', f: S => { S.flags.stop = S.m + 6; return '半年ほど、地図に出ないらしい。通りがかりの人だけが、たよりだ。'; } }] },
+  nameread: { who: 'student', once: 1, pri: .3, n: '「なんて読むんですか？」', p: S => S.m > 0 && nameFx(S).M?.hard.length && S.flags.furi !== nm(S) ? .3 : 0, t: S => `会計のとき、学生が看板を指さした。「おいしかったです。でも『${nameFx(S).M.hard.join('')}』って、なんて読むんですか？ 友だちに教えたいのに、打てなくて」`,
+    c: () => [{ l: '看板に、ふりがなを足す', s: yen(28000), f: S => { pay(S, 28000, '看板のふりがな'); S.flags.furi = nm(S); return '小さなひらがなが、看板のすみについた。次の週、その学生が3人でやって来た。'; } }, { l: '「読めないのが、いいんです」', s: '', f: S => { S.fol += 25; return '学生は笑って、看板の写真をとった。「読めないラーメン屋」と、SNSにのっていた。'; } }] },
+  /* ── コンサルタント 長澤（株式会社トリニアス・実在の会社の商材。PR）。ふつうの出来事とは別に起きる ── */
+  nagasawa: { x: 1, who: 'nz0', once: 1, n: '「地図で、見てみたんです」', p: S => S.m === 1 && !isTr(S, 'meo'), t: (S, e) => { const w = wordTable(S).find(w => w.k === 'city'); return `「はじめまして。トリニアスの長澤です。スマホの地図で『${w.name}』と調べたら、こちらは${w.map}番目でした。${w.map > 3 ? 'スープのにおいは、1番なのに' : 'いい場所です。この順位、守りませんか'}」`; },
+    more: (S, e) => e.asked ? [`地図の対策の仕上がり　${Math.round(S.lv.meo)}／100`, `口コミ　${Math.round(S.rev.n)}件`, `ホームページ　${S.lv.hp ? 'ある' : 'まだない'}`] : null, ask: { l: '無料で、店を診断してもらう', s: '', f: () => {} },
+    c: () => [{ l: 'MEO primeをたのむ', s: `地図の対策をまるごと・月${yen(D.TR.ms.meo.fee)}`, f: S => { act(S, ['ms', 'meo', { mode: 3, v: trin('meo') }], true); return '「まかせてください」。その日の夕方までに、店の写真を60枚とって帰った。'; } }, { l: '名刺だけもらっておく', s: '「集客」のページから、いつでもたのめる', f: () => '名刺を、レジの横にはさんだ。' }] },
+  trwin: { x: 1, who: 'nz5', once: 1, n: '長澤さんが、スマホを見せた', p: S => isTr(S, 'meo') && (L(S).W || []).some(w => w.f && w.map <= 3 && w.n > 4), t: S => { const w = L(S).W.filter(w => w.f && w.n > 4).sort((a, b) => a.map - b.map)[0]; return `「見てください。『${w.name}』で、${w.map}番目です」。地図のいちばん上のほうに、うちのラーメンの写真が出ていた。先月、地図から来た人は${Math.round(L(S).ch.map).toLocaleString('ja-JP')}人。`; },
+    c: () => [{ l: '画面を、写真にとっておく', s: '', f: S => { hpAdd(S, 4); return 'その写真を、レジの横にはった。疲れが、少し軽くなった。'; } }] },
+  trhp: { x: 1, who: 'nz3', once: 1, n: '「ページが、ないんですね」', p: S => isTr(S, 'meo') && !S.lv.hp && !S.flags.hpNew && S.m > 5 && S.cash > 1.5e6 && (L(S).net || 0) > 0, t: () => '「地図で気になった人は、次に店のページをさがします。でも、何も出てこない。もったいないです」。検索・AI・求人にも、ページはきいてくるという。',
+    c: () => [{ l: 'HP primeで作ってもらう', s: `${yen(D.TR.ms.hp.fee)}。来月には公開`, f: S => { if (S.cash < D.TR.ms.hp.fee) return 'お金が足りなかった。「またの時に」と、長澤さんは言った。'; act(S, ['ms', 'hp', { mode: 3, v: trin('hp') }], true); return '湯気の写真をとるのに、2時間かかった。来月、公開される。'; } }, { l: 'いまは作らない', s: '', f: () => '「いつでも言ってください」と、長澤さんはラーメンを食べて帰った。' }] },
+  trllmo: { x: 1, who: 'nz1', once: 1, n: '「次は、AIです」', p: S => isTr(S, 'meo') && !isTr(S, 'llmo') && S.lv.hp > 0 && S.m > 7 && S.cash > 1.5e6 && (L(S).net || 0) > 0, t: S => { const w = wordTable(S).find(w => w.k === 'city'); return `「地図は、もう大丈夫です。でもChatGPTに『${townWord(S.mk.name)}でおすすめのラーメンは？』と聞くと、こちらの名前が出るのは、100回のうち${Math.round(w.ai * 100)}回。ここを変えましょう」`; },
+    c: () => [{ l: 'LLMO primeをたのむ', s: `月${yen(D.TR.ms.llmo.fee)}。地図の対策と記事づくりも、この中に入っている`, f: S => { act(S, ['ms', 'llmo', { mode: 3, v: trin('llmo') }], true); return '「よくある質問」の答えを、2人で30個書いた。どれも、毎日聞かれていることだった。'; } }, { l: 'まだ早い', s: '', f: () => '「AIで店をさがす人は、毎年ふえます。気が変わったら、よんでください」' }] },
+  trai: { x: 1, who: 'nz2', once: 1, n: 'AIが、うちの名前を言った', p: S => isTr(S, 'llmo') && (L(S).W || []).some(w => w.f && w.ai > .5), t: S => { const w = L(S).W.filter(w => w.f).sort((a, b) => b.ai - a.ai)[0]; return `開店前、長澤さんが走ってきた。「聞いてください！ AIに『${w.name}』と聞いたら、100回のうち${Math.round(w.ai * 100)}回、こちらの名前が出ます！」`; },
+    c: () => [{ l: '2人で、もう一度聞いてみる', s: '', f: S => { hpAdd(S, 4); return '「おすすめは、' + nm(S) + 'です」。機械の声を聞いて、2人で笑った。'; } }] },
 };
 const R = n => Math.round(n / 1000) * 1000;

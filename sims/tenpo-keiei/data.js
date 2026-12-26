@@ -67,6 +67,17 @@ export const MEAS = {
   dev:   { g: 'shop', n: '味をみがく', s: '試作をくり返す', self: 7, selfCost: 25000, pro: [120000, 300000], eta: '少しずつ。1年くらい', fit: 'どの店にも', d: '閉店後にスープとタレを作り直す。すぐには変わらない。すべての土台になる。' },
 };
 
+/* ── 実在の会社（PR）。公開されているサービスの名前だけを使う。効きめと料金は、このゲームの設定（MEO prime の月3万円・LLMO prime の月9.8万円は、公開されている目安に合わせた） ── */
+export const TR = {
+  n: 'トリニアス', full: '株式会社トリニアス', who: '長澤', job: 'コンサルタント', site: 'https://trinias.co.jp/',
+  ms: {
+    meo:    { p: 'MEO prime', fee: 30000, u: 'https://meo-taisaku.com/', d: 'Googleマップの対策と、毎月の運用をまるごと引き受ける。', k: ['写真とメニューを、全部とり直した', 'どの言葉で何番目かを、毎日はかる', 'お知らせを、休まず出しつづける'] },
+    review: { p: 'Survey prime', fee: 20000, u: 'https://media.meo-taisaku.com/survey-prime/', d: '口コミを集めて、返事までつづける仕組み。', k: ['会計のあと、感想を書く道すじを作った', '返事の文を、いっしょに考えてくれる'] },
+    hp:     { p: 'HP prime', fee: 420000, mon: 9000, u: 'https://media.meo-taisaku.com/hpprime/', d: 'ホームページ作りと、公開したあとの直しまで。', k: ['ふつうは2か月の所を、1か月で公開する', '公開したあとも直しつづけるので、古くならない'] },
+    llmo:   { p: 'LLMO prime', fee: 98000, u: 'https://media.meo-taisaku.com/llmoprime/', inc: { meo: 1, seo: .75 }, d: 'AIにすすめてもらう対策。地図の対策と、記事づくりも入っている。', k: ['地図の対策（MEO）も、この中に入っている', '記事づくりで、検索の順位もいっしょに上がる', 'AIに何と紹介されたかを、毎月しらべる'] },
+    sns:    { p: 'SNS prime', fee: 60000, u: 'https://media.meo-taisaku.com/snsprime/', d: 'Instagramの運用をまるごと。', k: ['1か月ぶんの投稿を、先に作っておく', '保存された投稿の形を、次の月に生かす'] },
+  },
+};
 export const EQUIP = {
   ticket: { n: '券売機', cost: 1450000, d: '注文と会計の手間がなくなる。少ない人数で回せる。' },
   washer: { n: '食器を洗う機械', cost: 680000, d: '洗い物の時間が減る。' },

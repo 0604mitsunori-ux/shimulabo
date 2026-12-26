@@ -176,7 +176,7 @@ function nameSign(G, B, st, o, out, K) {
   // 立体の歯
   a.m('flat', lt ? fg : lv === 3 ? 0xf2d79c : 0xffffff, { r: .22, me: lv === 3 ? .4 : 0, e: lt ? .08 : em * .75, k: SIGN }); a.tooth(x0 + H * .30 + tw * .42, cy - H * .02, zf, H * .98, lt ? .03 : .17, 40, 5, false);
   if (sg === 2) { for (let i = 0; i < 4; i++) { const x = x0 + PW * (i + .5) / 4; a.m('steel', lv === 3 ? 0xc9a063 : 0x565d61, { me: .6, r: .4 }); a.tub([[x, y0 + PH + .02, z - .05], [x, y0 + PH + .22, z + .02], [x, y0 + PH + .24, z + .20], [x, y0 + PH + .16, z + .34]], .012, 7, 5); a.push(x, y0 + PH + .10, z + .37, 0, .5); a.lat(0, 0, 0, [[.075, 0], [.05, .07], [.018, .10]], 12); a.m('flat', 0xfff4dc, { e: 3, k: DECO }); a.lat(0, .002, 0, [[.068, 0], [0, -.004]], 12); a.pop(); } }
-  B.pt(1, cx, cy, z + .7, [1.4, 2.6, 4.2][sg], { r: .8, far: 8 }); K.glow(cx, cy, z + .25, PW * 1.05, lv === 3 ? 'gold' : 'white', [.10, .18, .26][sg], PH * 2.6); out.sign = [cx, cy, z];
+  B.pt(1, cx, cy, z + .7, [1.4, 2.6, 4.2][sg], { r: .8, far: 8 }); K.glow(cx, cy, z + .25, PW * 1.05, lv === 3 ? 'gold' : 'white', [.10, .18, .26][sg], PH * 2.6); out.sign = [cx, cy, z, PW, PH];
 }
 // 通りの歯の看板（丸い輪の中に立体の歯）
 function toothSign(G, B, st, o, out, K) {

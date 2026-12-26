@@ -1,5 +1,5 @@
 // 振り返り：同じ運のまま、判断を1つだけ変えて最初から計算し直し、いちばん効いたものを出す
-import { newGame, act, step, yearSales, wageNow, R1000, words } from './engine.js';
+import { newGame, act, step, yearSales, wageNow, R1000, words, trin, NMAX, LW } from './engine.js'; import { nameOf } from './namae.js'; import { townWord } from './namae-core.js';
 import * as D from './data.js';
 import { EVENTS } from './events.js';
 const has = (log, id) => log.find(([, a]) => a[0] === 'ms' && a[1] === id && a[2]?.mode);
@@ -26,6 +26,16 @@ export function whatif(S0, city, pref, max = 3) {
   if (cfg.size !== 's' && cfg.loc !== 'road') add('size', '1つ小さい医院で始めていたら', { size: { x: 'l', l: 'm', m: 's' }[cfg.size] });
   if (cfg.naikan !== 'pro') add('naikan', '開院前の内覧会を、専門の会社にたのんでいたら', { naikan: 'pro' });
   for (const l in D.LOCS) if (l !== cfg.loc) add('loc', `「${D.LOCS[l].n}」で開いていたら`, { loc: l });
+  // 医院の名前・トリニアス・学会の名簿（nv のある医院だけ）
+  if (cfg.nv) {
+    const N = nameOf(cfg.name, S0.mk), t = townWord(S0.mk.name), ok = x => [...x].length <= NMAX && x !== cfg.name && !nameOf(x, S0.mk).ng.length, hd = N.M.hard.length, to = (hd ? [`${t}歯科`, `${t}みんなの歯科`] : N.tr >= .85 ? [`${t}${cfg.name}`, `${cfg.name} ${t}院`] : [`${t}${N.core}歯科`, `${N.core || t}歯科`]).find(ok);
+    if (to && (!N.pl || N.tr < .85 || hd) && !N.ad) add('name', `医院の名前を、${hd ? 'だれでも読める' : ''}「${to}」にしていたら`, { name: to });
+    if (N.ad) { const c = N.seg.filter(s => s[1] !== 'a').map(s => s[0]).join(''); if (c && ok(c)) add('name', `医院の名前から「${N.seg.filter(s => s[1] === 'a').map(s => s[0]).join('」「')}」を外して、「${c}」にしていたら`, { name: c }); }
+    const q = log.find(([, a]) => a[0] === 'ms' && a[1] === 'meo' && a[2]?.v?.tr); if (!q || q[0] > 3) add('do_meo', q ? `${kigen(q[0])}にたのんだ「${D.TR.ms.meo.p}」を、開院の月からたのんでいたら` : `開院の月から、トリニアスの長澤さんに地図の対策をたのんでいたら`, null, { each: once(0, ['ms', 'meo', { mode: 3, v: trin('meo') }]), skip: a => a[0] === 'ms' && a[1] === 'meo' && !a[2]?.v?.tr });
+    const K = Object.keys(LW), EX = ['exam1', 'exam2', 'meibo', 'meibo0', 'koshin'], keep = S => { for (const e of S.ev) if (!e.sel && EX.includes(e.id)) act(S, ['ev', e.id, 0], true); for (const k of K) if (S.cert[k]) act(S, ['li', k], true); };
+    if (K.some(k => S0.cert[k] || log.some(([, a]) => a[0] === 'st' && a[1] === k && a[2]))) add('li', '資格をとったらすぐに、学会の名簿に、いまの医院の名前でのせてもらっていたら', null, { each: keep });
+    else add('li', '歯周病の学会に1年目から入り、資格をとって、学会の名簿にのっていたら', null, { each: S => { if (S.m === 4) act(S, ['st', 'perio', 1], true); keep(S); } });
+  }
   // やらなかった・始めるのがおそかった施策
   for (const [k, at] of [['review', 0], ['meo', 0], ['yoyaku', 0], ['line', 1], ['hagaki', 2], ['kenko', 3], ['sns', 2]]) { const h = has(log, k); if (h && h[0] <= at + 2) continue; add('do_' + k, `「${D.MEAS[k].n}」を${at ? at + 1 + 'か月目' : '開院の月'}から${k === 'yoyaku' ? '入れて' : '続けて'}いたら`, null, { each: S => { if (S.m === at) act(S, ['ms', k, { mode: 1 }], true); if (S.m === at + 6 && D.MEAS[k].staff && S.staff.length > 1 && S.pol.ms[k]?.mode === 1) act(S, ['ms', k, { mode: 2 }], true); }, skip: a => a[0] === 'ms' && a[1] === k && !a[2]?.mode }); }
   { const h = has(log, 'hp'); if (!h || h[0] > 2) add('do_hp', 'ホームページを、開院の月に作っていたら', null, { each: once(0, ['ms', 'hp', { mode: 1 }]), skip: a => a[0] === 'ms' && a[1] === 'hp' }); const s = has(log, 'seo'); if (!s || s[0] > 14) add('do_seo', `「${D.MEAS.seo.n}」を、半年目から続けていたら`, null, { each: S => { if (S.m === 2 && !S.lv.hp && !S.flags.hpNew) act(S, ['ms', 'hp', { mode: 1 }], true); if (S.m >= 6 && S.lv.hp && !S.pol.ms.seo?.mode && S.own.hp > 45) act(S, ['ms', 'seo', { mode: 1 }], true); } }); const a = has(log, 'llmo'); if (!a || a[0] > 26) add('do_llmo', `「${D.MEAS.llmo.n}」を、2年目から続けていたら`, null, { each: S => { if (S.m >= 12 && S.lv.hp && !S.pol.ms.llmo?.mode && S.own.hp > 45) act(S, ['ms', 'llmo', { mode: 1 }], true); } }); }
@@ -38,7 +48,7 @@ export function whatif(S0, city, pref, max = 3) {
   if (S0.hist.some(h => h.load < .5 && h.staff >= 3 && h.m < 18)) add('late', '人を雇うのを、半年おそくしていたら', null, { skip: (b, S) => b[0] === 'take' && S.m < 6 });
   // たのんだ業者・買ったもの・研修
   const seen = {}; for (const [m, a] of log) {
-    if (a[0] === 'ms' && a[2]?.mode === 3 && !seen[a[1] + a[2].v?.name]) { seen[a[1] + a[2].v?.name] = 1; const id = a[1], nm = a[2].v?.name || '業者', M = D.MEAS[id]; add('v_' + id, `${kigen(m)}に、「${M.n}」を${nm}にたのまず、自分でやっていたら`, null, { skip: b => b === a, each: S => { if (S.m === m && !M.ad) act(S, ['ms', id, { mode: 1 }], true); } }); }
+    if (a[0] === 'ms' && a[2]?.mode === 3 && !a[2].v?.tr && !seen[a[1] + a[2].v?.name]) { seen[a[1] + a[2].v?.name] = 1; const id = a[1], nm = a[2].v?.name || '業者', M = D.MEAS[id]; add('v_' + id, `${kigen(m)}に、「${M.n}」を${nm}にたのまず、自分でやっていたら`, null, { skip: b => b === a, each: S => { if (S.m === m && !M.ad) act(S, ['ms', id, { mode: 1 }], true); } }); }
     if (a[0] === 'ms' && a[2]?.mode && D.MEAS[a[1]].ad && !seen['ad' + a[1]]) { seen['ad' + a[1]] = 1; add('ad_' + a[1], `「${D.MEAS[a[1]].n}」にお金を使わなかったら`, null, { skip: b => b[0] === 'ms' && b[1] === a[1] }); }
     if (a[0] === 'ms' && a[2]?.mode && D.MEAS[a[1]].plans && !seen['pl' + a[1]]) { seen['pl' + a[1]] = 1; add('pl_' + a[1], `「${D.MEAS[a[1]].n}」を使わなかったら`, null, { skip: b => b[0] === 'ms' && b[1] === a[1] }); }
     if (a[0] === 'eq' && (D.EQUIP[a[1]].cost >= 1e6 || a[1] === 'renew') && !seen['e' + a[1]]) { seen['e' + a[1]] = 1; add('eq_' + a[1], `${kigen(m)}に「${D.EQUIP[a[1]].n}」を${a[2] === 'lease' ? 'リースで入れず' : '買わず'}、お金を残していたら`, null, { skip: b => b[0] === 'eq' && b[1] === a[1] }); }

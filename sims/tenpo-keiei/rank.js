@@ -1,9 +1,9 @@
 // 番付にのせる・番付を見る（ゲームの画面のほう。表そのものは banzuke.js）
 // 送るのは「店の操作の記録」。順位は、受け口がその記録をはじめから計算し直して決める
-import * as Z from './banzuke.js'; import { yearSales } from './engine.js'; import { $, esc, n0 } from './u.js';
-export const VER = '94e696be';   // ゲームの計算の版。scripts/ranking_gas/build_shop.mjs が書きかえる
+import * as Z from './banzuke.js'; import { yearSales, nm } from './engine.js'; import { $, esc, n0 } from './u.js';
+export const VER = '5c2372b2';   // ゲームの計算の版。scripts/ranking_gas/build_shop.mjs が書きかえる
 const debt = S => [S.loan, ...S.loans].reduce((a, l) => a + Math.max(0, l.b), 0) - Math.min(0, S.cash), ended = S => S.over.why === 'end';
-export const pack = S => ({ cfg: { seed: S.cfg.seed, loc: S.cfg.loc, size: S.cfg.size, level: S.cfg.level, menu: S.cfg.menu, who: S.cfg.who, loan: S.cfg.loan, price: S.cfg.price }, log: S.log.map(([m, a]) => a[0] === 'ms' && a[2]?.v ? [m, [a[0], a[1], { ...a[2], v: [a[2].v.slot, a[2].v.epoch] }]] : [m, a]) });
+export const pack = S => ({ cfg: { seed: S.cfg.seed, loc: S.cfg.loc, size: S.cfg.size, level: S.cfg.level, menu: S.cfg.menu, who: S.cfg.who, loan: S.cfg.loan, price: S.cfg.price, ...(S.cfg.nv ? { nv: 1, name: S.cfg.name } : 0) }, log: S.log.map(([m, a]) => a[0] === 'ms' && a[2]?.v ? [m, [a[0], a[1], { ...a[2], v: [a[2].v.slot, a[2].v.epoch] }]] : [m, a]) });
 const dev = () => { try { let d = localStorage.getItem('tkdev'); if (!d) { d = [...crypto.getRandomValues(new Uint8Array(12))].map(x => x.toString(36).padStart(2, '0')).join(''); localStorage.setItem('tkdev', d); } return d; } catch (e) { return ''; } };
 export async function submit(S, C, shop, own) {
   const ri = C.rows.findIndex(r => r[0] === S.cfg.code), end = ended(S), b = { a: 'shop', v: VER, shop, own, dev: dev(), ri, row: C.rows[ri], ...pack(S), end, m: S.m, y: Math.round(end ? yearSales(S) : debt(S)) }; if (Z.LOCAL && !Z.MOCK) b.dry = 1;   // 手元では、本物の番付に書かない
@@ -16,7 +16,7 @@ const memo = k => { try { return localStorage.getItem(k) || ''; } catch (e) { re
 export function box(S, q = {}) {
   const end = ended(S), r = q.r; if (r) return done(S, r);
   return `<form class="bzf" id="bzf" autocomplete="off"><h2>${end ? '全国らーめん番付に、のせる' : '借金番付に、のせる'}</h2><p class="ex">${end ? '<span>10年つづいた店が、</span><span>10年目の売上の順でならびます。</span>' : '<span>つぶれた店は、残した借金の順。</span><span>店の名前は出ません。</span><span>出るのは、街と店主のあだ名だけです。</span>'}</p>
-${end ? `<label>店の名前<input type="text" id="bz_shop" maxlength="10" value="${esc(q.shop ?? S.cfg.name)}" required${q.k === 'shop' ? ' aria-invalid="true"' : ''}></label>` : ''}<label>店主のあだ名<input type="text" id="bz_own" maxlength="10" value="${esc(q.own ?? memo('tkown'))}" placeholder="なくてもよい"${q.k === 'own' ? ' aria-invalid="true"' : ''}></label>
+${end ? `<label>店の名前<input type="text" id="bz_shop" maxlength="14" value="${esc(q.shop ?? nm(S))}" required${q.k === 'shop' ? ' aria-invalid="true"' : ''}></label>` : ''}<label>店主のあだ名<input type="text" id="bz_own" maxlength="10" value="${esc(q.own ?? memo('tkown'))}" placeholder="なくてもよい"${q.k === 'own' ? ' aria-invalid="true"' : ''}></label>
 <p class="nt"><span>だれでも見られます。</span><span>本名や電話番号は、書かないでください。</span></p>${q.e ? `<p class="er" role="alert">${esc(q.e)}</p>` : ''}<div class="b2"><button class="go"${q.st ? ' disabled' : ''}>${q.st ? '番付を刷っています…' : '番付にのせる'}</button><button type="button" class="sub" data-a="bz|over">いまの番付を見る</button></div></form>`;
 }
 function done(S, r) {

@@ -1,14 +1,16 @@
 // ── 送られた記録を、同じ種・同じ街で計算し直す係 ──
 // 画面のボタンやつまみでできない操作が1つでもあれば断る。点はここで出した数字だけを使う（送られた点は信じない）
 const own_ = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k), int_ = (n, a, b) => Number.isInteger(n) && n >= a && n <= b;
+const okName = n => typeof n === 'string' && n.length >= 1 && n.length <= NMAX && n === n.trim();
 function okCfg(c) {
   return !!c && int_(c.seed, 0, 1e9) && own_(D.LOCS, c.loc) && own_(D.SIZES, c.size) && (c.size !== 'x' || c.loc === 'road') && int_(c.level, 0, 3) && own_(D.MENUS, c.menu) && own_(D.WHO, c.who)
-    && int_(c.loan, 0, D.WHO[c.who].loan) && c.loan % 5e5 === 0 && (c.price == null || (int_(c.price, 500, 1500) && c.price % 10 === 0));
+    && int_(c.loan, 0, D.WHO[c.who].loan) && c.loan % 5e5 === 0 && (c.price == null || (int_(c.price, 500, 1500) && c.price % 10 === 0)) && (c.nv == null || (c.nv === 1 && okName(c.name)));
 }
 function okAct(S, a) {
   const [t, x, y] = a, s = S.shop;
   if (t === 'pol') return x === 'price' ? int_(y, 400, 2000) && y % 10 === 0 : x === 'hours' ? own_(D.HOURS, y) : x === 'grade' ? own_(D.GRADES, y) : x === 'acct' || x === 'nocall' ? y === 0 || y === 1
-    : x === 'hire' ? y === null || y === 'paper' || y === 'site' || y === 'agent' : x === 'od' ? int_(y, 0, 7) : x === 'week' ? int_(y, 1, 7) : x === 'offer' ? int_(y, minNow(S), 3000) : false;
+    : x === 'hire' ? y === null || y === 'paper' || y === 'site' || y === 'agent' : x === 'od' ? int_(y, 0, 7) : x === 'week' ? int_(y, 1, 7) : x === 'offer' ? int_(y, minNow(S), 3000) : x === 'mk' ? !!S.cfg.nv && (y === '1' || y === null) : false;
+  if (t === 'name') return !!S.cfg.nv && okName(x);
   if (t === 'words') return Array.isArray(x) && x.length <= 3 && x.every(k => own_(D.WORDS, k)) && new Set(x).size === x.length;
   if (t === 'ms') {
     if (!own_(D.MEAS, x) || !y || !int_(y.mode, 0, 3)) return false; const M = D.MEAS[x], cur = S.pol.ms[x];
@@ -16,7 +18,7 @@ function okAct(S, a) {
     if (y.mode === 1 && (M.noself || M.self == null)) return false; if (y.mode === 2 && !(M.staff && (S.staff.length || cur && cur.mode === 2))) return false;
     if (y.mode === 3) {   // 業者は「番号と時期」だけを受け取り、腕も値段もここで作り直す
       if (!M.pro && !M.ad || !Array.isArray(y.v)) return false; const [slot, ep] = y.v;
-      if (cur && cur.mode === 3 && cur.v.slot === slot && cur.v.epoch === ep) y.v = cur.v; else if (int_(slot, 0, 2) && ep === Math.floor(S.m / 4)) y.v = vendor(S, x, slot, ep); else return false;
+      if (cur && cur.mode === 3 && cur.v.slot === slot && cur.v.epoch === ep) y.v = cur.v; else if (slot === 't' && S.cfg.nv && trin(x)) y.v = trin(x); else if (int_(slot, 0, 2) && ep === Math.floor(S.m / 4)) y.v = vendor(S, x, slot, ep); else return false;
     } else delete y.v;
     return !M.ad || !y.budget || (int_(y.budget, M.min, 300000) && y.budget % 5000 === 0);
   }
@@ -40,7 +42,7 @@ function howTo(S, c, use, staff) {
 }
 function judge(cfg, city, pref, log) {
   if (!okCfg(cfg) || !Array.isArray(log) || log.length > 6000) return { e: 'cfg' };
-  const S = newGame({ seed: cfg.seed, code: city[0], loc: cfg.loc, size: cfg.size, level: cfg.level, menu: cfg.menu, who: cfg.who, loan: cfg.loan, price: cfg.price == null ? undefined : cfg.price, name: '' }, city, pref); if (S.cash < 0) return { e: 'cash' };
+  const S = newGame({ seed: cfg.seed, code: city[0], loc: cfg.loc, size: cfg.size, level: cfg.level, menu: cfg.menu, who: cfg.who, loan: cfg.loan, price: cfg.price == null ? undefined : cfg.price, ...(cfg.nv ? { nv: 1, name: cfg.name } : { name: '' }) }, city, pref); if (S.cash < 0) return { e: 'cash' };
   let i = 0, staff = 0; const use = {};
   while (!S.over) {
     for (; i < log.length && Array.isArray(log[i]) && log[i][0] === S.m; i++) { const a = log[i][1]; if (!Array.isArray(a) || !okAct(S, a) || !act(S, a, true)) return { e: 'act', i, a: String(a && a[0]) }; }

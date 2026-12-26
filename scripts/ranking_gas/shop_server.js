@@ -37,10 +37,17 @@ function tkPlace_(rows, me) {
   const c = rows.filter(r => !r.hide && r.end === me.end), t = c.filter(r => r.code === me.code);
   return { all: f(''), mon: f(tkMon_(me.at)), town: [t.filter(r => r[v] > me[v]).length + 1, t.length], long: me.end ? null : [c.filter(r => r.m > me.m).length + 1, c.length] };
 }
+// 店の名前は14文字まで（Code.gs の name_ は10文字まで）。きまりは同じ：10文字ずつずらして、全部が通るかを見る
+function tkName_(v) {
+  const n = String(v == null ? '' : v).slice(0, 60).normalize('NFKC').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e<>"'`\\]/g, '').replace(/\s+/g, ' ').trim(), a = Array.from(n);
+  if (!a.length || a.length > 14) return null; if (a.length <= 10) return name_(n);
+  const low = n.toLowerCase().replace(/[\s・._\-ー~*]/g, ''); if (/\d{4,}/.test(n) || /\d+[-ー]\d+/.test(n)) return null;
+  return NG1.indexOf(low) >= 0 || NG.some(w => low.indexOf(w) >= 0) ? null : n;
+}
 function shopPost_(b) {
   const c = CacheService.getScriptCache(), now = Date.now(), mk = 'tk:n' + Math.floor(now / 60000), cnt = Number(c.get(mk) || 0); if (cnt >= 40) return { ok: false, e: 'いま混みあっています。少し待ってから、もう一度押してください' }; c.put(mk, String(cnt + 1), 120);
   if (b.v !== TK1.ver) return { ok: false, k: 'ver', e: 'ゲームが新しくなっています。ページを読みこみ直してから、もう一度押してください' };
-  const end = !!b.end, shop = name_(b.shop), own = b.own ? name_(b.own) : '';
+  const end = !!b.end, shop = tkName_(b.shop), own = b.own ? name_(b.own) : '';
   if (end && (!shop || tkReal_(shop))) return { ok: false, k: 'shop', e: 'その店の名前は、番付には使えません。べつの名前にしてください' };
   if (own === null || (own && (tkReal_(own) || (!end && tkShopish_(own))))) return { ok: false, k: 'own', e: end || own === null || tkReal_(own) ? 'その店主の名前は、番付には使えません。べつの名前にしてください' : '店主の名前に、店の名前のような字は使えません' };
   const r = b.row, i = b.ri, bad = d => ({ ok: false, k: 'log', d: d, e: 'この店の記録は、番付にのせられませんでした' });

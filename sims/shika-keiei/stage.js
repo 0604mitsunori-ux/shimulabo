@@ -1,6 +1,6 @@
-// 左の舞台：医院・街・歯の3Dを切りかえる。動くのは、いつも1つだけ。使う時にはじめて読みこむ
-const F = { clinic: ['./clinic3d.js', 'ClinicView'], town: ['./town3d.js', 'TownView'], tooth: ['./tooth3d.js', 'ToothView'] };
-const V = {}, st = { clinic: {}, town: {}, tooth: ['crack', 0] }, foc = { clinic: 'all', town: 'all' }, box = {}; let el = null, cur = '', want = '', off = false, onpick = null, wantSafe = null, later = null;
+// 左の舞台：題名の映像と、医院・街・歯の3Dを切りかえる。動くのは、いつも1つだけ。使う時にはじめて読みこむ
+const F = { film: ['./film.js', 'FilmView'], clinic: ['./clinic3d.js', 'ClinicView'], town: ['./town3d.js', 'TownView'], tooth: ['./tooth3d.js', 'ToothView'] };
+const V = {}, st = { film: {}, clinic: {}, town: {}, tooth: ['crack', 0] }, foc = { film: 'all', clinic: 'all', town: 'all' }, box = {}; let el = null, cur = '', want = '', off = false, onpick = null, wantSafe = null, later = null;
 const safeCall = (v, k, ...a) => { try { return v?.[k]?.(...a); } catch (e) { console.warn('3D ' + k, e); } };
 async function make(k) {
   if (V[k] || off) return V[k]; const [f, c] = F[k]; V[k] = { wait: 1 };

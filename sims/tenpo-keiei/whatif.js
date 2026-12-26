@@ -1,5 +1,5 @@
 // 振り返り：同じ運のまま、判断を1つだけ変えて最初から計算し直し、いちばん効いたものを出す
-import { newGame, act, step, yearSales } from './engine.js'; import * as D from './data.js'; import { EVENTS } from './events.js';
+import { newGame, act, step, yearSales, trin, NMAX } from './engine.js'; import * as D from './data.js'; import { EVENTS } from './events.js'; import { nameOf } from './namae.js'; import { townWord } from './namae-core.js';
 const has = (log, id) => log.find(([, a]) => a[0] === 'ms' && a[1] === id && a[2]?.mode);
 function run(cfg, city, pref, log, o = {}) {
   const S = newGame(cfg, city, pref); let i = 0; o.init?.(S);
@@ -14,11 +14,18 @@ export function whatif(S0, city, pref) {
   if (cfg.loan < w.loan - 1e6) add('loan', 'はじめに、あと300万円多く借りていたら', { loan: Math.min(w.loan, cfg.loan + 3e6) });
   if (cfg.level > 0) add('level', `内装を1つ安いもの（${D.LEVELS[cfg.level - 1].n}）にして、お金を手元に残していたら`, { level: cfg.level - 1 });
   if (cfg.size !== 's' && cfg.loc !== 'road') add('size', '1つ小さい店で始めていたら', { size: { x: 'l', l: 'm', m: 's' }[cfg.size] });
+  // 店の名前・トリニアス（nv のある店だけ）
+  if (cfg.nv) {
+    const N = nameOf(cfg.name, S0.mk, cfg.menu), t = townWord(S0.mk.name), rm = '(?:ラーメン|らーめん|らぁめん)', cand = N.tr ? [cfg.name.replace(new RegExp('^' + rm), m => t + m), `${t}らーめん ${N.core}`, `${cfg.name} ${t}店`] : [`${t}らーめん ${N.core}`, `らーめん ${N.core}`], to = cand.map(x => x.trim()).find(x => [...x].length <= NMAX && x !== cfg.name);
+    if (to && (!N.pl || !N.tr) && !N.ad) add('name', `店の名前を「${to}」にしていたら`, { name: to });
+    if (N.ad) { const c = N.seg.filter(s => s[1] !== 'a').map(s => s[0]).join(' ').trim(); if (c) add('name', `店の名前から「${N.seg.filter(s => s[1] === 'a').map(s => s[0]).join('」「')}」を外して、「${c}」にしていたら`, { name: c }); }
+    if (!log.some(([, a]) => a[0] === 'ms' && a[1] === 'meo' && a[2]?.v?.tr)) add('do_meo', '開店の月から、トリニアスの長澤さんに地図の対策をたのんでいたら', null, { each: S => { if (S.m === 0) act(S, ['ms', 'meo', { mode: 3, v: trin('meo') }], true); }, skip: a => a[0] === 'ms' && a[1] === 'meo' });
+  }
   // やらなかった・始めるのがおそかった施策
   for (const [k, at] of [['review', 0], ['meo', 0], ['line', 1], ['dev', 1], ['stamp', 0], ['sns', 1], ['portal', 0]]) { const h = has(log, k); if (h && h[0] <= at + 2) continue; add('do_' + k, `「${D.MEAS[k].n}」を${at ? at + 1 + 'か月目' : '開店の月'}から${k === 'portal' ? '使って' : '自分で続けて'}いたら`, null, { each: once(at, ['ms', k, { mode: 1, plan: 1 }]), skip: a => a[0] === 'ms' && a[1] === k && !a[2]?.mode }); }
   // たのんだ業者・買ったもの
   const seen = {}; for (const [m, a] of log) {
-    if (a[0] === 'ms' && a[2]?.mode === 3 && !seen[a[1] + a[2].v?.name]) { seen[a[1] + a[2].v?.name] = 1; const id = a[1], nm = a[2].v?.name || '業者'; add('v_' + id, `${ym(m)}目に、「${D.MEAS[id].n}」を${nm}にたのまず、自分でやっていたら`, null, { skip: b => b === a, each: S => { if (S.m === m && !D.MEAS[id].ad && !D.MEAS[id].once && id !== 'dev') act(S, ['ms', id, { mode: 1 }], true); } }); }
+    if (a[0] === 'ms' && a[2]?.mode === 3 && !seen[a[1] + a[2].v?.name]) { seen[a[1] + a[2].v?.name] = 1; const id = a[1], nw = a[2].v?.name || '業者'; if (a[2].v?.tr) { if (m < S0.m - 14) add('v_' + id, `${ym(m)}目に始めた「${a[2].v.name.replace(/^.+（|）$/g, '')}」を、1年あとから始めていたら`, null, { skip: b => b === a, each: S => { if (S.m === m + 12) act(S, a, true); } }); continue; } add('v_' + id, `${ym(m)}目に、「${D.MEAS[id].n}」を${nw}にたのまず、自分でやっていたら`, null, { skip: b => b === a, each: S => { if (S.m === m && !D.MEAS[id].ad && !D.MEAS[id].once && id !== 'dev') act(S, ['ms', id, { mode: 1 }], true); } }); }
     if (a[0] === 'ms' && a[2]?.mode && D.MEAS[a[1]].ad && !seen['ad' + a[1]]) { seen['ad' + a[1]] = 1; add('ad_' + a[1], `「${D.MEAS[a[1]].n}」にお金を使わなかったら`, null, { skip: b => b[0] === 'ms' && b[1] === a[1] }); }
     if (a[0] === 'eq' && D.EQUIP[a[1]].cost >= 4e5) add('eq_' + a[1], `${ym(m)}目に「${D.EQUIP[a[1]].n}」を買わず、お金を残していたら`, null, { skip: b => b === a });
     if (a[0] === 'take' && !seen.take) { seen.take = 1; add('take', `最初の1人を雇うのを、半年おそくしていたら`, null, { skip: (b, S) => b[0] === 'take' && S.m < m + 6 }); }

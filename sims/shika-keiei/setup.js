@@ -1,13 +1,13 @@
-// 開院のしたく：街 → 場所 → 医院 → あなた → お金
+// 開院のしたく：街 → 場所 → 医院 → あなた → 名前 → お金
 import * as D from './data.js'; import * as G from './engine.js'; import { outlook } from './advise.js'; import { fact, factCard } from './u2.js';
 import { esc, n0, yen, man, cl, PT, seg, h2, short, src } from './u.js';
-import { tooth } from './arch.js';
+import { tooth } from './arch.js'; import { stName } from './name-ui.js';
 const JP = [['北海道', 11, 0, 2], ['青森', 11, 2], ['秋田', 10, 3], ['岩手', 11, 3], ['山形', 10, 4], ['宮城', 11, 4], ['石川', 7, 5], ['富山', 8, 5], ['新潟', 9, 5], ['福島', 10, 5], ['福井', 7, 6], ['岐阜', 8, 6], ['長野', 9, 6], ['群馬', 10, 6], ['栃木', 11, 6], ['茨城', 12, 6], ['島根', 3, 7], ['鳥取', 4, 7], ['兵庫', 5, 7], ['京都', 6, 7], ['滋賀', 7, 7], ['愛知', 8, 7], ['山梨', 9, 7], ['埼玉', 10, 7], ['東京', 11, 7], ['千葉', 12, 7], ['山口', 2, 8], ['広島', 3, 8], ['岡山', 4, 8], ['大阪', 6, 8], ['奈良', 7, 8], ['三重', 8, 8], ['静岡', 9, 8], ['神奈川', 11, 8], ['佐賀', 0, 9], ['福岡', 1, 9], ['大分', 2, 9], ['和歌山', 7, 9], ['長崎', 0, 10], ['熊本', 1, 10], ['宮崎', 2, 10], ['愛媛', 4, 10], ['香川', 5, 10], ['鹿児島', 1, 11], ['高知', 4, 11], ['徳島', 5, 11], ['沖縄', 0, 12]];
 const RC = ['#d5ece4', '#a4d6c9', '#5fb3a1', '#2a8172', '#124a41'], rc = v => v < 42 ? 0 : v < 46 ? 1 : v < 50 ? 2 : v < 57 ? 3 : 4;
-export const STEPS = ['街', '場所', '医院', 'あなた', 'お金'];
+export const STEPS = ['街', '場所', '医院', 'あなた', '名前', 'お金'];
 export const MITATE = ['', '◎ 残しやすい', '○ 残せそう', '△ ぎりぎり', '▲ きびしい', '× かなり危ない'];
 const wan = v => v >= 1e4 ? n0(v / 1e4) + '万人' : n0(v) + '人';
-export function setupPage(U, C) { const s = U.set, row = s.row, pf = row && C.pref[+row[0].slice(0, 2) - 1], mk = row && G.market(row, pf, s.loc); return [stCity, stLoc, stShop, stWho, stMoney][s.step](U, C, s, row, pf, mk); }
+export function setupPage(U, C) { const s = U.set, row = s.row, pf = row && C.pref[+row[0].slice(0, 2) - 1], mk = row && G.market(row, pf, s.loc); return [stCity, stLoc, stShop, stWho, stName, stMoney][s.step](U, C, s, row, pf, mk); }
 
 /* 1 街 */
 let nat = 0; const national = C => nat ||= C.rows.reduce((a, r) => a + r[3], 0) / C.rows.reduce((a, r) => a + r[10], 0);
@@ -49,11 +49,10 @@ ${h2('開く前の「内覧会」は？', '近所の人に、中を見てもら�
 const WB = { kinmu: 'oa_0', daigaku: 'ob_0', bunin: 'oc_0' };
 function stWho(U, C, s) {
   const b = (l, v) => `<span class="mt">${l}<b>${Math.round(v)}</b><i style="--w:${cl(v, 0, 100)}%"></i></span>`;
-  return h2('あなたは、どんな院長？') + `<div class="opt who">${Object.keys(D.WHO).map(k => { const w = D.WHO[k]; return `<button data-a="set|who|${k}" aria-pressed="${s.who === k}">${PT(WB[k])}<span class="x"><b>${w.n}</b><small>${w.d}</small><span class="mts">${b('治療の腕', w.skill)}${b('話す力', w.talk)}${b('まとめる力', w.mng * 100)}${b('ネット', w.web * 100)}</span><small class="ink">貯金 ${man(w.own)}・銀行から借りられる ${man(w.loan)}</small></span></button>`; }).join('')}</div>
-${h2('医院の名前')}<div class="fr"><input type="text" id="nm" maxlength="12" value="${esc(s.name)}" placeholder="${esc(s.autoName)}" data-i="name" aria-label="医院の名前"></div><p class="le">看板に、この名前が入ります。</p>`;
+  return h2('あなたは、どんな院長？') + `<div class="opt who">${Object.keys(D.WHO).map(k => { const w = D.WHO[k]; return `<button data-a="set|who|${k}" aria-pressed="${s.who === k}">${PT(WB[k])}<span class="x"><b>${w.n}</b><small>${w.d}</small><span class="mts">${b('治療の腕', w.skill)}${b('話す力', w.talk)}${b('まとめる力', w.mng * 100)}${b('ネット', w.web * 100)}</span><small class="ink">貯金 ${man(w.own)}・銀行から借りられる ${man(w.loan)}</small></span></button>`; }).join('')}</div>`;
 }
-/* 5 お金 */
-export const setupCfg = s => ({ seed: s.seed, code: s.row?.[0], loc: s.loc, size: s.size, level: s.level, who: s.who, naikan: s.naikan || null, loan: s.loan ?? recLoan(s), name: s.name || s.autoName });
+/* 5 名前は name-ui.js。6 お金 */
+export const setupCfg = s => ({ nv: 1, seed: s.seed, code: s.row?.[0], loc: s.loc, size: s.size, level: s.level, who: s.who, naikan: s.naikan || null, loan: s.loan ?? recLoan(s), name: s.name || s.autoName });
 export const recLoan = s => { const op = G.opening(s.mk, s), w = D.WHO[s.who]; return cl(Math.ceil((op.sum + 1.5e7 - w.own) / 1e6) * 1e6, 1e6, w.loan); };
 export const leftMoney = s => { const op = G.opening(s.mk, s), w = D.WHO[s.who], loan = s.loan ?? recLoan(s), left = w.own + loan - op.sum, z = D.SIZES[s.size], fix = op.rent + 52000 + z.chairs * 16500 + 136000 + (D.ROLES.da.wage + D.ROLES.rc.wage) * s.mk.wage * G.NOSOC + G.LIVE + loan * .028 / 12; return { op, w, loan, left, fix, mon: left / fix }; };
 function stMoney(U, C, s) {

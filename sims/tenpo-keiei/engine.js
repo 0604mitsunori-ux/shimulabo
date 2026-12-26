@@ -1,6 +1,8 @@
 // 店舗経営ゲームの計算。画面には触らない（Nodeでも動く）。運は「種＋月＋名前」から作るので、判断を変えても運の並びはずれない。
 import * as D from './data.js';
 import { EVENTS } from './events.js';
+import { nameOf } from './namae.js';
+import { townWord } from './namae-core.js';
 export const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
 export const sig = x => 1 / (1 + Math.exp(-x));
 export function rnd(seed, ...k) {
@@ -19,7 +21,7 @@ const infl = (m, r) => Math.pow(1 + r, m / 12);
 
 // 街のデータ（公的な数字）→ 立地ごとの商圏・人通り・ライバル・家賃
 export function market(c, pref, locId) {
-  const L = D.LOCS[locId], [code, name, , pop, pop0, day, young, old, , inc, rest, , area, lc, lh, est, own] = c;
+  const L = D.LOCS[locId], [code, name, kana, pop, pop0, day, young, old, , inc, rest, , area, lc, lh, est, own] = c;
   const d = day / Math.max(30, area), u = clamp((Math.log10(d + .02) + .5) / 3.1), road = locId === 'road';
   const T = road ? Math.min(day * .55, 2600 * Math.pow(d, .55)) : Math.min(day * .5, 1300 * Math.pow(d, .52) + 3600 * (1 - u) ** 1.2) * L.T;
   const flow = road ? Math.min(day * .4, 1800 * Math.pow(d, .35) + 2500) : Math.min(day * .06, 760 * Math.pow(d, .54) + 1500 * (1 - u)) * L.walk;
@@ -27,7 +29,7 @@ export function market(c, pref, locId) {
   const comp = T / 1000 * (rest / Math.max(300, day) * 1000) * .045 * L.conc * Math.pow(love, .5);
   const vis = locId === 'ekimae' || locId === 'roji' ? 1 + 2.2 * u ** 3 : locId === 'shotengai' ? 1 + .7 * u ** 3 : 1;
   const base = L.rent[0] === 'c' ? lc : lh, tsubo = Math.max(3000, 89 * Math.pow(base, .42) * L.rent[1]);
-  return { code, name, pref: pref[0], d, u, T, flow, comp, vis, love: Math.pow(love, .3), P: T * .33 * vis, Tm: T * (road ? 1.4 : 2.2 * (1 + u ** 3)),
+  return { code, name, kana, loc: locId, pref: pref[0], d, u, T, flow, comp, vis, love: Math.pow(love, .3), P: T * .33 * vis, Tm: T * (road ? 1.4 : 2.2 * (1 + u ** 3)),
     tsubo: Math.round(tsubo / 10) * 10, p0: 930 * Math.pow(inc / 350, .16), mw: pref[1], wage: pref[1] * (1.02 + .07 * u), g: Math.pow(pop / Math.max(1, pop0), .2) - 1, est, pop, day, old, young, inc, rest };
 }
 // 開業にかかるお金
@@ -55,30 +57,45 @@ export const pay = (S, n, label) => { S.cash -= n; S.once.push([label, -n]); }, 
 export const mod = (S, k, v, mon, why) => S.mods.push({ k, v, to: S.m + mon, why });
 const mget = (S, k) => S.mods.reduce((a, b) => b.k === k && S.m < b.to ? a * b.v : a, 1);
 export const hpAdd = (S, n) => { S.own.hp = clamp(S.own.hp + n, 0, 100); };
+/* トリニアス（実在の会社・PR）。どの店でも、いつでもたのめる。効きめはこのゲームの設定 */
+export const trin = id => { const T = D.TR.ms[id]; return T ? { id, slot: 't', epoch: 0, tr: 1, name: `トリニアス（${T.p}）`, person: D.TR.who, fee: T.fee, mon: T.mon || T.fee, lock: 1, q: 1.25, sg: [] } : null; };
+/* いま効いている力の出どころ。LLMO prime には、地図の対策と記事づくりも入っている */
+export const eff = (S, id) => { const p = S.pol.ms[id]; if (p?.mode === 3 && p.v.tr) return { p, k: 1 }; const L = S.pol.ms.llmo, i = L?.mode === 3 && L.v.tr && S.lv.hp ? D.TR.ms.llmo.inc[id] : 0; return i ? { p: L, k: i, by: 'llmo' } : { p, k: 0 }; };
+export const isTr = (S, id) => eff(S, id).k > 0;
 export function vendor(S, id, slot, epoch = Math.floor(S.m / 4)) {
+  if (slot === 't') return trin(id);
   const M = D.MEAS[id], r = (...k) => rnd(S.seed, 'v', id, slot, epoch, ...k), t = r('t'), q = t < .28 ? .12 + r('q') * .25 : t < .72 ? .42 + r('q') * .28 : .74 + r('q') * .26;
   const [lo, hi] = M.ad ? [30000, 60000] : M.pro, fee = R1000(lo + (hi - lo) * clamp(.25 * q + .75 * r('fee'))), sg = [], used = {};
   for (let i = 0; i < 3; i++) { const x = r('s', i), a = x < .3 ? 'neutral' : (x - .3) / .7 < q ? 'good' : 'bad'; let j = Math.floor(r('sj', i) * D.SIGNS[a].length); while (used[a + j]) j = (j + 1) % D.SIGNS[a].length; used[a + j] = 1; sg.push(D.SIGNS[a][j]); }
   const lk = r('lock'), lock = M.once || id === 'dev' || id === 'flyer' ? 0 : q < .4 ? (lk < .5 ? 12 : lk < .7 ? 24 : 6) : lk < .5 ? 1 : lk < .8 ? 6 : 12;
   return { id, slot, epoch, name: pick(D.VNAME, r('n')), person: pick(D.PNAME, r('p')), face: Math.floor(r('f') * 6), fee, mon: M.mon ? R1000(M.mon[0] + (M.mon[1] - M.mon[0]) * r('mon')) : fee, lock: sg.includes('契約は1か月ごとでよいと言った') ? 1 : lock, q, sg };
 }
-const ctr = r => r < 1.5 ? .17 : r < 2.5 ? .12 : r < 3.5 ? .09 : .23 * Math.pow(r, -.95) * (r > 20 ? .55 : 1);
+export const ctr = r => r < 1.5 ? .17 : r < 2.5 ? .12 : r < 3.5 ? .09 : .23 * Math.pow(r, -.95) * (r > 20 ? .55 : 1);
 export const skillOf = (S, id) => clamp(S.own.web + (S.own.sk[id] || 0), 0, .72);
+/* 店の名前の力。cfg.nv がある店（名前の仕組みができてから始めた店）だけに効く */
+const NM0 = { pt: {}, seo: 0, ai: 0, ref: 1, sns: 1, churn: 1, walk: 1, stf: 0, z: 0 };
+export const nm = S => S.nm ?? S.cfg.name;
+export const nameFx = S => { if (!S.cfg.nv) return NM0; let N = nameOf(nm(S), S.mk, S.shop.menu); if (S.flags.nfix === nm(S) && N.ad) N = nameOf(N.seg.filter(s => s[1] !== 'a').map(s => s[0]).join(' '), S.mk, S.shop.menu); return S.flags.furi === nm(S) && N.M.hard.length ? { ...N, ref: Math.max(N.ref, .96), churn: Math.min(N.churn, 1.006), walk: N.walk / .97, ai: Math.max(N.ai, -1) } : N; };
+/* 名前だけを変えて、地図の順位をくらべる（口コミ40件・★3.8・地図の対策が半分すすんだ店で） */
+export function nameRank(mk, name, menu) {
+  const N = nameOf(name, mk, menu), s0 = .47 * 50 + 9 * Math.log10(41) + 14 * .3 + 4, at = (k, p) => { const n = Math.max(2, mk.comp * D.WORDS[k].c * 4 + 1); return Math.max(1, 1 + n * Math.pow(clamp((68 - s0 - p) / 50), 1.15)); };
+  return { N, r: ['city', 'near', 'type'].map(k => { const fa = at(k, 0), fb = at(k, N.pt[k]); return { k, n: Math.round(Math.max(2, mk.comp * D.WORDS[k].c * 4 + 1)) + 1, a: Math.round(fa), b: Math.round(fb), fa, fb }; }) };
+}
 function qual(S, id) { const p = S.pol.ms[id]; if (!p || !p.mode) return 0; if (p.mode === 1) return skillOf(S, id); if (p.mode === 2) { const b = S.staff.filter(s => s.start <= S.m).sort((a, b) => b.web - a.web)[0]; return b ? b.web : 0; } return p.v.q; }
 export const words = S => Object.keys(D.WORDS).filter(k => { const n = D.WORDS[k].need; return !n || (n === 'late' ? S.pol.hours === 'late' : n === 'road' ? S.cfg.loc === 'road' : n === 'family' ? S.shop.seats >= 24 : S.shop.seats <= 14); });
-export const wordName = (S, k) => D.WORDS[k].n.replace('{街}', S.mk.name.replace(/(市|区|町|村)$/, m => S.mk.name.length > 2 ? '' : m).replace(/^.+市(.+)$/, '$1')).replace('{味}', D.MENUS[S.shop.menu].w);
+export const wordName = (S, k) => D.WORDS[k].n.replace('{街}', townWord(S.mk.name)).replace('{味}', D.MENUS[S.shop.menu].w);
 export function rateF(S) { return clamp(.35 + .52 * (S.rev.avg - 2.8), .2, 1.25) * (S.rev.n < 5 ? .7 : 1); }
 // ねらう言葉ごとの、地図の順位・検索の順位・AIで名前が出る割合・月の検索の数
 export function wordTable(S) {
-  const { mk, lv, rev, pol } = S, ai = aiShare(S.m), pop = Math.pow(1 + mk.g, S.m / 12), hpq = lv.hp, sg = [];
+  const { mk, lv, rev, pol } = S, ai = aiShare(S.m), pop = Math.pow(1 + mk.g, S.m / 12), hpq = lv.hp, sg = [], N = nameFx(S), tm = isTr(S, 'meo'), ts = isTr(S, 'seo'), ta = isTr(S, 'llmo'), stop = S.flags.stop > S.m ? 90 : 0;
   for (const k of words(S)) {
     const w = D.WORDS[k], f = pol.words.includes(k), n = Math.max(2, mk.comp * w.c * 4 + 1);
     const base = 9 * Math.log10(1 + rev.n) + 14 * (rev.avg - 3.5) * Math.min(1, rev.n / 12);
-    const s = .47 * lv.meo * (f ? 1 : .68) + base + (f ? 4 : 0) - (S.flags.pen > S.m ? 25 : 0), map = Math.max(1, 1 + n * Math.pow(clamp((68 - s) / 50), 1.15));
-    const s2 = lv.hp ? .52 * lv.seo * (f ? 1 : .5) + .22 * hpq + 3 * Math.log10(1 + rev.n) : 0, seo = lv.hp ? 1 + 6 * clamp((90 - s2) / 34) + mk.comp * w.c * 2 * clamp((52 - s2) / 45) : 0;
-    const X = .42 * lv.llmo * (f ? 1 : .5) + .12 * hpq + 9 * (rev.avg - 3.5) + 7 * Math.log10(1 + rev.n) + (pol.ms.portal?.mode ? 5 : 0) + .12 * lv.meo + S.fame * 10, need = 37 + 6 * Math.log(1 + mk.comp * w.c), p = Math.min(.92, sig((X - need) / 7));
+    const s = .47 * lv.meo * (f || tm ? 1 : .68) + base + (f ? 4 : 0) + (N.pt[k] || 0) - (S.flags.pen > S.m ? 25 : 0) - stop, mp = s => Math.max(1, 1 + n * Math.pow(clamp((68 - s) / 50), 1.15)), map = mp(s);
+    const s2 = lv.hp ? .52 * lv.seo * (f || ts ? 1 : .5) + .22 * hpq + 3 * Math.log10(1 + rev.n) + N.seo : 0, seo = lv.hp ? 1 + 6 * clamp((90 - s2) / 34) + mk.comp * w.c * 2 * clamp((52 - s2) / 45) : 0;
+    const X = .42 * lv.llmo * (f || ta ? 1 : .5) + .12 * hpq + 9 * (rev.avg - 3.5) + 7 * Math.log10(1 + rev.n) + (pol.ms.portal?.mode ? 5 : 0) + .12 * lv.meo + S.fame * 10 + N.ai, need = 37 + 6 * Math.log(1 + mk.comp * w.c), p = Math.min(.92, sig((X - need) / 7));
     const V = mk.Tm * w.v * pop;
-    sg.push({ k, f, name: wordName(S, k), n: Math.round(n), map: Math.round(map), seo: Math.round(seo), ai: p, vm: V * (1 - ai * .45), vs: V * .4 * (1 - ai * .6), va: V * ai * .55 * (w.ai || 1), vis: w.vis });
+    sg.push({ k, f, name: wordName(S, k), n: Math.round(n), map: Math.round(map), seo: Math.round(seo), ai: p, vm: V * (1 - ai * .45), vs: V * .4 * (1 - ai * .6), va: V * ai * .55 * (w.ai || 1), vis: w.vis, ...(N.pt[k] ? { m0: Math.round(mp(s - N.pt[k])) } : 0) });
   }
   return sg;
 }
@@ -98,7 +115,7 @@ export function hpPlan(S) {
   it.push([pol.acct ? '税理士とのやりとり' : 'お金の計算・仕入れ', pol.acct ? -1.5 : -5]);
   if (S.staff.length) it.push(['スタッフのシフトと相談', -Math.round(S.staff.length * 1.1 * (1.3 - own.mng) * 10) / 10]);
   for (const id in pol.ms) { const p = pol.ms[id]; if (p.mode === 1 && D.MEAS[id].self) it.push([D.MEAS[id].s, -D.MEAS[id].self]); else if (p.mode === 3 && !p.once) it.push([D.MEAS[id].s + '（業者と打ち合わせ）', -1]); }
-  if (pol.hire) it.push(['求人と面接', -2]);
+  if (pol.hire) it.push(['求人と面接', -2]); if (pol.mk) it.push(['マケスクで勉強する', -2]);
   it.push(['休んで回復', od >= 7 ? 45 : 52]);
   const sum = it.reduce((a, b) => a + b[1], 0); return { it, sum, end: clamp(own.hp + sum, 0, 100) };
 }
@@ -112,7 +129,7 @@ export function act(S, a, silent) {
   else if (t === 'take') { const c = S.cand.find(c => c.id === x); if (c) { S.cand = S.cand.filter(z => z !== c); const s = { ...c, start: S.m, since: S.m, mood: 68 }; if (c.type === 's' && c.fee) pay(S, c.fee, '人材紹介の手数料'); S.staff.push(s); } else ok = false; }
   else if (t === 'fire') { const s = S.staff.find(c => c.id === x); if (s) { S.staff = S.staff.filter(z => z !== s); pay(S, Math.round(s.type === 's' ? s.wage : s.wage * s.hrs), 'やめてもらうスタッフへの手当'); S.staff.forEach(z => z.mood -= 8); } else ok = false; }
   else if (t === 'raise') { const s = S.staff.find(c => c.id === x); if (s) { s.wage += y; s.mood = clamp(s.mood + 12, 0, 100); } else ok = false; }
-  else if (t === 'loan') ok = borrow(S, x, y);
+  else if (t === 'loan') ok = borrow(S, x, y); else if (t === 'name') ok = rename(S, x);
   else if (t === 'talk') { hpAdd(S, -1); S.flags['tk' + x] = 1; }
   else if (t === 'ask') { const e = S.ev.find(e => e.id === x && !e.sel); if (e && !e.asked) { e.asked = 1; EVENTS[x].ask?.f(S, e); } else ok = false; }
   else if (t === 'ev') { const e = S.ev.find(e => e.id === x && !e.sel); if (e) { const c = EVENTS[x].c(S, e); e.sel = 1; e.pick = y; const z = c[Math.min(y, c.length - 1)]; e.res = z.f ? z.f(S, e, (...k) => rnd(S.seed, S.m, 'e' + x, ...k)) || '' : ''; } else ok = false; }
@@ -128,10 +145,11 @@ function setMeas(S, id, p) {
   if (M.once) {
     if (S.lv.hp && !p.redo) return false;
     if (p.mode === 1) { pay(S, M.selfCost, 'ホームページ作成サービスの代金'); hpAdd(S, -M.self); S.flags.hpNew = { m: S.m + 1, q: 20 + 34 * skillOf(S, id), mon: 1500 }; }
-    else { pay(S, q.v.fee, `ホームページ制作（${q.v.name}）`); S.flags.hpNew = { m: S.m + 2, q: 34 + 60 * q.v.q, mon: q.v.mon }; }
+    else { pay(S, q.v.fee, `ホームページ制作（${q.v.name}）`); S.flags.hpNew = q.v.tr ? { m: S.m + 1, q: 100, mon: q.v.mon, tr: 1 } : { m: S.m + 2, q: 34 + 60 * q.v.q, mon: q.v.mon }; }
     return true;
   }
   if (id === 'dev' && p.mode === 3) { pay(S, q.v.fee, `味の相談料（${q.v.name}）`); S.own.taste += Math.max(0, 96 - S.own.taste) * .16 * q.v.q; S.own.cap = Math.max(S.own.cap, S.own.taste + 4); S.flags.devPro = S.m; return true; }
+  if (id === 'llmo' && q.v?.tr) for (const k in D.TR.ms.llmo.inc) if (S.pol.ms[k]?.v?.tr) delete S.pol.ms[k];   // 中に入っているものは、二重に払わない
   S.pol.ms[id] = q; return true;
 }
 export const price4 = (S, id) => id === 'renew' ? R1000(D.LEVELS[Math.min(3, S.shop.level + 1)].per * S.shop.tsubo * .62) : id === 'ticket' || id === 'washer' || id === 'aircon' || id === 'noodle' ? D.EQUIP[id].cost : D.EQUIP[id].cost;
@@ -143,6 +161,9 @@ function buy(S, id) {
   else { if (s[id]) return false; s[id] = 1; }
   if (E.hp) hpAdd(S, -E.hp); pay(S, c, E.n); return true;
 }
+/* 店の名前を変える：看板・のれんを作り直すお金がかかり、しばらくは人にも地図にも忘れられる */
+export const NMAX = 14, nameCost = S => R1000((210000 + S.shop.seats * 5000) * [1, 1.35, 2][S.shop.sign]);
+export function rename(S, n, free) { n = String(n || '').trim().slice(0, NMAX); const c = free ?? nameCost(S); if (!n || n === nm(S) || S.cash < c || (free == null && S.flags.ren > S.m - 6)) return false; pay(S, c, '看板・のれんのかけかえ'); S.nm = n; S.flags.ren = S.m; mod(S, 'ref', .8, 4, '店の名前が変わって、まだ覚えられていない'); mod(S, 'map', .88, 2, '地図の登録を、新しい名前に直している'); return true; }
 export const loanMax = (S, k) => { const h = S.hist.slice(-6), net = h.reduce((a, b) => a + b.oper, 0) / Math.max(1, h.length); if (k === 'family') return S.flags.family ? 0 : 1000000; if (k === 'biz') { const v = Math.floor((2000000 - S.loans.filter(l => l.k === 'biz').reduce((a, l) => a + l.b, 0)) / 1e5) * 1e5; return v >= 2e5 ? v : 0; } return S.m < 6 || S.flags.kouko > S.m - 6 ? 0 : clamp(R1000(net * 22 / 100) * 100, 0, 12000000 - S.loan.b * .3) | 0; };
 function borrow(S, k, n) {
   n = Math.min(n, loanMax(S, k)); if (n <= 0) return false;
@@ -154,9 +175,9 @@ function borrow(S, k, n) {
 // ── 出来事 ──
 function genEvents(S) {
   const out = [], ease = S.m < 18 ? 1 : S.m < 36 ? .7 : .5; if (S.over) return out;   // 店に慣れてくると、小さな出来事は減る（後半はまとめて進めやすい）
-  for (const id in EVENTS) { const e = EVENTS[id]; if (e.once && S.done[id] != null) continue; if (S.done[id] != null && S.m - S.done[id] < (e.cool || 6)) continue;
+  for (const id in EVENTS) { const e = EVENTS[id]; if (e.once && S.done[id] != null || e.x) continue; if (S.done[id] != null && S.m - S.done[id] < (e.cool || 6)) continue;
     let p = e.p(S); if (!e.pri && p < 1) p *= ease; if (p > 0 && rnd(S.seed, S.m, 'ev', id) < p) out.push({ id, w: rnd(S.seed, S.m, 'evw', id) - (e.pri || 0) }); }
-  out.sort((a, b) => a.w - b.w); const r = out.slice(0, 2);
+  out.sort((a, b) => a.w - b.w); const r = out.slice(0, 2); if (S.cfg.nv) for (const id in EVENTS) { const e = EVENTS[id]; if (e.x && (S.done[id] == null || !e.once && S.m - S.done[id] >= (e.cool || 6)) && !r.some(q => EVENTS[q.id].x) && e.p(S)) r.unshift({ id }); }
   r.forEach(e => { S.done[e.id] = S.m; if (EVENTS[e.id].init) EVENTS[e.id].init(S, e, (...k) => rnd(S.seed, S.m, 'i' + e.id, ...k)); });
   return r;
 }
@@ -167,16 +188,18 @@ export function step(S) {
   const { mk, shop, pol, own, lv, rev } = S, m = S.m, mo = month(m), r = (...k) => rnd(S.seed, m, ...k), t = m / 12, last = S.hist[S.hist.length - 1], Loc = D.LOCS[S.cfg.loc], Menu = D.MENUS[shop.menu], H = D.HOURS[pol.hours];
   const pop = Math.pow(1 + mk.g, t), prefLove = Menu.love[mk.pref] || 1, spend = {}, ch = {};
   // 施策の力がたまる／へる
-  if (S.flags.hpNew && S.flags.hpNew.m <= m) { lv.hp = Math.max(lv.hp, S.flags.hpNew.q); S.flags.hpMon = S.flags.hpNew.mon; S.flags.hpNew = null; }
-  lv.hp = Math.max(0, lv.hp - .35 * (lv.hp > 0 ? 1 : 0));
+  if (S.flags.hpNew && S.flags.hpNew.m <= m) { lv.hp = Math.max(lv.hp, S.flags.hpNew.q); S.flags.hpMon = S.flags.hpNew.mon; S.flags.hpTr = S.flags.hpNew.tr || 0; S.flags.hpNew = null; }
+  lv.hp = Math.max(0, lv.hp - .35 * (lv.hp > 0 && !S.flags.hpTr ? 1 : 0));
   for (const id of ['meo', 'review', 'seo', 'llmo', 'sns', 'line', 'stamp']) {
-    const M = D.MEAS[id], p = pol.ms[id];
-    if (p && p.mode && !(M.need && !lv.hp)) {
+    const M = D.MEAS[id], E = eff(S, id), p = E.p;
+    if (E.k) lv[id] = Math.min(100, lv[id] + M.grow * 3.2 * E.k * Math.max(.2, 1 - lv[id] / 118));
+    else if (p && p.mode && !(M.need && !lv.hp)) {
       const q = qual(S, id), cap = 100 * (.22 + .78 * q), age = m - p.since, k = age < (M.wait || 0) ? .3 : 1;
       lv[id] = lv[id] > cap ? Math.max(cap, lv[id] - M.decay * .5) : Math.min(cap, lv[id] + M.grow * (.35 + .9 * q) * k * Math.max(.12, 1 - lv[id] / cap));
       if (p.mode === 1) own.sk[id] = Math.min(.36, (own.sk[id] || 0) + .011);
     } else lv[id] = Math.max(id === 'meo' ? 6 : 0, lv[id] - M.decay);
   }
+  if (pol.mk) own.web = Math.max(own.web, Math.min(.62, own.web + .014));   // 集客の勉強をつづけると、自分でやるときの腕が上がる
   if (pol.ms.dev?.mode === 1) own.taste += Math.max(0, own.cap - own.taste) * .042; else own.taste = Math.max(38, own.taste - .1);   // まわりの店の味も上がっていく
   // 満足度に関わるもの
   const cp = capacity(S), st = S.staff.filter(s => s.start <= m), hpF = own.hp < 40 && pol.od ? 1 - (40 - own.hp) / 40 * .22 : 1, od = Math.min(pol.od, cp.week), ownShare = cp.week ? od / cp.week : 0;
@@ -185,22 +208,23 @@ export function step(S) {
   // 値段の感じ方
   const p0 = mk.p0 * infl(m, .021) * (Menu.cost / 300) ** .35, fair = p0 * (.73 + .0043 * taste), pr = pol.price / fair, priceF = clamp(Math.pow(1 / pr, .9), .55, 1.25);
   // 新しいお客さん
-  const boom = m === 0 ? 1.8 : m === 1 ? 1.4 : m === 2 ? 1.12 : 1, lateF = pol.hours === 'late' ? Loc.late * (.94 + .12 * mk.u) : H.f, openF = cp.days / 26 * mget(S, 'open'), cF = 1 / (1 + .045 * mk.comp), snow = [1, 2].includes(mo) && ['北海道', '青森', '岩手', '秋田', '山形', '新潟', '富山', '石川', '福井', '長野', '福島'].includes(mk.pref) ? .87 : 1;
+  const N = nameFx(S), boom = m === 0 ? 1.8 : m === 1 ? 1.4 : m === 2 ? 1.12 : 1, lateF = pol.hours === 'late' ? Loc.late * (.94 + .12 * mk.u) : H.f, openF = cp.days / 26 * mget(S, 'open'), cF = 1 / (1 + .045 * mk.comp), snow = [1, 2].includes(mo) && ['北海道', '青森', '岩手', '秋田', '山形', '新潟', '富山', '石川', '福井', '長野', '福島'].includes(mk.pref) ? .87 : 1;
   const tr = S.cfg.loc === 'road' ? .0041 : .0047, look = (.8 + .1 * shop.level) * [.7, 1, 1.35][shop.sign] * (shop.nobori ? 1.05 : 1), rf = rateF(S), hpB = 1 + lv.hp / 700, all = openF * lateF * prefLove * priceF;
-  ch.walk = mk.flow * 26 * tr * look * cF * SEAS[mo - 1] * snow * boom * (.86 + .14 * clamp((rev.avg - 3) / 1)) * all * mget(S, 'walk') * pop * (1 - .64 * S.seen);
+  ch.walk = mk.flow * 26 * tr * look * cF * SEAS[mo - 1] * snow * boom * (.86 + .14 * clamp((rev.avg - 3) / 1)) * all * mget(S, 'walk') * pop * (1 - .64 * S.seen) * N.walk;
   S.seen = clamp(S.seen + (1 - S.seen) * ch.walk / (mk.flow * .9 + 1) - S.seen * (.006 + .022 * mk.u ** 3), 0, 1);
-  const W = wordTable(S); ch.map = ch.seo = ch.ai = 0;
-  for (const w of W) { w.gm = w.vm * ctr(w.map) * .36 * w.vis * rf * hpB; w.gs = w.seo ? w.vs * ctr(w.seo) * .1 * w.vis * rf : 0; w.ga = w.va * w.ai * .1 * w.vis * rf; ch.map += w.gm; ch.seo += w.gs; ch.ai += w.ga; }
+  const W = wordTable(S); ch.map = ch.seo = ch.ai = 0; if (S.flags.stop > m) W.forEach(w => w.vm = 0);   // 登録が止まっている月は、地図に出ない
+  const xm = isTr(S, 'meo') ? 1.3 : 1, xs = isTr(S, 'seo') ? 2 : 1, xa = isTr(S, 'llmo') ? 2.4 : 1;   // 写真や説明がそろっていると、同じ順位でも選ばれやすい
+  for (const w of W) { w.gm = w.vm * ctr(w.map) * .36 * w.vis * rf * hpB * xm; w.gs = w.seo ? w.vs * ctr(w.seo) * .1 * w.vis * rf * xs : 0; w.ga = w.va * w.ai * .1 * w.vis * rf * xa; ch.map += w.gm; ch.seo += w.gs; ch.ai += w.ga; }
   for (const k of ['map', 'seo', 'ai']) ch[k] *= all * mget(S, k);
   const ad = (id, cost, lim, x = 1) => { const p = pol.ms[id]; if (!p?.mode || (D.MEAS[id].need && !lv.hp)) return 0; const q = qual(S, id), n = p.budget / (cost * infl(m, .03)) * (.5 + .75 * q) * x * hpB, L = mk.Tm * lim; return L * (1 - Math.exp(-n / L)) * clamp(rf, .4, 1.2) * all; };
   ch.search = ad('search', 2300, .004); ch.meta = ad('meta', 1050, .006, m < 3 ? 1.5 : 1); ch.lineads = ad('lineads', 1250, .005, .75 + .4 * Loc.fam); ch.gptads = ad('gptads', 4000 * Math.exp(-.2 * t), .0012 + aiShare(m) * .009);
   if (pol.ms.portal?.mode) ch.portal = mk.Tm * .0016 * [.55, 1, 1.32][pol.ms.portal.plan] * rf * all;
   if (pol.ms.flyer?.mode) { const p = pol.ms.flyer, run = m - p.since, n = Math.min(mk.T * 1.6, p.mode === 1 ? 2600 : p.mode === 2 ? 3200 : 10000); ch.flyer = n * .0027 * Loc.flyer * Math.pow(.88, Math.min(6, run)) * (m < 3 ? 1.6 : 1) * (p.mode === 3 ? .6 + .7 * p.v.q : 1) * all; }
   if (lv.sns > 0 || S.fol > 0) {
-    S.fol = S.fol * .988 + (6 + lv.sns * 1.15) * (.7 + .9 * mk.u) * (lv.sns > 0 ? 1 : 0); ch.sns = S.fol * .024 * clamp(lv.sns / 45, .15, 1.15) * all;
+    S.fol = S.fol * .988 + (6 + lv.sns * 1.15) * (.7 + .9 * mk.u) * (lv.sns > 0 ? 1 : 0) * (isTr(S, 'sns') ? 2 : 1); ch.sns = S.fol * .024 * clamp(lv.sns / 45, .15, 1.15) * all * N.sns;
     if (lv.sns > 12 && r('buzz') < .012 + .045 * lv.sns / 100) { const b = 120 + 900 * r('buzz2') ** 2.2 * (.5 + lv.sns / 100); ch.buzz = b * all; S.fol += b * 2.2; S.buzzed = m; }
   }
-  ch.ref = (S.fans * .03 * sig(((last?.sat || 55) - 62) / 7) + (last?.served || 0) * .006) * all;
+  ch.ref = (S.fans * .03 * sig(((last?.sat || 55) - 62) / 7) + (last?.served || 0) * .006) * all * N.ref * mget(S, 'ref');
   if (S.guest) { ch.event = S.guest; S.guest = 0; }
   const room = clamp(1 - S.fans / (mk.P / (1 + .22 * mk.comp * mget(S, 'rival')) * pop * mk.love), .06, 1), noise = .95 + .1 * r('n');
   let nw = 0; for (const k in ch) { ch[k] *= (k === 'event' ? 1 : (.35 + .65 * room)) * noise; nw += ch[k]; }
@@ -209,7 +233,7 @@ export function step(S) {
   const back = S.fans * freq * noise, want = nw + back, load = want / Math.max(1, cp.cap), served = want / Math.pow(1 + Math.pow(load, 5), .2), lost = want - served, kr = served / Math.max(1, want);
   // 満足度
   const wait = 9 * Math.max(0, load - .92) + (lost / Math.max(1, want)) * 14, sat = clamp(63 + .52 * (taste - 63) + .17 * (svc - 52) + .07 * (shop.atm - 50) - .13 * shop.dirt - 58 * Math.max(-.12, pr - 1) - wait, 5, 98);
-  const conv = (.1 + .52 * sig((sat - 62) / 8.5)) * Loc.conv * (Menu.conv || 1) * (1 + .22 * lv.line / 100), churn = (.055 + .2 * (1 - sig((sat - 55) / 8.5))) * (1 - .17 * lv.line / 100 - .07 * lv.stamp / 100) * mget(S, 'churn');
+  const conv = (.1 + .52 * sig((sat - 62) / 8.5)) * Loc.conv * (Menu.conv || 1) * (1 + .22 * lv.line / 100), churn = (.055 + .2 * (1 - sig((sat - 55) / 8.5))) * (1 - .17 * lv.line / 100 - .07 * lv.stamp / 100) * mget(S, 'churn') * N.churn;
   S.fans = Math.max(0, S.fans * (1 - churn) + (nw * kr) * conv * room);
   const rn = served * (.005 + .024 * lv.review / 100) * (.8 + .4 * r('rv')), rv = clamp(1 + 4 * sig((sat - 50) / 15) + .1 * lv.review / 100 + (r('rq') - .5) * .3, 1, 5); if (rn > 0) { rev.avg = (rev.avg * (rev.n + 4) + rv * rn) / (rev.n + 4 + rn); rev.n += rn; }
   // お金
@@ -218,7 +242,7 @@ export function step(S) {
   add('food', '材料', served * ((Menu.cost * G.c * (shop.noodle ? .88 : 1)) * S.food + 34)); const cost0 = line[0]?.[2] || 0;
   let lab = 0; for (const s of st) lab += s.type === 's' ? s.wage * 1.155 : s.wage * s.hrs; add('labor', '人件費', lab); add('rent', '家賃', shop.rent); add('util', '電気・ガス・水道', (38000 + shop.seats * 1900 + served * 26) * infl(m, .025)); add('other', 'こまかい経費', 26000 + served * 13 + sales * .013);
   let ms = 0; const sp = (id, n) => { if (n) { spend[id] = Math.round(n); ms += n; } };
-  for (const id in pol.ms) { const p = pol.ms[id], M = D.MEAS[id]; let n = M.base || 0; if (M.plans) n = M.plans[p.plan]; else if (M.ad) n = p.budget + (p.mode === 3 ? Math.max(p.v.fee, p.budget * .2) : 0); else if (p.mode === 3) n += p.v.fee; else if (p.mode === 1 && M.selfCost) n += M.selfCost; else if (p.mode === 2 && id === 'flyer') n += 26000; sp(id, n * (M.ad ? 1 : infl(m, .015))); }
+  for (const id in pol.ms) { const p = pol.ms[id], M = D.MEAS[id]; let n = M.base || 0; if (M.plans) n = M.plans[p.plan]; else if (M.ad) n = p.budget + (p.mode === 3 ? Math.max(p.v.fee, p.budget * .2) : 0); else if (p.mode === 3) n += p.v.fee; else if (p.mode === 1 && M.selfCost) n += M.selfCost; else if (p.mode === 2 && id === 'flyer') n += 26000; sp(id, n * (M.ad || p.v?.tr ? 1 : infl(m, .015))); }
   if (S.flags.hpMon && lv.hp) sp('hp', S.flags.hpMon); if (S.flags.lease > 0) { sp('lease', 38000); S.flags.lease--; } add('promo', '集客', ms);
   if (pol.acct) add('acct', '税理士', 22000 * infl(m, .02));
   let hireCost = 0; if (pol.hire === 'site') hireCost = 45000; add('hire', '求人広告', hireCost);

@@ -36,13 +36,13 @@ export const CHN = { search: ['search'], meta: ['meta'], lineads: ['lineads'], g
 
 /* 街の中の順番：1か月にみた人数（ライバルは、かかりつけの人数と新しい患者さんから） */
 export const visitsOf = r => r.fans * .27 + r.nw * 5;
-export function standing(S) { const L = V.open(S).map(r => ({ r, id: r.id, n: r.n, v: visitsOf(r) })); L.push({ me: 1, id: 'me', n: S.cfg.name, v: S.last ? S.last.served : 0 }); L.sort((a, b) => b.v - a.v); return { L, rank: L.findIndex(x => x.me) + 1, of: L.length, sum: L.reduce((a, b) => a + b.v, 0) }; }
+export function standing(S) { const L = V.open(S).map(r => ({ r, id: r.id, n: r.n, v: visitsOf(r) })); L.push({ me: 1, id: 'me', n: G.nm(S), v: S.last ? S.last.served : 0 }); L.sort((a, b) => b.v - a.v); return { L, rank: L.findIndex(x => x.me) + 1, of: L.length, sum: L.reduce((a, b) => a + b.v, 0) }; }
 
 /* 場所の見立て：ふつうにがんばる院長を、3つの運で3年ずつ動かしてみる */
 const memo = {};
 export function outlook(cfg, city, pref) {
   const key = [cfg.code || city[0], cfg.loc, cfg.size, cfg.level, cfg.who, cfg.naikan].join(); if (memo[key]) return memo[key]; let net = 0, live = 0, ns = 0; const N = 3;
-  for (let i = 0; i < N; i++) { const S = G.newGame({ name: 'x', naikan: 'pro', ...cfg, seed: 1100 + i * 41, loan: D.WHO[cfg.who].loan }, city, pref); while (!S.over && S.m < 34) { plain(S); G.step(S); } const h = S.hist.slice(-12); net += avg(h, x => x.oper - x.prin - x.live) / N; ns += avg(h, 'nw') / N; if (!S.over && S.cash > 0) live++; }
+  for (let i = 0; i < N; i++) { const S = G.newGame({ name: 'x', naikan: 'pro', ...cfg, nv: 0, seed: 1100 + i * 41, loan: D.WHO[cfg.who].loan }, city, pref); while (!S.over && S.m < 34) { plain(S); G.step(S); } const h = S.hist.slice(-12); net += avg(h, x => x.oper - x.prin - x.live) / N; ns += avg(h, 'nw') / N; if (!S.over && S.cash > 0) live++; }
   return memo[key] = { net, live, nw: ns, star: net > 6e5 ? 1 : net > 2.5e5 ? 2 : net > -1.5e5 ? 3 : net > -7e5 ? 4 : 5 };
 }
 const SKIP = ['reviewbuy', 'gift', 'media', 'leasehp', 'consul', 'setsu', 'machine', 'salescall', 'bunin'];

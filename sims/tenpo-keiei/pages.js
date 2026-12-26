@@ -1,6 +1,6 @@
 // 画面の中身：開店のしたく（5歩）と、帳場の5つのページ
 import * as D from './data.js'; import * as G from './engine.js';
-import { town } from './rank.js'; import { esc, n0, yen, sgn, man, pct, last, cl, dateOf, PT, FACE, ownerFace, staffFace, CH, MCH, cashChart } from './u.js';
+import { town } from './rank.js'; import { stName, nameLine, renameBox, markWord, rivalName } from './name-ui.js'; import { has, trCard, trStrip, trMemo, mkBox } from './tr-ui.js'; import { esc, n0, yen, sgn, man, pct, last, cl, dateOf, PT, FACE, ownerFace, staffFace, CH, MCH, cashChart } from './u.js';
 const seg = (items, cur, a) => `<div class="seg">${items.map(([k, t, s, dis]) => `<button data-a="${a}|${k}" aria-pressed="${String(k) === String(cur)}"${dis ? ' disabled' : ''}>${t}${s ? `<small>${s}</small>` : ''}</button>`).join('')}</div>`;
 const stp = (v, a, d, l = '') => `<span class="stp"><button data-a="${a}|${-d}" aria-label="へらす">−</button><b>${v}${l}</b><button data-a="${a}|${d}" aria-label="ふやす">＋</button></span>`;
 const h2 = (t, s = '') => `<h2>${t}${s ? `<small>${s}</small>` : ''}</h2>`;
@@ -8,13 +8,13 @@ const h2 = (t, s = '') => `<h2>${t}${s ? `<small>${s}</small>` : ''}</h2>`;
 /* ───────── 開店のしたく ───────── */
 const JP = [['北海道', 11, 0, 2], ['青森', 11, 2], ['秋田', 10, 3], ['岩手', 11, 3], ['山形', 10, 4], ['宮城', 11, 4], ['石川', 7, 5], ['富山', 8, 5], ['新潟', 9, 5], ['福島', 10, 5], ['福井', 7, 6], ['岐阜', 8, 6], ['長野', 9, 6], ['群馬', 10, 6], ['栃木', 11, 6], ['茨城', 12, 6], ['島根', 3, 7], ['鳥取', 4, 7], ['兵庫', 5, 7], ['京都', 6, 7], ['滋賀', 7, 7], ['愛知', 8, 7], ['山梨', 9, 7], ['埼玉', 10, 7], ['東京', 11, 7], ['千葉', 12, 7], ['山口', 2, 8], ['広島', 3, 8], ['岡山', 4, 8], ['大阪', 6, 8], ['奈良', 7, 8], ['三重', 8, 8], ['静岡', 9, 8], ['神奈川', 11, 8], ['佐賀', 0, 9], ['福岡', 1, 9], ['大分', 2, 9], ['和歌山', 7, 9], ['長崎', 0, 10], ['熊本', 1, 10], ['宮崎', 2, 10], ['愛媛', 4, 10], ['香川', 5, 10], ['鹿児島', 1, 11], ['高知', 4, 11], ['徳島', 5, 11], ['沖縄', 0, 12]];
 const RC = ['#f1dcc6', '#e8b896', '#db8765', '#c5523a', '#94210f'], rc = v => v < 6500 ? 0 : v < 8000 ? 1 : v < 10000 ? 2 : v < 13000 ? 3 : 4;
-export const STEPS = ['街', '場所', '店の大きさ', '味と自分', 'お金'];
+export const STEPS = ['街', '場所', '大きさ', '味と自分', '名前', 'お金'];
 const MITATE = ['', '◎ とても堅い', '○ 堅い', '△ ふつう', '▲ きびしい', '× かなり危ない'];
 export const short = n => n.replace(/^(.+?)市(.+区)$/, '$1$2');
 const day = v => v >= 1e4 ? n0(v / 1e3) / 10 : 0;
 export function setupPage(U, C) {
   const s = U.set, row = s.row, pf = row && C.pref[+row[0].slice(0, 2) - 1], mk = row && G.market(row, pf, s.loc);
-  const f = [stCity, stLoc, stShop, stWho, stMoney][s.step]; return f(U, C, s, row, pf, mk);
+  const f = [stCity, stLoc, stShop, stWho, stName, stMoney][s.step]; return f(U, C, s, row, pf, mk);
 }
 function stCity(U, C, s, row, pf, mk) {
   const cp = s.pref, list = s.q ? C.rows.filter(r => r[1].includes(s.q) || r[2].includes(s.q)).slice(0, 14) : cp != null ? C.rows.filter(r => +r[0].slice(0, 2) - 1 === cp).sort((a, b) => b[5] - a[5]) : [], cut = s.q || s.more ? list : list.slice(0, 16);
@@ -43,15 +43,14 @@ function stWho(U, C, s, row, pf) {
   return h2('なにを出す？') + `<div class="opt c2">${Object.keys(D.MENUS).map(k => { const m = D.MENUS[k], lv = m.love[pf[0]] || m.love[pf[0].replace(/[都府県]$/, '')]; return `<button data-a="set|menu|${k}" aria-pressed="${s.menu === k}"><b>${m.n}</b><span class="m">材料 ${m.cost}円</span><small>${lv ? `${pf[0]}では人気の味` : k === 'gattsuri' ? 'お腹いっぱいになる。材料代は高め' : k === 'tsuke' ? '関東で人気。材料代はやや高め' : 'どの街でも好まれる'}</small></button>`; }).join('')}</div>
 ${h2('あなたは？')}<div class="opt">${Object.keys(D.WHO).map(k => { const w = D.WHO[k]; return `<button data-a="set|who|${k}" aria-pressed="${s.who === k}"><span class="m">貯金 ${man(w.own)}</span><b>${w.n}</b><small>${w.d}</small><small style="color:var(--sumi)">味 ${w.taste}　接客 ${w.svc}　ネット ${Math.round(w.web * 100)}　人をまとめる力 ${Math.round(w.mng * 100)}</small></button>`; }).join('')}</div>`;
 }
-export const setupCfg = s => ({ seed: s.seed, code: s.row?.[0], loc: s.loc, size: s.size, level: s.level, menu: s.menu, who: s.who, loan: s.loan ?? recLoan(s), name: s.name || s.autoName, price: s.price ?? undefined });
+export const setupCfg = s => ({ seed: s.seed, code: s.row?.[0], loc: s.loc, size: s.size, level: s.level, menu: s.menu, who: s.who, loan: s.loan ?? recLoan(s), name: s.name || s.autoName, nv: 1, price: s.price ?? undefined });
 export const recLoan = s => { const op = G.opening(s.mk, s), w = D.WHO[s.who]; return cl(Math.ceil((op.sum + 3.2e6 - w.own) / 5e5) * 5e5, 1e6, w.loan); };
 export const leftMoney = s => { const op = G.opening(s.mk, s), w = D.WHO[s.who], loan = s.loan ?? recLoan(s), left = w.own + loan - op.sum, z = D.SIZES[s.size], fix = op.rent + 38000 + z.seats * 1900 + 26000 + 200000 + loan * .029 / 12; return { op, w, loan, left, fix, mon: left / fix }; };
 function stMoney(U, C, s, row, pf, mk) {
   const q = leftMoney(s), p0 = Math.round(mk.p0 / 10) * 10, pr = s.price ?? G.startPrice(mk);
   return h2('いくら借りて始める？') + `<div class="fr"><label>借りるお金</label><input type="range" min="0" max="${q.w.loan}" step="500000" value="${q.loan}" data-i="loan"><span class="v" id="loanv">${man(q.loan)}</span></div>
 <div id="opr">${openReceipt(s, q)}</div>
-${h2('店の名前と、1杯の値段')}<div class="fr"><label>店の名前</label><input type="text" id="nm" maxlength="10" value="${esc(s.name)}" placeholder="${esc(s.autoName)}" data-i="name"></div>
-<div class="fr"><label>1杯の値段</label><input type="range" min="500" max="1500" step="10" value="${pr}" data-i="sprice"><span class="v" id="spv">${n0(pr)}円</span></div><p class="le">この街のラーメンは、${n0(p0 - 60)}〜${n0(p0 + 60)}円くらいがふつう。あとから変えられます。</p>`;
+${h2('1杯の値段')}<div class="fr"><label>1杯の値段</label><input type="range" min="500" max="1500" step="10" value="${pr}" data-i="sprice"><span class="v" id="spv">${n0(pr)}円</span></div><p class="le">この街のラーメンは、${n0(p0 - 60)}〜${n0(p0 + 60)}円くらいがふつう。あとから変えられます。</p>`;
 }
 export const openReceipt = (s, q) => `<table><tr><th>開店にかかるお金</th><th></th></tr>${q.op.items.map(([l, n]) => `<tr><td>${l}</td><td>${yen(n)}</td></tr>`).join('')}<tr class="t"><td>合計</td><td>${yen(q.op.sum)}</td></tr><tr><td>あなたの貯金 ＋ 借りたお金</td><td>${yen(q.w.own + q.loan)}</td></tr><tr class="t"><td>開店の日に、手元に残るお金</td><td class="${q.left < 0 ? 'r' : ''}">${yen(q.left)}</td></tr></table>`;
 export const leftBar = (s) => { const q = leftMoney(s); return q.left < 0 ? `<span class="r">お金が${man(-q.left)}たりません。</span><span>借りるお金をふやすか、小さくて安い店に。</span>` : `手元に残るお金<b>${man(q.left)}</b><span>お客さんが来なければ <b class="${q.mon < 4 ? 'r' : ''}" style="font-size:18px">${Math.max(0, Math.floor(q.mon))}か月</b> でなくなる</span>`; };
@@ -71,7 +70,7 @@ function visitors(l) {
 function pNow(S, U) {
   const l = last(S), ad = G.advise(S), md = S.mods.filter(m => m.why), T = { promo: '集客', staff: '人', shop: '店', money: 'お金' };
   if (!l) return h2('はじめの1か月') + `<ol class="st3"><li><b>集客を、1つか2つ選ぶ</b><span>地図の対策と口コミのお願いは、自分でやれば0円。そのかわり、体力をつかいます。</span><button class="sub" data-a="tab|promo">集客へ</button></li><li><b>値段をたしかめる</b><span>いまは1杯 ${n0(S.pol.price)}円。この街のふつうは、${n0(Math.round(S.mk.p0 / 10) * 10)}円くらいです。</span><button class="sub" data-a="tab|shop">店へ</button></li><li><b>「今月を終える」を押す</b><span>1か月ぶんのお客さんが来て、レシートが出ます。決めたことは、変えるまで毎月つづきます。</span></li></ol>`;
-  return h2('いま、気をつけること') + (ad.length ? `<ul class="adv">${ad.map(([k, t, to]) => `<li class="${k}"><span>${t}</span><button class="lk nw" data-a="tab|${to}">${T[to]}へ</button></li>`).join('')}</ul>` : '<p class="le">大きな心配ごとはありません。</p>')
+  return trMemo(S) + h2('いま、気をつけること') + (ad.length ? `<ul class="adv">${ad.map(([k, t, to]) => `<li class="${k}"><span>${t}</span><button class="lk nw" data-a="tab|${to}">${T[to]}へ</button></li>`).join('')}</ul>` : '<p class="le">大きな心配ごとはありません。</p>')
     + (S.hist.length ? h2('通帳の残り', S.hist.length > 1 ? '点線は、直近3か月のペースが続いた場合' : '') + cashChart(S) : '')
     + (l ? h2('先月のお客さん', `のべ${n0(l.served)}人`) + visitors(l) : '') + (md.length ? h2('いま、起きていること') + `<ul class="adv">${md.map(m => `<li class="${m.v < 1 === (m.k !== 'churn' && m.k !== 'rival') ? 'warn' : 'good'}"><span>${m.why}</span><span class="nz nw" style="flex:none">あと${m.to - S.m > 60 ? 'ずっと' : m.to - S.m + 'か月'}</span></li>`).join('')}</ul>` : '');
 }
@@ -83,13 +82,13 @@ const GR = [['net', 'ネットで見つけてもらう'], ['repeat', 'もう一�
 function pPromo(S, U) {
   const ms = S.pol.ms, c = Object.keys(ms).reduce((a, k) => a + msCost(S, k, ms[k]), 0) + (S.flags.hpMon && S.lv.hp ? S.flags.hpMon : 0) + (S.flags.lease > 0 ? 38000 : 0), h = Object.keys(ms).reduce((a, k) => a + (ms[k].mode === 1 ? D.MEAS[k].self : ms[k].mode === 3 ? 1 : 0), 0), g = perBowl(S);
   return `<div class="sum"><span>今月の集客のお金 <b>${yen(c)}</b></span><span>つかう体力 <b>${h}</b></span><span>1人来ると、手元に残るお金 <b>約${n0(Math.round(g / 10) * 10)}円</b></span></div>`
-    + GR.map(([k, t]) => h2(t) + Object.keys(D.MEAS).filter(i => D.MEAS[i].g === k).map(i => meas(S, U, i, g)).join('')).join('') + h2('お客さんのスマホを、のぞいてみる', '月の終わりごとに変わります') + phone(S, U)
+    + GR.map(([k, t]) => h2(t) + Object.keys(D.MEAS).filter(i => D.MEAS[i].g === k).map(i => meas(S, U, i, g)).join('')).join('') + mkBox(S) + h2('お客さんのスマホを、のぞいてみる', '月の終わりごとに変わります') + phone(S, U)
     + `<p style="margin-top:22px"><button class="sub" data-a="nocall">${S.pol.nocall ? '営業の電話に、また出るようにする' : '営業の電話には、もう出ない'}</button></p>`;
 }
 const lvOf = (S, id) => id === 'hp' ? S.lv.hp : S.lv[id];
 function meas(S, U, id, g) {
   const M = D.MEAS[id], p = S.pol.ms[id], l = last(S), op = U.open === id, on = id === 'hp' ? S.lv.hp > 0 || S.flags.hpNew : p?.mode, kr = l ? l.served / Math.max(1, l.want) : 1, nn = l && MCH[id] ? MCH[id].reduce((a, k) => a + (l.ch[k] || 0), 0) * kr : 0, sp = l?.spend[id] || 0;
-  const who = id === 'hp' ? (S.flags.hpNew ? '作っています' : S.lv.hp ? '公開中' : 'まだ') : !on ? 'まだ' : M.plans ? ['小', '中', '大'][p.plan] + 'プラン' : p.mode === 1 ? '自分で' : p.mode === 2 ? 'スタッフが' : p.v.name.replace(/株式会社|合同会社/, '');
+  const who = p?.mode !== 3 && G.eff(S, id)?.by ? 'LLMO primeで' : id === 'hp' ? (S.flags.hpNew ? '作っています' : S.lv.hp ? '公開中' : 'まだ') : !on ? 'まだ' : M.plans ? ['小', '中', '大'][p.plan] + 'プラン' : p.mode === 1 ? '自分で' : p.mode === 2 ? 'スタッフが' : p.v.tr ? '長澤' : p.v.name.replace(/株式会社|合同会社/, '');
   const lv = lvOf(S, id), res = MCH[id] && l && (on || nn >= 1) ? `先月 ${n0(nn)}人${sp && nn >= 1 ? `・1人 ${n0(sp / nn)}円` : ''}` : M.s;
   return `<div class="ms ${on ? 'on' : ''} ${op ? 'op' : ''}"><button class="h" data-a="open|${id}" aria-expanded="${op}"><span><b>${M.n}</b><small class="${sp && nn >= 1 && sp / nn > g ? 'r' : ''}">${res}</small></span><span class="who">${who}</span><span class="lv">${lv != null ? `仕上がり ${Math.round(lv)}<i style="--w:${cl(lv, 0, 100)}%"></i>` : M.ad && on ? `月${man(p.budget)}` : ''}</span><u>▶</u></button>${op ? `<div class="bd">${measBody(S, U, id, M, p, g, sp, nn)}</div>` : ''}</div>`;
 }
@@ -103,7 +102,7 @@ function measBody(S, U, id, M, p, g, sp, nn) {
   if (id === 'hp') {
     if (S.flags.hpNew) return h + `<p><b>いま作っています。${S.flags.hpNew.m - S.m > 0 ? S.flags.hpNew.m - S.m + 'か月後に公開。' : '今月の終わりに公開。'}</b></p>`;
     if (S.lv.hp && U.redo !== 1) return h + `<p>いまの仕上がりは <b>${Math.round(S.lv.hp)}／100</b>。少しずつ古くなります。</p><button class="sub" data-a="redo">作り直す</button>`;
-    h += ef + seg([[1, '自分で作る', `${yen(M.selfCost)}・体力 −${M.self}`], [3, '業者にたのむ', '18万〜80万円']], vd ? 3 : 0, 'ms|hp') + (vd ? `<div class="cards">${[0, 1, 2].map(i => vCard(S, G.vendor(S, id, i), M, null, id)).join('')}</div>` : `<p class="le" style="margin-top:8px">自分で作った場合の仕上がりは、いまの腕前だと約${Math.round(20 + 34 * sk)}。</p>`); return h;
+    h += ef + seg([[1, '自分で作る', `${yen(M.selfCost)}・体力 −${M.self}`], [3, '業者にたのむ', '18万〜80万円']], vd ? 3 : 0, 'ms|hp') + (vd ? `<div class="cards">${has(S, id) ? trCard(S, id) : ''}${[0, 1, 2].map(i => vCard(S, G.vendor(S, id, i), M, null, id)).join('')}</div>` : `<p class="le" style="margin-top:8px">自分で作った場合の仕上がりは、いまの腕前だと約${Math.round(20 + 34 * sk)}。</p>` + (has(S, id) ? trStrip(S, id) : '')); return h;
   }
   if (id === 'press' || !M.plans) {
     const it = [[0, 'やらない', '']]; if (!M.noself && M.self != null) it.push([1, '自分で', `<span class="nw">体力 −${M.self}</span>${M.selfCost ? `・<span class="nw">${man(M.selfCost)}</span>` : M.base ? `・<span class="nw">${n0(M.base)}円</span>` : M.ad ? '' : '・0円'}`]);
@@ -115,21 +114,24 @@ function measBody(S, U, id, M, p, g, sp, nn) {
   if (sp && nn >= 1) h += `<p class="le">先月は、1人に来てもらうのに <b class="${sp / nn > g ? 'r' : ''}">${n0(sp / nn)}円</b>。1人が1回来て残るお金は約${n0(Math.round(g / 10) * 10)}円です。${sp / nn > g ? 'もう一度来てもらえないと、出すほど減ります。' : ''}</p>`;
   if (!M.ad && !M.plans && md < 2 && !vd && ['meo', 'review', 'seo', 'llmo', 'sns', 'line'].includes(id)) h += `<p class="le" style="margin-top:8px">自分でやると、いまの腕前（${Math.round(sk * 100)}）では仕上がり${cap(sk)}が上限。続けると少しずつ上達します。</p>`;
   if (id === 'dev') h += `<p class="le" style="margin-top:8px">いまの味 <b>${Math.round(S.own.taste)}</b>。自分だけでみがける上限は、およそ${Math.round(S.own.cap / 5) * 5}。</p>`;
-  if (md === 3 && !vd) h += `<div class="cards">${vCard(S, p.v, M, p, id)}</div><p style="margin-top:9px"><button class="lk" data-a="vend|${id}">ほかの業者も見る</button></p>`;
-  if (vd) h += `<div class="cards">${[0, 1, 2].map(i => G.vendor(S, id, i)).filter(v => !(md === 3 && v.name === p.v.name)).map(v => vCard(S, v, M, null, id)).join('')}</div><p class="le" style="margin-top:7px">腕のよしあしは、頼んでみるまで分かりません。話を聞くと、手がかりが3つ見つかります。4か月ごとに顔ぶれが変わります。</p>`;
+  if (id === 'meo') h += nameLine(S, G.wordTable(S));
+  if (has(S, id) && G.eff(S, id)?.by && !vd) return h + `<div class="cards">${trCard(S, id)}</div>`;
+  if (has(S, id) && md !== 3 && !vd) h += trStrip(S, id);
+  if (md === 3 && !vd) h += `<div class="cards">${p.v.tr ? trCard(S, id, p) : vCard(S, p.v, M, p, id)}</div><p style="margin-top:9px"><button class="lk" data-a="vend|${id}">ほかの業者も見る</button></p>`;
+  if (vd) h += `<div class="cards">${has(S, id) && !(md === 3 && p.v.tr) ? trCard(S, id) : ''}${[0, 1, 2].map(i => G.vendor(S, id, i)).filter(v => !(md === 3 && v.name === p.v.name)).map(v => vCard(S, v, M, null, id)).join('')}</div><p class="le" style="margin-top:7px">腕のよしあしは、頼んでみるまで分かりません。話を聞くと、手がかりが3つ見つかります。4か月ごとに顔ぶれが変わります。</p>`;
   return h;
 }
 /* お客さんのスマホ */
 const RV = ['らーめん ごろすけ', '中華そば 鐘つき堂', '麺処 ゆげまる', 'ラーメン 三丁目の角', '麺屋 ちょうちん横', '中華 ほしくず亭', 'らーめん 寸胴や', '麺処 なるとばし', 'ラーメン 湯切り番長', '中華そば 夕凪軒', '麺屋 どんぶり坂', 'らーめん 割りばし亭'];
 const rivals = S => RV.map((n, i) => ({ n, r: 3.3 + G.rnd(S.seed, 'rv', i) * 1.2, c: Math.round(18 + G.rnd(S.seed, 'rc', i) ** 2 * 900), o: G.rnd(S.seed, 'ro', i) })).sort((a, b) => a.o - b.o);
 function phone(S, U) {
-  const T = G.wordTable(S), w = T.find(x => x.k === U.w) || T[0], md = U.ph, rv = rivals(S), me = esc(S.cfg.name), star = S.rev.n >= 1 ? `★${S.rev.avg.toFixed(1)}（${n0(S.rev.n)}）` : '口コミなし', wn = esc(w.name);
+  const T = G.wordTable(S), w = T.find(x => x.k === U.w) || T[0], md = U.ph, rv = rivals(S).map((r, i) => ({ ...r, n: rivalName(S, r.n, i) })), me = esc(G.nm(S)), star = S.rev.n >= 1 ? `★${S.rev.avg.toFixed(1)}（${n0(S.rev.n)}）` : '口コミなし', wn = esc(w.name);
   let scr = '';
   if (md === 'map') {
     const r = (...k) => G.rnd(S.seed, 'mp', ...k); let m = `<svg viewBox="0 0 244 128" width="100%" height="128" style="display:block;background:#eef0e8">`; for (let i = 0; i < 5; i++) m += `<path d="M${-10} ${r('a', i) * 128}L254 ${r('b', i) * 128}" stroke="#fff" stroke-width="${i < 2 ? 9 : 5}"/><path d="M${r('c', i) * 244} -5L${r('d', i) * 244} 133" stroke="#fff" stroke-width="${i < 1 ? 9 : 4}"/>`;
     for (let i = 0; i < Math.min(11, w.n - 1); i++) m += `<circle cx="${14 + r('x', i) * 216}" cy="${14 + r('y', i) * 96}" r="${i < 3 ? 6.5 : 4}" fill="#8b8b8b" stroke="#fff" stroke-width="1.5"/>`; m += w.map <= 20 ? `<path d="M122 78c-13-17-13-34 0-34s13 17 0 34z" fill="#c5301d" stroke="#fff" stroke-width="2"/><circle cx="122" cy="55" r="4" fill="#fff"/>` : ''; m += '</svg>';
-    const L = []; let k = 0; for (let i = 1; i <= 3; i++) L.push(i === w.map ? [i, me, star, 1] : [i, rv[k].n, `★${rv[k].r.toFixed(1)}（${rv[k++].c}）`]);
-    scr = `<div class="q">🔍 ${wn}</div>${m}${L.map(([i, n, s, x]) => `<div class="r1 ${x ? 'me' : ''}"><i>${i}</i><div><b>${n}</b><em>${s}</em></div></div>`).join('')}${w.map > 3 ? `<div class="r1 me"><i>${w.map > 99 ? '…' : w.map}</i><div><b>${me}</b><em>${star}　指で${w.map > 20 ? '何度も' : ''}下へ送ると出てくる</em></div></div>` : ''}`;
+    const mw = n => S.cfg.nv ? markWord(n, w.k === 'near' ? 'ラーメン' : w.name) : esc(n), L = []; let k = 0; for (let i = 1; i <= 3; i++) L.push(i === w.map ? [i, mw(G.nm(S)), star, 1] : [i, mw(rv[k].n), `★${rv[k].r.toFixed(1)}（${rv[k++].c}）`]);
+    scr = `<div class="q">🔍 ${wn}</div>${m}${L.map(([i, n, s, x]) => `<div class="r1 ${x ? 'me' : ''}"><i>${i}</i><div><b>${n}</b><em>${s}</em></div></div>`).join('')}${w.map > 3 ? `<div class="r1 me"><i>${w.map > 99 ? '…' : w.map}</i><div><b>${mw(G.nm(S))}</b><em>${star}　指で${w.map > 20 ? '何度も' : ''}下へ送ると出てくる</em></div></div>` : ''}`;
   } else if (md === 'seo') {
     const L = ['グルメサイト｜おすすめ30選', 'グルメサイト｜人気の順', '旅の雑誌｜地元で愛される10軒', 'まとめ記事｜食べ歩きブログ', '動画｜食べくらべ', 'グルメサイト｜夜もやっている店', '街の情報サイト｜ラーメン地図'], N = Math.round(w.seo); let k = 0, o = ''; for (let i = 1; i <= 6; i++) o += i === N ? `<div class="r1 me"><i>${i}</i><div><b>${me}｜公式サイト</b><em>営業時間・メニュー・行き方</em></div></div>` : `<div class="r1"><i>${i}</i><div><b>${L[k++]}</b><em>${wn}</em></div></div>`;
     scr = `<div class="q">🔍 ${wn}</div>${o}${!N ? `<div class="r1 me"><i>–</i><div><b>${me}</b><em>ホームページがないので、出てこない</em></div></div>` : N > 6 ? `<div class="r1 me"><i>${N}</i><div><b>${me}｜公式サイト</b><em>${N > 10 ? `${Math.ceil(N / 10)}ページ目。ここまで見る人は少ない` : '下のほうに出てくる'}</em></div></div>` : ''}`;
@@ -163,7 +165,7 @@ function pShop(S, U) {
 ${h2('開けている時間')}${seg(Object.keys(H).map(k => [k, H[k].n, k === 'lunch' ? '体力のへりが小さい' : k === 'late' ? '夜の人が多い街むき' : 'ふつう']), P.hours, 'pol|hours')}<div class="fr"><label>開ける日</label>${stp(`週${P.week}日`, 'step|week', 1)}<span class="nz" style="font-size:12.5px">${G.openWeek(S) < P.week ? `まかせられる人がいないので、いまは週${G.openWeek(S)}日` : ''}</span></div>
 ${h2('材料')}${seg(Object.keys(D.GRADES).map(k => [k, D.GRADES[k].n, k === 'std' ? '' : `材料代 ${k === 'save' ? '−20' : '＋24'}%・味 ${k === 'save' ? '−7' : '＋7'}`]), P.grade, 'pol|grade')}
 ${h2('味', `いま ${Math.round(S.own.taste)}／100`)}${meas(S, U, 'dev', 0)}
-${h2('店のようす')}<div>${mt('きれいさ', 100 - s.dirt)}${mt('内装', s.atm)}${mt('道具の新しさ', cl(100 - s.eq * .7, 0, 100))}</div>
+${renameBox(S, U)}${h2('店のようす')}<div>${mt('きれいさ', 100 - s.dirt)}${mt('内装', s.atm)}${mt('道具の新しさ', cl(100 - s.eq * .7, 0, 100))}</div>
 ${h2('買う・直す', `通帳の残り ${man(S.cash)}`)}${eq.map(k => { const c = G.price4(S, k); return `<div class="shopit"><div><b>${D.EQUIP[k].n}</b><br><span class="nz">${D.EQUIP[k].d}${D.EQUIP[k].hp ? ` 体力 −${D.EQUIP[k].hp}。` : ''}</span></div><button class="sub" data-a="eq|${k}"${S.cash < c ? ' disabled' : ''}>${man(c)}</button></div>`; }).join('')}`;
 }
 /* お金 */

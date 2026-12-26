@@ -126,7 +126,7 @@ const TB = $$('.tb button'), FG = $$('.fr figure'), tab = i => { TB.forEach((b, 
 TB.forEach((b, i) => { b.onclick = () => tab(i); b.onkeydown = e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const j = (i + d + TB.length) % TB.length; tab(j); TB[j].focus(); } }; }); tab(0);
 
 /* ── 番付 ── */
-const bk = $('#banzuke'), bs = $('#bs'), be = $('#be'), bt = $('#bt'), BZ = import('../sims/tenpo-keiei/banzuke.js?v=1f27ad42'); let Z = null, bb = null, bkey = 'sm', bi = 0;
+const bk = $('#banzuke'), bs = $('#bs'), be = $('#be'), bt = $('#bt'), BZ = import('../sims/tenpo-keiei/banzuke.js?v=cba2887f'); let Z = null, bb = null, bkey = 'sm', bi = 0;
 const goto = (c, l) => `<a class="go" href="${GAME}?city=${c}${l ? '&loc=' + l : ''}" data-p="banzuke">この街で、店を開く</a>`;
 function bpick(i, by) { bi = i; const id = bb.L[bkey][1][i]; be.innerHTML = id ? Z.detail(bb, bkey, i, goto) : bkey[0] === 's' ? `<div class="em"><b>${bkey === 'sm' ? Z.basho(bb.mon) + 'は、<br>' : ''}まだ、だれもいません。</b><p>いま店を開いて、10年つづければ、東の横綱です。</p><a class="go" href="${GAME}" data-p="banzuke">店を開く</a></div>` : `<div class="em"><b>まだ、だれもいません。</b><p>つぶれた店は、結果の画面からのせられます。店の名前は出ません。</p><a class="go" href="${GAME}" data-p="banzuke">店を開く</a></div>`; if (id) Z.mark(bs, id); if (by) { ev('ato3_rank_pick', { key: bkey, i: i + 1 }); if (tall() || innerWidth <= 1020) be.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' }); } }
 async function bdraw(print) { bt.innerHTML = Z.tabs(bb, bkey); const me = Z.mine(), at = bb.L[bkey][1].findIndex(id => me.has(id)); await Z.draw(bs, bb, bkey, { print }); bpick(Math.max(0, at)); }

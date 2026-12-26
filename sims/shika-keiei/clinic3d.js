@@ -129,6 +129,7 @@ export class ClinicView {
     else if (this.fo === 'steri') r = this._fit([[o.xw - .1, F + .5, zb + 1.2], [.95, F + .5, zb + 1.2], [o.xw, F + 2.25, zb + .3], [.95, F + 2.25, zb + .3]], -.16, .30, pt ? 34 : 30, asp);
     else if (this.fo === 'office') r = this._fit([[3.42, F + .74, zb + .70], [6.05, F + .74, zb + .70], [3.42, F + 2.24, zb], [6.45, F + 2.06, zb + .1]], -.14, .50, 38, asp);
     else if (this.fo === 'front') r = this._fit([[X0 - 1.35, F > 1 ? F - 1.5 : 0, .6], [X0 + 4.6, F > 1 ? F - 1.5 : 0, .6], [X0 - 1.2, F + 3.0, .5], [X0 + .2, F + 3.85, zb], [X0 + 4.2, F + 3.85, zb]], -.16, F > 1 ? .20 : .30, pt ? 40 : 34, asp);
+    else if (this.fo === 'sign' && this.tw?.sign) { const [cx, cy, z, W, H] = this.tw.sign, a = cx - W / 2 - .3, b = cx + W / 2 + .3, t = cy + H / 2 + .4, u = cy - H / 2 - (pt ? 1.7 : 1.25); r = this._fit([[a, t, z], [b, t, z], [a, u, z], [b, u, z]], -.20, .05, pt ? 34 : 30, asp); }
     else { const L = sm ? X0 - .75 : X0 - (pt ? 1.25 : loc === 'road' ? 2.4 : 1.30), R = sm ? .40 : X1 + (pt ? .2 : .3), y0 = F > 1 ? F - (sm ? .5 : 1.7) : 0, top = F + (sm ? 3.25 : 3.95); r = this._fit([[L, y0, .8], [R, y0, .5], [L + .8, top, zb], [R, top, zb], [L, F + 1.8, .4]], sm ? -.20 : -.30, F > 1 ? .31 : sm ? .42 : .37, pt ? 30 : 27, asp); if (sm) { r = { ...r, T: [r.T[0] + clamp(this.ux, -1.2, 6.2), r.T[1], r.T[2]] }; } }
     return r;
   }

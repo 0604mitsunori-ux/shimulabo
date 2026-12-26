@@ -1,6 +1,7 @@
 // 毎月おきる出来事。p=その月に起きる見こみ、c=選べること（いちばん下が「何もしない」）。人も会社も架空。
 import * as D from './data.js';
-import { pay, gain, mod, hpAdd, vendor, month, clamp, wageNow, act, crew, fte, can, cand, yearSales, runway, R1000 } from './engine.js';
+import { pay, gain, mod, hpAdd, vendor, month, clamp, wageNow, act, crew, fte, can, cand, yearSales, runway, R1000, nm, nameFx, isTr, trin, wordTable, LW, liName, liOn, liTop, apply } from './engine.js';
+import { townWord } from './namae-core.js';
 import * as V from './rivals.js';
 export const yen = n => n >= 1e8 ? (Math.round(n / 1e6) / 100).toLocaleString('ja-JP') + '億円' : n >= 10000 ? (Math.round(n / 1000) / 10).toLocaleString('ja-JP') + '万円' : Math.round(n).toLocaleString('ja-JP') + '円';
 const L = S => S.last || {}, has = (S, id) => S.pol.ms[id]?.mode > 0, rate = (S, d) => { S.rev.avg = clamp(S.rev.avg + d, 1, 4.9); }, by = (S, id) => S.staff.find(s => s.id === id), md = (s, n) => { if (s) s.mood = clamp(s.mood + n, 0, 100); }, all = (S, n) => S.staff.forEach(s => md(s, n)), wr = (S, n) => { S.wr = clamp(S.wr + n, 0, 100); };
@@ -15,6 +16,7 @@ const PITCH = {
 /* 学会ごとの試験 */
 const SOC = { perio: '歯周病', imp: 'インプラント', ortho: '矯正', kids: '小児歯科' }, PASS = { perio: .6, imp: .55, ortho: .6, kids: .7 };
 const mama = s => s.role !== 'dr' && s.age < 40 && s.age > 23 && !D.GNAME.slice(-6).includes(s.name.split(' ')[1]);
+const old = (S, k) => { const n = liName(S, k), l = S.li?.[k]; return S.cert[k] && S.auth[k]?.on && !!n && n !== nm(S) && !(l.at2 > S.m); };   // 名簿の医院の名前が、いまの医院とちがう
 export const EVENTS = {
   /* ── はじめ ── */
   welcome: { who: 'staff', once: 1, pri: 2, n: '開院の朝', p: S => S.m === 0 ? 1 : 0,
@@ -235,10 +237,10 @@ export const EVENTS = {
   /* ── 学び・権威 ── */
   exam1: { who: 'gakkai', cool: 11, pri: .9, n: '認定医の試験', p: S => Object.keys(SOC).some(k => S.auth[k]?.on && S.auth[k].mon >= 36 && !S.cert[k]) ? .3 : 0, init: (S, e) => { e.k = Object.keys(SOC).find(k => S.auth[k]?.on && S.auth[k].mon >= 36 && !S.cert[k]); },
     t: (S, e) => `${SOC[e.k]}の学会に入って、${Math.floor(S.auth[e.k].mon / 12)}年。症例のまとめと、筆記の試験を受けられる。勉強は、診療のあとと、日曜しかない。`,
-    c: (S, e) => [{ l: '受ける', s: `体力 −11、費用 ${yen(50000)}`, f: (S, e, r) => { hpAdd(S, -11); pay(S, 50000, '試験と登録のお金'); if (r('x') < clamp(.35 + S.own.skill / 160 + (S.own.hp > 45 ? .1 : -.1), .2, .92)) { S.cert[e.k] = 1; S.fame = clamp(S.fame + .07); return '合格した。待合室のかべに、認定証をかけた。患者さんが、じっと読んでいる。'; } return '落ちた。症例の写真が、足りなかった。来年、もう一度。'; } }, none('今年は、見送る', '診療でいそがしい。来年もまた、そう言っているかもしれない。')] },
+    c: (S, e) => [{ l: '受ける', s: `体力 −11、費用 ${yen(50000)}`, f: (S, e, r) => { hpAdd(S, -11); pay(S, 50000, '試験と登録のお金'); if (r('x') < clamp(.35 + S.own.skill / 160 + (S.own.hp > 45 ? .1 : -.1), .2, .92)) { S.cert[e.k] = 1; (S.cup ||= {})[e.k] = S.m + 60; S.fame = clamp(S.fame + .07); return '合格した。待合室のかべに、認定証をかけた。患者さんが、じっと読んでいる。'; } return '落ちた。症例の写真が、足りなかった。来年、もう一度。'; } }, none('今年は、見送る', '診療でいそがしい。来年もまた、そう言っているかもしれない。')] },
   exam2: { who: 'gakkai', cool: 11, pri: .9, n: '専門医の試験', p: S => Object.keys(SOC).some(k => S.auth[k]?.on && S.auth[k].mon >= 62 && S.cert[k] === 1) ? .25 : 0, init: (S, e) => { e.k = Object.keys(SOC).find(k => S.auth[k]?.on && S.auth[k].mon >= 62 && S.cert[k] === 1); },
     t: (S, e) => `「専門医」は、認定医の上。${e.k === 'perio' ? '10の症例と、筆記と、先生たちの前での発表。2025年度の合格は、48人中29人だった。' : e.k === 'imp' ? '治して3年たった20の症例と、論文が1本いる。' : '長い研修と、治し終えた症例がいる。'}${D.STUDY[e.k].kan ? '受かれば、看板に「専門医」と書ける。' : 'ただし、この専門医は、国の決まりで看板には書けない。'}`,
-    c: (S, e) => [{ l: '半年かけて準備して、受ける', s: `体力 −18、費用 ${yen(120000)}`, f: (S, e, r) => { hpAdd(S, -18); pay(S, 120000, '専門医の試験と登録'); if (r('x') < clamp(PASS[e.k] - .15 + (S.own.skill - 65) / 90, .15, .9)) { S.cert[e.k] = 2; S.fame = clamp(S.fame + .18); wr(S, 6); return '合格した。大学のころの先生から、「やったな」とだけメールが来た。'; } return '落ちた。口頭の質問に、うまく答えられなかった。'; } }, none('いまは、受けない', '机の上の症例ファイルに、少しほこりがついている。')] },
+    c: (S, e) => [{ l: '半年かけて準備して、受ける', s: `体力 −18、費用 ${yen(120000)}`, f: (S, e, r) => { hpAdd(S, -18); pay(S, 120000, '専門医の試験と登録'); if (r('x') < clamp(PASS[e.k] - .15 + (S.own.skill - 65) / 90, .15, .9)) { S.cert[e.k] = 2; (S.cup ||= {})[e.k] = S.m + 60; S.fame = clamp(S.fame + .18); wr(S, 6); return '合格した。大学のころの先生から、「やったな」とだけメールが来た。'; } return '落ちた。口頭の質問に、うまく答えられなかった。'; } }, none('いまは、受けない', '机の上の症例ファイルに、少しほこりがついている。')] },
   happyo: { who: 'gakkai', cool: 14, n: '「学会で、発表しませんか」', p: S => Object.keys(SOC).some(k => S.auth[k]?.on && S.auth[k].mon >= 14) && S.own.skill > 58 ? .08 : 0,
     t: () => '勉強会の先生から、すすめられた。「あの治りにくかった患者さん、発表したらどうですか。スライド12枚、話すのは8分です」',
     c: () => [{ l: 'やってみる', s: '体力 −9、2日休診', f: S => { hpAdd(S, -9); mod(S, 'open', .92, 1, '学会で休診'); S.fame = clamp(S.fame + .055); S.own.skill = Math.min(94, S.own.skill + 1.6); Object.values(S.auth).forEach(a => { if (a.on) a.mon += 3; }); return '足がふるえた。質問を2つもらった。帰りの新幹線で、自分の治療の弱い所が、はっきり見えた。'; } }, none('まだ、早い', '「来年は、ぜひ」と言われた。')] },
@@ -292,4 +294,49 @@ export const EVENTS = {
   tooth: { who: 'phone', once: 1, n: '近所の歯医者の、院長会', p: S => S.pol.st.group && S.m - S.pol.st.group.since > 2 ? .3 : 0,
     t: S => `月に1度の勉強会のあと、先生たちと、そば屋に入った。「${S.mk.short}は、もう歯医者が多すぎる」「うちも、衛生士が2年いない」。みんな、同じことで悩んでいた。`,
     c: () => [{ l: '衛生士の求人を、いっしょに出そうと言ってみる', s: '体力 −2', f: S => { hpAdd(S, -2); S.flags.sch = (S.flags.sch || 0) + 3; wr(S, 4); return '3つの医院で、学校をまわることになった。1つより、ずっと話を聞いてもらえる。'; } }, none('だまって聞いている', 'そばは、おいしかった。')] },
+  /* ── 医院の名前 ── */
+  namestop: { nv: 1, who: 'phone', cool: 11, pri: .5, n: '地図から、医院が消えた', p: S => { const N = nameFx(S); return S.m > 1 && N.stf && N.ad ? Math.min(.3, .06 + .06 * N.stf) * (isTr(S, 'meo') ? .3 : 1) : 0; }, init: S => { S.flags.stop = S.m + 1; },
+    t: S => `朝、地図を開くと、うちの医院が出てこない。「『${nameFx(S).seg.filter(s => s[1] === 'a').map(s => s[0]).join('』『')}』のような宣伝の言葉は、お店の名前に入れられません」と書いてある。`,
+    c: S => [...(isTr(S, 'meo') ? [{ l: '長澤さんに電話する', s: 'その日のうちに直してもらう', f: S => { S.flags.stop = 0; S.flags.nfix = nm(S); return '「看板と同じ名前で、出し直しました」。夕方には、地図にもどっていた。'; } }] : []), { l: '宣伝の言葉を外して、登録し直す', s: '体力 −3。来月もどる', f: S => { hpAdd(S, -3); S.flags.nfix = nm(S); return '登録を出し直した。来月には、地図にもどれそうだ。'; } }, { l: '看板の写真を送って、本当の名前だと言う', s: '体力 −2。通るかは分からない', f: (S, e, r) => { hpAdd(S, -2); if (r('x') < .45) return '「確認できました」。来月から、また地図に出る。'; S.flags.stop = S.m + 4; return '返事は「きまりに合っていません」。4か月ほど、地図に出ない。'; } }, { l: 'そのままにする', s: '', f: S => { S.flags.stop = S.m + 6; return '半年ほど、地図に出ないらしい。通りがかりの人と、紹介だけがたよりだ。'; } }] },
+  nameread: { nv: 1, who: 'patient', once: 1, pri: .3, n: '「なんて読むんですか？」', p: S => S.m > 0 && nameFx(S).M?.hard.length && S.flags.furi !== nm(S) ? .3 : 0, t: S => `会計のとき、診察券を見ながら聞かれた。「この『${nameFx(S).M.hard.join('')}』って、なんて読むんですか。家族に教えたいのに、電話で言えなくて」`,
+    c: () => [{ l: '看板と診察券に、ふりがなを足す', s: yen(46000), f: S => { pay(S, 46000, '看板と診察券のふりがな'); S.flags.furi = nm(S); return '小さなひらがなが、看板のすみについた。次の週、その人が、お母さんをつれて来た。'; } }, none('「みなさんに聞かれるんです」', '笑ってすませた。その日の夜、AIに医院の名前を言ってみた。1回では、通じなかった。')] },
+  /* ── 学会の名簿 ── */
+  meibo: { nv: 1, who: 'gakkai', cool: 9, pri: 1.2, n: '学会の名簿に、のせますか', p: S => Object.keys(LW).some(k => S.cert[k] && S.auth[k]?.on && !S.li?.[k]) ? .85 : 0, init: (S, e) => { e.k = Object.keys(LW).find(k => S.cert[k] && S.auth[k]?.on && !S.li?.[k]); },
+    t: (S, e) => `${SOC[e.k]}の学会のページには、だれでも見られる名簿がある。${S.cert[e.k] > 1 ? '専門医' : '認定医'}がいる医院の、名前と、場所と、電話番号。ただし、のるのは、自分で申しこんだ人だけだという。`,
+    c: (S, e) => [{ l: '今夜のうちに、申しこむ', s: '体力 −1。2か月後にのる', f: (S, e) => { apply(S, e.k); return '入力は、10分で終わった。医院の名前を、3回見なおしてから、送った。'; } }, none('あとでやる', '案内の紙を、引き出しに入れた。引き出しの中には、同じような紙が、もう何枚もある。')] },
+  meibo0: { nv: 1, who: 'gakkai', cool: 7, pri: .8, n: '名簿の名前が、前のまま', p: S => S.m > 0 && Object.keys(LW).some(k => old(S, k)) ? .3 : 0, init: (S, e) => { e.k = Object.keys(LW).find(k => old(S, k)); },
+    t: (S, e) => liName(S, e.k) === '*' ? `夜、自分の名前で調べてみた。${SOC[e.k]}の学会の名簿に、名前はあった。でも、そのとなりの場所は、やめた大学病院のまま。この医院のことは、どこにも書いていない。` : `患者さんに言われて、気がついた。${SOC[e.k]}の学会の名簿にのっているのは、前の名前の「${liName(S, e.k)}」。AIに聞いても、前の名前で答えるという。`,
+    c: () => [{ l: '変更を、申しこむ', s: '体力 −1。2か月後に直る', f: (S, e) => { apply(S, e.k); return '変更のページに、新しい医院の名前と電話番号を入れた。「反映まで、2か月ほどかかります」。'; } }, none('あとでやる', '「そのうちに」と思った所で、次の患者さんがよばれた。')] },
+  meiboai: { nv: 1, who: 'patient', cool: 44, n: '「AIが、名簿を見ていました」', p: S => Object.keys(LW).some(k => liOn(S, k) === 1 && (L(S).W || []).some(w => w.k === LW[k] && w.ai > .3)) ? .13 : 0, init: (S, e) => { e.k = Object.keys(LW).find(k => liOn(S, k) === 1); },
+    t: (S, e) => `はじめての患者さんが、スマホを見せてくれた。「AIに『${townWord(S.mk.name)}で、${{ perio: '歯周病にくわしい', imp: 'インプラントにくわしい', ortho: '矯正にくわしい', kids: '子どもの歯にくわしい' }[e.k]}歯医者さん』を聞いたら、ここが出たんです。学会の名簿に名前がある先生です、って」`,
+    c: () => [{ l: '「その名簿、のるまでに3年かかったんです」', s: '', f: S => { hpAdd(S, 4); return '患者さんが笑った。自分も、少し笑った。つかれが、軽くなった。'; } }] },
+  meiboref: { nv: 1, who: 'phone', cool: 16, n: '「名簿を見て、お電話しました」', p: S => liTop(S) >= .55 ? .07 : 0,
+    t: () => 'となりの町の、会ったことのない歯科の先生から。「学会の名簿で、先生のお名前を見つけました。うちでは治しきれない患者さんを、みていただけませんか」',
+    c: () => [{ l: '引きうける', s: '体力 −4', f: S => { hpAdd(S, -4); S.guest = (S.guest || 0) + 4; S.own.skill = Math.min(94, S.own.skill + .8); mod(S, 'ref', 1.07, 24, '名簿を見た先生からの紹介'); return 'むずかしい1本だった。治したあと、手紙を書いた。次の月から、紹介がつづくようになった。'; } }, none('いまは、手いっぱいで', '「そうですよね」。電話のむこうで、次の先生をさがす音がした。')] },
+  meibouso: { nv: 1, who: 'sales', once: 1, n: '「専門医って、書きましょうよ」', p: S => S.lv.hp && Object.keys(LW).some(k => S.auth[k]?.on && !S.cert[k] && S.auth[k].mon > 3) ? .07 : 0, init: (S, e) => { e.k = Object.keys(LW).find(k => S.auth[k]?.on && !S.cert[k]); },
+    t: (S, e) => `ホームページの会社の人が言った。「先生、${SOC[e.k]}の学会に入っているんですよね。じゃあ『専門医』って書いちゃいましょう。みんな、やってますよ」。まだ、会費をはらっているだけだ。`,
+    c: () => [{ l: '「学会の会員です」とだけ書く', s: '', f: S => { S.fame = clamp(S.fame + .01); return '「地味ですねえ」と言われた。でも、うそは1つもない。'; } }, { l: '「専門医」と書いてもらう', s: '相談はふえる。でも、本当ではない', f: (S, e) => { S.flags.uso = S.m + 5; S.flags.usok = e.k; mod(S, 'jihi', 1.12, 5, '「専門医」と書いたホームページ'); return 'ホームページのいちばん上に、金色の文字で「専門医」とのった。'; } }], auto: () => 0 },
+  usobare: { nv: 1, who: 'patient', cool: 6, pri: 2, n: '「名簿に、お名前がないんですけど」', p: S => S.flags.uso && S.m >= S.flags.uso ? 1 : 0, init: S => { S.flags.uso = 0; },
+    t: S => `「こちら、専門医の先生ですよね。学会の名簿をぜんぶ見たんですけど、お名前がなくて」。待合室が、しずかになった。次の日、保健所からも電話が来た。`,
+    c: () => [{ l: 'すぐに消して、おわびをのせる', s: '体力 −4', f: S => { hpAdd(S, -4); rate(S, -.06); S.fame = clamp(S.fame - .08); mod(S, 'jihi', .86, 6, '「専門医」のうそ'); return '本当のことだけを書いたページに、もどした。読む人は、書いてないことまで見ている。'; } }, { l: '「手つづき中です」と言う', s: '', f: S => { rate(S, -.14); S.fame = clamp(S.fame - .14); mod(S, 'jihi', .74, 12, '「専門医」のうそ'); mod(S, 'near', .92, 8, 'うそのうわさ'); return '次の週、口コミに書かれた。「名簿にない専門医」。保健所からは、直すようにという文書がとどいた。'; } }], auto: () => 1 },
+  koshin: { nv: 1, who: 'gakkai', cool: 5, pri: 1.5, n: '資格の、更新の年', p: S => Object.keys(LW).some(k => S.cert[k] && S.auth[k]?.on && (S.cup?.[k] ?? 26) <= S.m) ? 1 : 0, init: (S, e) => { e.k = Object.keys(LW).find(k => S.cert[k] && S.auth[k]?.on && (S.cup?.[k] ?? 26) <= S.m); },
+    t: (S, e) => `${SOC[e.k]}の学会から、更新の案内。5年に1度、大会や講習会に出た「単位」をそろえて出す。足りないと、${S.cert[e.k] > 1 ? '専門医' : '認定医'}の資格がなくなる。名簿からも、名前が消える。`,
+    c: () => [{ l: '日曜の講習会に出て、単位をそろえる', s: `体力 −6、${yen(30000)}`, f: (S, e) => { hpAdd(S, -6); pay(S, 30000, '資格の更新'); (S.cup ||= {})[e.k] = S.m + 60; return '最後の1単位は、日曜の朝9時からだった。名簿の名前は、これで、あと5年のこる。'; } }, { l: '更新しない', s: '資格と、名簿の名前がなくなる', f: (S, e) => { S.cert[e.k] = 0; if (S.li) delete S.li[e.k]; S.fame = clamp(S.fame - .08); return '待合室のかべから、認定証を外した。そこだけ、かべの色が白かった。'; } }] },
+  /* ── コンサルタント 長澤（株式会社トリニアス・実在の会社の商材。PR）。ふつうの出来事とは別に起きる ── */
+  nagasawa: { x: 1, who: 'nz0', once: 1, n: '「地図で、見てみたんです」', p: S => S.m === 1 && !isTr(S, 'meo'), t: S => { const w = wordTable(S).find(w => w.k === 'city'); return `「はじめまして。トリニアスの長澤です。スマホの地図で『${w.name}』と調べたら、こちらは${w.map}番目でした。${w.map > 3 ? '先生の治療の腕は、地図には書いてないんです' : 'いい場所です。この順位、守りませんか'}」`; },
+    more: (S, e) => e.asked ? [`地図の対策の仕上がり　${Math.round(S.lv.meo)}／100`, `口コミ　${Math.round(S.rev.n)}件`, `ホームページ　${S.lv.hp ? 'ある' : 'まだない'}`] : null, ask: { l: '無料で、医院を診断してもらう', s: '', f: () => {} },
+    c: () => [{ l: 'MEO primeをたのむ', s: `地図の対策をまるごと・月${yen(D.TR.ms.meo.fee)}`, f: S => { act(S, ['ms', 'meo', { mode: 3, v: trin('meo') }], true); return '「まかせてください」。その日の昼休みに、診療台と院長の写真を60枚とって帰った。'; } }, { l: '名刺だけもらっておく', s: '「集める」のページから、いつでもたのめる', f: () => '名刺を、受付の引き出しにしまった。' }] },
+  trwin: { x: 1, who: 'nz5', once: 1, n: '長澤さんが、スマホを見せた', p: S => isTr(S, 'meo') && (L(S).W || []).some(w => w.f && w.map <= 3 && w.n > 4), t: S => { const w = L(S).W.filter(w => w.f && w.n > 4).sort((a, b) => a.map - b.map)[0]; return `「見てください。『${w.name}』で、${w.map}番目です」。地図のいちばん上のほうに、うちの待合室の写真が出ていた。先月、地図から来た人は${Math.round(L(S).ch.map).toLocaleString('ja-JP')}人。`; },
+    c: () => [{ l: '画面を、写真にとっておく', s: '', f: S => { hpAdd(S, 4); return 'その写真を、スタッフの部屋にはった。昼休みに、みんなが見ていた。'; } }] },
+  trhp: { x: 1, who: 'nz3', once: 1, n: '「先生の顔が、どこにもない」', p: S => isTr(S, 'meo') && !S.lv.hp && !S.flags.hpNew && S.m > 5 && S.cash > 4e6, t: () => '「地図で気になった人は、次に、先生の顔をさがします。こわくないか、話を聞いてくれるか。でも、何も出てこない。もったいないです」',
+    c: () => [{ l: 'HP primeで作ってもらう', s: `${yen(D.TR.ms.hp.fee)}。来月には公開`, f: S => { if (S.cash < D.TR.ms.hp.fee) return 'お金が足りなかった。「またの時に」と、長澤さんは言った。'; act(S, ['ms', 'hp', { mode: 3, v: trin('hp') }], true); return '「なんで歯医者になったんですか」から、2時間話した。来月、公開される。'; } }, { l: 'いまは作らない', s: '', f: () => '「いつでも言ってください」。長澤さんは、受付のスタッフにもおじぎをして帰った。' }] },
+  trllmo: { x: 1, who: 'nz1', once: 1, n: '「次は、AIです」', p: S => isTr(S, 'meo') && !isTr(S, 'llmo') && S.lv.hp > 0 && S.m > 7 && S.cash > 4e6, t: S => { const w = wordTable(S).find(w => w.k === 'rec'); return `「地図は、もう大丈夫です。でもChatGPTに『${townWord(S.mk.name)}でおすすめの歯医者さんは？』と聞くと、こちらの名前が出るのは、100回のうち${Math.round(w.ai * 100)}回。ここを変えましょう」`; },
+    c: () => [{ l: 'LLMO primeをたのむ', s: `月${yen(D.TR.ms.llmo.fee)}。地図の対策と記事づくりも、この中に入っている`, f: S => { act(S, ['ms', 'llmo', { mode: 3, v: trin('llmo') }], true); return '「よくある質問」の答えを、2人で30個書いた。どれも、診療台で毎日聞かれていることだった。'; } }, { l: 'まだ早い', s: '', f: () => '「AIで歯医者さんをさがす人は、毎年ふえます。気が変わったら、よんでください」' }] },
+  trmeibo: { x: 1, who: 'nz3', cool: 20, n: '「先生、学会の名簿、見ましたか」', p: S => isTr(S, 'llmo') && Object.keys(LW).some(k => S.cert[k] && S.auth[k]?.on && (!S.li?.[k] || old(S, k))), init: (S, e) => { e.k = Object.keys(LW).find(k => S.cert[k] && S.auth[k]?.on && (!S.li?.[k] || old(S, k))); },
+    t: (S, e) => { const n = liName(S, e.k); return `「AIは、医院のホームページだけを信じません。学会や役所のページにも同じことが書いてあるかを、見くらべます。それで名簿を見たら、${n === '*' ? '先生の名前は、前の病院の所にのったままでした' : n ? `前の名前の『${n}』のままでした` : '先生の名前がありませんでした。資格があるのに、もったいないです'}」`; },
+    c: () => [{ l: '2人で、申しこむ', s: '来月にはのる', f: (S, e) => { apply(S, e.k, 1); return '長澤さんが読み上げて、自分が打った。「これで、AIにも、よその先生にも、見つけてもらえます」。'; } }, { l: 'いまは、いい', s: '', f: () => '「名簿は、タダでのれるいちばん強い紹介状なんです」。長澤さんは、残念そうだった。' }] },
+  trfull: { x: 1, who: 'nz4', cool: 30, n: '「先生、来すぎです」', p: S => isTr(S, 'meo') && !S.pol.lim && S.m > 5 && (L(S).load || 0) > .99 && (L(S).wait || 0) > 6, t: S => `「予約が、${Math.round(L(S).wait)}日先までうまっています。ここから先は、数をふやすと、先生とスタッフがたおれます」。集めるのが仕事の人が、手を広げて、そう言った。`,
+    c: () => [{ l: '新しい患者さんの枠を、しぼる', s: '診られるぶんだけ受ける。「医院」のページで、いつでも変えられる', f: S => { S.pol.lim = 1; mod(S, 'jihi', 1.1, 12, '合う患者さんに、しぼった案内'); all(S, 5); return '「お断りするのも、仕事のうちです」。受付の電話が、ひさしぶりに、しずかになった。'; } }, { l: 'このまま、どんどん来てもらう', s: '', f: () => '「わかりました。でも、人をふやしてくださいね」。長澤さんは、待合室の列を、心配そうに見ていた。' }] },
+  trai: { x: 1, who: 'nz2', once: 1, n: 'AIが、うちの名前を言った', p: S => isTr(S, 'llmo') && (L(S).W || []).some(w => w.f && w.ai > .5), t: S => { const w = L(S).W.filter(w => w.f).sort((a, b) => b.ai - a.ai)[0]; return `診療の前に、長澤さんが走ってきた。「聞いてください！ AIに『${w.name}』と聞いたら、100回のうち${Math.round(w.ai * 100)}回、こちらの名前が出ます！」`; },
+    c: () => [{ l: 'スタッフ全員で、もう一度聞いてみる', s: '', f: S => { hpAdd(S, 4); all(S, 4); return '「おすすめは、' + nm(S) + 'です」。機械の声を聞いて、受付のみんなが笑った。'; } }] },
 };

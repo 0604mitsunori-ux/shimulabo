@@ -1,4 +1,4 @@
-// 自動で作ったファイル（scripts/ranking_gas/build_shop.mjs）。ここは直さない。ゲームの計算の版 94e696be
+// 自動で作ったファイル（scripts/ranking_gas/build_shop.mjs）。ここは直さない。ゲームの計算の版 5c2372b2
 var TK1 = (function () {
 const D = (function () {
 // 店舗経営ゲームの設定（ラーメン店）。金額は円、体力は0〜100。
@@ -70,6 +70,17 @@ const MEAS = {
   dev:   { g: 'shop', n: '味をみがく', s: '試作をくり返す', self: 7, selfCost: 25000, pro: [120000, 300000], eta: '少しずつ。1年くらい', fit: 'どの店にも', d: '閉店後にスープとタレを作り直す。すぐには変わらない。すべての土台になる。' },
 };
 
+/* ── 実在の会社（PR）。公開されているサービスの名前だけを使う。効きめと料金は、このゲームの設定（MEO prime の月3万円・LLMO prime の月9.8万円は、公開されている目安に合わせた） ── */
+const TR = {
+  n: 'トリニアス', full: '株式会社トリニアス', who: '長澤', job: 'コンサルタント', site: 'https://trinias.co.jp/',
+  ms: {
+    meo:    { p: 'MEO prime', fee: 30000, u: 'https://meo-taisaku.com/', d: 'Googleマップの対策と、毎月の運用をまるごと引き受ける。', k: ['写真とメニューを、全部とり直した', 'どの言葉で何番目かを、毎日はかる', 'お知らせを、休まず出しつづける'] },
+    review: { p: 'Survey prime', fee: 20000, u: 'https://media.meo-taisaku.com/survey-prime/', d: '口コミを集めて、返事までつづける仕組み。', k: ['会計のあと、感想を書く道すじを作った', '返事の文を、いっしょに考えてくれる'] },
+    hp:     { p: 'HP prime', fee: 420000, mon: 9000, u: 'https://media.meo-taisaku.com/hpprime/', d: 'ホームページ作りと、公開したあとの直しまで。', k: ['ふつうは2か月の所を、1か月で公開する', '公開したあとも直しつづけるので、古くならない'] },
+    llmo:   { p: 'LLMO prime', fee: 98000, u: 'https://media.meo-taisaku.com/llmoprime/', inc: { meo: 1, seo: .75 }, d: 'AIにすすめてもらう対策。地図の対策と、記事づくりも入っている。', k: ['地図の対策（MEO）も、この中に入っている', '記事づくりで、検索の順位もいっしょに上がる', 'AIに何と紹介されたかを、毎月しらべる'] },
+    sns:    { p: 'SNS prime', fee: 60000, u: 'https://media.meo-taisaku.com/snsprime/', d: 'Instagramの運用をまるごと。', k: ['1か月ぶんの投稿を、先に作っておく', '保存された投稿の形を、次の月に生かす'] },
+  },
+};
 const EQUIP = {
   ticket: { n: '券売機', cost: 1450000, d: '注文と会計の手間がなくなる。少ない人数で回せる。' },
   washer: { n: '食器を洗う機械', cost: 680000, d: '洗い物の時間が減る。' },
@@ -101,9 +112,83 @@ const SIGN_AS = {
 };
 const signOf = (id, s) => { const a = SIGN_AS[s]; return a && (a[id] || a[id] !== 0 && a._) || s; };
 
-return { START, MONTHS, WHO, LOCS, SIZES, LEVELS, MENUS, HOURS, GRADES, WORDS, MEAS, EQUIP, VNAME, PNAME, GNAME, SIGNS, signOf };
+return { START, MONTHS, WHO, LOCS, SIZES, LEVELS, MENUS, HOURS, GRADES, WORDS, MEAS, TR, EQUIP, VNAME, PNAME, GNAME, SIGNS, signOf };
 })();
+// 店の名前の読み取り（ラーメン版・歯科版で同じもの）。名前を「地名・業種・呼び名…」に切り分け、覚えやすさを出す
+// 番付の受け口（Google）でも同じ計算をするので、ブラウザだけの部品は使わない
+const NK_BITS = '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', NK_A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+/* よく使う漢字（JIS第1水準 2,965字と、店の名前でよく見る字）か */
+const easyKanji = c => { const i = c.charCodeAt(0) - 0x4e00, b = NK_BITS[i / 6 | 0]; return !!b && !!(NK_A.indexOf(b) >> i % 6 & 1); };
+const NK_CITY = { 札幌: 'さっぽろ', 仙台: 'せんだい', さいたま: 'さいたま', 千葉: '', 横浜: 'よこはま', 川崎: 'かわさき', 相模原: 'さがみはら', 新潟: 'にいがた', 静岡: 'しずおか', 浜松: 'はままつ', 名古屋: 'なごや', 京都: 'きょうと', 大阪: 'おおさか', 堺: 'さかい', 神戸: 'こうべ', 岡山: 'おかやま', 広島: 'ひろしま', 北九州: 'きたきゅうしゅう', 福岡: 'ふくおか', 熊本: 'くまもと' };
+// 街の中の、よく知られた町や駅の名前（主な所だけ）
+const NK_AREA = {}; '千代田区:秋葉原 アキバ 神田 有楽町 丸の内 神保町 飯田橋 御茶ノ水 お茶の水 水道橋 麹町 大手町 九段|中央区:銀座 日本橋 築地 月島 人形町 八丁堀 茅場町 勝どき|港区:新橋 六本木 赤坂 麻布 品川 虎ノ門 浜松町 田町 白金 表参道 青山 三田 お台場 高輪|新宿区:高田馬場 神楽坂 四谷 四ツ谷 早稲田 歌舞伎町 大久保 新大久保 西新宿 市ヶ谷|文京区:本郷 後楽園 白山 千駄木 根津 茗荷谷 江戸川橋 春日|台東区:上野 浅草 蔵前 御徒町 谷中 入谷 浅草橋|墨田区:錦糸町 両国 押上 向島 曳舟|江東区:門前仲町 亀戸 豊洲 木場 清澄白河 東陽町 有明 砂町|品川区:五反田 大崎 大井町 戸越 武蔵小山 中延 旗の台|目黒区:中目黒 自由が丘 学芸大学 都立大学 祐天寺|大田区:蒲田 大森 田園調布 羽田 池上|世田谷区:下北沢 三軒茶屋 二子玉川 三茶 経堂 成城 千歳烏山 明大前 用賀 豪徳寺 駒沢 桜新町|渋谷区:恵比寿 代官山 原宿 代々木 笹塚 幡ヶ谷 初台 広尾 千駄ヶ谷 神宮前|中野区:東中野 野方 沼袋 中野坂上|杉並区:高円寺 荻窪 阿佐ヶ谷 阿佐谷 西荻窪 西荻 浜田山|豊島区:池袋 巣鴨 大塚 目白 駒込|北区:赤羽 王子 十条 田端|荒川区:日暮里 町屋 南千住 三ノ輪|板橋区:成増 大山 高島平 ときわ台 上板橋|練馬区:石神井 大泉学園 光が丘 江古田|足立区:北千住 千住 綾瀬 竹ノ塚 西新井|葛飾区:亀有 柴又 新小岩 立石 金町 青戸|江戸川区:小岩 葛西 西葛西 船堀 平井|武蔵野市:吉祥寺 武蔵境|町田市:鶴川 成瀬 玉川学園|八王子市:高尾 南大沢|調布市:仙川 国領|千葉市美浜区:幕張 海浜幕張 稲毛海岸|千葉市花見川区:幕張本郷 検見川|船橋市:西船橋 津田沼 薬円台 海神 習志野台|市川市:本八幡 行徳 八幡 妙典|浦安市:新浦安 舞浜|松戸市:新松戸 八柱 五香 常盤平|習志野市:津田沼 谷津|川口市:西川口 東川口 鳩ヶ谷|横浜市中区:関内 元町 中華街 山手 本牧 伊勢佐木町 野毛 桜木町 馬車道|横浜市西区:みなとみらい 戸部|横浜市港北区:新横浜 日吉 綱島 菊名 大倉山|横浜市青葉区:たまプラーザ あざみ野 青葉台|横浜市都筑区:センター北 センター南 仲町台|川崎市中原区:武蔵小杉 元住吉 武蔵新城|川崎市高津区:溝の口 溝口|川崎市宮前区:鷺沼 宮前平|川崎市多摩区:登戸 向ヶ丘遊園|川崎市麻生区:新百合ヶ丘|藤沢市:湘南台 辻堂 江ノ島 湘南|鎌倉市:大船 由比ヶ浜|相模原市南区:相模大野|相模原市中央区:淵野辺|相模原市緑区:橋本|札幌市中央区:すすきの 大通 円山 狸小路|札幌市北区:麻生|札幌市豊平区:平岸 月寒|仙台市青葉区:国分町 一番町|名古屋市中区:栄 大須 金山 伏見|名古屋市中村区:名駅|名古屋市千種区:今池 池下 覚王山|京都市中京区:烏丸 河原町 三条 二条 四条 木屋町|京都市下京区:四条 烏丸 河原町 五条|京都市東山区:祇園 清水|京都市左京区:一乗寺 出町柳|大阪市中央区:難波 なんば 心斎橋 本町 道頓堀 谷町 船場 北浜|大阪市北区:梅田 天満 中津 北新地 天神橋 南森町|大阪市浪速区:新世界 日本橋 難波 なんば 桜川|大阪市天王寺区:上本町 鶴橋 玉造|大阪市阿倍野区:天王寺 あべの 昭和町|大阪市淀川区:新大阪 十三 西中島 三国|大阪市都島区:京橋|神戸市中央区:三宮 三ノ宮 元町 北野|神戸市東灘区:岡本 御影 住吉|神戸市灘区:六甲|広島市中区:八丁堀 紙屋町 流川|福岡市中央区:天神 大名 薬院 警固 春吉|福岡市博多区:中洲|福岡市早良区:西新|北九州市小倉北区:小倉|北九州市小倉南区:小倉|北九州市八幡西区:黒崎 八幡 折尾|北九州市八幡東区:八幡|岡山市北区:表町 問屋町|熊本市中央区:下通 上通 水前寺|那覇市:国際通り 首里 おもろまち|新潟市中央区:万代 古町|静岡市清水区:清水|金沢市:香林坊 片町|鹿児島市:天文館|松山市:道後 大街道'.split('|').forEach(x => { const p = x.split(':'); NK_AREA[p[0]] = p[1].split(' '); });
+const NK_OTHER = /(?:北海道|青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|東京|神奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|京都|大阪|兵庫|奈良|和歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|沖縄|札幌|仙台|横浜|川崎|相模原|浜松|名古屋|神戸|北九州|博多|那覇|銀座|新宿|渋谷|池袋|上野|浅草|秋葉原|六本木|吉祥寺|梅田|難波|祇園|天神)/y;
+const nkHira = s => s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96));
+const nkEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), nkCut = n => n.replace(/(.{2,})(市|区|町|村)$/, '$1').replace(/^(.)(市|区|町|村)$/, '$1');
+/* 検索で使う街の名前。「札幌市中央区」は「札幌」、「福岡市博多区」は「博多」 */
+const townWord = n => { const m = n.match(/^(.+?)市(.+)区$/); return !m ? (n.length > 2 ? n.replace(/(市|区|町|村)$/, '') : n) : /^(中央|北|南|東|西|中|緑|港|旭|栄|泉|青葉)$/.test(m[2]) ? m[1] : m[2].replace(/(.{2})[東西南北]$/, '$1'); };
+/* その店の場所をあらわす言葉。[言葉, 'p'＝街や町の名前 / 'P'＝県の名前] */
+function placeWords(mk) {
+  const o = [], add = (s, k) => { if (s && !o.some(x => x[0] === s)) o.push([s, k]); }, m = mk.name.match(/^(.+?)市(.+)区$/), kana = mk.kana || '';
+  if (m) { add(m[1], 'p'); add(NK_CITY[m[1]], 'p'); const kw = NK_CITY[m[1]] && kana.startsWith(NK_CITY[m[1]] + 'し') ? kana.slice(NK_CITY[m[1]].length + 1).replace(/く$/, '') : ''; if (kw.length >= 3 && !/^(ちゅうおう|みなみ|ひがし|にし|みどり|みなと|あさひ|さかえ|いずみ)$/.test(kw)) add(kw, 'p'); if (!/^(中央|北|南|東|西|中|緑|港|旭|栄|泉)$/.test(m[2])) add(m[2], 'p'); if (/^.{2}[東西南北]$/.test(m[2])) add(m[2].slice(0, 2), 'p'); }
+  else { add(nkCut(mk.name), 'p'); const k = kana.replace(/(し|く|まち|ちょう|むら|そん)$/, ''); if (k.length >= 3) add(k, 'p'); }
+  (NK_AREA[mk.name] || []).forEach(a => add(a, 'p')); add(mk.pref, 'P'); return o;
+}
+/* 名前を、左から順に切り分ける。dict＝[正規表現, 種類, 中身]。同じ所で2つ当たったら長いほう */
+function cutName(name, mk, dict, trade) {
+  const t = String(name || '').normalize('NFKC').replace(/\s+/g, ' ').trim(); let u = nkHira(t.toLowerCase()); if (u.length !== t.length) u = t;
+  const L = placeWords(mk).map(([s, k]) => { const h = nkHira(s.toLowerCase()); return [new RegExp(h.length > 1 ? nkEsc(h) + '(?:市(?![民立場])|区(?![切民立])|駅前|駅)?' : nkEsc(h) + '(?:市(?![民立場])|区(?![切民立])|町|村|駅前|駅)|' + nkEsc(h) + '(?=店|' + trade + ')', 'y'), k, s]; }).concat(dict, [[NK_OTHER, 'o']]), seg = []; let i = 0, b = '', j = 0;
+  const flush = () => { if (b) seg.push([b, 'n', '', j]); b = ''; j = 0; };
+  while (i < t.length) {
+    if (/[\s・|/_\-‐–—~「」『』()【】!?！？。、,.&＆+]/.test(t[i])) { flush(); i++; continue; }
+    let h = null; for (const [re, k, v] of L) { re.lastIndex = i; const m = re.exec(u); if (m && m[0] && (!h || m[0].length > h[0])) h = [m[0].length, k, v]; }
+    if (h) { flush(); const s = t.slice(i, i + h[0]); seg.push([s, h[1], h[2]]); j = 1; if (h[1] === 'p' && /駅前?$/.test(s)) seg.eki = 1; i += h[0]; } else b += t[i++];
+  }
+  flush(); for (let k = seg.length - 1; k > 0; k--) if (seg[k][1] === 'n' && seg[k][3] && /^(?:本|支|分|[0-9一二三]?号)?[店院]$/.test(seg[k][0]) && 'pPeo'.includes(seg[k - 1][1])) { seg[k - 1][0] += seg[k][0]; seg.splice(k, 1); }   // 「船橋店」は、ひとまとまりの地名
+  return seg;
+}
+/* 切り分けたあとに残った、その店だけの呼び名。前の言葉にくっついた「の」「で」や、「屋」「店」だけのものは数えない */
+const coreOf = seg => seg.filter(s => s[1] === 'n').map(s => s[3] ? s[0].replace(/^[のでとは](?=.)/, '') : s[0]).filter(s => !/^(?:[のでとはがをにへもな]+|や|屋|家|亭|軒|堂|庵|処|店|院|本店|本院|本舗|支店|分院|さん|[0-9一二三]?号店|商店)$/.test(s)).join('');
+/* 覚えやすさの点（56がふつう）を −1〜1 に。ふつうの名前は、ちょうど0になる */
+const zOf = m => m > 68 ? Math.min(1, (m - 68) / 8) : m < 44 ? Math.max(-1, (m - 44) / 22) : 0;
+/* 呼び名（地名や業種をのぞいた、その店だけの名前）の、覚えやすさ 0〜100。56がふつう */
+function memoOf(core, all) {
+  const u = nkHira(core.toLowerCase()), hard = [...core].filter(c => /[一-龥々]/.test(c) && c !== '々' && !easyKanji(c)); let L = 0, m = 50;
+  for (const c of u) L += /[ぁぃぅぇぉゃゅょゎ]/.test(c) ? 0 : /[ぁ-んー]/.test(c) ? 1 : /[a-z]/.test(c) ? .6 : /[0-9]/.test(c) ? 1.5 : 1.7;
+  if (!core) return { m: 22, L: 0, hard, rep: 0, latin: 0 };
+  m += L < 1.6 ? -6 : L <= 5.2 ? 6 : L <= 7.5 ? 0 : -Math.min(12, (L - 7.5) * 2); const rep = /(.{2,3})\1/.test(u) || /^(.)\1/.test(u) ? 1 : 0, pop = /[ぱぴぷぺぽ]/.test(u) ? 1 : 0, latin = /^[a-z0-9' ]+$/.test(u) ? 1 : 0;
+  m += rep * 10 + pop * 6 - Math.min(36, hard.length * 14) - latin * 6 - Math.max(0, all - 12) * 1.5; return { m: Math.max(4, Math.min(96, m)), L, hard, rep, pop, latin };
+}
+
+// ラーメン店の名前の力。地図・検索・AI・口づて・通りがかりへの効き目（数字はゲームの設定）。「ラーメン ◯◯」という、ふつうの名前を0とする
+
+
+const NR = 'ら(?:ー|ぁ|あ|〜|~|-)*めん', NT = NR + '|中華|拉|つけ|油そば|めん|麺|そば|味噌|みそ|塩|しお|豚骨|とんこつ|醤油', ny = s => new RegExp(s, 'y');
+const NDICT = [
+  [ny(NR + '|拉[麺麵]|らうめん|らーめ(?=ず)|ramen|ra-men'), 't'],
+  [ny('中華(?:そば|蕎麦)|支那そば|油そば|まぜそば|汁なし担[々担]麺|[担坦][々担坦]麺|たんたんめん|たんめん|ちゃんぽん|麺屋|麺処|麺家|麺や|麺匠|麺房|麺道|製麺所?|めん処|めんや|麺|麵|めん|中華(?!街)|飯店|(?:そば|蕎麦)(?!かす)'), 'm'],
+  [ny('醤油|しょうゆ|しょう油|正油'), 'f', 'shoyu'], [ny('味噌|みそ(?=ら[ーぁあ〜~-]*めん|や|屋|処|の|専|$|\\s)'), 'f', 'miso'], [ny('豚骨|とんこつ'), 'f', 'tonkotsu'], [ny('塩(?=ら|そば|専|の|や|屋|処|$|\\s)|しお(?=ら[ーぁあ〜~-]*めん|そば|や|屋|処|専|$|\\s)'), 'f', 'shio'], [ny('つけ(?:麺|めん)'), 'f', 'tsuke'], [ny('大盛り?|でか盛り?|めが盛り?|特盛り?|山盛り?|がっつり|満腹'), 'f', 'gattsuri'],
+  [ny('深夜|真夜中|夜中|夜[鳴泣な]き|24時間?|二十四時|朝まで|みっどないと|midnight'), 's', 'late'], [ny('子ども|こども|子供|きっず|親子|ふぁみりー|家族'), 's', 'family'], [ny('らんち|昼めし|昼ごはん|昼だけ|食堂|定食'), 's', 'lunch'], [ny('どらいぶいん|国道(?:沿い|ぞい)?|街道|ばいぱす|ろーどさいど|駐車場'), 's', 'parking'], [ny('おひとり(?:さま|様)?|お一人(?:さま|様)?|ひとり|一人|独り|かうんたー'), 's', 'solo'],
+  [ny('駅前|えきまえ|駅ちか|駅近|駅'), 'e'],
+  [ny('おすすめ|お勧め|人気|近く|最強|最高|日本一|世界一|地域一|no\\.? ?1|なんばーわん|激安|格安|安い|口こみ|行列|有名|話題|絶品|予約|無料|求人'), 'a'],
+  [ny('札幌|さっぽろ'), 'g', 'miso'], [ny('博多|長浜|久留米|熊本|鹿児島|和歌山|徳島|横浜家系|家系'), 'g', 'tonkotsu'], [ny('旭川|喜多方|白河|佐野|高山|富山ぶらっく|尾道|燕三条|米沢|京都|東京'), 'g', 'shoyu'], [ny('函館'), 'g', 'shio'],
+];
+const SEGN = { p: '地名', P: '県の名前', e: '駅', t: '業種', m: '業種', f: '味', s: '場面', a: '宣伝の言葉', g: 'ご当地の味', o: 'よその街の名前', n: '呼び名' };
+const NC = new Map(), ncl = (x, a, b) => x < a ? a : x > b ? b : x;
+function nameOf(name, mk, menu) {
+  const key = name + '|' + mk.code + '|' + menu + '|' + mk.loc; if (NC.has(key)) return NC.get(key); if (NC.size > 200) NC.clear();
+  const seg = cutName(name, mk, NDICT, NT), of = k => seg.filter(s => s[1] === k), pl = of('p').length ? 1 : of('P').length ? .5 : 0, st = of('e').length || seg.eki ? 1 : 0, eki = st && mk.loc === 'ekimae' ? 1 : 0, lie = st && !eki ? 1 : 0, fl = of('f').map(s => s[2]), go = of('g').map(s => s[2]), sc = of('s').map(s => s[2]), ad = of('a').length, ot = of('o').length && !pl ? 1 : 0, tr = of('t').length ? 1 : of('m').length || fl.length ? .8 : 0;
+  const core = coreOf(seg), all = seg.reduce((a, s) => a + [...s[0]].length, 0), M = memoOf(core, all), n = seg.filter(s => s[1] !== 'n').length, stf = Math.max(0, ad + Math.max(0, n - 3)), z = zOf(ncl(M.m - ad * 5, 2, 98)), t0 = (tr - 1) * 6, P = pl * (.5 + .5 * tr), fm = fl.includes(menu), fx = fl.length && !fm, gm = go.includes(menu), gx = go.length && !gm, h = (k, v) => sc.includes(k) ? v : 0;
+  // 検索の言葉ごとに、名前がどれだけ当てはまるか（地図の点に足す）
+  const pt = { near: 4 * P + 1.5 * eki + t0 - ot, city: 11 * P + eki + t0 - 3 * ot, osusume: 9 * P + eki + t0 - 3 * ot + Math.min(1, ad) * 2, type: 7 * P + (fm ? 10 : fx ? -5 : 0) + (gm ? 4 : gx ? -3 : 0) + t0 * .6, lunch: 5 * P + h('lunch', 8) + t0 * .3, late: 5 * P + h('late', 10) + t0 * .6, family: 5 * P + h('family', 10) + t0 * .6, parking: 5 * P + h('parking', 8) + t0 * .6, solo: 5 * P + h('solo', 10) + t0 * .3 };
+  const walk = (tr ? 1 : .93) * (gm ? 1.02 : 1) * (M.hard.length ? .97 : 1) * (1 - ncl((all - 10) * .008, 0, .05)) * (1 - .012 * ad) * (lie ? .98 : 1);
+  const R = { seg, core, all, pl, ot, tr, eki, lie, fl, fm, fx, go, gm, gx, sc, ad, stf, M, mm: ncl(M.m - ad * 5, 2, 98), tm: ncl(56 + (walk - 1) * 420, 4, 96), z, pt, seo: 3 * P + (tr ? 0 : -1.5) + (fm ? 1 : 0), ai: 3 * z + 1.2 * P - (core ? 0 : 3) - (tr ? 0 : 2), ref: 1 + .2 * z, sns: 1 + .12 * z + (M.hard.length ? .12 : 0), churn: 1 - .035 * z, walk };
+  NC.set(key, R); return R;
+}
+
 // 店舗経営ゲームの計算。画面には触らない（Nodeでも動く）。運は「種＋月＋名前」から作るので、判断を変えても運の並びはずれない。
+
+
 
 
 const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
@@ -124,7 +209,7 @@ const infl = (m, r) => Math.pow(1 + r, m / 12);
 
 // 街のデータ（公的な数字）→ 立地ごとの商圏・人通り・ライバル・家賃
 function market(c, pref, locId) {
-  const L = D.LOCS[locId], [code, name, , pop, pop0, day, young, old, , inc, rest, , area, lc, lh, est, own] = c;
+  const L = D.LOCS[locId], [code, name, kana, pop, pop0, day, young, old, , inc, rest, , area, lc, lh, est, own] = c;
   const d = day / Math.max(30, area), u = clamp((Math.log10(d + .02) + .5) / 3.1), road = locId === 'road';
   const T = road ? Math.min(day * .55, 2600 * Math.pow(d, .55)) : Math.min(day * .5, 1300 * Math.pow(d, .52) + 3600 * (1 - u) ** 1.2) * L.T;
   const flow = road ? Math.min(day * .4, 1800 * Math.pow(d, .35) + 2500) : Math.min(day * .06, 760 * Math.pow(d, .54) + 1500 * (1 - u)) * L.walk;
@@ -132,7 +217,7 @@ function market(c, pref, locId) {
   const comp = T / 1000 * (rest / Math.max(300, day) * 1000) * .045 * L.conc * Math.pow(love, .5);
   const vis = locId === 'ekimae' || locId === 'roji' ? 1 + 2.2 * u ** 3 : locId === 'shotengai' ? 1 + .7 * u ** 3 : 1;
   const base = L.rent[0] === 'c' ? lc : lh, tsubo = Math.max(3000, 89 * Math.pow(base, .42) * L.rent[1]);
-  return { code, name, pref: pref[0], d, u, T, flow, comp, vis, love: Math.pow(love, .3), P: T * .33 * vis, Tm: T * (road ? 1.4 : 2.2 * (1 + u ** 3)),
+  return { code, name, kana, loc: locId, pref: pref[0], d, u, T, flow, comp, vis, love: Math.pow(love, .3), P: T * .33 * vis, Tm: T * (road ? 1.4 : 2.2 * (1 + u ** 3)),
     tsubo: Math.round(tsubo / 10) * 10, p0: 930 * Math.pow(inc / 350, .16), mw: pref[1], wage: pref[1] * (1.02 + .07 * u), g: Math.pow(pop / Math.max(1, pop0), .2) - 1, est, pop, day, old, young, inc, rest };
 }
 // 開業にかかるお金
@@ -160,7 +245,13 @@ const pay = (S, n, label) => { S.cash -= n; S.once.push([label, -n]); }, gain = 
 const mod = (S, k, v, mon, why) => S.mods.push({ k, v, to: S.m + mon, why });
 const mget = (S, k) => S.mods.reduce((a, b) => b.k === k && S.m < b.to ? a * b.v : a, 1);
 const hpAdd = (S, n) => { S.own.hp = clamp(S.own.hp + n, 0, 100); };
+/* トリニアス（実在の会社・PR）。どの店でも、いつでもたのめる。効きめはこのゲームの設定 */
+const trin = id => { const T = D.TR.ms[id]; return T ? { id, slot: 't', epoch: 0, tr: 1, name: `トリニアス（${T.p}）`, person: D.TR.who, fee: T.fee, mon: T.mon || T.fee, lock: 1, q: 1.25, sg: [] } : null; };
+/* いま効いている力の出どころ。LLMO prime には、地図の対策と記事づくりも入っている */
+const eff = (S, id) => { const p = S.pol.ms[id]; if (p?.mode === 3 && p.v.tr) return { p, k: 1 }; const L = S.pol.ms.llmo, i = L?.mode === 3 && L.v.tr && S.lv.hp ? D.TR.ms.llmo.inc[id] : 0; return i ? { p: L, k: i, by: 'llmo' } : { p, k: 0 }; };
+const isTr = (S, id) => eff(S, id).k > 0;
 function vendor(S, id, slot, epoch = Math.floor(S.m / 4)) {
+  if (slot === 't') return trin(id);
   const M = D.MEAS[id], r = (...k) => rnd(S.seed, 'v', id, slot, epoch, ...k), t = r('t'), q = t < .28 ? .12 + r('q') * .25 : t < .72 ? .42 + r('q') * .28 : .74 + r('q') * .26;
   const [lo, hi] = M.ad ? [30000, 60000] : M.pro, fee = R1000(lo + (hi - lo) * clamp(.25 * q + .75 * r('fee'))), sg = [], used = {};
   for (let i = 0; i < 3; i++) { const x = r('s', i), a = x < .3 ? 'neutral' : (x - .3) / .7 < q ? 'good' : 'bad'; let j = Math.floor(r('sj', i) * D.SIGNS[a].length); while (used[a + j]) j = (j + 1) % D.SIGNS[a].length; used[a + j] = 1; sg.push(D.SIGNS[a][j]); }
@@ -169,21 +260,30 @@ function vendor(S, id, slot, epoch = Math.floor(S.m / 4)) {
 }
 const ctr = r => r < 1.5 ? .17 : r < 2.5 ? .12 : r < 3.5 ? .09 : .23 * Math.pow(r, -.95) * (r > 20 ? .55 : 1);
 const skillOf = (S, id) => clamp(S.own.web + (S.own.sk[id] || 0), 0, .72);
+/* 店の名前の力。cfg.nv がある店（名前の仕組みができてから始めた店）だけに効く */
+const NM0 = { pt: {}, seo: 0, ai: 0, ref: 1, sns: 1, churn: 1, walk: 1, stf: 0, z: 0 };
+const nm = S => S.nm ?? S.cfg.name;
+const nameFx = S => { if (!S.cfg.nv) return NM0; let N = nameOf(nm(S), S.mk, S.shop.menu); if (S.flags.nfix === nm(S) && N.ad) N = nameOf(N.seg.filter(s => s[1] !== 'a').map(s => s[0]).join(' '), S.mk, S.shop.menu); return S.flags.furi === nm(S) && N.M.hard.length ? { ...N, ref: Math.max(N.ref, .96), churn: Math.min(N.churn, 1.006), walk: N.walk / .97, ai: Math.max(N.ai, -1) } : N; };
+/* 名前だけを変えて、地図の順位をくらべる（口コミ40件・★3.8・地図の対策が半分すすんだ店で） */
+function nameRank(mk, name, menu) {
+  const N = nameOf(name, mk, menu), s0 = .47 * 50 + 9 * Math.log10(41) + 14 * .3 + 4, at = (k, p) => { const n = Math.max(2, mk.comp * D.WORDS[k].c * 4 + 1); return Math.max(1, 1 + n * Math.pow(clamp((68 - s0 - p) / 50), 1.15)); };
+  return { N, r: ['city', 'near', 'type'].map(k => { const fa = at(k, 0), fb = at(k, N.pt[k]); return { k, n: Math.round(Math.max(2, mk.comp * D.WORDS[k].c * 4 + 1)) + 1, a: Math.round(fa), b: Math.round(fb), fa, fb }; }) };
+}
 function qual(S, id) { const p = S.pol.ms[id]; if (!p || !p.mode) return 0; if (p.mode === 1) return skillOf(S, id); if (p.mode === 2) { const b = S.staff.filter(s => s.start <= S.m).sort((a, b) => b.web - a.web)[0]; return b ? b.web : 0; } return p.v.q; }
 const words = S => Object.keys(D.WORDS).filter(k => { const n = D.WORDS[k].need; return !n || (n === 'late' ? S.pol.hours === 'late' : n === 'road' ? S.cfg.loc === 'road' : n === 'family' ? S.shop.seats >= 24 : S.shop.seats <= 14); });
-const wordName = (S, k) => D.WORDS[k].n.replace('{街}', S.mk.name.replace(/(市|区|町|村)$/, m => S.mk.name.length > 2 ? '' : m).replace(/^.+市(.+)$/, '$1')).replace('{味}', D.MENUS[S.shop.menu].w);
+const wordName = (S, k) => D.WORDS[k].n.replace('{街}', townWord(S.mk.name)).replace('{味}', D.MENUS[S.shop.menu].w);
 function rateF(S) { return clamp(.35 + .52 * (S.rev.avg - 2.8), .2, 1.25) * (S.rev.n < 5 ? .7 : 1); }
 // ねらう言葉ごとの、地図の順位・検索の順位・AIで名前が出る割合・月の検索の数
 function wordTable(S) {
-  const { mk, lv, rev, pol } = S, ai = aiShare(S.m), pop = Math.pow(1 + mk.g, S.m / 12), hpq = lv.hp, sg = [];
+  const { mk, lv, rev, pol } = S, ai = aiShare(S.m), pop = Math.pow(1 + mk.g, S.m / 12), hpq = lv.hp, sg = [], N = nameFx(S), tm = isTr(S, 'meo'), ts = isTr(S, 'seo'), ta = isTr(S, 'llmo'), stop = S.flags.stop > S.m ? 90 : 0;
   for (const k of words(S)) {
     const w = D.WORDS[k], f = pol.words.includes(k), n = Math.max(2, mk.comp * w.c * 4 + 1);
     const base = 9 * Math.log10(1 + rev.n) + 14 * (rev.avg - 3.5) * Math.min(1, rev.n / 12);
-    const s = .47 * lv.meo * (f ? 1 : .68) + base + (f ? 4 : 0) - (S.flags.pen > S.m ? 25 : 0), map = Math.max(1, 1 + n * Math.pow(clamp((68 - s) / 50), 1.15));
-    const s2 = lv.hp ? .52 * lv.seo * (f ? 1 : .5) + .22 * hpq + 3 * Math.log10(1 + rev.n) : 0, seo = lv.hp ? 1 + 6 * clamp((90 - s2) / 34) + mk.comp * w.c * 2 * clamp((52 - s2) / 45) : 0;
-    const X = .42 * lv.llmo * (f ? 1 : .5) + .12 * hpq + 9 * (rev.avg - 3.5) + 7 * Math.log10(1 + rev.n) + (pol.ms.portal?.mode ? 5 : 0) + .12 * lv.meo + S.fame * 10, need = 37 + 6 * Math.log(1 + mk.comp * w.c), p = Math.min(.92, sig((X - need) / 7));
+    const s = .47 * lv.meo * (f || tm ? 1 : .68) + base + (f ? 4 : 0) + (N.pt[k] || 0) - (S.flags.pen > S.m ? 25 : 0) - stop, mp = s => Math.max(1, 1 + n * Math.pow(clamp((68 - s) / 50), 1.15)), map = mp(s);
+    const s2 = lv.hp ? .52 * lv.seo * (f || ts ? 1 : .5) + .22 * hpq + 3 * Math.log10(1 + rev.n) + N.seo : 0, seo = lv.hp ? 1 + 6 * clamp((90 - s2) / 34) + mk.comp * w.c * 2 * clamp((52 - s2) / 45) : 0;
+    const X = .42 * lv.llmo * (f || ta ? 1 : .5) + .12 * hpq + 9 * (rev.avg - 3.5) + 7 * Math.log10(1 + rev.n) + (pol.ms.portal?.mode ? 5 : 0) + .12 * lv.meo + S.fame * 10 + N.ai, need = 37 + 6 * Math.log(1 + mk.comp * w.c), p = Math.min(.92, sig((X - need) / 7));
     const V = mk.Tm * w.v * pop;
-    sg.push({ k, f, name: wordName(S, k), n: Math.round(n), map: Math.round(map), seo: Math.round(seo), ai: p, vm: V * (1 - ai * .45), vs: V * .4 * (1 - ai * .6), va: V * ai * .55 * (w.ai || 1), vis: w.vis });
+    sg.push({ k, f, name: wordName(S, k), n: Math.round(n), map: Math.round(map), seo: Math.round(seo), ai: p, vm: V * (1 - ai * .45), vs: V * .4 * (1 - ai * .6), va: V * ai * .55 * (w.ai || 1), vis: w.vis, ...(N.pt[k] ? { m0: Math.round(mp(s - N.pt[k])) } : 0) });
   }
   return sg;
 }
@@ -203,7 +303,7 @@ function hpPlan(S) {
   it.push([pol.acct ? '税理士とのやりとり' : 'お金の計算・仕入れ', pol.acct ? -1.5 : -5]);
   if (S.staff.length) it.push(['スタッフのシフトと相談', -Math.round(S.staff.length * 1.1 * (1.3 - own.mng) * 10) / 10]);
   for (const id in pol.ms) { const p = pol.ms[id]; if (p.mode === 1 && D.MEAS[id].self) it.push([D.MEAS[id].s, -D.MEAS[id].self]); else if (p.mode === 3 && !p.once) it.push([D.MEAS[id].s + '（業者と打ち合わせ）', -1]); }
-  if (pol.hire) it.push(['求人と面接', -2]);
+  if (pol.hire) it.push(['求人と面接', -2]); if (pol.mk) it.push(['マケスクで勉強する', -2]);
   it.push(['休んで回復', od >= 7 ? 45 : 52]);
   const sum = it.reduce((a, b) => a + b[1], 0); return { it, sum, end: clamp(own.hp + sum, 0, 100) };
 }
@@ -217,7 +317,7 @@ function act(S, a, silent) {
   else if (t === 'take') { const c = S.cand.find(c => c.id === x); if (c) { S.cand = S.cand.filter(z => z !== c); const s = { ...c, start: S.m, since: S.m, mood: 68 }; if (c.type === 's' && c.fee) pay(S, c.fee, '人材紹介の手数料'); S.staff.push(s); } else ok = false; }
   else if (t === 'fire') { const s = S.staff.find(c => c.id === x); if (s) { S.staff = S.staff.filter(z => z !== s); pay(S, Math.round(s.type === 's' ? s.wage : s.wage * s.hrs), 'やめてもらうスタッフへの手当'); S.staff.forEach(z => z.mood -= 8); } else ok = false; }
   else if (t === 'raise') { const s = S.staff.find(c => c.id === x); if (s) { s.wage += y; s.mood = clamp(s.mood + 12, 0, 100); } else ok = false; }
-  else if (t === 'loan') ok = borrow(S, x, y);
+  else if (t === 'loan') ok = borrow(S, x, y); else if (t === 'name') ok = rename(S, x);
   else if (t === 'talk') { hpAdd(S, -1); S.flags['tk' + x] = 1; }
   else if (t === 'ask') { const e = S.ev.find(e => e.id === x && !e.sel); if (e && !e.asked) { e.asked = 1; EVENTS[x].ask?.f(S, e); } else ok = false; }
   else if (t === 'ev') { const e = S.ev.find(e => e.id === x && !e.sel); if (e) { const c = EVENTS[x].c(S, e); e.sel = 1; e.pick = y; const z = c[Math.min(y, c.length - 1)]; e.res = z.f ? z.f(S, e, (...k) => rnd(S.seed, S.m, 'e' + x, ...k)) || '' : ''; } else ok = false; }
@@ -233,10 +333,11 @@ function setMeas(S, id, p) {
   if (M.once) {
     if (S.lv.hp && !p.redo) return false;
     if (p.mode === 1) { pay(S, M.selfCost, 'ホームページ作成サービスの代金'); hpAdd(S, -M.self); S.flags.hpNew = { m: S.m + 1, q: 20 + 34 * skillOf(S, id), mon: 1500 }; }
-    else { pay(S, q.v.fee, `ホームページ制作（${q.v.name}）`); S.flags.hpNew = { m: S.m + 2, q: 34 + 60 * q.v.q, mon: q.v.mon }; }
+    else { pay(S, q.v.fee, `ホームページ制作（${q.v.name}）`); S.flags.hpNew = q.v.tr ? { m: S.m + 1, q: 100, mon: q.v.mon, tr: 1 } : { m: S.m + 2, q: 34 + 60 * q.v.q, mon: q.v.mon }; }
     return true;
   }
   if (id === 'dev' && p.mode === 3) { pay(S, q.v.fee, `味の相談料（${q.v.name}）`); S.own.taste += Math.max(0, 96 - S.own.taste) * .16 * q.v.q; S.own.cap = Math.max(S.own.cap, S.own.taste + 4); S.flags.devPro = S.m; return true; }
+  if (id === 'llmo' && q.v?.tr) for (const k in D.TR.ms.llmo.inc) if (S.pol.ms[k]?.v?.tr) delete S.pol.ms[k];   // 中に入っているものは、二重に払わない
   S.pol.ms[id] = q; return true;
 }
 const price4 = (S, id) => id === 'renew' ? R1000(D.LEVELS[Math.min(3, S.shop.level + 1)].per * S.shop.tsubo * .62) : id === 'ticket' || id === 'washer' || id === 'aircon' || id === 'noodle' ? D.EQUIP[id].cost : D.EQUIP[id].cost;
@@ -248,6 +349,9 @@ function buy(S, id) {
   else { if (s[id]) return false; s[id] = 1; }
   if (E.hp) hpAdd(S, -E.hp); pay(S, c, E.n); return true;
 }
+/* 店の名前を変える：看板・のれんを作り直すお金がかかり、しばらくは人にも地図にも忘れられる */
+const NMAX = 14, nameCost = S => R1000((210000 + S.shop.seats * 5000) * [1, 1.35, 2][S.shop.sign]);
+function rename(S, n, free) { n = String(n || '').trim().slice(0, NMAX); const c = free ?? nameCost(S); if (!n || n === nm(S) || S.cash < c || (free == null && S.flags.ren > S.m - 6)) return false; pay(S, c, '看板・のれんのかけかえ'); S.nm = n; S.flags.ren = S.m; mod(S, 'ref', .8, 4, '店の名前が変わって、まだ覚えられていない'); mod(S, 'map', .88, 2, '地図の登録を、新しい名前に直している'); return true; }
 const loanMax = (S, k) => { const h = S.hist.slice(-6), net = h.reduce((a, b) => a + b.oper, 0) / Math.max(1, h.length); if (k === 'family') return S.flags.family ? 0 : 1000000; if (k === 'biz') { const v = Math.floor((2000000 - S.loans.filter(l => l.k === 'biz').reduce((a, l) => a + l.b, 0)) / 1e5) * 1e5; return v >= 2e5 ? v : 0; } return S.m < 6 || S.flags.kouko > S.m - 6 ? 0 : clamp(R1000(net * 22 / 100) * 100, 0, 12000000 - S.loan.b * .3) | 0; };
 function borrow(S, k, n) {
   n = Math.min(n, loanMax(S, k)); if (n <= 0) return false;
@@ -259,9 +363,9 @@ function borrow(S, k, n) {
 // ── 出来事 ──
 function genEvents(S) {
   const out = [], ease = S.m < 18 ? 1 : S.m < 36 ? .7 : .5; if (S.over) return out;   // 店に慣れてくると、小さな出来事は減る（後半はまとめて進めやすい）
-  for (const id in EVENTS) { const e = EVENTS[id]; if (e.once && S.done[id] != null) continue; if (S.done[id] != null && S.m - S.done[id] < (e.cool || 6)) continue;
+  for (const id in EVENTS) { const e = EVENTS[id]; if (e.once && S.done[id] != null || e.x) continue; if (S.done[id] != null && S.m - S.done[id] < (e.cool || 6)) continue;
     let p = e.p(S); if (!e.pri && p < 1) p *= ease; if (p > 0 && rnd(S.seed, S.m, 'ev', id) < p) out.push({ id, w: rnd(S.seed, S.m, 'evw', id) - (e.pri || 0) }); }
-  out.sort((a, b) => a.w - b.w); const r = out.slice(0, 2);
+  out.sort((a, b) => a.w - b.w); const r = out.slice(0, 2); if (S.cfg.nv) for (const id in EVENTS) { const e = EVENTS[id]; if (e.x && (S.done[id] == null || !e.once && S.m - S.done[id] >= (e.cool || 6)) && !r.some(q => EVENTS[q.id].x) && e.p(S)) r.unshift({ id }); }
   r.forEach(e => { S.done[e.id] = S.m; if (EVENTS[e.id].init) EVENTS[e.id].init(S, e, (...k) => rnd(S.seed, S.m, 'i' + e.id, ...k)); });
   return r;
 }
@@ -272,16 +376,18 @@ function step(S) {
   const { mk, shop, pol, own, lv, rev } = S, m = S.m, mo = month(m), r = (...k) => rnd(S.seed, m, ...k), t = m / 12, last = S.hist[S.hist.length - 1], Loc = D.LOCS[S.cfg.loc], Menu = D.MENUS[shop.menu], H = D.HOURS[pol.hours];
   const pop = Math.pow(1 + mk.g, t), prefLove = Menu.love[mk.pref] || 1, spend = {}, ch = {};
   // 施策の力がたまる／へる
-  if (S.flags.hpNew && S.flags.hpNew.m <= m) { lv.hp = Math.max(lv.hp, S.flags.hpNew.q); S.flags.hpMon = S.flags.hpNew.mon; S.flags.hpNew = null; }
-  lv.hp = Math.max(0, lv.hp - .35 * (lv.hp > 0 ? 1 : 0));
+  if (S.flags.hpNew && S.flags.hpNew.m <= m) { lv.hp = Math.max(lv.hp, S.flags.hpNew.q); S.flags.hpMon = S.flags.hpNew.mon; S.flags.hpTr = S.flags.hpNew.tr || 0; S.flags.hpNew = null; }
+  lv.hp = Math.max(0, lv.hp - .35 * (lv.hp > 0 && !S.flags.hpTr ? 1 : 0));
   for (const id of ['meo', 'review', 'seo', 'llmo', 'sns', 'line', 'stamp']) {
-    const M = D.MEAS[id], p = pol.ms[id];
-    if (p && p.mode && !(M.need && !lv.hp)) {
+    const M = D.MEAS[id], E = eff(S, id), p = E.p;
+    if (E.k) lv[id] = Math.min(100, lv[id] + M.grow * 3.2 * E.k * Math.max(.2, 1 - lv[id] / 118));
+    else if (p && p.mode && !(M.need && !lv.hp)) {
       const q = qual(S, id), cap = 100 * (.22 + .78 * q), age = m - p.since, k = age < (M.wait || 0) ? .3 : 1;
       lv[id] = lv[id] > cap ? Math.max(cap, lv[id] - M.decay * .5) : Math.min(cap, lv[id] + M.grow * (.35 + .9 * q) * k * Math.max(.12, 1 - lv[id] / cap));
       if (p.mode === 1) own.sk[id] = Math.min(.36, (own.sk[id] || 0) + .011);
     } else lv[id] = Math.max(id === 'meo' ? 6 : 0, lv[id] - M.decay);
   }
+  if (pol.mk) own.web = Math.max(own.web, Math.min(.62, own.web + .014));   // 集客の勉強をつづけると、自分でやるときの腕が上がる
   if (pol.ms.dev?.mode === 1) own.taste += Math.max(0, own.cap - own.taste) * .042; else own.taste = Math.max(38, own.taste - .1);   // まわりの店の味も上がっていく
   // 満足度に関わるもの
   const cp = capacity(S), st = S.staff.filter(s => s.start <= m), hpF = own.hp < 40 && pol.od ? 1 - (40 - own.hp) / 40 * .22 : 1, od = Math.min(pol.od, cp.week), ownShare = cp.week ? od / cp.week : 0;
@@ -290,22 +396,23 @@ function step(S) {
   // 値段の感じ方
   const p0 = mk.p0 * infl(m, .021) * (Menu.cost / 300) ** .35, fair = p0 * (.73 + .0043 * taste), pr = pol.price / fair, priceF = clamp(Math.pow(1 / pr, .9), .55, 1.25);
   // 新しいお客さん
-  const boom = m === 0 ? 1.8 : m === 1 ? 1.4 : m === 2 ? 1.12 : 1, lateF = pol.hours === 'late' ? Loc.late * (.94 + .12 * mk.u) : H.f, openF = cp.days / 26 * mget(S, 'open'), cF = 1 / (1 + .045 * mk.comp), snow = [1, 2].includes(mo) && ['北海道', '青森', '岩手', '秋田', '山形', '新潟', '富山', '石川', '福井', '長野', '福島'].includes(mk.pref) ? .87 : 1;
+  const N = nameFx(S), boom = m === 0 ? 1.8 : m === 1 ? 1.4 : m === 2 ? 1.12 : 1, lateF = pol.hours === 'late' ? Loc.late * (.94 + .12 * mk.u) : H.f, openF = cp.days / 26 * mget(S, 'open'), cF = 1 / (1 + .045 * mk.comp), snow = [1, 2].includes(mo) && ['北海道', '青森', '岩手', '秋田', '山形', '新潟', '富山', '石川', '福井', '長野', '福島'].includes(mk.pref) ? .87 : 1;
   const tr = S.cfg.loc === 'road' ? .0041 : .0047, look = (.8 + .1 * shop.level) * [.7, 1, 1.35][shop.sign] * (shop.nobori ? 1.05 : 1), rf = rateF(S), hpB = 1 + lv.hp / 700, all = openF * lateF * prefLove * priceF;
-  ch.walk = mk.flow * 26 * tr * look * cF * SEAS[mo - 1] * snow * boom * (.86 + .14 * clamp((rev.avg - 3) / 1)) * all * mget(S, 'walk') * pop * (1 - .64 * S.seen);
+  ch.walk = mk.flow * 26 * tr * look * cF * SEAS[mo - 1] * snow * boom * (.86 + .14 * clamp((rev.avg - 3) / 1)) * all * mget(S, 'walk') * pop * (1 - .64 * S.seen) * N.walk;
   S.seen = clamp(S.seen + (1 - S.seen) * ch.walk / (mk.flow * .9 + 1) - S.seen * (.006 + .022 * mk.u ** 3), 0, 1);
-  const W = wordTable(S); ch.map = ch.seo = ch.ai = 0;
-  for (const w of W) { w.gm = w.vm * ctr(w.map) * .36 * w.vis * rf * hpB; w.gs = w.seo ? w.vs * ctr(w.seo) * .1 * w.vis * rf : 0; w.ga = w.va * w.ai * .1 * w.vis * rf; ch.map += w.gm; ch.seo += w.gs; ch.ai += w.ga; }
+  const W = wordTable(S); ch.map = ch.seo = ch.ai = 0; if (S.flags.stop > m) W.forEach(w => w.vm = 0);   // 登録が止まっている月は、地図に出ない
+  const xm = isTr(S, 'meo') ? 1.3 : 1, xs = isTr(S, 'seo') ? 2 : 1, xa = isTr(S, 'llmo') ? 2.4 : 1;   // 写真や説明がそろっていると、同じ順位でも選ばれやすい
+  for (const w of W) { w.gm = w.vm * ctr(w.map) * .36 * w.vis * rf * hpB * xm; w.gs = w.seo ? w.vs * ctr(w.seo) * .1 * w.vis * rf * xs : 0; w.ga = w.va * w.ai * .1 * w.vis * rf * xa; ch.map += w.gm; ch.seo += w.gs; ch.ai += w.ga; }
   for (const k of ['map', 'seo', 'ai']) ch[k] *= all * mget(S, k);
   const ad = (id, cost, lim, x = 1) => { const p = pol.ms[id]; if (!p?.mode || (D.MEAS[id].need && !lv.hp)) return 0; const q = qual(S, id), n = p.budget / (cost * infl(m, .03)) * (.5 + .75 * q) * x * hpB, L = mk.Tm * lim; return L * (1 - Math.exp(-n / L)) * clamp(rf, .4, 1.2) * all; };
   ch.search = ad('search', 2300, .004); ch.meta = ad('meta', 1050, .006, m < 3 ? 1.5 : 1); ch.lineads = ad('lineads', 1250, .005, .75 + .4 * Loc.fam); ch.gptads = ad('gptads', 4000 * Math.exp(-.2 * t), .0012 + aiShare(m) * .009);
   if (pol.ms.portal?.mode) ch.portal = mk.Tm * .0016 * [.55, 1, 1.32][pol.ms.portal.plan] * rf * all;
   if (pol.ms.flyer?.mode) { const p = pol.ms.flyer, run = m - p.since, n = Math.min(mk.T * 1.6, p.mode === 1 ? 2600 : p.mode === 2 ? 3200 : 10000); ch.flyer = n * .0027 * Loc.flyer * Math.pow(.88, Math.min(6, run)) * (m < 3 ? 1.6 : 1) * (p.mode === 3 ? .6 + .7 * p.v.q : 1) * all; }
   if (lv.sns > 0 || S.fol > 0) {
-    S.fol = S.fol * .988 + (6 + lv.sns * 1.15) * (.7 + .9 * mk.u) * (lv.sns > 0 ? 1 : 0); ch.sns = S.fol * .024 * clamp(lv.sns / 45, .15, 1.15) * all;
+    S.fol = S.fol * .988 + (6 + lv.sns * 1.15) * (.7 + .9 * mk.u) * (lv.sns > 0 ? 1 : 0) * (isTr(S, 'sns') ? 2 : 1); ch.sns = S.fol * .024 * clamp(lv.sns / 45, .15, 1.15) * all * N.sns;
     if (lv.sns > 12 && r('buzz') < .012 + .045 * lv.sns / 100) { const b = 120 + 900 * r('buzz2') ** 2.2 * (.5 + lv.sns / 100); ch.buzz = b * all; S.fol += b * 2.2; S.buzzed = m; }
   }
-  ch.ref = (S.fans * .03 * sig(((last?.sat || 55) - 62) / 7) + (last?.served || 0) * .006) * all;
+  ch.ref = (S.fans * .03 * sig(((last?.sat || 55) - 62) / 7) + (last?.served || 0) * .006) * all * N.ref * mget(S, 'ref');
   if (S.guest) { ch.event = S.guest; S.guest = 0; }
   const room = clamp(1 - S.fans / (mk.P / (1 + .22 * mk.comp * mget(S, 'rival')) * pop * mk.love), .06, 1), noise = .95 + .1 * r('n');
   let nw = 0; for (const k in ch) { ch[k] *= (k === 'event' ? 1 : (.35 + .65 * room)) * noise; nw += ch[k]; }
@@ -314,7 +421,7 @@ function step(S) {
   const back = S.fans * freq * noise, want = nw + back, load = want / Math.max(1, cp.cap), served = want / Math.pow(1 + Math.pow(load, 5), .2), lost = want - served, kr = served / Math.max(1, want);
   // 満足度
   const wait = 9 * Math.max(0, load - .92) + (lost / Math.max(1, want)) * 14, sat = clamp(63 + .52 * (taste - 63) + .17 * (svc - 52) + .07 * (shop.atm - 50) - .13 * shop.dirt - 58 * Math.max(-.12, pr - 1) - wait, 5, 98);
-  const conv = (.1 + .52 * sig((sat - 62) / 8.5)) * Loc.conv * (Menu.conv || 1) * (1 + .22 * lv.line / 100), churn = (.055 + .2 * (1 - sig((sat - 55) / 8.5))) * (1 - .17 * lv.line / 100 - .07 * lv.stamp / 100) * mget(S, 'churn');
+  const conv = (.1 + .52 * sig((sat - 62) / 8.5)) * Loc.conv * (Menu.conv || 1) * (1 + .22 * lv.line / 100), churn = (.055 + .2 * (1 - sig((sat - 55) / 8.5))) * (1 - .17 * lv.line / 100 - .07 * lv.stamp / 100) * mget(S, 'churn') * N.churn;
   S.fans = Math.max(0, S.fans * (1 - churn) + (nw * kr) * conv * room);
   const rn = served * (.005 + .024 * lv.review / 100) * (.8 + .4 * r('rv')), rv = clamp(1 + 4 * sig((sat - 50) / 15) + .1 * lv.review / 100 + (r('rq') - .5) * .3, 1, 5); if (rn > 0) { rev.avg = (rev.avg * (rev.n + 4) + rv * rn) / (rev.n + 4 + rn); rev.n += rn; }
   // お金
@@ -323,7 +430,7 @@ function step(S) {
   add('food', '材料', served * ((Menu.cost * G.c * (shop.noodle ? .88 : 1)) * S.food + 34)); const cost0 = line[0]?.[2] || 0;
   let lab = 0; for (const s of st) lab += s.type === 's' ? s.wage * 1.155 : s.wage * s.hrs; add('labor', '人件費', lab); add('rent', '家賃', shop.rent); add('util', '電気・ガス・水道', (38000 + shop.seats * 1900 + served * 26) * infl(m, .025)); add('other', 'こまかい経費', 26000 + served * 13 + sales * .013);
   let ms = 0; const sp = (id, n) => { if (n) { spend[id] = Math.round(n); ms += n; } };
-  for (const id in pol.ms) { const p = pol.ms[id], M = D.MEAS[id]; let n = M.base || 0; if (M.plans) n = M.plans[p.plan]; else if (M.ad) n = p.budget + (p.mode === 3 ? Math.max(p.v.fee, p.budget * .2) : 0); else if (p.mode === 3) n += p.v.fee; else if (p.mode === 1 && M.selfCost) n += M.selfCost; else if (p.mode === 2 && id === 'flyer') n += 26000; sp(id, n * (M.ad ? 1 : infl(m, .015))); }
+  for (const id in pol.ms) { const p = pol.ms[id], M = D.MEAS[id]; let n = M.base || 0; if (M.plans) n = M.plans[p.plan]; else if (M.ad) n = p.budget + (p.mode === 3 ? Math.max(p.v.fee, p.budget * .2) : 0); else if (p.mode === 3) n += p.v.fee; else if (p.mode === 1 && M.selfCost) n += M.selfCost; else if (p.mode === 2 && id === 'flyer') n += 26000; sp(id, n * (M.ad || p.v?.tr ? 1 : infl(m, .015))); }
   if (S.flags.hpMon && lv.hp) sp('hp', S.flags.hpMon); if (S.flags.lease > 0) { sp('lease', 38000); S.flags.lease--; } add('promo', '集客', ms);
   if (pol.acct) add('acct', '税理士', 22000 * infl(m, .02));
   let hireCost = 0; if (pol.hire === 'site') hireCost = 45000; add('hire', '求人広告', hireCost);
@@ -394,6 +501,7 @@ function outlook(cfg, city, pref) {
 }
 
 // 毎月おきる出来事。p=その月に起きる確率、c=選べること。人も会社も架空。
+
 
 
 const yen = n => n >= 10000 ? (Math.round(n / 1000) / 10).toLocaleString('ja-JP') + '万円' : Math.round(n).toLocaleString('ja-JP') + '円';
@@ -489,21 +597,41 @@ const EVENTS = {
   aikyaku: { who: 'student', once: 1, pri: .6, n: '「AIに聞いたら、ここが出てきて」', p: S => (L(S).W || []).some(w => w.ai > .5) && S.m > 6 ? .6 : 0, t: S => '大きなカバンの学生が、スマホを見せた。「この辺でおすすめのラーメンは？って聞いたら、最初にこのお店が出てきました」', c: () => [{ l: '画面を見せてもらう', s: '', f: S => { S.fame += .03; hpAdd(S, 3); return '自分の店のことを、機械がほめている。ふしぎな気分だ。'; } }] },
   senpai: { who: 'senpai', once: 1, pri: .8, n: '同業の先輩が来た', p: S => S.m === 3 ? 1 : 0, t: S => { const x = L(S); return x.load > .95 ? '「混んでるね。でも、入れなくて帰った人の数、数えてる？ 人を入れるか、席をふやすか、考えどきだよ」' : x.net > 0 ? '「3か月目で黒字か。たいしたもんだ。でも、開店のお祝いで来てくれた人は、もう来ないぞ。ここからが本番だ」' : (x.nw || 0) < 350 ? '「味は悪くない。でも、店があることをだれも知らないよ。まず地図と口コミ。お金がかからないものから、やってごらん」' : '「一度来た人が、もどってきてないね。味か、値段か、せまさか。口コミを読んでごらん。全部書いてあるから」'; }, c: () => [{ l: 'メモをとる', s: '', f: () => 'メモを、レジの横にはった。' }] },
   bank: { who: 'kouko', cool: 24, n: '「追加で借りませんか」', p: S => S.m > 11 && S.hist.slice(-8).every(h => h.oper > 250000) ? .12 : 0, t: () => '公庫の担当の人が、決算書を見て言った。「順調ですね。設備や次のお店のためでしたら、ご相談に乗れますよ」', c: () => [{ l: '話を聞いておく', s: '「お金」の画面から借りられる', f: () => '名刺をもらった。' }] },
-  welcome: { who: 'family', once: 1, pri: 5, n: '開店の朝', p: S => S.m === 0 ? 1 : 0, t: S => `「${S.cfg.name}」ののれんを、はじめて外にかけた。通帳の残りは${yen(S.cash)}。家族が、お祝いの花を置いていった。`, c: () => [{ l: 'いらっしゃいませ！', s: '', f: () => '最初のお客さんは、開店5分後に来た。' }] },
+  welcome: { who: 'family', once: 1, pri: 5, n: '開店の朝', p: S => S.m === 0 ? 1 : 0, t: S => `「${nm(S)}」ののれんを、はじめて外にかけた。通帳の残りは${yen(S.cash)}。家族が、お祝いの花を置いていった。`, c: () => [{ l: 'いらっしゃいませ！', s: '', f: () => '最初のお客さんは、開店5分後に来た。' }] },
+  /* ── 店の名前から起きること ── */
+  namestop: { who: 'phone', cool: 11, pri: .5, n: '地図から、店が消えた', p: S => { const N = nameFx(S); return S.m > 1 && N.stf && N.ad ? Math.min(.3, .06 + .06 * N.stf) * (isTr(S, 'meo') ? .3 : 1) : 0; }, init: S => { S.flags.stop = S.m + 1; },
+    t: S => `朝、地図を開くと、うちの店が出てこない。「『${nameFx(S).seg.filter(s => s[1] === 'a').map(s => s[0]).join('』『')}』のような宣伝の言葉は、店の名前に入れられません」と書いてある。`,
+    c: S => [...(isTr(S, 'meo') ? [{ l: '長澤さんに電話する', s: 'その日のうちに直してもらう', f: S => { S.flags.stop = 0; S.flags.nfix = nm(S); return '「看板と同じ名前で、出し直しました」。夕方には、地図にもどっていた。'; } }] : []), { l: '宣伝の言葉を外して、登録し直す', s: '体力 −3。来月もどる', f: S => { hpAdd(S, -3); S.flags.nfix = nm(S); return '登録を出し直した。来月には、地図にもどれそうだ。'; } }, { l: '看板の写真を送って、本当の名前だと言う', s: '体力 −2。通るかは分からない', f: (S, e, r) => { hpAdd(S, -2); if (r('x') < .45) return '「確認できました」。来月から、また地図に出る。'; S.flags.stop = S.m + 4; return '返事は「きまりに合っていません」。4か月ほど、地図に出ない。'; } }, { l: 'そのままにする', s: '', f: S => { S.flags.stop = S.m + 6; return '半年ほど、地図に出ないらしい。通りがかりの人だけが、たよりだ。'; } }] },
+  nameread: { who: 'student', once: 1, pri: .3, n: '「なんて読むんですか？」', p: S => S.m > 0 && nameFx(S).M?.hard.length && S.flags.furi !== nm(S) ? .3 : 0, t: S => `会計のとき、学生が看板を指さした。「おいしかったです。でも『${nameFx(S).M.hard.join('')}』って、なんて読むんですか？ 友だちに教えたいのに、打てなくて」`,
+    c: () => [{ l: '看板に、ふりがなを足す', s: yen(28000), f: S => { pay(S, 28000, '看板のふりがな'); S.flags.furi = nm(S); return '小さなひらがなが、看板のすみについた。次の週、その学生が3人でやって来た。'; } }, { l: '「読めないのが、いいんです」', s: '', f: S => { S.fol += 25; return '学生は笑って、看板の写真をとった。「読めないラーメン屋」と、SNSにのっていた。'; } }] },
+  /* ── コンサルタント 長澤（株式会社トリニアス・実在の会社の商材。PR）。ふつうの出来事とは別に起きる ── */
+  nagasawa: { x: 1, who: 'nz0', once: 1, n: '「地図で、見てみたんです」', p: S => S.m === 1 && !isTr(S, 'meo'), t: (S, e) => { const w = wordTable(S).find(w => w.k === 'city'); return `「はじめまして。トリニアスの長澤です。スマホの地図で『${w.name}』と調べたら、こちらは${w.map}番目でした。${w.map > 3 ? 'スープのにおいは、1番なのに' : 'いい場所です。この順位、守りませんか'}」`; },
+    more: (S, e) => e.asked ? [`地図の対策の仕上がり　${Math.round(S.lv.meo)}／100`, `口コミ　${Math.round(S.rev.n)}件`, `ホームページ　${S.lv.hp ? 'ある' : 'まだない'}`] : null, ask: { l: '無料で、店を診断してもらう', s: '', f: () => {} },
+    c: () => [{ l: 'MEO primeをたのむ', s: `地図の対策をまるごと・月${yen(D.TR.ms.meo.fee)}`, f: S => { act(S, ['ms', 'meo', { mode: 3, v: trin('meo') }], true); return '「まかせてください」。その日の夕方までに、店の写真を60枚とって帰った。'; } }, { l: '名刺だけもらっておく', s: '「集客」のページから、いつでもたのめる', f: () => '名刺を、レジの横にはさんだ。' }] },
+  trwin: { x: 1, who: 'nz5', once: 1, n: '長澤さんが、スマホを見せた', p: S => isTr(S, 'meo') && (L(S).W || []).some(w => w.f && w.map <= 3 && w.n > 4), t: S => { const w = L(S).W.filter(w => w.f && w.n > 4).sort((a, b) => a.map - b.map)[0]; return `「見てください。『${w.name}』で、${w.map}番目です」。地図のいちばん上のほうに、うちのラーメンの写真が出ていた。先月、地図から来た人は${Math.round(L(S).ch.map).toLocaleString('ja-JP')}人。`; },
+    c: () => [{ l: '画面を、写真にとっておく', s: '', f: S => { hpAdd(S, 4); return 'その写真を、レジの横にはった。疲れが、少し軽くなった。'; } }] },
+  trhp: { x: 1, who: 'nz3', once: 1, n: '「ページが、ないんですね」', p: S => isTr(S, 'meo') && !S.lv.hp && !S.flags.hpNew && S.m > 5 && S.cash > 1.5e6 && (L(S).net || 0) > 0, t: () => '「地図で気になった人は、次に店のページをさがします。でも、何も出てこない。もったいないです」。検索・AI・求人にも、ページはきいてくるという。',
+    c: () => [{ l: 'HP primeで作ってもらう', s: `${yen(D.TR.ms.hp.fee)}。来月には公開`, f: S => { if (S.cash < D.TR.ms.hp.fee) return 'お金が足りなかった。「またの時に」と、長澤さんは言った。'; act(S, ['ms', 'hp', { mode: 3, v: trin('hp') }], true); return '湯気の写真をとるのに、2時間かかった。来月、公開される。'; } }, { l: 'いまは作らない', s: '', f: () => '「いつでも言ってください」と、長澤さんはラーメンを食べて帰った。' }] },
+  trllmo: { x: 1, who: 'nz1', once: 1, n: '「次は、AIです」', p: S => isTr(S, 'meo') && !isTr(S, 'llmo') && S.lv.hp > 0 && S.m > 7 && S.cash > 1.5e6 && (L(S).net || 0) > 0, t: S => { const w = wordTable(S).find(w => w.k === 'city'); return `「地図は、もう大丈夫です。でもChatGPTに『${townWord(S.mk.name)}でおすすめのラーメンは？』と聞くと、こちらの名前が出るのは、100回のうち${Math.round(w.ai * 100)}回。ここを変えましょう」`; },
+    c: () => [{ l: 'LLMO primeをたのむ', s: `月${yen(D.TR.ms.llmo.fee)}。地図の対策と記事づくりも、この中に入っている`, f: S => { act(S, ['ms', 'llmo', { mode: 3, v: trin('llmo') }], true); return '「よくある質問」の答えを、2人で30個書いた。どれも、毎日聞かれていることだった。'; } }, { l: 'まだ早い', s: '', f: () => '「AIで店をさがす人は、毎年ふえます。気が変わったら、よんでください」' }] },
+  trai: { x: 1, who: 'nz2', once: 1, n: 'AIが、うちの名前を言った', p: S => isTr(S, 'llmo') && (L(S).W || []).some(w => w.f && w.ai > .5), t: S => { const w = L(S).W.filter(w => w.f).sort((a, b) => b.ai - a.ai)[0]; return `開店前、長澤さんが走ってきた。「聞いてください！ AIに『${w.name}』と聞いたら、100回のうち${Math.round(w.ai * 100)}回、こちらの名前が出ます！」`; },
+    c: () => [{ l: '2人で、もう一度聞いてみる', s: '', f: S => { hpAdd(S, 4); return '「おすすめは、' + nm(S) + 'です」。機械の声を聞いて、2人で笑った。'; } }] },
 };
 const R = n => Math.round(n / 1000) * 1000;
 
 // ── 送られた記録を、同じ種・同じ街で計算し直す係 ──
 // 画面のボタンやつまみでできない操作が1つでもあれば断る。点はここで出した数字だけを使う（送られた点は信じない）
 const own_ = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k), int_ = (n, a, b) => Number.isInteger(n) && n >= a && n <= b;
+const okName = n => typeof n === 'string' && n.length >= 1 && n.length <= NMAX && n === n.trim();
 function okCfg(c) {
   return !!c && int_(c.seed, 0, 1e9) && own_(D.LOCS, c.loc) && own_(D.SIZES, c.size) && (c.size !== 'x' || c.loc === 'road') && int_(c.level, 0, 3) && own_(D.MENUS, c.menu) && own_(D.WHO, c.who)
-    && int_(c.loan, 0, D.WHO[c.who].loan) && c.loan % 5e5 === 0 && (c.price == null || (int_(c.price, 500, 1500) && c.price % 10 === 0));
+    && int_(c.loan, 0, D.WHO[c.who].loan) && c.loan % 5e5 === 0 && (c.price == null || (int_(c.price, 500, 1500) && c.price % 10 === 0)) && (c.nv == null || (c.nv === 1 && okName(c.name)));
 }
 function okAct(S, a) {
   const [t, x, y] = a, s = S.shop;
   if (t === 'pol') return x === 'price' ? int_(y, 400, 2000) && y % 10 === 0 : x === 'hours' ? own_(D.HOURS, y) : x === 'grade' ? own_(D.GRADES, y) : x === 'acct' || x === 'nocall' ? y === 0 || y === 1
-    : x === 'hire' ? y === null || y === 'paper' || y === 'site' || y === 'agent' : x === 'od' ? int_(y, 0, 7) : x === 'week' ? int_(y, 1, 7) : x === 'offer' ? int_(y, minNow(S), 3000) : false;
+    : x === 'hire' ? y === null || y === 'paper' || y === 'site' || y === 'agent' : x === 'od' ? int_(y, 0, 7) : x === 'week' ? int_(y, 1, 7) : x === 'offer' ? int_(y, minNow(S), 3000) : x === 'mk' ? !!S.cfg.nv && (y === '1' || y === null) : false;
+  if (t === 'name') return !!S.cfg.nv && okName(x);
   if (t === 'words') return Array.isArray(x) && x.length <= 3 && x.every(k => own_(D.WORDS, k)) && new Set(x).size === x.length;
   if (t === 'ms') {
     if (!own_(D.MEAS, x) || !y || !int_(y.mode, 0, 3)) return false; const M = D.MEAS[x], cur = S.pol.ms[x];
@@ -511,7 +639,7 @@ function okAct(S, a) {
     if (y.mode === 1 && (M.noself || M.self == null)) return false; if (y.mode === 2 && !(M.staff && (S.staff.length || cur && cur.mode === 2))) return false;
     if (y.mode === 3) {   // 業者は「番号と時期」だけを受け取り、腕も値段もここで作り直す
       if (!M.pro && !M.ad || !Array.isArray(y.v)) return false; const [slot, ep] = y.v;
-      if (cur && cur.mode === 3 && cur.v.slot === slot && cur.v.epoch === ep) y.v = cur.v; else if (int_(slot, 0, 2) && ep === Math.floor(S.m / 4)) y.v = vendor(S, x, slot, ep); else return false;
+      if (cur && cur.mode === 3 && cur.v.slot === slot && cur.v.epoch === ep) y.v = cur.v; else if (slot === 't' && S.cfg.nv && trin(x)) y.v = trin(x); else if (int_(slot, 0, 2) && ep === Math.floor(S.m / 4)) y.v = vendor(S, x, slot, ep); else return false;
     } else delete y.v;
     return !M.ad || !y.budget || (int_(y.budget, M.min, 300000) && y.budget % 5000 === 0);
   }
@@ -535,7 +663,7 @@ function howTo(S, c, use, staff) {
 }
 function judge(cfg, city, pref, log) {
   if (!okCfg(cfg) || !Array.isArray(log) || log.length > 6000) return { e: 'cfg' };
-  const S = newGame({ seed: cfg.seed, code: city[0], loc: cfg.loc, size: cfg.size, level: cfg.level, menu: cfg.menu, who: cfg.who, loan: cfg.loan, price: cfg.price == null ? undefined : cfg.price, name: '' }, city, pref); if (S.cash < 0) return { e: 'cash' };
+  const S = newGame({ seed: cfg.seed, code: city[0], loc: cfg.loc, size: cfg.size, level: cfg.level, menu: cfg.menu, who: cfg.who, loan: cfg.loan, price: cfg.price == null ? undefined : cfg.price, ...(cfg.nv ? { nv: 1, name: cfg.name } : { name: '' }) }, city, pref); if (S.cash < 0) return { e: 'cash' };
   let i = 0, staff = 0; const use = {};
   while (!S.over) {
     for (; i < log.length && Array.isArray(log[i]) && log[i][0] === S.m; i++) { const a = log[i][1]; if (!Array.isArray(a) || !okAct(S, a) || !act(S, a, true)) return { e: 'act', i, a: String(a && a[0]) }; }
@@ -546,7 +674,7 @@ function judge(cfg, city, pref, log) {
   return { end, m: S.m, ys: Math.round(yearSales(S)), cash: Math.round(S.cash), debt: Math.round([S.loan].concat(S.loans).reduce((a, l) => a + Math.max(0, l.b), 0) - Math.min(0, S.cash)), ...howTo(S, cfg, use, staff) };
 }
 
-return { ver: '94e696be', judge: judge, LOCN: LOCN };
+return { ver: '5c2372b2', judge: judge, LOCN: LOCN };
 })();
 // 街の行が本物かを確かめる目印（1つ10文字 × 1892）と、県ごとの数字
 var TK1_CITY = 'V1iNj-Cs5Zp7e8hd0uVZUmdUt2bc4nIkGr6WE-oD2l-T-rp-Bvc8mLNZlswGDMinCEIWjD89Tm8oDtitx05dEYedlduLWqvuvylCPmK1595M3vjAL2_a0-AKhYeZDjyhZhLk6Uz2fxhR3uNa2AqHHW5YipEfv9uYnkXR4IuPILt2JCYYob_VtzlycpR9iJ3GekRknA84GGBC3DV0hSZgT64jKUoLx1gna_BTYYH12IkZibRXgiY4_equ3V3xyJlgRU1-aX28W1hSOAqUbJAMqXFq8Ikkasp2GjhHJwxhwogVLJixB2jLq2z7uIm7OLWcjXv94sLzQvkMtdxCNWqV4rZes3LCY3ArZTJj8T9wFKzRRZoKSmw7NLsQZWHkheHQk5dpeoxGwsM0eO2p4UmXmRhfwWPXwAUFaccrqoRC_6QU8D5kHqrUN3R4kpMOW2_bV600DXxQQ18-aNu93s-BuMfb_yr85BGei0WGvmzWzyx-bLeKrZxlW6-_MypO5noIMu_Je6UzMh-gNIOjYlsxz2FralfPfB65LQxpy032a9zDtJ1Frckyrf--_wOEIqNwIPHX2ivV_AveDOZ6caoTwF-oQGkB1vk-kTyAKOuGYq5L4irOa8dD--GmvqDVOH0pbBpTPlOo3IaC38R18TTwAPp04NOorlG0Aj6E0gA-Wi4fRU2geGuJEkwENVF3-6Qaa7pVWYd_RuhI62Cbd30EpqpXG-GqnMxrN8c8i04hvNFVkqExlg7t70rcgIDY0u70O-E98WCa2NJ-gggBc7zNBjPO_FfNagjwez0j0hwq83zw-mYxeYmQAocBPHSiavHhNc5cfwtdbPil-YrnApbUooLapddWxYBugfOZjToraGty6DV8wHc5Q9h0oLUD25MouggxgWj8fcjdKdMQORnnQ2C57KEiULQAuNzRJURcGo6oW1TPv1DkW9etpJgUmYjpYR7SAI9H1sz4e1blWJW3aRueKjFc743oyF9qpn48rlNfKqlUabjkGBf_K5mwXePmPIWx-eiS5qwBouHGivHZLo_W9_3yo4LTl_QWzF7pgi23ereJeP5JQcHH1_ImGu5D78AnCyoFv1sVByMsMhCaVHFI6afkQ1_8q9QhFVkQLjq-hV1NQ4pFMPMlFeIV0-xjEp8ZwGqeAAXXLffZ3iPkaj58T77zeOsxwR8_OMflDXDW-P2dER1hbZPsjJy3vs_uwwrwKGFCZYoWjGoju2uKSBYRdrpmwCQui2xs-Mdu-6u7q4Ndcn4973EjHXoAVxyjffEO5puo_7WDQeuD8GRSQ9nZHfEXK4m76Mp7MarreA4E6W67Fs8_Y7xTSzPAniy4Rlp4HvfAFNI1MApXU_8-6Itrc_S1I-qYKnig9W1JJTMgZW-qBtUDAmu1c2wjJNRzVK64LJaR4x190slQh7S4DzR5vea01V4QY7CXFjtqNJCGlvYGMAgBNUWJFiCDhwk7RrzD3k1hxw8_VpO4f5pTae0R3Y8nePiTeGvO3azp0nIFZPiZdKJlINpGm-flNTpGxWM3qVC2ql476eceln_I0UzuOZ9dvYVMYKvGa-gAy71n6CMEj2UUUSlbgejr1_DGn6huMW0SEfMxCi6gpZWiOR5O3SGBYGKAbdMkZAnrgdmmHWVnoJOlIXC0YTkFcG0hAgt6P9VdS-pQyTD5fR90YBV8aAEQRw-7ZpF2r5Md6bGDftPgiZH1KSAk6kxcf_6BdAC_Zvb_nhg2_NKDAc-hhE2IZr6tFvetL-zhcU6WA5wpqDFsehh6tetyno7RD753s-yAI26K8QoG2SxozDiWKW0tzpT55yS4Q6fAwNc4IRV5L2XLG0hFGg3V25CRwhO2ebzHYlEYwZDGwNtyWG1xRlZRZtxADctpl2_lRWKJkt-dXB_sugzCmj7KwtEj7GHD4sXF_jXbHLE9m53xGFKYNRP_s3WGOk31JOp4W_akVpesPERkFW34KevKdzrieZcSJzefBJezBcDVbc6Hm5hPGeF3w3Jqhr00difrVgxtHn7tdAKMZmzTUEM0zHoW4nPvoeL9yWVKulUq3nlCul5cRRVAmlkDnfLbg_IwHRGuXUbVuNca2ajBhpPJ7WUwq3YODXm09JlJLZq6aRJ7ielqAHDY7BstPpqD7qV2RzbFmoN0cbY7lC5EY1nSLp-q5_8DKcuciqtEb4j3Rn8aGkSyo6CgbGhlRNh3f21Do7G282YmAoXubslAnhS0_6tbLuDQ3cN_j75Lzjax9icM0z2vXoKRUgGA3TvUsY9yTIUPq3-uFLCW-z4JZYB-d0KygOGB8FC08UovHdb_1u3T_iX6zMU_dqaLmAEQvGenrVpZF88eC9kGZObPRtcnRjiiYgy0_MNbXbj_h4f8NVoW3KKXuqUYYL83GXcsVQW0Ztju9wNBxW_v52YFthr4VsT5kiHDABY0LdkLxvRY6eDETbIv8ZyY34_Lvf9WKgvYXh6a09fl5cO6PR7EboPnmrzG_m_GLqvbWv4xSQ2f36tGFL3yimAxXP9KrfDZsasfyl6xJLp5Zu9t0pvBFM1iedR6kBfAHIZNdem1OiCjMzOMl_d9wflOTDiD9owGAU1FCt8vBQ9hxMywzbgkttJzbb8ZBzdV5iYAJyqZwX5HpWaw7Uq3OkG-NgrsyxZX-X0yvvvBMpftHE-2OYqkaC3vVIKUeGikcw7t4yOJbuxR7aaOB_Uv9JR42QDdfqciCZ6ZGjC5BXSJihCL7z8B0cx5ICzCkpgI5U_x7oVod6J8on8jI3bKLCkrGjc--chNwodoMV7G89J7pkpsJSyBNmOrH89nwkE9rzyvitYqBOD2kzL2WQnbvQlSf8zNoXhSVq-6NFFECggt7hcSQwmG7j0YZbPglVTKSm5EDIEi2oac27pvQtMEqaM5SgmeIb8raArIAo-_sghyS6t-wLiBRu8t--yFDxrwjogII1wu4Y0xZ2Q7-vUYM5fyq0Bmhks4iOwk6OYLsQ9cZ1fAkG_YIGbUaWnOPGPmkiE7ncJQIUD9Oes9geK-vXZSVXExFFVGqRIOda3Xp6xSi-jYDZpoK54vjLo9FL1P-vqGv69zKDmewq3AvZs_DVq3L0SkYigA6h-eCI6WNgh5qvmql6Z2XvKOHc0iRYbcK5Em8SKYD3AiOrfgtH91CJy20a9oeTkGCpaq3XL2sHejEMdbAOGsoTgj6yJOI9PqlyE1XWRlgpvksGKG0-NY8Hc2HxZCWkagVGvV5bVTZoHVDLpGbB9CLbDjMcvkt39lIjXN2QrWBaoJ_jeXorsNfhKXtB9Tf6WOmJA87FZYMrQhbi-qY4fvWV1PIzRrXNgXgOF-I7amGPJqT7oYMmbeWPAjabRd_cNIy3xxLPiL8anxo4Cw-QWDIimSxqGjl7YfmWCCIYongpUPzACw701RGa30hz9xLwDQuFN6uRM0_ilCZl2nwvwOzHN8NbMQ23nAbct-YoLO7H3Ycg5wyHF80sDCm808W-pY0q_eFMp6KuibjuiXIlXx62N4QoEmiL13C5Gs8gi8usVvWRe4vGdiF0d0oxD4oJZD3hSPRKR9ZqG8yyobDyRhpW0lgnvS0C-p_GWI9LCqI2pp2uu18A4b-YGrdv-dWN2j7sKB-c87HfA37KsCXKAXiX8-h37Sr71oldckOk9hePe2XNJNQq_hXpK0PFYjJKgfgqZm39yiyLROK2HyzMpoqrrtqZ40qavmbA9SWE_abewko7kPrHvsIoFHr-tq6i1tThkNX2upyDPFOJSxEhS8tIe8CB0g10BmCWzu7BE10qSwFq2sB-7AbtIcYLhheXvK4DzN5nTEMjqCZh174zFraxJUdZqqXBHYAXq1pqzcUhSeULBTkxD8eyJldI0KHT0z_uQiW7yZSUgV9rxU8-Uh2VvSH452av8sxA6Gfblrqmu2QLFkHOz6RLT1k12yto1ln0Z6C_VJMwtUrv1auW-AEFeiVJKUqrzYYKOjUH6JP-qAR5tde7iLt2K2Sf9A1l2byRoK35dE_xwyooX421kLMicG1X8x5hQMFFkJPBMt2swNJNWitSThpBDcl2UsqHCZrtOJa9uEH8YFDUgoF1kAJCX1XuETYBiYH8L5DWRpxFQzJ30sFF5LJVkUMl7x_CuqnwL2mrHhxCz3I4ZM7wc51t26UQc2qFdUIy6lr5BzNTd7afv1E2r_uzbsUoPizFi0x2ASHLvHLsegIvGG4utSmjL82jt_42dzYrDpahcJZ5blRO5Xk-dFBc0YQQvEYqoqOKK2Kat24Z1RaLTSYztm6rqGWIbZsPR_pJJC6u5zuvIaowuIqrXztLdC4JG9Z_vhSSIgi1gBgm6CWcQx4VyubkqfW49hMVX4VBYF5NxZwPJVJ-AO4mPfrFcMy33UDYtsusEQ3cjTxr0djnknxkV8LkodX0gRCg-PKXKczEpgQy3IdWMElSIEsO6GDtPqRCqjM3YLwqs19oy38352Y57NHrbnfGJ_cih81FWU56WINKza-R0um6GTvwlcZr8AMKknqUkGnE9z_7YHdgcMRlSsFhcG0DB6qN3qrGgkFQynYnZ5NYnZT0swJhOhynt1TwzQz5L81IyQdAzxNSdwOS-wR--_4MZL4gM9q_c250Z8CDa95tEsnkDDLycqHtlg-eS3Mc_7r_q7ND2E3tE7lDIuZGcwTHWDFUtjYzMx7plINyIxS1EtPpnPOye2yCTsZt1IiPg4X7vZNn1BCmnTEJQ8WqP9j7V2zyNPERFXh-HH_BiL6VUDdeFk10CBFodI3J05kNM1bPrfooyBFBp9OKOXr4oIT8fn-oAzFqp6ij4sG5XQcroxhvTeHOSO3EH8QTQKKbsIiJtVLEwG9Rh6ybzOvGx7h-vrg58rVfg0ITVMr1GFVbGfNFoi4MOQWMVNviwxZL-761ky8r2Z9hNb0YzHIrr0wlpm-yw5aE5ofI1nD0pFy8ifUUW23m33W4fvZk6GQzVh2BKYHMbKgiJL8mu15XXUs6SM8YyVyeXYN68oOyYnPXw4Yc6TcA36CQ43AmQpmfX-rbZFnO2p6PEF_S3QV1s_3l_ZY-cl0C8rsls0oZ_Skc2Oa59nWvnzKHvG5ALzyAbFlxbsr9KNf_DTdXPWP7-bvJpw0GGo8-4mI6w5Kl8USnQHncWg1RDnDSVg19sSIDT04QDJe8c3GEOtx3NCVV4aus_LkUDde4HXBYB3OfuGuWPgrpDIIyu6BQdC6RFXN1V0LOQAnqElgZzWQlSUCr-b9uIOpgxOx8dmrTMCFWfEUc8gubT6du5p3pwaPj64y3J2em6g-wW4h1EUzrnnyFc5zZGsXJfk0jrA_SbGL_7Zg6R5jkUzqA1YPObnPlywIQQtuuRqkKbk6bUKnhGT-vU0pfdcYwI9XOPJJdwtwkAUXUcMOrL-7nBXZKSaOrD2zvJkmZWK7MPHsYUwUznKyzMggk0VPr6SlKQelXMD0lDvXt10DKHrxR6paZwW0hHN7C4VzRKFiOV3aLqw1fqZF0MXGAVBh56TkX3j7gewoNUR4a_FpCZRArT67m9CkM_prBbf8vK_ctOgVgteSVkqjj-NWfmwkGRGTwwAocgFXCQBwfHHjwXiYHkA-TYP84IIZ-r4el9Z4MoEIS103GujUIyMQqx41xP9aG4uQ2CpmAubgZEETlEmYNgRLU6o_Y5s-nhk08LLe5wWgRVXWMfhaF87AhnTlY-i1l65QH5C3NDBGebcwazvnqHZ42yv__7pPWWG_JLc7P6nWtrrz89x855u0HBc8xWKco1yRln2C-ZkjcGldIAS3yqtYo_OOAPGMYQYsLMzW2X25ZL7QZAhdo1mS-IWok1fD2_CZjo9N8a-O3KocbQO4WWyurZ_ZGnkBLT5MytR7QkqsCFeDB8zUE3BcgUMWq2OdcWn55ESYxRbD7cyRDql4DoA4GTlGkIy3gYJisySzgksCI8DpBBtVMy0qHHBBSKzU1aYEYU24Um4QPStnXsDrFK9UJf8tcWaG_LMbYFV8ahNTqiTsyf7PgqmzZLvewFtF5FxwutYq7iIT2McH7N8d2Fm3rLMUfQlXAtr00TsuTNgiFSMJa2bxSUiEzZdThWbbiSCZa7tJeNXrscEhYzi01l1WPnu7ZtPvoL_RwuKkAnix9YgRrqMGAkSyVWQLZi-YtHv2WlvTLcsEtK2Uf7GijZLhBf27dgmL_dRUIEM7rdmARUzIwXgpgYP52A4ZQQhTkKnTdW3_p4U_Mr7vcQiww0qOh4b0MU4LpynbCWBgF_A3qelNMOZWuFWna87U7c1K_KU1x6fbp0_1_2uS7azA_bfvzjvNO8Tsgfvs06HW4WoyXeH9Z-ZZu6YbOrWyc6glp3PheUQrq47DgXURtFGpLrSdCZPjC8_H6XJBJ2AULXOYBm7XnMbrAhTXt5_amWW8TVT-9n148yGs96sGzxuPBZjIPH8a1jkOuXVAaqUUgM9P82fH4nnEyJsU695Kn08ucbgQgCN305m8wH0t1ei16CdiCBce1vXq81nM9emltVLDSkHSOpRx8X4aiObe115Sm-J3DWSIfHKb6MD2G9fut-IXSzKYlKtY_o7gLGmYAsIK1pmnUWNVD47e1Ye-nKVIvwFtkX6PHMsY7HrUNartWXtMwa4jEJYSbpy_i0HhZpCZJt737Ipu2IG3cuE2FKsvs6Frug55T5wxbhnnoiOlq9H-CnwlPGmhZsrV4dgUZ6DSlUo7XvD9kJkgChGg63Xi2C0O2oVC18AiAcJEG7DSPSZcCLKO-Iqr5WJeWIBcteMncXOHlrPVpFD1kl-pCfvfZ2r8QiUmQlH0i9Q8_iOfp3-N569Z3ujmbWK_zv4fnlxn4Qt8Kp0ZJVGd7UG3qzd5SVjluy48yeqCvLVT2W9ChD1Adp2e43zp9SBrF1x9YB0d8Vr2-wXl2MUU6UUxzc0ylQfIKmsYnIJVszCUlc1qyfrB1uLAITmrHIR_aFCGAVw-Xm17UHG02yLairZbiNq3OQAP55_GKRRNe8iCPJWoIDMw5lA6gaBcTPoObFVlmSNXDXCO4uYVKSCWq3AWOhcPSDTErd1YwG0M2CHuye4cW2PwZMs1X97q7W7hHVh6_ADvxEF38vNAJbl7J6veh6yhGm93O0eChMbwhx21Nem5vPIAbNjlv8WGSSKBT9rUQmNKBxCSR_voTvIjUDTXVyfx68a4La_lbmAiAzFG9xoSnNkq68gRmdmXZPWljKOaHnfP4wf0Dlk-ACKM7R4ICAAsL1NJuhZGtPwJNfYRTMmZVksMe7hOfMDJX8cKyJXhcQXKLt7GoOLE7DV8APm_XE0rZgsHty5HWWDVHP_56Xxn9o2dP0-b-d2YNf0WMc9JEI5LWvQuyGpZ9vwW9mSb6Q4S5SguWjSCpc9xiPy0YOMoTFQPxHobeEjzzmoFnea9iZhL0dn9RL5AJkFwil0d6D3JaVGC5ROyRc-L6Ns25f2Mf_69oKl7nE7b6yx-k98uHIXN63kLBHuPivhbg9nW52wqiGkeDf2uOLjD6njm560t-bLuPqdPN-D1UyiVnbHSR3JPes_mGr1XSt4KyjzzoLp4GlZIgfbgzldey4Mo80xbY8o1cMTnJvRGAVgj0XOduL8q-ixsKX6YLaPS7upQ1-V_lf3Tz1auozJ1NJtmO5ns_FpCa3Ndqyr2u5BZEnWLFWLPnw56LHzePvAi8x7bc3jhrjh-3SzL-EPlfXoKkFcTuVhWvogf13g7EMTvmnSA0l7vkaNMNh42Lg0diVLEaCTgMsrIhWT1lq_MOEbkcqvOTtNtQwjYd2fOLkIgRB-53kjrmN51Tx5SC027jAY27hXznMnWT6JBbz1VFoN1AqzvovswDG94TXkUeSDGagXfCQvcT5nZeVEMcZWTlRLXnzBWgs90ULHNK04Q1TqPTYjFRfacsoEGYOOjPxe5yanriBot1EupCGAt9NTXU_HCGjDE8cuAfiuejXHb-bgO4FgYA60lgHDWKMAbWmbdcDK6z_zZix8UYeuSeMh4Au5qQU3nXO31fxdvVPz72mEnPlGS2txYHI0jDUXXPcvXJKR4k60bCNeUUbMCgQk0L-GP-UW4CI8XFHK0W1SCljuhHCz83jxIwjkKkF4w2-gFwMIt9JM32utdWYAaacwAfECmoT0ydV5D4CwrjvvTEj9ayxKYp9BWANGcmYcYGcq8Ry_tEIcE__NzNdQUaLFcjifHI-QEf0SY77t3IK2pUKmM5a_iPQTT6plgZ4W6k_QXtX0ttDOdDYFL5PfbHASCevDXrc4hTaOdipLb6JecM9pm5YPI2QKsDqCoEJHkFXS17wbBnLj3oEnKmNjwYPgqUClMOFT09sQmU1xEhEyGhpu8FqiAPqTnWeShyNcOyXyeVzGcI_s19SgGCbHLxh8kFeCEHyKjvIXreSyhbJMtYrV7tQIqBCZqi-RCPK5xYCaKaHYNVuAR-ANsEm_p7Dn_Hn9AfK1LT2BiDp5dgJX4jIYcYeY2K-L0npntLtL7EbeyxScYs2s8bqpsZWfw8G3Ur2yIyPLpi7G8dnDw2E5NrLGejfYzdPY3AI1_qy_bd3j3DwboSMA838xZRIUMBmpJTIbJhRvkIDMkBVEyZKivfvfYPkqd7JtOYQVgKyg1emqVqMixkm61jd_q0cT14r-XLvmv1VE4Zw7EWACJcNeopACuZ4ArMP3xSs7z6qFstGXzTa-RUBhpoPFu0OaEcmf9IhfqiZwORtabGm_qw1Dm5YmSxzLZvOH6lfjSr-ITs8xYf7pxZcYMttPaHZnEoLQboCgSCNhNeygbC7Bb7SDwbTKXFiQFk9xdRHK3XqHkoL8v2RbaL5mGT2b1yC7sEl0geQLc7oa20-O3fexOBH2BicRqDSZEMnipLaNjM3XS8xPJ8g4tWHgZ0gjv4uHQdmn_3rAjsJ4k5hXtP-JiemmWAfDJpeajd2j0Gv_S_OclAgvhaNJkMgD05dVqN0F2b3wBtoydfR1EMxhsN1RcjU-aJZRcEccD60dmdYRacOh-JYZMmy5xJLPmMa5YhZkwGWh8FHSQO3WmlOM645eecP4DGj3a0B-4T6XQnJvYVuNEn6Pssm2ZDXwzMMIqkFy9tGpmXE8g0HYuQWpwNuGUh87YXOkH_y5ZOnwH7gr5BbsLppGD_f6jm3jzUYs1ZunFyGVHdKRmtJUo08hQeTWazJ-FQ5neDVFzQfv0X9xq3P3oKO5bhhwzRcDHrDU4vQf9dNtobJWXrBWlCsCEBDrQ9mS36wk-R7RC0NTKpE9nGVLVhZ73O1epdt0GPF9bUGeNoooto98c7knwMQXnXa7YZluiw4BcWRDcmhagP7c56vhZBOOAvmi1XJJUJdNLpr0VD_P_0gBt3A9a7eTMY7mh0Zut2NJ-bIsvFIPAezD1njFTvRggpi05ma2C3oWEZbjLKjFxLv0skL3eExHNhg60nbot7MiUvsNSA97XhcOLb4h80E_klFhJBZWtrqmcE4bfqt25NWG2MR6w8GA8qj7vUu9nAgS8TZi0-KYiV-UWc6435MGn-I5-5Wlhij9uAWGJNMFLGcYXbjLLdvU97ow--8im038wEGZxlK_balnEfLKN5zzc5ZRO6sdQq1U11xHh9T0W6lQ2dUl7QdcDWDXhs6ScvaRvotT5hHzFJRueYt3r2Tpb_LMHpY-flP4lT2JuqKm3pwIXfTK2nah0F2wgd7YKcUKCTIf_BhpU3DYGdO6k2cTHw956UTquCSmiERLDt8rwbktxfbNnoH6OQgmqj7KQcyf-9_Ag8tj6Da21bdFEZ5eB_1Q888hOHqZwsN8ypEK9fEibIQd9uylDEzIJHRVazqfXWBcIstOIDZyrPvp_wv-tihLYTCTHVzxYbfnrX-SJRvM-KXiOi0jAx-p5s8ohDmoVuWj0UwPz1QufxkIlDKxmzIa25SqML0lfuJG-gV7fKjQ-P1pVtjfcx654O2MW6KQexxMkEwz8MBj-RM3aJ0gTIuTpP08OmhBAi7MlwpOyGJvbC7_WiU5rsxn1TZ4ViRMabd0wmYL_MFg_Wast-327xGDmelyjuhTlPZeAKsHcKKmcF2eBaKxtVsvWNBLTB5oe0QeucnATs1RRP-tPBaP_zKwgJu8WSpGvfAj4_W8mBtrEnXNlsmS9uQ_kDWcRfsV8l5gxgerghtmYBa5_-SO3s8Jnm_xhKdbur68IX288RUoqVVpAZADQYWcbdXg44nSM_827BfIXxboW6IlyyNhJBHloqpdeD5ftyltuc4j5Sq-z5_NsUx-46-RAcVGpnwwtM9mAT27ThI2P8h4Lr-Zj1g8x3juvMvqT4KBAHt8tZrXpsBp5O84_oa6rfNLY7tbk-1FAQ7Ur7OrCnxivhsR94Qes2-Hp5Md-utr6a6_h74P2EIeVrJkdsas33nGPUP2ilMjZkh_xYj6LNwnrhnA1ri15KXL26vz7WgylEMCtY1EZPBzl0mWF1ke81xtLn0WxXZ8pB8C9gq5aVpLV1PnmgXFQVIB90MuuVjF37vNsHM_yomX1GpMgfXVuJqWRC_lLnnYXF5l8G6yF1wh9cAWjPok3CIExJSVVk2q1SqVbloPmemfic-jSuWKrwE1GXyxb-fiJrQFnaEYT-zajB0vjweZA3ABjpYqjvOeRLwQBshu_l3t0CvQABUGl_ZaOmVb8cAaWP3dcGywKmSLjltd8ctOFiwJsp69j23B9tn9fDhFTb85RaewrYKzh2TK8E4Q1EFocIc8L858croOsWdCW4XG1B2nzohlegrBijVfEZ_gp6mbtvdrU7X2O1Q8fL2Jk8vtVmfWvy8vd4j7gozrqQvDjcFqJVQOPISD4ybhcAl2qw4ouYG4-TgBm0pzVViRWGQkMIOPtv0D-OOpOFIGfLAHX5EOcYvkgeA4A5UlgLZ36Yie3EHf1sQVvkspEdsyU04UJ5XtnO2DopBKKCt6LtuVtRrAGLRAsGagHbP3q4TaggPwnC7qYdII0QseZn7ExxPtX2XqQNqpTrO3aoI5vgfqr0DTxnS5pazlxLR4MRQMNOmZMVRMaPR21crDDwW3kWQHxGjfWnyHJjXP4gt-eZlTVVqBohpOExtQYnr5KwCenyy9OgeJR4720Hl_npwsYPi7zFNHS2Gcfgn3c5c3s93fK5vNmSxgR7ezpyRo-NPuIFWntY2phCbk3HV7TF2EspqM67oHoprFQOly7jyO1H-EnNGjeTD3mNA0jXkJi8_Z4JaOj1Bws-Z2ieEW8YReKoGUG3hV10bXhioh3P7p6-IW7gokojPDNO1SKkHiVS_-yZQPmF3ef9MovvviZrbtTQW_t6CKW2H3xMjrJxAdyu85PEZ9XQuGff8Cr4GlLPkuAVhSRvV0vPlhtlTd1QaWNTaqdwfXKlbf9-Ir7fwqsxzDzwLTuobPa4ts-u8-rOncNBCXw21kMhoDSpe6CRDXF4g69PxeImbInj143y_bcKcOsC4iBtccemJmMk0Tx0LRzjwOw3FAy9MAwgi9_GE3y1YIEzRmVw4rCydVT5T8MXjdynp3HWjPonpFZTKKl3AVCyfS9SVD9JdrLVVfX38MRGQrGo2fZHHlYhtIjDh0SnuzyBpMayqfhDTgZcveUjKTLow0ZZjexfY9yQXgllLTF1xZEY3DjpGZQXOttW8Ivh_1C5Hr5F2CIQDMb7DIPpQ3-XaHAb1nC_0n-aKGl5KUdP9cvjarfnpyl7gxDfuYUjappR8lXbrGMsuyTPy9IGhlCuKKrqvuEzM_obf5j6J4NCwvk0gtDMFHo-bPSVeDWLI2BI6sdq_d8OUMwZZvCu7C8a-7q5nPjN2PSxPfGScPKUpKVa4--bpJl9NWwyvyaC9fwZa-9qHWrLm2es3KvcUCdQnsbgkoyG1p0VdYwDjb7Dx4fA_MwKaxkwdcKde1FMqQVVNEgWCPftAiiKwRWylcLnUFrxSjZawhT3Zn1K6XTIANhzP8WjA-VtPtO4VO_jrn3A9jCizgVQ2G1gxm_aD-1o8fP4HnaSamf0xavfSedelsjKcoaODNY6jG-ufrcqVAixuZ2ki9bT8BExNtnAhzw1vJDg_3Mg--sKyyY0TFXCD-8xxWFP_OUnRbEfsz_9vQUkwWvR0FW1Me_CsDK2-cOMKrLAeNnV6IblSnHW5HuEXYKdI5bRxbNQmOo1rFGeRMpYQSnSA1FcMt8S63EOdREYMMDKBXrgXu8EAQu2IPKBNUp7UulLOSxJWNP_PYHXCdFD8jByld5aPovDCbQhjXh62hkhhRWTRMV08ZUZeRjvZmbOb3-fa-YwMWsyvyfAkQYFKBVII_zB95hp7u1T-G_-0vcMjB9Xt0gm7s6W6zfCSwzIc10RCHxtJkWMLe1rEZDjULFVW4kIDrIPG-ObcEx2sc5Tppk7FHNPl_O99ol4IH-Es7r_l_js21Rvslg42MS2VDZz4umqIlHtb4cxu7wJt5Mmy45tU-P0Ekr4Errg7LEUeJpwcPCGq-qARLQK_CJ14TOsnfPN4CD9kiwwBU-MZRspLtFvY-fpfnK86GwD9Nj0HsFQrIszCTdqDKilhbx3paBcaHzUF3jFsJ78vKWaBdj2JhTq1pwzZoKbjbBWpef1Lk9o4jGt24dHukBAP9DSE9SrQufHJKhjv0NNTIIPO8Uo5z5FrmIPyT6g6KED2BHJMZZ2Vzq0OtjDBffdZ2B21Aa7P8iiMctYg1TcrFCCrpx_6MiW8kXwMU7JWyDSS8gN3e9llJMl6aQTK8MHutA8AiKs47VnLBt_5UAerdITOOvWGcrB9gFG_od0OKIiygYLNgW3N77Wdb8w1bUxByYDhCLPij0AsmcA6jWKRwyX14EwrbMMRmf9oaDH8YNjah1_5m1rwo3SPmIh8QREE4WD0fMLURQAbXBxGYZkjHireqXyFW-OUNhgIUQUfHI3EmWjp95dWUYC5stOwgIUP7DWrAXadprTL7GixMaiPnkSD0fzIgJ9f3ETr9g5UTiNq7H4-ztLepT-wZUfRPCry1bCyNZDuUH-bU-ut13Y22BX3TG4j9NhSvs6C-Oe8suM8o25m1KYnQ5EW_wIFteYp9EFBLK9jdBss5eoe0HYmx0TOveS86tLdGVHv341mwoyqPNrOTS-KLPw9vK2KyThSJ8TigzOxdK-ZvUZP5oaQzEHGrD5BAsKNTak1Jne3XOoW-DIbriNYsWMLOVtd0U-zkNXZNTLA-Yy1dtQoVMDtHAibk4-8NFniPzDoJ30qxqKbBbzeW4TtRnMgGFbEFpThOax1rWQfBBEfjzGo4Qh5Ih9NSYX_qsnS7wkNUpKvzHFhXEsM5gjM6_LQpT-yqlC953v_qWxYBAkvPUQgMQaAIrkWZoTUaLHyJpfGzcn9AvcdQ0hChGbunV5Dapd3KvdC1aZmCdhzHsQm9-x5z_i_Jolckn5JYuw13olFgl2V6dtai0znNgpXzSbddgddF289Z0PoCWS73PlplSqysewzJyy2qkdJN-vhp7u2mbwV-RD2IKahDFtSgINZQyAJH-7PycdrEqz1v8vhUJeiayLevuiHk-AfPzBq5hPMmI_fzScO5-26LCPHlJ97GBMpqb7H001pNY-Nf_02sg_JISZWCgkfZnV64XTC-9Lu7PKEwz--AsU0vflJYbroNBVkq582tmyv8TYD1lhLmTW4Nfy3GPnBJsX6E4EujVyrKPRLvJeW-t2zttOqyVGG9sz_p05mlvI2aYaWNYcY04G8eQBb0NdbYiXFLN-_KIZbbGlL--enqal-qbj0sjE7YGfE9ox98-Lr7nsmvwhuLTfRdZgvspfGmjluPBWkgUWVyPxZgWKshyiOJmXVaeXh03IF8ZPaiWzR8lJGH20SrtcH92j3SoBc6OgetjZC8eWUT11jOMsJmVg_9R0Pz3cDLnA8MJSt1_Puip5n8ETt2QVOhlKGgG0YoHvPqRrVLbIJ5p_hJkV4qECaIO-eXpELphGWP_SZm88368OQS9rqWSwaFBFZ21rmvT9XoX4KcZTwg6SK1-FjUhNdq_cstyMLlUnHzFsOm1fwk9U2JvriBO8c7XzbjCBjMEhyhUOm43DLWU_9POA0JkFkvZl7tnKPQn42a0aj5iDEUiS99kO7qFk_2_dk-x_478Fvy_vyLC-iuJgDQlQRhUXUkG8WiF7CvxM0UGvaAGGi50OTOMW5BdhQGcIklaZA6mHC7FFMJKu-xwJzg3GLjdlqOqJZcZRNhm9Ipoqkpwwmq8y0X-IvK8yxAKLJzYkXHoN5pSBadldEzOfEAwEeMpGuKyRaTfss_H0roSgbwyDxGJ0denTz6HVo_pyMa9EeDMbmiBQrJLqQIXdF6arOZfLW6Doyex9pvLSNG8GVYHfGCsZTiVF1sSPysJC6zvuIh7xGaaJIAWvxBmmhdRIv1qkXn8AdVAt5MV1Q3EXsQLBmUKJg5LMlIlg_Zm_4tsA3lLNCv2i3S37KWSDv8zgF6CqX_3micYb97GqV4ryJAqGFCSWFOJ1csM0iliuAn-sTgQxG1QE6IEPp0BBntZgFFHYIz40vqAEznEmgSh_ODvRWmrGWFwpTagvANXjBpFbr-ELciBwFlzRiNpYaq0q6-cFBPXEITMGpggmy2zBCWsdiDoy0G2pIuGzmqiofqedDwPdNwmU042dc7WUy_0SByljY7FZ_utICOwMMWh2af4Vx2so6FVAKSpEG6RWqTpCI7napJT6MoeGLYUR8x30QrsbMBEtf1Oy68J7sfdiMP7r-_JH7y_zCeNy08qIxWPGe1kIUdrsfsCQcFUYYpz7nqCsFHHjWXxhPPtOQcxJ9lW4IfWnE5ORZpmMskvt4uh-SbcKkbLoCzshP33EXv-VFaN62utsIcxcfgWxpNdnEYjK3awunISCKYwqYA3s1-A2_mTx0NvAPniz76r-5tXjnybnTDpeALQBlnj7ejIMRKdup3C9FslEnv-zgcOpISR444FAlOR-0SlK7mhVLd6X4P7dtkMKmzb3bqLJ0R0rP8KSX8sccPiTb2Qi9QLS04SwQQI0c-6gF_CP_b4d4w6KMJmJLQQSoAVh8yvtPm3XapR4vQ-YiuSzJVs9D0HJIlZAvcnTxj8I0jxlUlkyX_AqskzlP18z6XGmG9MW_N5rojTHvWxbSmNpcnLW0CPCl_5z37s1Q5OEYjLCdsDPUsLzdxSJh76-9BgWlGJwzlXUx9dYSSjdarpxxbELYnHd6VzuSLyA2MKRnHrwnpaKvuDDpTJHVQY43jsdqgmu_5LdRC3VDHBy0vN7prsbws8VYACvUnYtkbG5WwqIORQ_Uk_K3E3NpIyg8qzJLR_zuCSUAl4ePErEYx99r4jB1UjGtpWQiRMccrU53VPGteEQcPJfjqqi1mQppG1CCCaCdzNmR5M8AASOxT-WP9w6U8GLC8vAkUmVTd48fOLIspqPxRzbk-FdCR-p6obJ7JeiRwgXlgThwVlLqJwBxj0ro5SY6ZolJ--eA3WkroWMHbm8HA_WCxmSY8eP3fRfl85ebeH6laqnQzdWm28Nhsn0C_zHouyWobpS_H6dCOPjvNtVrgKvrSt4jRfa7_Kv5ig_l2OrsQZ_xieW3UcaBPmOW5CxQwd1R_aKrbAVZy4s0dgepBNYD6YlWfnZLNvWpsL4RGBUxGxQXxN4dMxo9E83OwaGxmE-j8X62LwLWz09xL_hvavXz5IJuRiXH33kdfSHVMuOhzLOE-0j7kahKUTKcK_BVizcXVLayyKPnxWqpuS0Mb6ewMcsUHDupcLWN_3cerQkkld671SZIlQgsGGYkp5t89hnc69dmkTN0psr_ZTDOnJ9uMTx9Fwv6rO3J7e-Kq_5wDsryj82BCQ3XlfpRrRJZns__1RyN5aOgCDY-BnBmuhf4eGvd1T754cy4xG1-7apOdjOe4Z0VtHi17gyVWnxFHO_ghARHBhcECKoU_2fXRQcOeiCEz5gxIz9-fq7tSUGdXeIJiSA7ueepnW-jqhUfCwUetCRORgN0U874QaDOs3Kl3jzPYfr3lLb41kZnKrd9nwfNcr0q9tvECpXrmDNAJQnV4HaOyx99hixq9LhBx-_PTbShBa1s_8MUVatRjmrwGxe_aj4oRQrCmD21FlRKf78ShGb_68hcDUPVSBBkhjlS0p6GWkSmKyemIG1y0PzS6BAZ_B27y7LKHE10Xj4hrACqKMI7XGtL3ZtaOzbFb2Se8tliZyIHgGOXTZB2BrbBFnUwOLDbsXLop62J5ES6SuKYWZU1FI5d28pVpjHrmRkKtGDfLDL3Ey9BRjTtspk8-mPfRJXI8EgdwSYMalo6ILZxZuMOqgKyYBhbABZxo8_ZAwxftaDwjI7edXYMTV-GzMcKh492a53n6zAYOLKNiS6pH2c3gPrQrACexQQZZJIn6Xmld6hG5NNwCbxvn6Is8a17g9YKhpbNAz4qL5UF72zffZLu3u5tMF8mWBqf-JBYf-q3UomTyHNuMMt_I8Bn2E1m_9Cfd1kXFDrJxRPmXnS1Df3mgyOqLfDwWVgo30_K44oe5RzppHHaz6KuW1CAmAVLT1EqqVYEAqL5cepo38VcnVMj5a3RBXey12LRIE4gCecmI6ph8ScF0v7j_U_UZKSmlCSnNl8MEoy-mAe6LgRHhzR199jgNud370wDw82_vFt6mlanMPOvVWJ4Wz6e2tMZCWQnDG7I9yhdWWC2gNcnH_BX-xbohMzo7SZ2o-lmwBk9QqQ9A-ZzuMkaRdlJlQgHIpKX6KHD8ocXDBZwn0nFc5Ey14TLtZp8fHzqPtxDZ2iA0p8JS6eBB33x2StputNGWPl4cc24gKVsVGGdwhACFfwr75E0sr6DiG6w3JRR0-L6FIgTK36hiVsH8vNuyHw5HrwrFpli1QxnFER9ywFV_3ML0c2scgulS4G-FkbUfNuYP93m2APMJQtx0UxyrOXHby9Dnn6yJ1nOnEhZN3Ju-Kvj-Ot2Y-1J2kcA7-mPTqV7flOnY7FSXEneSauY6UN1sYhIll5RteMfv7diGKHMGvnfWYTbKRVtJCQZObCjFD4KCOhiM94-u71Y6FTUt9bGMmdy9PCUGYt4XrCoamZRxs80dNpYLtMo9l7uXI8OKExTIHy1FBip1-2dQFzKwjODYIOkUYetRgeKGYCZartWreNrQLHCaVltZrZbp3_zfTyZ0xfC7wwjdVlH1L8PqL6jimqxMmaG18YnpJek7azpBjCZhTFWGTbXbtuA4t1RTOVTsTMtTb7m0hH77sZVUzwsOPXJs5Y9gQ0Yg30g6b5nsdndHx9a5dkGXrSo0ZlPk1teR5awL3KuFh1ZAgrejPev0nlAm6ETHgPKB7S45VXhrtS8TdMuO8_hPyH5_oj2W3URxXAYsLlKvwCK3rcgxnAGeK0r0eTcgAS9T_rw-45Cxgy16faC1tJgX4Zk7PR0rAzj3XMXQNkDLPMTNHaynQJhs5OGLlEmwRD_mRN9f4jKe-GDGRqmASEhwKeHoEcf4GOK-hpk2IqqJ3mfHyzQbFeTcF5vRRKef_kryYa2WOWy73a8vZtV66zbdQY5LJ2nJ77QmaT17mzDUxskn86qzmUbFWlKaoSwa9Ug2Azh9Hny88joh0vIqlK79jszv3L_XsZfRW_7epleeiuGWYfF9pQYO0UmHl1I7EOoK2Vn_XsJ_BTrItX-HM2lTpaXndlj55_5ZWCwPIyX-Q4H9mxkE7YxHv5OEdN_yVGfuHpnvafCYRxszKIp2QWw4dCXDcOhqQe7dtOnRmHCl5ViwkJoMA3v2YSEfOOmo3pxHVO3OtzhWYF13BfdNp4AMPYNBEK00yJSHezPKmsHAohdH1Y8SFkT8PmydORJm9R7xeQ5vA8BFpEpeZQuDxY275-ltz_um8qDDyjjqAT0lKrrqmid_ZiX9BHnbkQTe0eNBd0JNtchHLe7AoKFkTJIu8XlS6Xt88lBSQh60xVXXn8_9_MIFu5dNOFXTPl_T9vRKJ7PcyCZsoZNDO6R8MvU0Ba4yfpUV8N8vrNtpoArc_zsXyVBgxtsqFMIpT0bl23tjsWxKscTl31BqPIA1X7xuEAn_jck-ymGXK8KIlMrplYl_u8mayn-cOjUwEORu8kj6YQG50izsqoDOixwnqu8T58y-R8parp5FEtotvC1rGRdeX7pVXW22YfdtoP6tX8MV0mK-PPnlBRDHGhmPMbzdC11u5Ynq-n4qArmUKEyOOWcoi_x3LiNlo-U6CHMtNqBtmhxvemjWW9j__as1yMFy7IH3dXFtq1aJMZ05X-xGJuIxgwX3UDcpeN0JV16utgzUrilPRq7TLdm7aeUebYwAf4ip-s89IdiYr8SqJA10uRght2tV9-zGTLlMHXnz-9E6oHN8q-tJMMY2s7V9AmGHzIpCiDvG8rlAeQF2XJ6r1GKAAD1AAOkrSCEHA6cFuw_BD3WJZhHDKZPdBGi29flhrqjssFFGlnVZ5aUHPZfX_4rbfb5WGeVIR1FUQIjMwOSE8ar50uDnYY8rnSOog7QldxH352OmtYnd5pfIMjtJZaerIi8X81qHAvZ2Xl3u2SQjFojtiimATkUaOjO_UO5nCi_i-ZFlBaq4rvdtyJu50YAEx3GUvijvhO_M1mkcGbMORlQnMGW41Gx08bqThllepb2-1_5x1xPyJ9c6sE8fTGctiTTJjXJDr1JC214C4knZvdlJinZiAZCrFSryGhGzMfXP4BbwacswiGJKaS4rW4fMQVTx2OPE-ec_DjpcT5tUebMtawZwXV17TkyrC6Kh_K_28qT1GD3TJb_NihiXJoSeMDu4kIQ7Mhjv6N6p5YDHzJ_IGKL08Oz-U8MZdxdEjrjuAGftIkH0ZR36dZXQxkkhhzNVbLKXDvHIfnQ8BkOp6wIBFV05PSXuefAkRLE0MPzuXoBx5r_8IMrXqRljXpNPTXKkPmv8UZe1-mcnxkQ3CKUbn-A6lF5wd3uHcIscOe4zT27_PDlzgV5N3Ppb-oQDOMqz';
@@ -591,10 +719,17 @@ function tkPlace_(rows, me) {
   const c = rows.filter(r => !r.hide && r.end === me.end), t = c.filter(r => r.code === me.code);
   return { all: f(''), mon: f(tkMon_(me.at)), town: [t.filter(r => r[v] > me[v]).length + 1, t.length], long: me.end ? null : [c.filter(r => r.m > me.m).length + 1, c.length] };
 }
+// 店の名前は14文字まで（Code.gs の name_ は10文字まで）。きまりは同じ：10文字ずつずらして、全部が通るかを見る
+function tkName_(v) {
+  const n = String(v == null ? '' : v).slice(0, 60).normalize('NFKC').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e<>"'`\\]/g, '').replace(/\s+/g, ' ').trim(), a = Array.from(n);
+  if (!a.length || a.length > 14) return null; if (a.length <= 10) return name_(n);
+  const low = n.toLowerCase().replace(/[\s・._\-ー~*]/g, ''); if (/\d{4,}/.test(n) || /\d+[-ー]\d+/.test(n)) return null;
+  return NG1.indexOf(low) >= 0 || NG.some(w => low.indexOf(w) >= 0) ? null : n;
+}
 function shopPost_(b) {
   const c = CacheService.getScriptCache(), now = Date.now(), mk = 'tk:n' + Math.floor(now / 60000), cnt = Number(c.get(mk) || 0); if (cnt >= 40) return { ok: false, e: 'いま混みあっています。少し待ってから、もう一度押してください' }; c.put(mk, String(cnt + 1), 120);
   if (b.v !== TK1.ver) return { ok: false, k: 'ver', e: 'ゲームが新しくなっています。ページを読みこみ直してから、もう一度押してください' };
-  const end = !!b.end, shop = name_(b.shop), own = b.own ? name_(b.own) : '';
+  const end = !!b.end, shop = tkName_(b.shop), own = b.own ? name_(b.own) : '';
   if (end && (!shop || tkReal_(shop))) return { ok: false, k: 'shop', e: 'その店の名前は、番付には使えません。べつの名前にしてください' };
   if (own === null || (own && (tkReal_(own) || (!end && tkShopish_(own))))) return { ok: false, k: 'own', e: end || own === null || tkReal_(own) ? 'その店主の名前は、番付には使えません。べつの名前にしてください' : '店主の名前に、店の名前のような字は使えません' };
   const r = b.row, i = b.ri, bad = d => ({ ok: false, k: 'log', d: d, e: 'この店の記録は、番付にのせられませんでした' });
