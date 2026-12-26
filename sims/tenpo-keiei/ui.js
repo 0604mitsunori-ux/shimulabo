@@ -1,7 +1,7 @@
 // この店、あと3ヶ月でつぶれます。— 画面の流れ（題名 → 開店のしたく → 毎月 → 閉店／10年）
 import * as D from './data.js'; import * as G from './engine.js'; import { EVENTS } from './events.js'; import { whatif, ym } from './whatif.js'; import { sfx } from './sfx.js';
 import { $, $$, esc, n0, yen, sgn, man, pct, last, cl, dateOf, PT, FACE, ownerFace, staffFace, cash0, cashChart, CH } from './u.js';
-import * as P from './pages.js';
+import * as P from './pages.js'; import * as BZ from './rank.js';
 const U = { scr: 'title', tab: 'now', open: null, vend: null, redo: 0, ph: 'map', w: 'near', loan: {}, busy: 0, set: null, fast: 0 }, KEY = 'tk1', Q = new URLSearchParams(location.search);
 let S = null, C = null, V = null, seen = {};
 const SNOW = ['北海道', '青森', '岩手', '秋田', '山形', '新潟', '富山', '石川', '福井', '長野', '福島'];
@@ -56,11 +56,11 @@ function hud() {
   $('#hud').innerHTML = `<dl><dt>先月のお客さん</dt><dd>${n0(a.served)}<i>人</i></dd>${df(a.served, b?.served, '人')}</dl><dl><dt>売上</dt><dd>${n0(a.sales)}<i>円</i></dd>${df(a.sales, b?.sales, '円')}</dl><dl><dt>1日に</dt><dd>${n0(day(a))}<i>人</i></dd>${df(day(a), b && day(b), '人')}</dl><dl><dt>店の込みぐあい</dt><dd>${n0(Math.min(a.load, 9.99) * 100)}<i>%</i></dd><small class="${a.load > 1 ? 'r' : ''}">${a.load > 1 ? `${n0(a.lost)}人が帰った` : a.load < .3 ? 'がらがら' : a.load < .7 ? '余裕がある' : 'にぎやか'}</small></dl>`;
 }
 function drawTitle(dk) {
-  const sv = load(1); $('#plate').textContent = '';
+  const sv = load(1), en = sv ? null : lastEnd(); $('#plate').textContent = '';
   dk.innerHTML = `<div class="pg ttl"><span class="tag">ラーメン店編</span><h1>この店、あと<b>3</b>ヶ月で<br>つぶれます。</h1>
 <p>日本の1,892の街から場所を選んで、ラーメン店を開きます。だれを雇うか。いくらで売るか。だれに集客をたのむか。毎月決めて、10年つづけてください。</p>
 <p>通帳が0円を下回ったまま3か月たつと、倒産です。</p>
-<div class="bt">${sv ? `<button class="go" data-a="cont">つづきから　<span class="nw">${esc(sv.S.cfg.name)}</span><span class="nw">（${sv.S.m + 1 > 12 ? `${Math.floor(sv.S.m / 12) + 1}年目` : `${sv.S.m + 1}か月目`}）</span></button><button class="sub" data-a="setup">新しく店を開く</button>` : `<button class="go" data-a="setup">街をえらんで、店を開く</button>`}<button class="sub" data-a="auto">おまかせで開店する</button></div>
+<div class="bt">${sv ? `<button class="go" data-a="cont">つづきから　<span class="nw">${esc(sv.S.cfg.name)}</span><span class="nw">（${sv.S.m + 1 > 12 ? `${Math.floor(sv.S.m / 12) + 1}年目` : `${sv.S.m + 1}か月目`}）</span></button><button class="sub" data-a="setup">新しく店を開く</button>` : `<button class="go" data-a="setup">街をえらんで、店を開く</button>`}<button class="sub" data-a="auto">おまかせで開店する</button><button class="sub" data-a="bz|title">みんなの番付を見る</button>${en ? `<button class="sub" data-a="last">前の店「${esc(en.S.cfg.name)}」の結果を見る</button>` : ''}</div>
 <ul class="adv"><li><span>人口・家賃・時給は、国の統計がもと。家賃は推計です。</span></li><li><span>集客は16種類。地図・検索・AI・SNS・広告・チラシ。</span></li><li><span>つぶれたら「何をしておけばよかったか」を、同じ運のまま計算し直して見せます。</span></li></ul>
 <p class="le">1回 10〜30分。とちゅうで閉じても、この端末に残ります。登場する会社・店・人は、すべて架空です。</p><a class="sl" href="../../ato3kagetsu/">特設ページを見る</a>${(r => r ? `<h2 style="margin-top:26px">あなたの記録</h2>${r}` : '')(recHtml(3))}</div>`;
 }
@@ -134,7 +134,8 @@ function recHtml(k) {
   return L.length ? `<ol class="rk">${L.slice(0, k).map(row).join('')}${me >= k ? row(L[me], me) : ''}</ol>` : '';
 }
 /* ── 終わり ── */
-function over() { U.scr = 'over'; ga('ato3_over', { why: S.over.why, months: S.m, sales: Math.round(G.yearSales(S) / 1e4) }); addRec(); shut(); shopState({ time: 'night', crowd: S.over.why === 'end' ? 1.2 : 0 }); sfx.play(S.over.why === 'end' ? 'good' : 'shut'); try { localStorage.removeItem(KEY); } catch (e) {} draw(1); scrollTo(0, 0); setTimeout(() => { const row = rowOf(S.cfg.code), W = whatif(S, row, prefOf(row)); U.wi = W; const e = $('#wi'); if (e) e.innerHTML = wiHtml(W); }, 700); }
+const lastEnd = () => { try { const x = JSON.parse(localStorage.getItem(KEY + 'e')); return x?.S?.over && x.S.v === 1 ? x : null; } catch (e) { return null; } }, keepEnd = () => { try { localStorage.setItem(KEY + 'e', JSON.stringify({ S, r: U.bz?.r })); } catch (e) {} };
+function over(again) { const s = S; U.scr = 'over'; U.wi = null; if (!again) { U.bz = null; ga('ato3_over', { why: S.over.why, months: S.m, sales: Math.round(G.yearSales(S) / 1e4) }); addRec(); keepEnd(); } shut(); shopState({ time: 'night', crowd: S.over.why === 'end' ? 1.2 : 0 }); sfx.play(S.over.why === 'end' ? 'good' : 'shut'); try { localStorage.removeItem(KEY); } catch (e) {} draw(1); scrollTo(0, 0); setTimeout(() => { if (S !== s) return; const row = rowOf(S.cfg.code), W = whatif(S, row, prefOf(row)); U.wi = W; const e = $('#wi'); if (e) e.innerHTML = wiHtml(W); }, 700); }
 function wiHtml(W) {
   const end = S.over.why === 'end'; if (!W.length) return '<li><i>・</i><div><p>判断を1つ変えただけでは、結果はほとんど変わりませんでした。場所や大きさなど、はじめの選び方から変えてみましょう。</p></div></li>';
   return W.map((w, i) => `<li><i>${i + 1}</i><div><p>${esc(w.t)}</p><b>${end ? `通帳の残りが ${man(w.cash)}` : w.end ? '10年、つぶれなかった' : `${ym(w.m - S.m)} 長くもった`}</b><small>${end ? `実際は${man(S.cash)}` : w.end ? `10年目の売上 ${man(w.ys)}` : `${ym(w.m)}で倒産（実際は${ym(S.m)}）`}</small></div></li>`).join('');
@@ -157,6 +158,7 @@ function drawOver(dk) {
   const W0 = money(S), end = S.over.why === 'end', ys = G.yearSales(S), tot = S.hist.reduce((a, b) => a + b.served, 0); $('#plate').textContent = `${dateOf(S.m - 1)}　${P.short(S.mk.name)}`;
   dk.innerHTML = `<div class="pg fin"><h1>${end ? `10年、のれんを<br>守りました。` : `${esc(S.cfg.name)}は、<br>${ym(S.m)}で閉店しました。`}</h1><p class="nz">${esc(S.mk.pref)} ${esc(P.short(S.mk.name))}・${D.LOCS[S.cfg.loc].n}・${S.shop.seats}席</p>
 ${end ? `<div style="margin-top:16px">10年目の売上</div><div class="huge">${n0(ys / 1e4)}<i>万円</i></div><p><b>「${RANK.find(r => ys >= r[0])[1]}」</b></p>` : `<div style="margin-top:16px">残った借金</div><div class="huge r">${n0(debtOf(S) / 1e4)}<i>万円</i></div>`}
+<div id="bzx">${BZ.box(S, U.bz || {})}</div>
 <div class="kv" style="margin-top:14px"><div>来たお客さん<b>${n0(tot)}人</b></div><div>最後の常連さん<b>${n0(S.fans)}人</b></div><div>いちばんの月<b>${man(Math.max(...S.hist.map(h => h.net)))}</b></div><div>通帳の残り<b class="${S.cash < 0 ? 'r' : ''}">${man(S.cash)}</b></div></div>
 ${end ? '' : (c => c.length ? `<h2>つぶれた理由</h2><ul class="why">${c.map(x => `<li>${x}</li>`).join('')}</ul>` : '')(causes(S, W0))}
 <h2>${end ? 'もし、1つだけ変えていたら' : '何をしておけば、よかったか'}</h2><p class="le">同じ街・同じ運のまま、判断を1つだけ変えて、最初から計算し直しました。</p><ul class="wi" id="wi">${U.wi ? wiHtml(U.wi) : '<li><i>…</i><div><p>計算し直しています</p></div></li>'}</ul>
@@ -167,15 +169,24 @@ ${end ? '' : (c => c.length ? `<h2>つぶれた理由</h2><ul class="why">${c.ma
 }
 /* ── 保存 ── */
 function save() { try { localStorage.setItem(KEY, JSON.stringify({ S })); } catch (e) {} }
+/* ── 番付にのせる ── */
+const bzPut = () => { const e = $('#bzx'); if (e) e.innerHTML = BZ.box(S, U.bz || {}); };
+async function bzSend() {
+  const q = U.bz ||= {}, s = S; if (q.st || q.r) return; q.shop = $('#bz_shop')?.value.trim() || ''; q.own = $('#bz_own').value.trim(); q.e = q.k = ''; q.st = 1; try { localStorage.setItem('tkown', q.own); } catch (e) {} bzPut();
+  const r = await BZ.submit(S, C, q.shop, q.own); q.st = 0; if (S !== s) return; if (r.ok) { q.r = r; keepEnd(); sfx.play('stamp'); setTimeout(() => sfx.play('good'), 260); ga('ato3_rank_send', { end: +(S.over.why === 'end'), rank: r.mon[0], on: r.mon[2] }); } else { q.e = r.e; q.k = r.k; sfx.play('shut'); ga('ato3_rank_error', { k: r.k || 'net' }); }
+  bzPut(); const b = $(r.ok ? '#bzx .go' : r.k === 'own' ? '#bz_own' : '#bz_shop, #bz_own'); b?.focus({ preventScroll: true }); $('#bzx').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+document.addEventListener('submit', e => { if (e.target.id === 'bzf') { e.preventDefault(); bzSend(); } });
 function load(peek) { try { const x = JSON.parse(localStorage.getItem(KEY)); if (!x?.S || x.S.v !== 1 || x.S.over) return null; if (!peek) S = x.S; return x; } catch (e) { return null; } }
-function start(cfg) { ga('ato3_start', { city: cfg.code, loc: cfg.loc, size: cfg.size, level: cfg.level }); const row = rowOf(cfg.code); S = G.newGame(cfg, row, prefOf(row)); U.tab = 'now'; U.open = U.vend = U.wi = null; U.scr = 'game'; hgKey = ''; shopState(); draw(1); scrollTo(0, 0); events(); }
+function start(cfg) { ga('ato3_start', { city: cfg.code, loc: cfg.loc, size: cfg.size, level: cfg.level }); const row = rowOf(cfg.code); S = G.newGame(cfg, row, prefOf(row)); U.tab = 'now'; U.open = U.vend = U.wi = U.bz = null; U.scr = 'game'; hgKey = ''; shopState(); draw(1); scrollTo(0, 0); events(); }
 const ABOUT = () => `<div class="sh"><div class="dlg" role="dialog"><h2>数字の出どころ</h2><ul><li>人口・昼の人口・年齢・ひとり暮らしの数・所得・飲食店の数・地価＝${esc(C.src)}</li><li>家賃は、地価からの推計です。市区町村ごとの地価は2008年の平均に、県ごとの2024年までの動きを掛けて出しました。${n0(C.rows.filter(r => r[15]).length)}の街は、地価そのものも推計です。</li><li>最低賃金は、令和8年度の県ごとの金額。毎年4%ずつ上がる設定です。</li></ul><h2>ゲームの設定（めやす）</h2><ul><li>店の前を通る人の数、集客の効き目、業者の腕、スタッフの力、出来事が起きる確率、AIで店を探す人の割合は、このゲームのために決めた数字です。実際の効果を約束するものではありません。</li><li>登場する会社・店・人物は、すべて架空です。</li></ul><p class="le" style="margin-top:14px">出典：統計ダッシュボード（https://dashboard.e-stat.go.jp/）のデータを加工して作成。このサービスは、統計ダッシュボードのAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。</p><p style="margin-top:16px"><button class="go" data-a="close" data-f style="width:100%">とじる</button></p></div></div>`;
 
+const towns = () => BZ.loadTowns(() => { const e = $('#t1'); if (e && U.set?.row) e.innerHTML = BZ.town(U.set.row[0]); });
 /* ── 操作 ── */
 const doAct = a => { const ok = G.act(S, a); if (ok) { save(); shopState(); } draw(); return ok; };
 const A = {
   snd() { sfx.toggle(); $('#snd').textContent = sfx.on ? '音あり' : '音なし'; }, about() { ov(ABOUT()); }, close() { shut(); if (S && U.scr === 'game' && S.ev.some(e => !e.sel)) events(); },
-  setup() { U.set = newSet(); U.scr = 'setup'; S = null; draw(1); }, cont() { load(); U.scr = 'game'; hgKey = ''; U.tab = 'now'; shopState(); draw(1); events(); },
+  setup() { U.set = newSet(); U.scr = 'setup'; S = null; draw(1); towns(); }, cont() { load(); U.scr = 'game'; hgKey = ''; U.tab = 'now'; shopState(); draw(1); events(); },
   auto() { const L = C.rows.filter(r => r[5] > 1.2e5 && r[5] < 9e5), s = U.set = newSet(); s.row = L[Math.floor(Math.random() * L.length)]; const pf = prefOf(s.row); let b = null; for (const loc of ['shotengai', 'jutaku', 'road']) { const size = loc === 'road' ? 'l' : 'm', o = G.outlook({ who: 'shugyo', loc, size, level: 1, loan: 9e6, menu: 'shoyu', name: 'x' }, s.row, pf); if (!b || o.net > b.net) b = { loc, size, net: o.net }; } s.loc = b.loc; s.size = b.size; s.mk = G.market(s.row, pf, s.loc); start(P.setupCfg(s)); },
   pref(i) { U.set.pref = +i; U.set.more = 0; draw(); $('.cl')?.scrollIntoView({ block: 'nearest' }); }, more() { U.set.more = 1; draw(); },
   city(c) { const s = U.set; s.row = rowOf(c); s.loan = s.price = null; draw(); setupState(); $('#cc')?.scrollIntoView({ block: 'end', behavior: 'smooth' }); },
@@ -192,20 +203,22 @@ const A = {
   pol(k, v) { doAct(['pol', k, v === 'off' ? null : k === 'acct' ? +v : v]); }, step(k, d) { const o = S.pol, lim = { od: [0, 7], week: [1, 7], offer: [G.minNow(S), 3000] }[k]; doAct(['pol', k, cl(o[k] + +d, ...lim)]); },
   take(id) { if (doAct(['take', id])) { sfx.play('good'); say('今月から来てくれる。'); } }, raise(id, y) { if (doAct(['raise', id, +y])) say('「ありがとうございます！」'); }, fire(id) { const s = S.staff.find(s => s.id === id); if (U.fire !== id) { U.fire = id; return say(`${s.name}さんにやめてもらうなら、もう一度押す`, 'r'); } U.fire = null; doAct(['fire', id]); },
   eq(k) { if (doAct(['eq', k])) { sfx.play('stamp'); say(`${D.EQUIP[k].n}：すませた。`); } }, loan(k) { const m = G.loanMax(S, k), v = U.loan[k] == null ? m : Math.min(m, U.loan[k]); if (doAct(['loan', k, v])) { sfx.play('coin'); say(`${man(v)}が、通帳に入った。`); } U.loan[k] = null; draw(); hgKey = ''; notice(); },
-  share(how) { const ys = G.yearSales(S), u = 'https://shimulabo.com/ato3kagetsu/', t = `${P.short(S.mk.name)}（${S.mk.pref}）で「${S.cfg.name}」を開いたら、${S.over.why === 'end' ? `10年つづいて「${RANK.find(r => ys >= r[0])[1]}」になりました。10年目の売上 ${man(ys)}。` : `${ym(S.m)}でつぶれました。残った借金 ${man(debtOf(S))}。`}\n#この店あと3ヶ月でつぶれます`; ga('share', { method: how, content_type: 'sim', item_id: 'tenpo-keiei' }); if (how === 'x') return void window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(t + '\n') + '&url=' + encodeURIComponent(u), '_blank', 'noopener'); navigator.clipboard?.writeText(t + '\n' + u).then(() => say('コピーしました'), () => say('コピーできませんでした', 'r')); },
+  bz(from) { ov(BZ.VIEW); sfx.play('print'); ga('ato3_rank_open', { from }); const r = from === 'mine' && U.bz?.r; BZ.open(r || null, S?.over?.why === 'end'); }, bzgo(c, l) { shut(); U.set = newSet(); U.wi = null; Object.assign(U.set, { row: rowOf(c), step: 1 }); U.scr = 'setup'; S = null; hgKey = ''; if (D.LOCS[l]) A.set('loc', l); draw(1); setupState(); scrollTo(0, 0); towns(); ga('ato3_rank_go', { city: c }); },
+  last() { const x = lastEnd(); if (!x) return; S = x.S; U.wi = null; U.bz = x.r ? { r: x.r } : null; hgKey = ''; over(1); },
+  share(how) { const ys = G.yearSales(S), u = 'https://shimulabo.com/ato3kagetsu/', t = `${P.short(S.mk.name)}（${S.mk.pref}）で「${S.cfg.name}」を開いたら、${S.over.why === 'end' ? `10年つづいて「${RANK.find(r => ys >= r[0])[1]}」になりました。10年目の売上 ${man(ys)}。` : `${ym(S.m)}でつぶれました。残った借金 ${man(debtOf(S))}。`}${BZ.shareLine(S, U.bz?.r)}\n#この店あと3ヶ月でつぶれます`; ga('share', { method: how, content_type: 'sim', item_id: 'tenpo-keiei' }); if (how === 'x') return void window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(t + '\n') + '&url=' + encodeURIComponent(u), '_blank', 'noopener'); navigator.clipboard?.writeText(t + '\n' + u).then(() => say('コピーしました'), () => say('コピーできませんでした', 'r')); },
 };
-document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (U.busy) { hurry = 1; return; } if (!b || b.disabled) return; const [k, ...v] = b.dataset.a.split('|'); if (!U.fast && /^(pick|evok|ask)$/.test(k) && performance.now() - U.lk < 280) return; if (!['snd', 'rush', 'next', 'skip', 'pick', 'evok'].includes(k)) sfx.play('tap'); A[k]?.(...(v.length ? v : [b, e])); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (U.busy) { hurry = 1; return; } const z = BZ.click(e); if (z) sfx.play(z); if (!b || b.disabled) return; const [k, ...v] = b.dataset.a.split('|'); if (!U.fast && /^(pick|evok|ask)$/.test(k) && performance.now() - U.lk < 280) return; if (!['snd', 'rush', 'next', 'skip', 'pick', 'evok'].includes(k)) sfx.play('tap'); A[k]?.(...(v.length ? v : [b, e])); });
 document.addEventListener('input', e => { const t = e.target, s = U.set; if (t.id === 'q') { s.q = t.value.trim(); const L = s.q ? C.rows.filter(r => r[1].includes(s.q) || r[2].includes(s.q)).slice(0, 14) : []; $('#qr').innerHTML = s.q ? (L.length ? P.cityList(L, s.row, 0) : '<p class="le" style="padding:10px 0">見つかりません。ひらがなでも、さがせます。</p>') : ''; $$('.jp,.lg').forEach(x => x.hidden = !!s.q); return; }
   const [k, x] = (t.dataset.i || '').split('|'); if (k === 'loan') { s.loan = +t.value; $('#loanv').textContent = man(s.loan); const q = P.leftMoney(s); $('#opr').innerHTML = P.openReceipt(s, q); $('.left').innerHTML = P.leftBar(s); const g = $('.nx .go'); g.disabled = q.left < 0; g.textContent = q.left < 0 ? 'お金がたりません' : 'のれんを出す'; } else if (k === 'name') { s.name = t.value.trim().slice(0, 10); clearTimeout(U.nt); U.nt = setTimeout(setupState, 500); } else if (k === 'sprice') { s.price = +t.value; $('#spv').textContent = n0(s.price) + '円'; } else if (k === 'price') $('#pv').textContent = n0(t.value) + '円'; else if (k === 'bud') $('#bv').textContent = '月' + man(+t.value); else if (k === 'brw') { U.loan[x] = +t.value; $('#b_' + x).textContent = man(+t.value) + 'を借りる'; } });
 document.addEventListener('change', e => { const [k, x] = (e.target.dataset.i || '').split('|'); if (k === 'price') doAct(['pol', 'price', +e.target.value]); else if (k === 'bud') { const p = S.pol.ms[x]; if (p) doAct(['ms', x, { mode: p.mode, v: p.v, budget: +e.target.value }]); } });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'q') { const b = $('#qr button'); if (b) b.click(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('.bzv')) shut(); if (e.key === 'Enter' && e.target.id === 'q') { const b = $('#qr button'); if (b) b.click(); } });
 const tip = $('#tip'), showTip = e => { const g = e.target.closest?.('[data-tip]'); if (!g) { tip.hidden = true; return; } const [a, b] = g.dataset.tip.split('|'); tip.replaceChildren(Object.assign(document.createElement('b'), { textContent: b }), a); tip.hidden = false; const w = tip.offsetWidth; tip.style.left = Math.min(innerWidth - w - 8, Math.max(8, e.clientX - w / 2)) + 'px'; tip.style.top = Math.max(6, e.clientY - tip.offsetHeight - 14) + 'px'; };
 document.addEventListener('pointermove', showTip); document.addEventListener('pointerdown', showTip);
 
 /* ── はじまり ── */
 (async () => {
   C = await (await fetch('cities.json')).json(); const q = Q.get('city'), ql = Q.get('loc');
-  if (q && rowOf(q)) { U.set = newSet(); U.scr = 'setup'; Object.assign(U.set, { row: rowOf(q), step: 1 }); if (D.LOCS[ql]) A.set('loc', ql); try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  if (q && rowOf(q)) { U.set = newSet(); U.scr = 'setup'; Object.assign(U.set, { row: rowOf(q), step: 1 }); if (D.LOCS[ql]) A.set('loc', ql); towns(); try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   draw(1);
   if (!Q.has('flat')) try { const { ShopView } = await import('./shop3d.js'); V = new ShopView($('#v3')); if (U.scr === 'title') setV({ loc: 'shotengai', urban: .5, month: 11, time: 'night', seats: 14, level: 1, sign: 1, name: 'ラーメン まだまだ', crowd: .12, staff: 0, owner: true, tired: .7, dirt: .3, flags: { open: true, aboard: true } }); else if (S) shopState(); else setupState(); U.lo = ''; look(); V.start?.(); } catch (e) { console.warn('3Dなし', e); }
   if (Q.has('t')) window.T = { U, G, D, P, A, draw, start, month, get S() { return S; }, set S(x) { S = x; }, C, over, receipt, events, rowOf, prefOf, get V() { return V; } };

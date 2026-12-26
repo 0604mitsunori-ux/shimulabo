@@ -1,6 +1,6 @@
 // 画面の中身：開店のしたく（5歩）と、帳場の5つのページ
 import * as D from './data.js'; import * as G from './engine.js';
-import { esc, n0, yen, sgn, man, pct, last, cl, dateOf, PT, FACE, ownerFace, staffFace, CH, MCH, cashChart } from './u.js';
+import { town } from './rank.js'; import { esc, n0, yen, sgn, man, pct, last, cl, dateOf, PT, FACE, ownerFace, staffFace, CH, MCH, cashChart } from './u.js';
 const seg = (items, cur, a) => `<div class="seg">${items.map(([k, t, s, dis]) => `<button data-a="${a}|${k}" aria-pressed="${String(k) === String(cur)}"${dis ? ' disabled' : ''}>${t}${s ? `<small>${s}</small>` : ''}</button>`).join('')}</div>`;
 const stp = (v, a, d, l = '') => `<span class="stp"><button data-a="${a}|${-d}" aria-label="へらす">−</button><b>${v}${l}</b><button data-a="${a}|${d}" aria-label="ふやす">＋</button></span>`;
 const h2 = (t, s = '') => `<h2>${t}${s ? `<small>${s}</small>` : ''}</h2>`;
@@ -28,7 +28,7 @@ ${row ? cityCard(row, pf, mk) : ''}`;
 export const cityList = (L, row, more) => `<div class="cl">${L.map(r => `<button data-a="city|${r[0]}" aria-pressed="${!!row && row[0] === r[0]}">${r[1]}<small>昼の人口 ${r[5] >= 1e4 ? n0(r[5] / 1e4) + '万人' : n0(r[5]) + '人'}</small></button>`).join('')}</div>${more ? `<p style="text-align:center;margin-top:8px"><button class="lk" data-a="more">のこり${more - 16}の街も見る</button></p>` : ''}`;
 function cityCard(r, pf, mk) {
   const t = G.market(r, pf, 'ekimae').tsubo, per = r[10] / Math.max(1, r[5]) * 1000;
-  return `<div id="cc">${h2(`${pf[0]} ${short(r[1])}`, 'この街の数字')}<div class="kv"><div>住んでいる人<b>${n0(r[3])}人</b></div><div>昼にいる人<b>${n0(r[5])}人</b></div><div>人口の増え方（5年）<b class="${r[3] < r[4] ? 'r' : ''}">${((r[3] / r[4] - 1) * 100).toFixed(1).replace('-', '−')}%</b></div><div>1人あたりの所得<b>年${n0(r[9])}万円</b></div><div>飲食店の数<b>${n0(r[10])}軒</b></div><div>1,000人あたりの飲食店<b>${per.toFixed(1)}軒</b></div><div>駅前1階の家賃（推計）<b>1坪 ${n0(t)}円</b></div><div>最低賃金（県）<b>${n0(pf[1])}円</b></div></div><p class="le" style="margin-top:8px">飲食店が多い街は、お客さんも多いけれど、ライバルも多い街です。</p></div>`;
+  return `<div id="cc">${h2(`${pf[0]} ${short(r[1])}`, 'この街の数字')}<div class="kv"><div>住んでいる人<b>${n0(r[3])}人</b></div><div>昼にいる人<b>${n0(r[5])}人</b></div><div>人口の増え方（5年）<b class="${r[3] < r[4] ? 'r' : ''}">${((r[3] / r[4] - 1) * 100).toFixed(1).replace('-', '−')}%</b></div><div>1人あたりの所得<b>年${n0(r[9])}万円</b></div><div>飲食店の数<b>${n0(r[10])}軒</b></div><div>1,000人あたりの飲食店<b>${per.toFixed(1)}軒</b></div><div>駅前1階の家賃（推計）<b>1坪 ${n0(t)}円</b></div><div>最低賃金（県）<b>${n0(pf[1])}円</b></div></div><p class="t1" id="t1">${town(r[0])}</p><p class="le" style="margin-top:8px">飲食店が多い街は、お客さんも多いけれど、ライバルも多い街です。</p></div>`;
 }
 function stLoc(U, C, s, row, pf) {
   return h2('どんな場所で？', short(row[1])) + `<p class="le">「見立て」は、ふつうにがんばった店が2年目に毎月いくら残せそうかを、このゲームの計算で試したもの。</p><div class="opt" style="margin-top:10px">${Object.keys(D.LOCS).map(k => {

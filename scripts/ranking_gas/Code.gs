@@ -48,6 +48,7 @@ function doPost(e) {
   let b; try { b = JSON.parse(e.postData.contents); } catch (x) { return out_({ ok: false, e: '形がちがいます' }); }
   if (b.a === 'start') { const s = Date.now() + '.' + Utilities.getUuid().slice(0, 8); return out_({ t: s + '.' + sign_(s) }); }
   if (b.a === 'score') return out_(score_(b));
+  if (b.a === 'shop') return out_(shopPost_(b));   // 店舗経営ゲームの番付（ShopEngine.gs）
   return out_({ ok: false, e: '形がちがいます' });
 }
 
@@ -84,6 +85,7 @@ function rows_(p) {
 }
 
 function doGet(e) {
+  if (e && e.parameter && e.parameter.g === 'tenpo') return shopGet_(e.parameter.p);   // 店舗経営ゲームの番付（ShopEngine.gs）
   const p = ['day', 'month', 'all'].indexOf(e && e.parameter && e.parameter.p) >= 0 ? e.parameter.p : 'day', c = CacheService.getScriptCache(), k = 'b:' + p;
   let j = c.get(k); if (!j) { j = JSON.stringify({ rows: rows_(p).slice(0, TOP) }); c.put(k, j, 60); }
   return ContentService.createTextOutput(j).setMimeType(ContentService.MimeType.JSON);
