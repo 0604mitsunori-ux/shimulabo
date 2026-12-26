@@ -15,7 +15,7 @@ export function advise(S) {
   if (l) {
     if (l.wait >= 9) add(70, 'warn', `新しい予約が、${Math.round(l.wait)}日先までいっぱいです。先月は約${n0(l.lostN)}人が、待てずによそへ行きました。${{ chair: '診療台が足りません。', dh: '衛生士がいません。', staff: '人手が足りません。' }[l.cap.by] || ''}`, l.cap.by === 'chair' ? 'shop' : 'staff');
     else if (l.reLost > 20) add(66, 'warn', `定期検診に来たい人のうち、約${n0(l.reLost)}人をことわっています。`, 'staff');
-    if (l.load < .4 && S.m > 2) add(l.load < .25 ? 68 : 58, 'warn', `診療台のほとんどが、あいています。先月みられたのは、できる人数の${Math.round(l.load * 100)}%。`, 'promo');
+    if (l.load < .4 && S.m > 2) add(l.load < .25 ? 68 : 58, 'warn', `診療台の${l.load < .25 ? 'ほとんど' : '半分以上'}が、あいています。先月みられたのは、できる人数の${Math.round(l.load * 100)}%。`, 'promo');
     if (S.rev.n >= 6 && S.rev.avg < 3.6) add(64, 'warn', `口コミが★${S.rev.avg.toFixed(1)}。4.0を下回ると、地図で見つけても選ばれにくくなります。`, l.svc < 54 ? 'staff' : 'me');
     const nt = avg(h3, h => h.oper - h.prin - h.live); if (S.hist.length >= 14 && nt < 0 && (r == null || r > 14)) add(50, 'warn', `直近3か月は、毎月${man(-nt)}ずつ減っています。`, 'money');
     const g = S.shop; if (g.brk) add(78, 'warn', `診療台が${g.brk}台、こわれて使えません。`, 'shop'); if (g.wear > 72) add(52, 'warn', '診療台が古くなり、こわれやすくなっています。', 'shop'); if (g.dirt > 38) add(48, 'warn', '待合室がよごれてきました。', 'shop');

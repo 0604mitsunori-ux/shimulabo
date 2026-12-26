@@ -31,7 +31,7 @@ ${r[10] ? `<div class="ppl"><div class="bg"><span>歯医者は</span><b>${n0(r[1
 /* 2 場所 */
 export const outCfg = (s, loc) => ({ code: s.row[0], loc, size: loc === 'bldg' && s.size === 'x' ? 'l' : s.size, level: s.level, who: s.who, naikan: s.naikan });
 function stLoc(U, C, s, row, pf) {
-  return h2('どんな場所で？', short(row[1])) + `<p class="le">左の街に、まわりの歯医者を並べました。「見立て」は、ふつうにがんばる院長が3年目に毎月いくら残せそうかを、この計算で試したものです。</p><div class="opt loc">${Object.keys(D.LOCS).map(k => {
+  return h2('どんな場所で？', short(row[1])) + `<p class="le">3Dの街に、まわりの歯医者を並べました。「見立て」は、ふつうにがんばる院長が3年目に毎月いくら残せそうかを、この計算で試したものです。</p><div class="opt loc">${Object.keys(D.LOCS).map(k => {
     const L = D.LOCS[k], mk = G.market(row, pf, k), rent = G.R1000(mk.tsubo * D.SIZES[s.size].tsubo * (L.open7 ? 1.15 : 1));
     return `<button data-a="set|loc|${k}" aria-pressed="${s.loc === k}"><span class="m" data-out="${k}">${s.out?.[k] ? MITATE[s.out[k].star] : '見立て中'}</span><b>${L.n}</b><small>${L.d}</small><span class="fx"><span>家賃 <b>月${man(rent)}</b></span><span>通える人 <b>${wan(Math.round(mk.T / 100) * 100)}</b></span><span>まわりの歯医者 <b>${mk.nR}軒</b></span>${L.buy ? `<span>ゆずり受け <b>${man(L.buy)}</b></span>` : ''}</span></button>`; }).join('')}</div>`;
 }

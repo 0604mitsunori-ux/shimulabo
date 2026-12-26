@@ -77,12 +77,13 @@ export const trin = id => { const T = D.TR.ms[id]; return T ? { id, slot: 't', e
 export const eff = (S, id) => { const p = S.pol.ms[id]; if (p?.mode === 3 && p.v.tr) return { p, k: 1 }; const L = S.pol.ms.llmo, i = L?.mode === 3 && L.v.tr && S.lv.hp ? D.TR.ms.llmo.inc[id] : 0; return i ? { p: L, k: i, by: 'llmo' } : { p, k: 0 }; };
 export const isTr = (S, id) => eff(S, id).k > 0;
 export function vendor(S, id, slot, epoch = Math.floor(S.m / 4)) {
+  const at = (s, k, n) => Math.floor(rnd(S.seed, 'v', id, s, epoch, k) * n), uniq = (k, n) => { if (typeof slot !== 'number') return at(slot, k, n); const L = []; for (let s = 0; s <= slot; s++) { let j = at(s, k, n); while (L.includes(j)) j = (j + 1) % n; L.push(j); } return L[slot]; };
   if (slot === 't') return trin(id);
   const M = D.MEAS[id], r = (...k) => rnd(S.seed, 'v', id, slot, epoch, ...k), t = r('t'), q = t < .28 ? .12 + r('q') * .25 : t < .72 ? .42 + r('q') * .28 : .74 + r('q') * .26;
   const [lo, hi] = M.ad ? [30000, 80000] : M.pro || [M.plans?.[0] || 30000, M.plans?.[2] || 80000], fee = (M.once ? R1E4 : R1000)(lo + (hi - lo) * clamp(.25 * q + .75 * r('fee'))), sg = [], used = {};
   for (let i = 0; i < 3; i++) { const x = r('s', i), a = x < .3 ? 'neutral' : (x - .3) / .7 < q ? 'good' : 'bad'; let j = Math.floor(r('sj', i) * D.SIGNS[a].length); while (used[a + j]) j = (j + 1) % D.SIGNS[a].length; used[a + j] = 1; sg.push(D.SIGNS[a][j]); }
   const lk = r('lock'), lock = M.once || id === 'flyer' ? 0 : q < .4 ? (lk < .5 ? 12 : lk < .7 ? 24 : 6) : lk < .5 ? 1 : lk < .8 ? 6 : 12;
-  return { id, slot, epoch, name: pick(D.VNAME, r('n')), person: pick(D.PNAME, r('p')), face: Math.floor(r('f') * 6), fee, mon: M.mon ? R1000(M.mon[0] + (M.mon[1] - M.mon[0]) * r('mon')) : fee, lock: sg.includes('契約は1か月ごとでよいと言った') ? 1 : lock, q, sg };
+  return { id, slot, epoch, name: D.VNAME[uniq('n', D.VNAME.length)], person: D.PNAME[uniq('p', D.PNAME.length)], face: uniq('f', 6), fee, mon: M.mon ? R1000(M.mon[0] + (M.mon[1] - M.mon[0]) * r('mon')) : fee, lock: sg.includes('契約は1か月ごとでよいと言った') ? 1 : lock, q, sg };
 }
 export const skillOf = (S, id) => clamp(S.own.web + (S.own.sk[id] || 0) + (id === 'yt' || id === 'kenko' ? (S.own.talk - 50) / 130 : 0), 0, .74);
 export function qual(S, id) { const p = S.pol.ms[id]; if (!p?.mode) return 0; if (p.mode === 1) return skillOf(S, id); if (p.mode === 2) { const b = crew(S).sort((a, b) => b.web - a.web)[0]; return b ? b.web : 0; } return p.v.q; }
@@ -320,7 +321,7 @@ export function step(S) {
   }
   S.staff = S.staff.filter(s => !gone.includes(s) && !flake.includes(s)); S.vac = nd ? 0 : (S.vac || 0) + 1; gone.forEach(s => { s.why = s.mood < 56 ? pick(own.mng < .5 ? ['院長とうまくいかなくて', '院長とうまくいかなくて', '給料と休みが見合わなくて', 'はたらく時間が長くて', 'もっと腕をみがきたくて'] : ['給料と休みが見合わなくて', 'はたらく時間が長くて', 'もっと腕をみがきたくて', 'となりの医院にさそわれて'], r('qw', s.name)) : pick(['子どもが生まれるため', '結婚を機に', '家の都合で', '引っこしのため', '別の仕事をしてみたくて'], r('qw', s.name)); S.wr = clamp(S.wr - (s.mood < 43 ? 5 : 1), 0, 100); }); flake.forEach(s => { if (s.fee) gain(S, R1E4(s.fee * .5), '人材紹介の手数料が半分もどる'); });
   if (!pol.soc && socOn(S)) { pol.soc = 1; if (!S.flags.corp) { S.flags.wall = m; news.push(['soc', '', `常勤が5人になり、社会保険に必ず入ることになりました。医院の負担が、毎月およそ${Math.round(socCost(S) / 1e4)}万円ふえます。`]); } }
-  const avM = S.staff.length ? S.staff.reduce((a, s) => a + s.mood, 0) / S.staff.length : 55; S.wr = clamp(S.wr + (avM - 58) * .05 + (50 - S.wr) * .012 + (lv.sns > 25 ? .25 : 0), 0, 100); S.m = m; S.cand = candidates(S);
+  const avM = S.staff.length ? S.staff.reduce((a, s) => a + s.mood, 0) / S.staff.length : 55; S.wr = clamp(S.wr + (avM - 58) * .05 + (50 - S.wr) * .012 + (lv.sns > 25 ? .25 : 0), 0, 100); S.m = m; S.cand = says(candidates(S));
   // 記録
   const nwR = F.nw, WW = W.map(w => ({ k: w.k, f: w.f, name: w.name, n: w.n, map: w.map, seo: w.seo, ai: w.ai, aiR: w.aiR, vm: w.vm, vs: w.vs, va: w.va, gm: w.gm, gs: w.gs, ga: w.ga, ...(S.cfg.nv ? { m0: w.m0, li: w.li, ai0: w.ai0 } : 0) }));
   const R = { m, y: year(m), mo, ch, nw, lostN, wait, served, fin, sales, ins, jhS, jh, sp, lead, win, claim, got, line, costs, oper, live, prin, tax, net, cash: S.cash, hp: own.hp, sat, skill, svc, conv, churn, drop, cx, fans: S.fans, ks, vv, rev: { ...rev }, cap: { days: cp.days, doc: cp.doc, dh: cp.dh, tot: cp.tot, slot: cp.slot, use: cp.use, by: cp.by, k: cp.k }, load, reLost, W: WW, spend, gone: gone.map(s => ({ name: s.name, role: s.role, why: s.why, age: s.age })), flake: flake.map(s => ({ name: s.name, role: s.role })), sick, staff: S.staff.length, dhN: nd, fol: S.fol, lv: { ...lv }, kin: S.kin, ...(pol.lim ? { lim: nw0 - nwA } : 0) };
@@ -335,6 +336,9 @@ export function pull(S, k) {
   const { pol } = S, w = pol.w[k] / wageNow(S, k), t = S.m / 12, day = (openWeek(S) >= 7 ? .82 : openWeek(S) >= 6 ? .82 : openWeek(S) <= 4 ? 1.25 : 1.06) * (pol.hours === 'eve' ? (k === 'dh' ? .72 : .84) : 1) * (pol.ot ? .9 : 1), wg = V.open(S).filter(r => r.wage > S.m).length;
   return { pay: clamp(1 + (w - 1) * 6.5, .1, 2.3), day, rep: .55 + .9 * S.wr / 100, place: Math.pow(S.mk.sup, k === 'dh' ? .8 : .4), look: (.9 + .07 * S.shop.level) * (1 + .0035 * S.lv.sns + .0014 * S.lv.hp) * (S.shop.gear.steri ? 1.04 : 1) * (isTr(S, 'sns') ? 1.3 : 1) * (S.flags.hpTr && S.lv.hp ? 1.2 : 1), grow: 1 + (S.own.u.prev ? .12 : 0) + (k === 'dh' && S.pol.st.perio ? .1 : 0) + .2 * S.fame + (S.cfg.nv && (k === 'dh' || k === 'dr') ? .1 * liTop(S) : 0), soc: socOn(S) ? 1 : k === 'dh' ? .8 : k === 'dr' ? .9 : .88, rival: k === 'dh' ? Math.pow(.88, wg) : 1, year: k === 'dh' ? Math.pow(.972, t) : Math.pow(.985, t) };
 }
+/* 応募のひとこと：年や役に合わない言葉と、同じ月に2人が同じ言葉になるのをよける */
+const okSay = c => (c.say !== 3 || c.age > 23) && (c.say !== 5 || c.role === 'dh' || c.role === 'da') && (c.say !== 2 || c.role !== 'rc');
+const says = L => { L.forEach((c, i) => { for (let n = 0; n < 8 && (!okSay(c) || L.some((d, j) => j < i && d.say === c.say)); n++) c.say = (c.say + 1) % 8; }); return L; };
 function candidates(S) {
   const L = [], m = S.m, r = (...k) => rnd(S.seed, m, 'cd', ...k); S.fun = {};
   for (const k in S.pol.hire) {

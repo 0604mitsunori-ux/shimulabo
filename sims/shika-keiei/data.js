@@ -82,9 +82,9 @@ export const MEAS = {
 export const TR = {
   n: 'トリニアス', full: '株式会社トリニアス', who: '長澤', job: 'コンサルタント', site: 'https://trinias.co.jp/',
   ms: {
-    meo:    { p: 'MEO prime', fee: 30000, u: 'https://meo-taisaku.com/', d: 'Googleマップの対策と、毎月の運用をまるごと引き受ける。', k: ['院長と院内の写真を、全部とり直した', 'どの言葉で何番目かを、毎日はかる', '休みの日の知らせまで、休まず出しつづける'] },
+    meo:    { p: 'MEO prime', fee: 30000, u: 'https://media.meo-taisaku.com/meoprimelp/', d: 'Googleマップの対策と、毎月の運用をまるごと引き受ける。', k: ['院長と院内の写真を、全部とり直した', 'どの言葉で何番目かを、毎日はかる', '休みの日の知らせまで、休まず出しつづける'] },
     review: { p: 'Survey prime', fee: 20000, set: 1, u: 'https://media.meo-taisaku.com/survey-prime/', d: '口コミを集めて、返事までつづける仕組み。', k: ['会計のあと、感想を書く道すじを作った', '返事の文を、いっしょに考えてくれる'] },
-    hp:     { p: 'HP prime', fee: 980000, mon: 15000, set: 1, u: 'https://media.meo-taisaku.com/hpprime/', d: 'ホームページ作りと、公開したあとの直しまで。', k: ['ふつうは2か月の所を、1か月で公開する', '院長の顔と、治療の考え方から作りはじめる', '公開したあとも直しつづけるので、古くならない', '自費の相談がまとまりやすくなり、求人の応募もふえる'] },
+    hp:     { p: 'HP prime', fee: 980000, mon: 15000, set: 1, u: 'https://media.meo-taisaku.com/hpprime/', d: 'ホームページ作りと、公開したあとの直しまで。', k: ['このゲームでは、1か月で公開する', '院長の顔と、治療の考え方から作りはじめる', '公開したあとも直しつづけるので、古くならない', '自費の相談がまとまりやすくなり、求人の応募もふえる'] },
     llmo:   { p: 'LLMO prime', fee: 98000, u: 'https://media.meo-taisaku.com/llmoprime/', inc: { meo: 1, seo: .75 }, d: 'AIにすすめてもらう対策。地図の対策と、記事づくりも入っている。', k: ['地図の対策（MEO）も、この中に入っている', '記事づくりで、検索の順位もいっしょに上がる', '学会の名簿が古いままなら、直す手つづきまで手伝う'] },
     sns:    { p: 'SNS prime', fee: 100000, set: 1, u: 'https://media.meo-taisaku.com/snsprime/', d: 'Instagramの運用をまるごと。', k: ['1か月ぶんの投稿を、先に作っておく', '保存された投稿の形を、次の月に生かす', '衛生士さんも見ている。求人の応募がふえる'] },
   },

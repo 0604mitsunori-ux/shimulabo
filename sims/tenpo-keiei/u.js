@@ -1,5 +1,8 @@
 // 小さな道具：数の書き方・似顔絵の割り当て・グラフ
 import * as D from './data.js'; import * as G from './engine.js';
+/* 行の折り目で割れないように、間に見えない印（U+2060）を入れる：「7万円」「10か月」。絵の中の字には入れない */
+const UN = /\d(?:[万億]?(?:円|人|か月|か所|年|軒|位|番目|コマ|件|％|%|点|台|歳|社|校|つ|個|倍|日|分|回|週|月|杯|席|坪))+/g;
+export const wj = h => String(h).replace(/>([^<]*\d[^<]*)</g, (t, x, i, a) => /<(text|tspan)[^>]*$/.test(a.slice(Math.max(0, i - 220), i)) ? t : t.replace(UN, m => [...m].join('\u2060')));
 export const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const n0 = n => Math.round(n).toLocaleString('ja-JP'), yen = n => (n < 0 ? '−' : '') + n0(Math.abs(n)) + '円', sgn = n => (n < 0 ? '−' : '+') + n0(Math.abs(n));

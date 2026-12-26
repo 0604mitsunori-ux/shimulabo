@@ -2,19 +2,20 @@
 import * as D from './data.js'; import * as G from './engine.js';
 import { townWord } from './namae-core.js';
 import { esc, n0, yen, man, cl, PT } from './u.js';
-const T = D.TR, pubFee = { meo: '公式ページにある、月の金額', llmo: '公式ページにある目安。9万8千円から' }, ymN = m => m <= 0 ? '今月から' : m >= 12 ? `${Math.floor(m / 12)}年${m % 12 ? m % 12 + 'か月' : ''}` : `${m}か月`;
+const T = D.TR, pubFee = { meo: '公式ページにある、固定プランの月の金額', llmo: '公式ページにある目安で、月9万8千円から。ほかに初期費用がかかりますが、ゲームには入れていません' }, ymN = m => m <= 0 ? '今月から' : m >= 12 ? `${Math.floor(m / 12)}年${m % 12 ? m % 12 + 'か月' : ''}` : `${m}か月`;
 const SP = { meo: [15, 22, 88], review: [28, 45, 100], llmo: [4, 6, 61], sns: [7, 12, 67] };   // 船橋市・はじめの3か月をこのゲームで計算（_analysis/tenpo-game/trspeed.mjs）
+T.ms.meo.u = 'https://media.meo-taisaku.com/meoprimelp/'; T.ms.hp.k = T.ms.hp.k.map(x => /1か月で公開/.test(x) ? 'このゲームでは、1か月で公開する' : x);   // data.js を変えると番付の計算の版が変わるので、文だけここで直す
 export const has = (S, id) => S.cfg.nv && !!T.ms[id];
 const note = id => `<p class="nt">実在の会社のサービスです。${pubFee[id] ? `料金は、${pubFee[id]}。` : '料金は公開されていないので、ゲームの設定。'}効き目もゲームの設定で、実際の成果を約束するものではありません。<a href="${T.ms[id].u}" target="_blank" rel="sponsored nofollow noopener">公式ページ</a></p>`;
 /* 業者えらびの、いちばん上に出る大きな名刺 */
 export function trCard(S, id, cur) {
   const m = T.ms[id], by = G.eff(S, id)?.by, once = id === 'hp', lv = id === 'hp' ? S.lv.hp : S.lv[id];
   return `<div class="nzc ${cur || by ? 'now' : ''}"><div class="ph0" style="background-image:url(img/nz_${cur || by ? 2 : { meo: 0, hp: 3, llmo: 1, sns: 5, review: 5 }[id]}.webp)"><i class="prl">PR</i><span>${T.job}<b>${T.who}</b></span></div><div class="x"><small>${T.full}</small><h4>${m.p}</h4><p>${m.d}</p><ul>${m.k.map(x => `<li>${x}</li>`).join('')}</ul>
-${SP[id] ? `<div class="pw"><small>たのんで3か月後の、仕上がり</small>${[['自分で', SP[id][0]], ['ほかの業者', SP[id][1]], ['長澤', SP[id][2]]].map(([t, v], i) => `<span>${t}</span><i class="${i > 1 ? 'n' : ''}" style="--w:${v}%"></i><b>${v}</b>`).join('')}</div>` : ''}
-<div class="fe"><b>${once ? '' : '月 '}${yen(m.fee)}</b><small>${once ? `公開したあとは 月${yen(m.mon)}` : 'いつでもやめられる'}</small></div>${by ? `<p class="on">LLMO primeに入っているので、もう動いています。</p>` : cur ? `<p class="on">${ymN(S.m - cur.since)}たのんでいる。いまの仕上がり <b>${Math.round(lv || 0)}／100</b></p>` : `<button class="go" data-a="hire3|${id}|t"${once && S.cash < m.fee ? ' disabled' : ''}>${once && S.cash < m.fee ? 'お金がたりない' : '長澤にたのむ'}</button>`}${note(id)}</div></div>`;
+${SP[id] ? `<div class="pw"><small>仕上がり0から始めて、3か月後</small>${[['自分で', SP[id][0]], ['ほかの業者', SP[id][1]], ['長澤', SP[id][2]]].map(([t, v], i) => `<span>${t}</span><i class="${i > 1 ? 'n' : ''}" style="--w:${v}%"></i><b>${v}</b>`).join('')}</div>` : ''}
+<div class="fe"><b>${once ? '' : '月 '}${yen(m.fee)}</b><small>${once ? `公開したあとは 月${yen(m.mon)}` : 'ゲームの中では、いつでもやめられる'}</small></div>${by ? `<p class="on">LLMO primeに入っているので、もう動いています。</p>` : cur ? `<p class="on">${ymN(S.m - cur.since)}たのんでいる。いまの仕上がり <b style="white-space:nowrap">${Math.round(lv || 0)}／100</b></p>` : `<button class="go" data-a="hire3|${id}|t"${once && S.cash < m.fee ? ' disabled' : ''}>${once && S.cash < m.fee ? 'お金がたりない' : '長澤にたのむ'}</button>`}${note(id)}</div></div>`;
 }
 /* まだたのんでいない時の、細い案内 */
-export const trStrip = (S, id) => `<button class="nzt" data-a="vend|${id}">${PT('nz_1')}<span><small><i class="prl">PR</i>トリニアス・コンサルタント 長澤</small><b>${T.ms[id].p}</b><em>${{ meo: 'たのんだ月から、地図の順位が動きはじめます', hp: '1か月で公開。古くなりません', llmo: '地図・検索・AIを、まとめて引き受けます', sns: 'ともだちに見せたくなる投稿を、毎週つくります', review: '口コミを、毎月ふやす仕組みを作ります' }[id]}</em></span><u>見る ▶</u></button>`;
+export const trStrip = (S, id) => `<button class="nzt" data-a="vend|${id}">${PT('nz_1')}<span><small><i class="prl">PR</i>トリニアス・コンサルタント 長澤</small><b>${T.ms[id].p}</b><em>${{ meo: '地図の対策を、まるごと引き受けます', hp: '公開したあとも、直しつづけます', llmo: '地図・検索・AIを、まとめて引き受けます', sns: 'ともだちに見せたくなる投稿を、毎週つくります', review: '口コミを、毎月ふやす仕組みを作ります' }[id]}</em></span><u>見る ▶</u></button>`;
 /* 次の一手（いちばん足りないもの） */
 function next(S) {
   const a = S.hist.at(-1), w = a.W.find(x => x.k === 'city') || a.W[0], c = '『' + G.wordName(S, w.k) + '』';
@@ -33,7 +34,7 @@ function next(S) {
 export function trMemo(S) {
   const h = S.hist, a = h.at(-1), b = h.at(-2); if (!S.cfg.nv || !a) return ''; const on = ['meo', 'review', 'llmo', 'sns'].filter(k => G.isTr(S, k)), N = next(S);
   const f = a.W.filter(w => w.f).map(w => ({ ...w, o: b?.W.find(x => x.k === w.k)?.map ?? w.map })).sort((x, y) => (y.o - y.map) - (x.o - x.map)), w = f[0], d = w ? w.o - w.map : 0;
-  const top = !on.length ? '<p>「無料の診断だけでも、いつでもどうぞ」</p>' : w && G.isTr(S, 'meo') ? `<div class="rk2 ${d > 0 ? 'up' : ''}"><span>『${esc(G.wordName(S, w.k))}』の地図</span><b>${w.o}<i>番目</i></b><u></u><b class="n">${w.map}<i>番目</i></b></div><p>${d > 0 ? `先月より、${d}つ上がりました。${w.map <= 3 ? '3番目までに入ると、見られる回数が大きく変わります。' : ''}` : w.map === 1 ? '1番目を、守っています。' : d < 0 ? 'ほかの店も、力を入れてきました。写真を足して、取りかえします。' : 'じわじわ来ています。来月、もう一段いきます。'}</p>` : '';
+  const top = !on.length ? '<p>「無料の診断だけでも、いつでもどうぞ」</p>' : w && G.isTr(S, 'meo') ? `<div class="rk2 ${d > 0 ? 'up' : ''}"><span>『${esc(G.wordName(S, w.k))}』の地図</span>${d ? `<b>${w.o}<i>番目</i></b><u></u>` : ''}<b class="n">${w.map}<i>番目</i></b></div><p>${d > 0 ? `先月より、${d}つ上がりました。${w.map <= 3 ? '3番目までに入ると、見られる回数が大きく変わります。' : ''}` : w.map === 1 ? '1番目を、守っています。' : d < 0 ? 'ほかの店も、力を入れてきました。写真を足して、取りかえします。' : '先月と同じ順位です。来月、もう一段いきます。'}</p>` : '';
   return `<h2>長澤メモ<small>トリニアスのコンサルタント<i class="prl">PR</i></small></h2><div class="nzm">${PT('nz_' + (d > 0 || w?.map === 1 && on.length ? 2 : on.length ? 1 : 3))}<div class="bb">${top}<p>${esc(N[0])}</p><div class="f">${N[1] ? `<button class="sub" data-a="${N[1]}">${N[2]}</button>` : ''}<button class="lk" data-a="nzdiag">店を診断する（無料）</button></div></div></div>`;
 }
 /* 店の診断（いまの数字から、そのまま出す） */

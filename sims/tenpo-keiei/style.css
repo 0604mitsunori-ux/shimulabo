@@ -176,4 +176,11 @@ input[type=range]{flex:1;min-width:0;margin:0;accent-color:var(--shu);height:26p
  .nmin input{font-size:22px}.nmr{grid-template-columns:1fr auto;gap:3px 10px}.nmr .v{grid-row:1;grid-column:2}.nmr .ln{grid-column:1/-1;margin:3px 9px 4px}.nmr .v{min-width:0}.nzs,.nzm{grid-template-columns:78px 1fr;gap:0 13px}.nzs .pt,.nzm .pt{width:78px}.bb{font-size:13.5px;padding:9px 12px 11px}
  .nzc{grid-template-columns:1fr}.nzc .ph0{min-height:190px;background-size:auto 96%;background-position:50% 100%;border-right:0;border-bottom:2px solid var(--sumi)}.dg .top{grid-template-columns:86px 1fr;gap:12px}.dg .top .pt{width:86px}.dg .dgl li{grid-template-columns:1fr 34px auto;gap:3px 10px}.dg .dgl li i{grid-column:1/-1;grid-row:2}.dg .dgl li span{grid-column:1/3;grid-row:3}
 }
+/* 短い知らせ：スマホでは、いつも見える所に出す（下のボタンの上。カードが出ている時は上） */
+@media (max-width:899px){#say{position:fixed;top:auto;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:70}#say span{max-width:calc(100vw - 28px);text-align:center;box-shadow:0 0 0 1px rgba(0,0,0,.14),0 8px 26px rgba(0,0,0,.42)}#g:has(.left:not([hidden])) #say{bottom:calc(158px + env(safe-area-inset-bottom,0px))}#g:has(#ov>*) #say{top:46px;bottom:auto}}
+/* 月ごとの表：細いスマホ */
+@media (max-width:380px){.mn td{font-size:12px}.mn td,.mn th{padding-left:4px;padding-right:4px}.mn td:first-child{padding-left:0;white-space:normal}.mn td:last-child,.mn th:last-child{padding-right:0}}@media (max-width:350px){.mn td:nth-child(4),.mn th:nth-child(4){display:none}.mn td:nth-child(3),.mn th:nth-child(3){padding-right:0}}
+@media (max-width:350px){.ttl h1{font-size:26px}.fr{flex-wrap:wrap}.fr>.nz{flex-basis:100%}}
+/* 年ごとの表 */
+.yt th,.yt td{white-space:nowrap}@media (max-width:380px){.yt th,.yt td{padding-left:3px;padding-right:3px}.yt th{font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}

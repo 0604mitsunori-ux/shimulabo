@@ -1,0 +1,77 @@
+// 右側のノート：今月・教室・お金（生徒は kids.js、先生は staff.js、集めるは promo.js、街は town.js）
+import * as D from './data.js'; import * as G from './engine.js';
+import { advise, standing, taxForecast, cliff, feeOf } from './advise.js'; import { fact, factCard, factOf } from './u2.js';
+import { esc, n0, yen, sgn, man, pct, last, cl, dateOf, ymN, seg, stp, h2, bar, PT, ownerFace, kidFace, cashChart, yearBars, spark, src, NAVY, RED } from './u.js';
+import { row as lamps, han, mark } from './lamp.js';
+import { pPromo, visitors } from './promo.js'; import { pStaff } from './staff.js'; import { pKids, kaidan, gakeBox } from './kids.js'; import { pTown } from './town.js'; import { renameBox } from './name-ui.js'; import { trMemo } from './tr-ui.js';
+/* 年ごとの表の数字（万円） */
+const m0 = n => (Math.round(n / 1e4) < 0 ? '−' : '') + n0(Math.abs(n) / 1e4);
+export const TABS = [['now', '今月'], ['kids', '生徒'], ['staff', '先生'], ['promo', '集める'], ['room', '教室'], ['town', '街'], ['money', 'お金']];
+const TN = Object.fromEntries(TABS);
+export const page = (S, U) => ({ now: pNow, promo: pPromo, staff: pStaff, kids: pKids, room: pRoom, town: pTown, money: pMoney }[U.tab])(S, U);
+export const feeSay = (S, v) => { const r = v / G.feeAvg(S); return r > 1.03 ? `まわりより${Math.round((r - 1) * 100)}％高い` : r < .97 ? `まわりより${Math.round((1 - r) * 100)}％安い` : 'まわりと同じくらい'; };
+
+/* ノートの表紙：いつも上に出ている */
+export function header(S) {
+  const l = last(S), hp = G.hpPlan(S), nt = l ? l.net + (l.oneoff || 0) : 0, big = [...G.nm(S)].length > 11, c = G.capacity(S);
+  return `<div class="cv0"><div class="mo"><small>${G.year(S.m)}年</small><b>${G.month(S.m)}<i>月</i></b></div><div class="nm"><b class="${big ? 'l' : ''}">${esc(G.nm(S))}</b><small>${S.m ? `開校から ${ymN(S.m)}` : 'きょう、開校'}</small></div><div class="cs"><small>通帳の残り</small><span class="${S.cash < 0 ? 'r' : ''}" id="cashv">${(S.cash < 0 ? '−' : '') + n0(Math.abs(S.cash))}<i>円</i></span></div></div>
+<div class="sb"><div><small>生徒</small><b>${S.st.length}<i>人</i></b>${l ? `<span class="nz">${l.n - l.n0 > 0 ? '＋' + (l.n - l.n0) : l.n - l.n0 < 0 ? '−' + (l.n0 - l.n) : '±0'}</span>` : ''}</div><div><small>あなたの体力</small><b class="${S.own.hp < 30 ? 'r' : ''}">${Math.round(S.own.hp)}</b><span class="nz">→${Math.round(hp.end)}</span><span class="gauge ${S.own.hp < 30 ? 'lo' : ''}"><i style="width:${S.own.hp}%"></i><u style="left:${hp.end}%"></u></span></div><div><small>教える人</small><b class="${c.short > .06 ? 'r' : ''}">${c.short > .06 ? 'たりない' : c.cover > .5 ? 'ぎりぎり' : 'たりる'}</b></div><div><small>先月の残り</small><b class="${l && nt < 0 ? 'r' : ''}">${l ? (nt < 0 ? '−' : '＋') + man(Math.abs(nt)).replace('円', '') : '−'}</b></div><div><small>口コミ</small><b>${S.rev.n >= 1 ? '★' + S.rev.avg.toFixed(1) : '−'}</b><span class="nz">${S.rev.n >= 1 ? n0(S.rev.n) + '件' : 'まだない'}</span></div></div>`;
+}
+
+/* ── 今月 ── */
+/* 黒板のすみの、行事の予定 */
+const CAL = { 3: ['公立の入試と発表', '卒業', '春期講習'], 4: ['新しい学年', '入る子が多い'], 5: ['中間テスト'], 6: ['期末テスト'], 7: ['夏期講習が始まる', '賞与'], 8: ['夏期講習'], 9: ['文化祭', 'やめる子が多い'], 10: ['中間テスト'], 11: ['期末テスト', '志望校を決める'], 12: ['冬期講習', '賞与'], 1: ['冬期講習', '共通テスト', '私立の入試'], 2: ['私立の入試', '新しい学年の募集'] };
+const cal = S => `<div class="cal">${[0, 1, 2, 3].map(i => { const mo = (G.month(S.m) - 1 + i) % 12 + 1; return `<div class="${i ? '' : 'on'}"><b>${mo}月</b>${CAL[mo].map(t => `<span class="${/講習/.test(t) ? 'k' : /入試|発表|テスト/.test(t) ? 't' : ''}">${t}</span>`).join('')}</div>`; }).join('')}</div>`;
+/* あかりの札 */
+export function akariCard(S) {
+  const a = G.akari(S); if (!a) return ''; const up = a.lv - a.v0;
+  return `<button class="akc" data-a="kid|${a.i}">${PT(kidFace(a), 'l')}<div><small>はじめての生徒　${D.GR[a.gr].n}</small><b>月野 あかり</b><span>${up >= .1 ? `学力は、入った時から <em>＋${up.toFixed(1)}</em>` : 'のびるのは、これから'}${a.goal != null ? `　めざすのは「${G.goalN(a.goal)}」` : ''}</span></div>${a.gr === 5 && a.goal != null ? han(G.hantei(G.passP(a))) : '<u>見る ▶</u>'}</button>`;
+}
+function pNow(S, U) {
+  const l = last(S), md = Object.values(S.mods.filter(m => m.why).reduce((o, m) => { if (!(o[m.why]?.to >= m.to)) o[m.why] = m; return o; }, {})), f = factOf(S.m, null, U.seenF);
+  if (!l) return h2('はじめの1か月') + `<ol class="st3"><li><b>見つけてもらう用意</b><span>${S.st.length ? `はじめから来てくれるのは、${S.st.length}人。` : '生徒は、まだ1人もいません。'}机は、ほとんどあいています。地図の対策と、くらべるサイトから始めます。</span><button class="sub" data-a="tab|promo">集めるへ</button></li><li><b>大学生の先生を、早めに募集する</b><span>4月は、新入生がアルバイトをさがす月。夏になってからさがしても、もうみんな決まっています。</span><button class="sub" data-a="tab|staff">先生へ</button></li><li><b>「今月を終える」を押す</b><span>1か月ぶんの授業をして、答案を採点するように、お金の計算をします。</span></li></ol>
+${h2('学年の階段', '灯り1つが、生徒1人')}${kaidan(S)}<p class="le">4月になるたびに、全員が1段あがります。<b>中3は、3月にいっせいにいなくなります。</b> 毎年、新しい子を集めつづけないと、教室の灯りは消えていきます。</p>${factCard('nannin_juku')}${factCard('kieru5')}`;
+  const ad = advise(S), T = standing(S), J = S.hist.slice(-3), g = l.gain;
+  return trMemo(S) + h2('いま、気をつけること') + (ad.length ? `<ul class="adv">${ad.map(([k, t, to]) => `<li class="${k}"><span>${esc(t)}</span><button class="lk nw" data-a="tab|${to}">${TN[to]}へ</button></li>`).join('')}</ul>` : '<p class="le">大きな心配ごとはありません。</p>')
+    + akariCard(S) + h2('学年の階段', `灯り1つが、生徒1人。いま ${S.st.length}人`) + kaidan(S) + gakeBox(S) + h2('この先の行事') + cal(S)
+    + h2('通帳の残り', S.hist.length > 1 ? '点線は、直近3か月のペースが続いた場合' : '') + cashChart(S)
+    + h2('新しい生徒は、どこから来た？', `直近${J.length}か月`) + visitors(S)
+    + `<div class="tri"><div><small>生徒の数</small><b>${l.n}<i>人</i></b>${spark(S.hist.map(h => h.n))}</div><div><small>おうちの満足</small><b class="${l.sat < 50 ? 'r' : ''}">${n0(l.sat)}<i>／100</i></b>${spark(S.hist.map(h => h.sat))}</div><div><small>先月、のびた学力（平均）</small><b class="${g < 0 ? 'r' : ''}">${g < 0 ? '−' : '＋'}${Math.abs(g).toFixed(2)}</b>${spark(S.hist.map(h => h.gain))}</div><div><small>街の中の順番</small><b>${T.rank}<i>位／${T.of}か所</i></b></div></div>`
+    + (md.length ? h2('いま、起きていること') + `<ul class="adv">${md.map(m => `<li class="${(m.v < 1) === (!/churn|util/.test(m.k)) ? 'warn' : 'good'}"><span>${esc(m.why)}</span><span class="nz nw">${m.to - S.m > 60 ? 'ずっと' : `あと${m.to - S.m}か月`}</span></li>`).join('')}</ul>` : '') + (f ? h2('ほんとうの塾の数字') + factCard(f.k) : '');
+}
+
+/* ── 教室 ── */
+const GEAR = ['desk', 'copy', 'ai', 'eizo', 'jishu', 'card', 'kuro', 'pc', 'kanri', 'sign1', 'sign2', 'air', 'clean', 'renew'];
+function pRoom(S, U) {
+  const P = S.pol, l = last(S), s = S.shop, cp = G.capacity(S), Loc = D.LOCS[S.cfg.loc], Y = D.STYLE[P.style], H = D.HOURS[P.hours], use = cl(cp.tot / Math.max(1, cp.slot), 0, 1), near = G.feeAvg(S), up = S.m - (S.flags.up ?? -99), fc = S.cfg.kan === 'fc', lo = fc ? Math.ceil(near * .95 / 50) * 50 : Math.round(near * .5 / 50) * 50, hi = fc ? Math.floor(near * 1.1 / 50) * 50 : Math.round(near * 2 / 50) * 50;
+  const eq = GEAR.filter(k => k === 'desk' ? s.desk + 2 <= s.max : k === 'sign1' ? s.sign < 1 : k === 'sign2' ? s.sign < 2 && s.sign > 0 : k === 'renew' ? s.level < 3 : k === 'air' ? s.wear > 30 : k === 'clean' ? s.dirt > 8 : k === 'jishu' ? !s.gear.jishu && s.tsubo >= 14 : !s.gear[k]), have = Object.keys(s.gear);
+  const fees = [[1, 1], [4, 2], [5, 2], ...(G.can(S, 'ko') ? [[7, 2]] : [])];
+  return h2('机は、どれくらい使えている？') + `<div class="dks">${Array.from({ length: s.max }, (_, i) => `<i class="${i >= s.desk ? 'e' : i < use * s.desk - .25 ? 'on' : ''}"></i>`).join('')}</div><p class="le">机 <b>${s.desk}台</b>（あと${Math.max(0, s.max - s.desk)}台置ける）。1週間に、${Math.round(cp.slot)}コマまで座れます。いまは <b>${Math.round(cp.tot)}コマ</b>${use > .96 ? '。<b class="r">もう、席がありません。</b>' : use < .4 && S.m > 3 ? '。まだ、だいぶあいています。来てもらうのが先です。' : '。'}</p>
+${h2('教え方')}${seg(Object.keys(D.STYLE).map(k => [k, D.STYLE[k].n, D.STYLE[k].d]), P.style, 'pol|style', 'n2 tall')}<p class="le">先生1人が、いま平均<b>${cp.r.toFixed(1)}人</b>を見ています。教え方を変えると、気持ちがゆれる子が出ます。</p>
+${h2('月謝', fc ? '本部のきまりで、大きくは変えられない' : `この街のまわりは、1コマ 約${n0(Math.round(near / 10) * 10)}円`)}<div class="cutp"><b id="ctv">${n0(P.fee)}<i>円／1コマ</i></b><input type="range" min="${lo}" max="${hi}" step="50" value="${P.fee}" data-i="fee" aria-label="1コマの値段"><span class="nz" id="cts">${feeSay(S, P.fee)}</span></div>
+<div class="kv c${fees.length}" id="feet">${feeTable(S, fees)}</div><p class="le">上げた月から、やめたいと思う子がふえます。${up < 3 ? '<b>いま、上げたばかりです。</b>' : ''}</p>${factCard('gessha')}
+<div class="fr"><label>入会金</label>${seg(D.NYUKAI.map((n, i) => [i, n.n]), P.nyu, 'pol|nyu', 'n3')}</div>
+${h2('開ける日と時間')}<div class="fr"><label>終わる時間</label>${seg(Object.keys(D.HOURS).map(k => [k, D.HOURS[k].n, D.HOURS[k].d]), P.hours, 'pol|hours')}</div><div class="fr"><label>開ける日</label>${stp(`週${P.week}日`, 'step|week', 1)}<span class="nz s">日をふやすと、席はふえます。あなたの体力は、もどりにくくなります。</span></div>
+${renameBox(S, U)}${h2('買う・直す', `通帳の残り ${man(S.cash)}`)}<div class="shape">${bar('内装', s.atm)}${bar('きれいさ', 100 - s.dirt)}${bar('エアコンと机の新しさ', 100 - s.wear)}</div>${eq.map(k => { const E = D.EQUIP[k], c = Math.round(G.price4(S, k)); return `<div class="shopit"><div><b>${E.n}</b><br><span class="nz">${E.d}${E.hp ? ` 体力 −${E.hp}。` : ''}${E.keep ? ` <span class="nw">毎月${n0(E.keep)}円。</span>` : ''}</span></div><div class="by"><button class="sub" data-a="eq|${k}"${S.cash < c ? ' disabled' : ''}>${man(c)}</button>${E.lease ? `<button class="lk s" data-a="eq|${k}|lease">リース <span style="white-space:nowrap">月${man(G.leaseFee(c))}・5年</span></button>` : ''}</div></div>`; }).join('')}${have.length ? `<p class="s nz">もう持っているもの：${have.map(k => D.EQUIP[k].n).join('、')}</p>` : ''}${factCard('yachin')}`;
+}
+export const feeTable = (S, F) => (F || [[1, 1], [4, 2], [5, 2], ...(G.can(S, 'ko') ? [[7, 2]] : [])]).map(([g, k]) => `<div>${D.GR[g].n}・週${k}コマ<b>${n0(G.monthFee(S, g, k))}円</b></div>`).join('');
+
+/* ── お金 ── */
+/* 売上100円の、つかいみち。人のお金・教材・家賃・生徒集め・看板代・そのほか・残り */
+const COL = { pay: '#24427c', rent: '#b0673a', promo: '#c9962b', oth: '#8b97ab', left: '#e3dfd2' }, CN = { pay: '人のお金（時給・給料）', rent: '家賃', promo: '生徒集め', oth: 'そのほか（教材・電気・利子など）', left: '残り' };
+function hundred(S) {
+  const h = S.hist.slice(-12), sl = h.reduce((a, b) => a + b.sales, 0) || 1, f = ks => h.reduce((a, b) => a + b.line.filter(x => ks.includes(x[0])).reduce((c, x) => c + x[2], 0), 0) / sl * 100, all = h.reduce((a, b) => a + b.costs, 0) / sl * 100, o = { pay: f(['teach', 'sei', 'bonus', 'desk2', 'ken']), rent: f(['rent']), promo: f(['promo', 'por']) }; o.oth = all - o.pay - o.rent - o.promo; o.left = 100 - all; const tot = Math.max(100, all), W = v => Math.max(0, v) / tot * 100;
+  return `<div class="hun"><div class="lgd">${Object.keys(COL).map(k => `<span><i style="background:${COL[k]}"></i>${CN[k].replace(/（.*/, '')}</span>`).join('')}</div><div class="hrow"><div class="hst">${Object.keys(COL).map(k => o[k] > 0 ? `<i class="c_${k}" style="width:${W(o[k])}%;background:${COL[k]}" data-tip="${CN[k]}|${o[k].toFixed(1)}円"><b>${W(o[k]) > 7 ? Math.round(o[k]) : ''}</b></i>` : '').join('')}</div></div></div><p class="le">残りから、あなたの生活費・税金・借りたお金の返済を出します。${o.left < 0 ? `いまは、売上100円に対して<b class="r">${Math.round(all)}円</b>つかっています。` : ''}</p>${factCard('jinkenhi')}`;
+}
+/* 1年の波：月ごとの売上。講習の月だけ高い */
+function wave(S) { const h = S.hist.slice(-12); if (h.length < 4) return ''; return h2('1年の波', `直近${h.length}か月の売上`) + yearBars(h.map(l => ({ n: `${l.mo}月`, b: l.sales, v: `売上 ${man(l.sales)}（うち講習 ${man(l.t2)}）`, tip: dateOf(l.m), on: D.KOMA[l.mo] ? 1 : 0, c: D.KOMA[l.mo] ? RED : NAVY })), { h: 130, f: v => n0(v / 1e4) + '万', t: '月ごとの売上' }) + '<p class="s nz">赤い棒は、講習のある月です。講習のお金で、ほかの月の赤字をうめる塾は、少なくありません。</p>'; }
+function pMoney(S, U) {
+  const l = last(S), t = taxForecast(S), lm = k => G.loanMax(S, k), prev = S.hist[S.hist.length - 2], lin = (h, k) => h?.line.find(x => x[0] === k)?.[2] || 0, y1 = n => yen(n).slice(0, -1), ys = {}; for (const h of S.hist) { const o = ys[Math.floor(h.m / 12)] ||= { s: 0, n: 0, c: 0, v: 0, j: 0, o: 0 }; o.s += h.sales; o.n += h.net + h.oneoff; o.c = h.cash; o.v = h.n; o.j += h.join.length; o.o += h.out.length; }
+  const L = [S.loan, ...S.loans].filter(x => x.b > 0), r3 = (n, a, b, c = '') => `<tr class="${c}"><td>${n}</td><td class="${a < 0 && c ? 'r' : ''}">${y1(a)}</td><td>${l ? (a / Math.max(1, l.sales) * 100).toFixed(1).replace('-', '−') : ''}</td><td>${prev ? y1(b) : '−'}</td></tr>`, e3 = h => (h?.t3 || 0) + (h?.nyu || 0);
+  return (l ? h2('先月のお金', `${dateOf(l.m)}・円`) + `<table class="mn"><tr><th></th><th>先月</th><th class="nw">売上の％</th><th>その前の月</th></tr>${r3('月謝', l.t1, prev?.t1 || 0)}${l.t2 || prev?.t2 ? r3('講習', l.t2, prev?.t2 || 0) : ''}${r3('教材費・入会金', e3(l), e3(prev))}${l.csS || prev?.csS ? r3('特別なコース', l.csS, prev?.csS || 0) : ''}${r3('売上', l.sales, prev?.sales || 0, 't')}${l.line.map(([k, n, v]) => r3(n, -v, -lin(prev, k))).join('')}${r3('塾のもうけ', l.oper, prev?.oper || 0, 't')}</table>
+<div class="flow"><h3>通帳に、ほんとうに残ったお金</h3><div><span>塾のもうけ</span><b class="${l.oper < 0 ? 'r' : ''}">${sgn(l.oper)}</b><span>借金の返済</span><b>−${n0(l.prin)}</b><span>あなたの生活費</span><b>−${n0(l.live)}</b>${l.tax || l.ct ? `<span>税金${l.ct ? '（消費税もふくむ）' : ''}</span><b class="r">−${n0(l.tax + l.ct)}</b>` : ''}${l.oneoff ? `<span>そのほか（買い物・急な出入り）</span><b>${sgn(l.oneoff)}</b>` : ''}<span class="t">先月の残り</span><b class="t ${l.net + l.oneoff < 0 ? 'r' : ''}">${sgn(l.net + l.oneoff)}</b></div></div>${wave(S)}${h2('売上100円の、つかいみち', S.hist.length > 1 ? `直近${Math.min(12, S.hist.length)}か月` : '')}${hundred(S)}` : '<p class="le">1か月目が終わると、ここにお金の出入りが出ます。</p>')
+    + h2('借りているお金') + (L.length ? `<table><tr><th></th><th>のこり</th><th>利子</th><th>毎月の返済</th></tr>${L.map(x => { const w = Math.max(0, x.g - (S.m - (x.t0 ?? S.m))); return `<tr><td>${x.name || '開校のお金'}</td><td class="nw">${man(x.b)}</td><td>${(x.r * 100).toFixed(1)}%</td><td>${w ? `<span class="nw">${w}か月後から</span> ` : ''}<span class="nw">${man(x.p / x.n)}</span></td></tr>`; }).join('')}</table>` : '<p class="le">借金はありません。</p>') + (S.leases.length ? `<p class="s nz">毎月の決まった払い：${S.leases.map((x, i, L) => `<span class="ibk">${x.n}（月${n0(x.fee)}円${x.to - S.m > 99 ? '' : `・${x.to > S.m ? `<span class="nw">あと${ymN(x.to - S.m)}</span>` : '先月でおわり'}`}）${i < L.length - 1 ? '、' : ''}</span>`).join('')}</p>` : '')
+    + h2('お金を借りる') + [['family', '親に頭を下げる', '100万円まで・利子なし・1回だけ'], ['kouko', '公庫か信用金庫で、追加の借入', '年3.2%。最近6か月のもうけで上限が決まる'], ['biz', 'ビジネスローン', '年14.8%。すぐ借りられる。返すのは、とても大変']].map(([k, n, d]) => { const m = lm(k), v = U.loan[k] == null ? m : Math.min(m, U.loan[k]); return `<div class="shopit"><div><b>${n}</b><br><span class="nz">${d}</span>${m > 2e5 ? `<br><input type="range" class="wd" min="200000" max="${m}" step="100000" value="${v}" data-i="brw|${k}" aria-label="借りる額">` : ''}</div><button class="sub" data-a="loan|${k}" id="b_${k}"${m <= 0 ? ' disabled' : ''}>${m > 0 ? man(v) + 'を借りる' : 'いまは借りられない'}</button></div>`; }).join('')
+    + h2('税金の準備') + `<p class="le">毎年3月に、もうけへの税金がまとめて出ていきます。3月は、中3がいなくなる月でもあります。売上が年1,000万円をこえると、その2年後から消費税もかかります。</p><table class="mt8"><tr><td>${t.left ? `次の3月（あと${t.left}か月）` : '今月'}の見こみ</td><td><b>${t.inc + t.cons > 5000 ? `約${man(t.inc + t.cons)}` : 'ほぼ0円'}</b></td></tr></table>${factCard('shouhizei')}`
+    + (S.hist.length ? h2('通帳の残り', '開校からいままで') + cashChart(S, { all: 1 }) + h2('年ごと', 'お金は万円。生徒と通帳は、年度末') + `<table class="yt"><tr><th></th><th>売上</th><th>生徒</th><th>入った</th><th>卒業</th><th>残った<br>お金</th><th>通帳</th></tr>${Object.keys(ys).map(y => `<tr><td>${+y + 1}年目</td><td>${m0(ys[y].s)}</td><td>${n0(ys[y].v)}</td><td>${ys[y].j}</td><td>${ys[y].o}</td><td class="${ys[y].n < 0 ? 'r' : ''}">${m0(ys[y].n)}</td><td class="${ys[y].c < 0 ? 'r' : ''}">${m0(ys[y].c)}</td></tr>`).join('')}</table>${factCard('nokoru')}${factCard('tousan')}` : '');
+}
