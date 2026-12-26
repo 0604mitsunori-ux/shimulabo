@@ -187,8 +187,9 @@ play = f'''<!DOCTYPE html>
 <body>
 <div id="gt" class="g-root">{LD}</div>
 <script type="module">
-import {{ Game }} from './game.js';
+import {{ Game, pull }} from './game.js';
 const g = window.__g = new Game(document.getElementById('gt'), {{ solo: 1, links: '<a class="lk" href="{LM}#hiyou" target="_top">犬を飼うお金と準備を、ラテミルブログでくわしく読む</a>' }});
+await pull();
 g.start();
 </script>
 </body>

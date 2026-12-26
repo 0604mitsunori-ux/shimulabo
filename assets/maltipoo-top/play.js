@@ -12,6 +12,16 @@
       full.append(b, ...frame()); document.body.append(full); document.documentElement.style.overflow = 'hidden'; history.pushState({ dls: 1 }, '');
     } else { if (!box.querySelector('iframe')) box.replaceChildren(...frame()); box.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   };
+  // ゲームの保存の控え（save と best だけ）
+  const SO = new URL(SRC).origin, P = 'maltipoo:';
+  addEventListener('message', e => {
+    const f = document.querySelector('.dls-box iframe,.dls-full iframe'), d = e.data; if (!f || e.source !== f.contentWindow || e.origin !== SO || !d || d.mk !== 1) return;
+    try {
+      if (d.get) { const o = {}; for (const k of ['save', 'best']) { const v = localStorage.getItem(P + k); if (v !== null) o[k] = v; } f.contentWindow.postMessage({ mkBack: o }, SO); }
+      else if (/^(save|best)$/.test(d.put) && typeof d.v === 'string') localStorage.setItem(P + d.put, d.v);
+      else if (d.del === 'save') localStorage.removeItem(P + 'save');
+    } catch (x) { }
+  });
   addEventListener('popstate', close);
   document.addEventListener('click', e => { const t = e.target.closest('[data-dls-play]'); if (!t || !box) return; e.preventDefault(); open(t.dataset.dlsPlay || 'poster'); });
   if (location.hash === '#play' && box) open('link');
