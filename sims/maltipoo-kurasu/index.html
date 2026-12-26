@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/maltipoo-kurasu/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/maltipoo-kurasu.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/maltipoo-kurasu.png">
+<title>犬を飼うシミュレーションゲーム「マルプーと、暮らしたら。」（無料・ブラウザで遊べる）｜シミュラボ</title>
+<meta name="description" content="ペットショップでの出会いから、15年のお別れまで。5色のマルプーから1匹を選んで名前をつけ、散歩・病院・お金をやりくりする、3Dの犬の育成シミュレーションゲーム。犬と人のしあわせ度、生涯でかかるお金が分かります。無料・登録なし、スマホでも遊べます。">
+<meta property="og:title" content="マルプーと、暮らしたら。｜犬を飼うシミュレーションゲーム">
+<meta property="og:description" content="出会いの日から、15年。この子を、どれだけしあわせにできるだろう。無料・登録なし、ブラウザで遊べます。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="style.css?v=a9e4996e">
+<link rel="stylesheet" href="page.css?v=d286fc5a">
+<script type="importmap">{"imports": {"./core.js": "./core.js?v=f9897ed4", "./texts.js": "./texts.js?v=f9183074", "./decals.js": "./decals.js?v=174cf48f", "./geo.js": "./geo.js?v=41ae0f25", "./world.js": "./world.js?v=cfdcef7e", "./scenes.js": "./scenes.js?v=8070fb26", "./dog.js": "./dog.js?v=976bf252", "./stage.js": "./stage.js?v=ea68ed00", "./sound.js": "./sound.js?v=e1835a94", "./card.js": "./card.js?v=69abf695", "./game.js": "./game.js?v=675db5f6"}}</script>
+<link rel="modulepreload" href="../../assets/three/three.module.js"><link rel="modulepreload" href="game.js?v=675db5f6"><link rel="modulepreload" href="world.js?v=cfdcef7e"><link rel="modulepreload" href="scenes.js?v=8070fb26"><link rel="modulepreload" href="geo.js?v=41ae0f25"><link rel="modulepreload" href="dog.js?v=976bf252"><link rel="modulepreload" href="stage.js?v=ea68ed00"><link rel="modulepreload" href="core.js?v=f9897ed4">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/maltipoo-kurasu/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebApplication", "VideoGame"], "name": "マルプーと、暮らしたら。", "alternateName": "犬を飼うシミュレーションゲーム", "url": "https://shimulabo.com/sims/maltipoo-kurasu/", "description": "ペットショップでの出会いから、15年のお別れまで。5色のマルプーから1匹を選んで名前をつけ、散歩・病院・お金をやりくりする、3Dの犬の育成シミュレーションゲーム。犬と人のしあわせ度、生涯でかかるお金が分かります。無料・登録なし、スマホでも遊べます。", "image": "https://shimulabo.com/ogp/maltipoo-kurasu.png", "applicationCategory": "GameApplication", "operatingSystem": "Any", "gamePlatform": ["パソコンのブラウザ", "スマートフォンのブラウザ"], "genre": ["シミュレーションゲーム", "育成ゲーム", "犬"], "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "シミュラボ", "url": "https://shimulabo.com/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "犬を飼うシミュレーションゲーム", "item": "https://shimulabo.com/sims/maltipoo-kurasu/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "無料ですか？登録はいりますか？", "acceptedAnswer": {"@type": "Answer", "text": "無料です。登録もアプリもいりません。「子犬に会いにいく」をおすと、そのまま始まります。"}}, {"@type": "Question", "name": "1回、どのくらいかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "子犬の時期からお別れまで遊んで、20〜40分くらいです。読む速さで変わります。1年ごとに自動で保存されるので、とちゅうでやめても、つづきから遊べます。"}}, {"@type": "Question", "name": "スマホでも遊べますか？", "acceptedAnswer": {"@type": "Answer", "text": "遊べます。縦でも横でも遊べます。3Dの画面なので、古い端末では動きがおそくなることがあります。"}}, {"@type": "Question", "name": "犬が亡くなる場面はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "選べます。はじめに「お別れまで見る」と「15歳の誕生日まで」のどちらかを選びます。つらいときは、誕生日で終わるほうを選んでください。"}}, {"@type": "Question", "name": "かかるお金は、本当の金額ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ペットフード協会やアニコム損保などの調査をもとに、遊びやすい数字にまとめたものです。実際の金額は、住んでいる場所・病院・犬の体の状態で変わります。"}}, {"@type": "Question", "name": "病気の場面の対応は、そのまままねしていいですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。ゲームなので、分かりやすくしてあります。犬のようすが気になるときは、早めに動物病院に相談してください。"}}, {"@type": "Question", "name": "つけた名前は、どこかに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。名前も、遊んだ記録も、あなたの端末の中だけに保存されます。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>ペット<span>›</span><span class="cur">犬を飼うシミュレーションゲーム</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">ペット</div>
+    <h1>マルプーと、暮らしたら。<small class="mp-h1">出会いから15年。犬を飼うシミュレーションゲーム</small></h1>
+    <p class="lead">ペットショップで、目が合った子犬。名前をつけて、いっしょに年をとっていくゲームです。</p>
+  </div>
+
+  <div class="g-root mp-box" id="gt"><div class="g-ld"><div><i></i><i></i><i></i><i></i></div><span>子犬たちが、おきてくるまで すこし まってね</span></div></div>
+
+  <div class="mp-share"><span id="shareCount" class="share-count" style="display:none"></span>
+    <div class="share-row"><button class="btn btn-x" id="shareBtn">𝕏 でシェア</button><button class="btn btn-ghost" id="copyBtn">URLをコピー</button></div></div>
+
+  <article class="article">
+
+    <h2>遊び方</h2>
+    <p>はじめに、5色のマルプーから1匹を選び、名前と性格を決めます。おむかえにかかったお金の明細を見たら、いっしょの暮らしの始まりです。</p>
+    <div class="tbl-scroll"><table class="seo-table mp-nw"><thead><tr><th>いつ</th><th>すること</th><th>ポイント</th></tr></thead><tbody>
+      <tr><td>毎回</td><td>散歩、遊び、お手入れ、おでかけ、健康診断などから、2つ選ぶ</td><td>同じことを2回つづけると、うれしさは半分くらい</td></tr>
+      <tr><td>散歩のとちゅう</td><td>「もう少し歩く」か「帰ろう」を選ぶ</td><td>歩かせすぎると、バテて動けなくなる</td></tr>
+      <tr><td>出来事</td><td>誤飲、骨折、かみなり、留守番、白い毛。どうするかを選ぶ</td><td>前の選択が、何年もあとに返ってくる</td></tr>
+      <tr><td>1年の終わり</td><td>その年にかかったお金を、レシートで見る</td><td>ごはん・カット・保険を見直せる</td></tr>
+    </tbody></table></div>
+    <figure class="mp-f"><img src="img/ss/home.webp" alt="昼の居間。青緑のじゅうたんの上で、クリーム色のマルプーがこちらを見ている。右に、きょうすることを選ぶボタンがならぶ" width="1280" height="720" loading="lazy"><figcaption>きょう、いっしょにすることを2つ選ぶ。犬をさわると、なでられる。</figcaption></figure>
+
+    <h2>5色のマルプー</h2>
+    <p>どの色も、体の強さは同じです。ちがうのは、おむかえの値段だけ。性格は「げんきいっぱい」「あまえんぼう」「おっとり」「こわがり」から選べます。</p>
+    <ul class="mp-cast"><li style="--pc:#e2c48c"><img src="img/c/cream_sit.webp" alt="クリームのマルプー" width="400" height="400" loading="lazy"><div><h3>クリーム</h3><p>バニラみたいな、やさしい色</p><b>235,000円</b></div></li><li style="--pc:#a9b6bf"><img src="img/c/white_sit.webp" alt="ホワイトのマルプー" width="400" height="400" loading="lazy"><div><h3>ホワイト</h3><p>雪みたいに、まっしろ</p><b>228,000円</b></div></li><li style="--pc:#dc9a48"><img src="img/c/apricot_sit.webp" alt="アプリコットのマルプー" width="400" height="400" loading="lazy"><div><h3>アプリコット</h3><p>あたたかい、あんず色</p><b>230,000円</b></div></li><li style="--pc:#b05f34"><img src="img/c/red_sit.webp" alt="レッドのマルプー" width="400" height="400" loading="lazy"><div><h3>レッド</h3><p>深くて、つややかな赤茶</p><b>248,000円</b></div></li><li style="--pc:#7f8794"><img src="img/c/silver_sit.webp" alt="シルバーのマルプー" width="400" height="400" loading="lazy"><div><h3>シルバー</h3><p>大人っぽい、けむりの色</p><b>268,000円</b></div></li></ul>
+    <p class="note">値段は、このゲームの中の金額です。子犬の販売サイトの平均価格を見て決めました。</p>
+
+    <h2>何にいくらかかる？</h2>
+    <p>ゲームでは、おむかえの日に<b>約30万円</b>、そのあと毎年<b>約20万〜40万円</b>がかかります。大きな病気やけがが重なった年は、50万円近くになることもあります。</p>
+    <figure class="mp-f"><img src="img/ss/receipt.webp" alt="おむかえの日の明細。子犬の代金、ワクチン、登録、サークル、キャリーバッグなどが、レシートのようにならぶ" width="1280" height="720" loading="lazy"><figcaption>おむかえの日の明細。子犬の代金のほかに、最初の月だけで約6.6万円。</figcaption></figure>
+    <p>実際の調査では、犬の生涯にかかるお金は平均<b>278万4,190円</b>、マルプーくらいの大きさの超小型犬では<b>300万2,239円</b>でした（ペットフード協会、2025年）。月ごと・年ごとの内わけや、費用をおさえるコツは、ラテミルブログの特設ページにまとめています。</p>
+    <a class="mp-lm" href="https://lattemille.com/dog-life-simulation/" target="_blank" rel="noopener"><img src="img/c/cream_bliss.webp" alt="" width="400" height="400" loading="lazy"><span><b>犬を飼うと、いくらかかる？ 費用と準備のまとめ</b><small>ラテミルブログ（マルプーと暮らすブログ）</small></span></a>
+
+    <h2>どう暮らすと、しあわせになる？</h2>
+    <p>くらし方のくせを決めて、コンピューターに400回ずつ遊ばせました。</p>
+    <div class="tbl-scroll"><table class="seo-table"><thead><tr><th>くらし方</th><th>点（1,000点満点）</th><th>犬のしあわせ</th><th>寿命</th><th>生涯のお金</th></tr></thead><tbody>
+      <tr><td>体調を見て、散歩・お手入れ・健康診断をえらぶ。保険にも入る</td><td>851点</td><td>80</td><td>約16歳</td><td>約599万円</td></tr>
+      <tr><td>お金をかけず、散歩・遊び・お手入れ・お昼寝をくり返す</td><td>769点</td><td>74</td><td>約14歳</td><td>約341万円</td></tr>
+      <tr><td>することも答えも、でたらめにえらぶ</td><td>751点</td><td>71</td><td>約15歳</td><td>約519万円</td></tr>
+      <tr><td>ごちそうだけ、あげつづける。散歩はしない</td><td>548点</td><td>60</td><td>約11歳</td><td>約318万円</td></tr>
+    </tbody></table></div>
+    <p>お金をかければ点が上がる、というゲームではありません。ごはんもカットもいちばん安い組み合わせで、保険に入らなくても、いっしょに歩いて、遊んで、お手入れをつづけた子は、しあわせに暮らしました。いちばん点が低かったのは、毎回ごちそうだけをあげた子です。いっぽう、寿命がいちばん長かったのは、健康診断もつづけた子でした。</p>
+    <p class="note">このゲームの設定で計算した結果です。本当の犬の寿命や費用の割合ではありません。</p>
+
+    <h2>部屋も、散歩道も、ぜんぶ3D</h2>
+    <p>居間、ペットショップ、桜の川ぞい、ドッグラン、海。家具も、草むらも、犬の毛の1本1本も、プログラムで組み立てた3Dです。犬は、飛びはねて、しっぽをふり、つかれると舌を出します。</p>
+    <div class="mp-sc"><figure><img src="img/ss/spring.webp" alt="春の散歩道。川ぞいの桜（3D）" width="960" height="540" loading="lazy"><figcaption>春の散歩道。川ぞいの桜</figcaption></figure><figure><img src="img/ss/summer.webp" alt="夏の夕方。地面が冷えてから（3D）" width="960" height="540" loading="lazy"><figcaption>夏の夕方。地面が冷えてから</figcaption></figure><figure><img src="img/ss/autumn.webp" alt="秋の、落ち葉の道（3D）" width="960" height="540" loading="lazy"><figcaption>秋の、落ち葉の道</figcaption></figure><figure><img src="img/ss/winter.webp" alt="雪の日の、さんぽ道（3D）" width="960" height="540" loading="lazy"><figcaption>雪の日の、さんぽ道</figcaption></figure><figure><img src="img/ss/run.webp" alt="ドッグランで、追いかけっこ（3D）" width="960" height="540" loading="lazy"><figcaption>ドッグランで、追いかけっこ</figcaption></figure><figure><img src="img/ss/sea.webp" alt="朝の砂浜（3D）" width="960" height="540" loading="lazy"><figcaption>朝の砂浜</figcaption></figure><figure><img src="img/ss/cafe.webp" alt="犬と行けるカフェ（3D）" width="960" height="540" loading="lazy"><figcaption>犬と行けるカフェ</figcaption></figure><figure><img src="img/ss/vet.webp" alt="動物病院の診察台（3D）" width="960" height="540" loading="lazy"><figcaption>動物病院の診察台</figcaption></figure><figure><img src="img/ss/night.webp" alt="夜の居間。ランプのそばで（3D）" width="960" height="540" loading="lazy"><figcaption>夜の居間。ランプのそばで</figcaption></figure></div>
+
+    <h2>犬と暮らすと、人はどう変わる？</h2>
+    <p>犬を飼っている1,260人にきいた調査では、飼ってよかったこととして、<b>「毎日の生活が楽しくなった」が40.3%</b>、「心おだやかに過ごせる日が増えた」が37.9%、「気持ちが明るくなった」が33.8%でした（ペットフード協会、2025年）。ゲームの「あなたのしあわせ度」は、この答えを手がかりに作っています。お金や病気でへることもありますが、犬がしあわせだと、いっしょに上がっていきます。</p>
+
+    <h2>犬を飼うか、まよっている人へ</h2>
+    <p>先に、ゲームで15年を過ごしてみてください。どのくらいお金がかかるのか、急な病院代を出せるのか、旅行や出張のときはどうするのか。家族で遊ぶと、「うちなら、どうする？」の話し合いになります。</p>
+
+    <h2>よくある質問</h2>
+    <h3>無料ですか？登録はいりますか？</h3><p>無料です。登録もアプリもいりません。「子犬に会いにいく」をおすと、そのまま始まります。</p><h3>1回、どのくらいかかりますか？</h3><p>子犬の時期からお別れまで遊んで、20〜40分くらいです。読む速さで変わります。1年ごとに自動で保存されるので、とちゅうでやめても、つづきから遊べます。</p><h3>スマホでも遊べますか？</h3><p>遊べます。縦でも横でも遊べます。3Dの画面なので、古い端末では動きがおそくなることがあります。</p><h3>犬が亡くなる場面はありますか？</h3><p>選べます。はじめに「お別れまで見る」と「15歳の誕生日まで」のどちらかを選びます。つらいときは、誕生日で終わるほうを選んでください。</p><h3>かかるお金は、本当の金額ですか？</h3><p>ペットフード協会やアニコム損保などの調査をもとに、遊びやすい数字にまとめたものです。実際の金額は、住んでいる場所・病院・犬の体の状態で変わります。</p><h3>病気の場面の対応は、そのまままねしていいですか？</h3><p>いいえ。ゲームなので、分かりやすくしてあります。犬のようすが気になるときは、早めに動物病院に相談してください。</p><h3>つけた名前は、どこかに送られますか？</h3><p>送られません。名前も、遊んだ記録も、あなたの端末の中だけに保存されます。</p>
+
+    <h2>参考にした資料</h2>
+    <ul class="seo-refs"><li><a href="https://petfood.or.jp/data-chart/" target="_blank" rel="noopener">ペットフード協会「2025年 全国犬猫飼育実態調査」（平均寿命、生涯の必要経費、飼ってよかったこと）</a></li><li><a href="https://prtimes.jp/main/html/rd/p/000000247.000028421.html" target="_blank" rel="noopener">アニコム損害保険「ペットにかける年間支出調査 2025」</a></li><li><a href="https://www.ipet-ins.com/dog-insurance/cost/" target="_blank" rel="noopener">第一アイペット損害保険「犬の診療費の例」</a></li><li><a href="https://petmi.jp/dog/kind-182/" target="_blank" rel="noopener">ペットミー「マルプーの子犬」（子犬の平均価格。2026年11月に確認）</a></li></ul>
+    <p class="note">登場する店・病院・犬は、すべて架空です。音楽はElevenLabsで作りました。犬と部屋は、プログラムで組み立てた3Dです。</p>
+  </article>
+
+  <section class="related"><h2>ほかのシミュレーションも</h2><div class="related-grid"><a class="related-card" href="../inu-to-asobu/"><span class="e">🐕</span><span>犬とあそぼうシミュレーター</span></a><a class="related-card" href="../pet-hiyou/"><span class="e">🐕</span><span>ペットの生涯費用シミュレーター</span></a><a class="related-card" href="../inu-nadenade/"><span class="e">🐶</span><span>犬なでシミュレーター</span></a><a class="related-card" href="../gakkyu-tannin/"><span class="e">🏫</span><span>担任、はじめました。学級担任シミュレーションゲーム</span></a><a class="related-card" href="../tenpo-keiei/"><span class="e">🏮</span><span>この店、あと3ヶ月でつぶれます。ラーメン店の経営シミュレーションゲーム</span></a><a class="related-card" href="../hatsukoi-school/"><span class="e">🌸</span><span>初恋は実らない、らしい。学校の恋愛ゲーム</span></a></div></section>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュレーターも見てみたい？</h2>
+    <p>あなたの「これシミュレーションしてみたい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:8px;font-size:.85em"><!-- footer-links --><a href="../../about/">運営者情報</a>　<a href="../../privacy/">プライバシーポリシー</a>　<a href="../../terms/">利用規約</a>　<a href="../../contact/">お問い合わせ</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script type="module">
+import { Game } from './game.js';
+const g = window.__g = new Game(document.getElementById('gt'), { links: '<a class="lk" href="https://lattemille.com/dog-life-simulation/" target="_blank" rel="noopener">犬を飼うお金と準備を、ラテミルブログでくわしく読む</a>' });
+g.start();
+</script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>(()=>{const u='https://shimulabo.com/sims/maltipoo-kurasu/',t='マルプーと、暮らしたら。\n出会いから15年。この子を、どれだけしあわせにできるだろう。犬を飼うシミュレーションゲーム\n#マルプーと暮らしたら';document.getElementById('shareBtn').addEventListener('click',()=>open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t+'\n')+'&url='+encodeURIComponent(u),'_blank','noopener'));const c=document.getElementById('copyBtn');c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(u);c.textContent='コピーしました';setTimeout(()=>c.textContent='URLをコピー',1800);}catch(e){prompt('このURLをコピーしてください',u);}});})();
+ShareCounter.initSim({ simId:'maltipoo-kurasu', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+</body>
+</html>

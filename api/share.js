@@ -183,6 +183,7 @@ const ALLOW = new Set([
   'yuuenchi-tsukuru',
   'ryuseibin-shooting',
   'tenpo-keiei',
+  'maltipoo-kurasu',
   'gakkyu-tannin',
   'hatsukoi-school',
   'gohan-tabekata',
