@@ -1,8 +1,9 @@
 // ラテミルブログの特設ページ：「マルプーと、暮らしたら。」をその場で開く（PCは枠の中、スマホは画面いっぱい）＋ 費用の計算
 (() => {
+  const BASE = document.currentScript.src;
   const SRC = new URL('../../sims/maltipoo-kurasu/play.html?from=lattemille', document.currentScript.src).href, box = document.querySelector('.dls-box'); let full = null;
   const ev = (n, o) => { try { gtag('event', n, o); } catch (e) { } };
-  const frame = () => { const f = document.createElement('iframe'); f.src = SRC; f.title = '犬を飼うシミュレーションゲーム「マルプーと、暮らしたら。」'; f.allow = 'fullscreen; autoplay'; const w = document.createElement('p'); w.className = 'dls-wait'; w.textContent = '子犬たちが、おきてくるまで すこし まってね'; return [w, f]; };
+  const frame = () => { const f = document.createElement('iframe'); f.src = SRC; f.title = '犬を飼うシミュレーションゲーム「マルプーと、暮らしたら。」'; f.allow = 'fullscreen; autoplay'; const g = new Image(); g.src = new URL('hero.webp', BASE).href; g.alt = ''; const w = document.createElement('p'); w.className = 'dls-wait'; w.innerHTML = '<span>子犬をよんでいます<i></i><i></i><i></i></span>'; return [g, w, f]; };
   const close = () => { if (!full) return; full.remove(); full = null; document.documentElement.style.overflow = ''; };
   const open = where => {
     ev('maltipoo_play', { where });
