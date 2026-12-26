@@ -1,0 +1,2 @@
+import {play,STR} from './play.mjs';import * as C from '../../sims/ma-simulation/core.js';
+let ok=0,n=0;for(const k in STR)for(let i=1;i<6;i++){const s=play(i*31,STR[k]),t=C.replay(i*31,'テスト',JSON.parse(JSON.stringify(s.act)));n++;if(t&&t.d===s.d&&t.over===s.over&&Math.abs(t.cap-s.cap)<1)ok++;else console.log('NG',k,i,s.d,t&&t.d,s.act.length);if(i==1)console.log(k,'記録',s.act.length,'件',JSON.stringify(s.act).length,'字')}console.log(ok+'/'+n)

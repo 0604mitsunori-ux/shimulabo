@@ -1,0 +1,4 @@
+// all.sh の結果（ma_*.json）→ ai.json。 node scripts/ma_sim/ai.mjs フォルダ 回数
+import fs from 'node:fs'; const o = {}, X = { tei: '調べて、対話して、統合する', roll: '同じ業種を、まとめて買う', bak: '借りて、急いで、どんどん買う', yasu: '安さで選び、調べずに買う', shin: '慎重に、少しだけ買う', jin: 'そのときの気分で決める' }, days = [];
+for (const k in X) { const r = Object.values(JSON.parse(fs.readFileSync(`${process.argv[2]}/ma_${k}.json`)))[0]; days.push(...r.days); o[k] = { k, n: r.n, x: X[k], goal: r.goal, med: r.med, best: r.best, over: r.over, won: r.won, walk: r.wo, quit: r.quit, cap: r.capv }; }
+days.sort((a, b) => a - b); fs.writeFileSync('sims/ma-simulation/ai.json', JSON.stringify({ N: +process.argv[3], s: Object.values(o), days })); const q = p => days[Math.floor(p * (days.length - 1))]; console.log(Object.values(o)); console.log('分布', days.length, [0, .02, .05, .1, .25, .5, .75, .9, 1].map(q));
