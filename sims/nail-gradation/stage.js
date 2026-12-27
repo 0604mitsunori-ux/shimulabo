@@ -1,0 +1,52 @@
+// グラデーションネイル：背景のグラデーション・床・台・びん・ふで・ライト・磁石
+import { THREE, NOISE, fs, clamp, lerp } from '../../assets/cine/core.js';
+import { lathe, rbox, tube, merge, mtx } from '../../assets/cine/mats.js';
+import { GLSL, toLab, fromLab, hex2lin } from './pigment.js';
+import { LIGHT } from './nail.js';
+const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), col = c => V3(...c.map(v => Math.max(0, v)));
+// 爪の3色 → 背景の色（目で見た感じの座標で、明るさとあざやかさだけ変える）
+export function mood(cols, dark) {
+  const L = cols.map(h => toLab(hex2lin(h || '#fbe9e4'))), f = (q, l, k, m = .13) => { const C = Math.hypot(q[1], q[2]) || 1e-6, c = Math.min(C * k, m) / C; let r, k2 = 1; for (let i = 0; i < 24; i++) { r = fromLab([l, q[1] * c * k2, q[2] * c * k2]); if (Math.max(...r) <= .985 && Math.min(...r) >= 0) break; k2 *= .93; } return col(r); }, md = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
+  return dark ? { bg: [f(L[0], .25, .95, .10), f(L[1], .37, 1, .14), f(md(L[2], L[1], .5), .29, .95, .11), f(md(L[1], L[2], .4), .15, .8, .07), f(md(L[0], L[1], .5), .46, 1, .14)], eA: f(L[1], .70, 1, .14), eB: f(L[2], .72, 1, .14), eC: f(L[2], .30, .8, .08), eT: f(L[0], .62, .6, .07), dark: 1 }
+    : { bg: [f(L[0], .985, .72, .062), f(L[1], .945, .80, .092), f(L[2], .875, .80, .115), f(md(L[0], L[1], .5), .970, .75, .078), f(md(L[1], L[2], .4), .925, .78, .100)], eA: f(L[1], .92, .7, .10), eB: f(L[2], .86, .7, .11), eC: f(L[2], .74, .5, .08), eT: f(L[0], .97, .3, .03), dark: 0 };
+}
+const BG = `uniform vec3 b[5];uniform float time,asp,hz,dk,lamp;uniform vec2 pt;${GLSL}
+vec3 G(vec2 p){vec2 q=p;q+=.16*sin(q.yx*vec2(1.7,2.1)+vec2(time*.11,1.3-time*.09));q+=.09*sin(q.yx*vec2(3.1,2.6)+vec2(2.1+time*.13,time*.07));vec3 s=vec3(0.);float W=0.;
+vec2 c[5];c[0]=vec2(-.75,.62);c[1]=vec2(.72,.40);c[2]=vec2(.95,-.75);c[3]=vec2(-.95,-.62);c[4]=vec2(-.05,-.10);
+for(int i=0;i<5;i++){float f=float(i);vec2 m=c[i]*vec2(max(asp,.8)*.72,1.)+.13*vec2(sin(time*.10+f*2.1),cos(time*.083+f*1.7));vec2 d=q-m;float w=exp(-dot(d,d)*(i==4?2.1:1.35));s+=toLab(b[i])*w;W+=w;}return s/W;}
+void main(){vec2 p=(vUv*2.-1.)*vec2(asp,1.);vec3 l=G(p);
+// 床：つなぎ目のない紙のように、ゆっくり明るさだけ変わる
+float y=p.y-hz,fl=1./(1.+exp(y*7.));l.x+=mix(.028,.035,dk)*fl*(1.-fl)*4.*.55+mix(-.020,-.045,dk)*fl;
+float gw=exp(-dot(p-vec2(0.,.12),p-vec2(0.,.12))*1.5);l.x+=gw*mix(.022,.10,dk);l.yz*=1.+gw*.10;l.x*=1.-.26*lamp*(1.-.35*gw);l.yz=mix(l.yz,l.yz*.6+vec2(.028,-.085),lamp*.8);
+vec3 c=max(fromLab(l),vec3(0.));gl_FragColor=vec4(c,1.);}`;
+const SH = `varying vec3 vW;uniform vec4 o[5];uniform vec3 tc[5];uniform float dk,lamp;void main(){float a=0.;vec3 c=vec3(0.);float W=1e-4;for(int i=0;i<5;i++){vec2 d=vW.xz-o[i].xy-vec2(.55,.10);d=vec2(d.x*.95-d.y*.18,d.y*1.25);float r=o[i].z;float w=exp(-dot(d,d)/(r*r))*.62;vec2 e=vW.xz-o[i].xy;float k=exp(-dot(e,e)/(.30*.30))*.55;a=1.-(1.-a)*(1.-w*.62)*(1.-k);c+=tc[i]*(w+k*.4);W+=w+k*.4;}c/=W;vec3 s=mix(c*.30,c*.10,dk);float f=smoothstep(9.,4.,length(vW.xz));gl_FragColor=vec4(s,a*mix(.42,.62,dk)*f*(1.-.5*lamp));}`;
+const gold = () => new THREE.MeshStandardMaterial({ color: 0xe9c08a, metalness: 1, roughness: .2, envMapIntensity: 1 });
+export class Stage {
+  constructor(c, U) {
+    this.c = c; this.U = U; const S = c.scene; this.bg = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,1.,1.);}', fragmentShader: 'varying vec2 vUv;' + BG, uniforms: { b: { value: [V3(1, 1, 1), V3(1, 1, 1), V3(1, 1, 1), V3(1, 1, 1), V3(1, 1, 1)] }, time: { value: 0 }, asp: { value: 1.6 }, hz: { value: -.35 }, dk: { value: 0 }, lamp: U.lamp, pt: { value: new THREE.Vector2() } }, depthTest: false, depthWrite: false, toneMapped: false })); this.bg.frustumCulled = false; this.bg.renderOrder = -100; S.add(this.bg);
+    this.sh = new THREE.Mesh(new THREE.PlaneGeometry(24, 24).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ vertexShader: 'varying vec3 vW;void main(){vW=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}', fragmentShader: SH, uniforms: { o: { value: Array.from({ length: 5 }, () => new THREE.Vector4()) }, tc: { value: Array.from({ length: 5 }, () => V3(.5, .4, .4)) }, dk: { value: 0 }, lamp: U.lamp }, transparent: true, depthWrite: false, toneMapped: false })); this.sh.renderOrder = -4; S.add(this.sh);
+    this.twin = [];   // 床に映る分
+    this.gold = gold(); this.env();
+  }
+  // 金具やびんの映りこみも、爪と同じ光から作る
+  env() { const s = this.es ||= (() => { const s = new THREE.Scene(); s.add(new THREE.Mesh(new THREE.SphereGeometry(10, 48, 32), new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: this.U, vertexShader: 'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: `varying vec3 d;${LIGHT}void main(){gl_FragColor=vec4(room(normalize(d),.25),1.);}` }))); return s; })(); this.c.env(s, 1); }
+  add(g, m, x = 0, y = 0, z = 0, p = this.c.scene, twin = false) { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); p.add(o); if (twin) this.mirror(o); return o; }
+  mirror(o) { const m = o.material.clone(); m.transparent = true; m.opacity = .16; const k = new THREE.Mesh(o.geometry, m); k.matrixAutoUpdate = false; k.renderOrder = -6; const g = new THREE.Group(); g.scale.y = -1; g.add(k); this.c.scene.add(g); this.twin.push([o, k, g]); }
+  sync() { for (const [o, k, g] of this.twin) { o.updateWorldMatrix(true, false); k.matrix.copy(o.matrixWorld); let v = o.visible, p = o.parent; while (v && p) { v = p.visible; p = p.parent; } g.visible = v; } }
+  // 爪を立てる金の台
+  stand(x, z, top) { const foot = lathe([[0, 0], [.27, 0], [.285, .02], [.26, .055], [.12, .085], [.05, .13], [.034, .2]], 48, 40); this.add(foot, this.gold, x, .0, z, this.c.scene, true); const rod = this.add(new THREE.CylinderGeometry(.03, .034, 1, 20), this.gold, x, 0, z, this.c.scene, true); return rod; }
+  jars(P) {   // 使った3色のジェルのびん。手前に置いて、ぼかす
+    const body = lathe([[0, 0], [.52, 0], [.56, .03], [.565, .10], [.565, .44], [.55, .50], [.50, .52], [.485, .50], [.48, .42], [0, .40]], 64, 90), ring = lathe([[.568, .13], [.578, .14], [.578, .17], [.568, .18]], 64, 14), topG = new THREE.SphereGeometry(.482, 64, 20, 0, 6.2832, 0, Math.PI / 2).scale(1, .10, 1);
+    const w = this.white = new THREE.MeshPhysicalMaterial({ color: 0xfaf6f4, roughness: .28, clearcoat: 1, clearcoatRoughness: .06 }), lid = lathe([[0, .20], [.50, .20], [.56, .18], [.585, .14], [.59, 0], [.55, 0], [.54, .12], [0, .13]], 64, 60); this.jar = [];
+    P.forEach(([x, z, s], i) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); this.c.scene.add(g); this.add(body, w, 0, 0, 0, g, true); this.add(ring, this.gold, 0, 0, 0, g); const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .35, clearcoat: 1, clearcoatRoughness: .03 }); this.add(topG, m, 0, .455, 0, g); if (i === 0) { const l = this.add(lid, w, .98, .12, .42, g, true); l.rotation.set(1.02, 0, -.5); l.position.set(.86, .50, .12); } this.jar.push({ g, m }); });
+  }
+  // ふで：持ち手（真珠色）・金具・毛先
+  brush() { const g = new THREE.Group(), h = new THREE.MeshPhysicalMaterial({ color: 0xf6ece8, roughness: .22, clearcoat: 1, clearcoatRoughness: .04 }); this.add(lathe([[0, 5.4], [.035, 5.38], [.075, 5.1], [.088, 4.4], [.125, 3.2], [.135, 2.2], [.105, 1.5], [.085, 1.22]], 40, 90), h, 0, 0, 0, g); this.add(lathe([[.088, 1.26], [.094, 1.24], [.094, 1.1], [.088, 1.06], [.088, .96], [.094, .94], [.092, .78], [.10, .56]], 40, 60), this.gold, 0, 0, 0, g).scale.z = .8;
+    const n = 40, B = new THREE.CylinderGeometry(.095, .11, .60, 28, 14, false), p = B.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i), k = clamp((.30 - y) / .6), x = p.getX(i), z = p.getZ(i); p.setX(i, x * lerp(1, 1.5, Math.sin(k * 2.2) * .8) * (k > .8 ? lerp(1, .72, (k - .8) / .2) : 1)); p.setZ(i, z * lerp(.8, .16, k)); } B.computeVertexNormals(); B.translate(0, .30, 0);
+    const m = this.bm = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .55 }); const cc = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const k = clamp(1 - p.getY(i) / .6); cc.set([lerp(.36, 1, k), lerp(.2, 1, k), lerp(.12, 1, k)], i * 3); } B.setAttribute('color', new THREE.BufferAttribute(cc, 3)); m.vertexColors = true; this.add(B, m, 0, 0, 0, g); g.visible = false; this.c.scene.add(g); return this.br = g; }
+  // ジェルを固めるライト：トンネル形。中に青むらさきのLED
+  lampArch() { const g = new THREE.Group(), R = 5.0, r = 4.35, s = new THREE.Shape(); s.absarc(0, 0, R, 0, Math.PI, false); s.lineTo(-r, 0); s.absarc(0, 0, r, Math.PI, 0, true); s.lineTo(R, 0); const e = new THREE.ExtrudeGeometry(s, { depth: 2.6, bevelEnabled: true, bevelSize: .12, bevelThickness: .12, bevelSegments: 6, curveSegments: 80 }); e.translate(0, 0, -1.7); const m = new THREE.MeshPhysicalMaterial({ color: 0xf7f2f5, roughness: .3, clearcoat: 1, clearcoatRoughness: .08 }); this.archM = m; m.emissive = new THREE.Color(0, 0, 0); this.add(e, m, 0, 0, 0, g);
+    const q = []; for (let k = 0; k < 4; k++) for (let i = 0; i < 17; i++) { const a = (i + .5 + (k % 2) * .5) / 17.5 * Math.PI; q.push([Math.cos(a) * (r - .17), Math.sin(a) * (r - .17), -1.30 + k * .66, a]); } this.led = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }); const im = new THREE.InstancedMesh(new THREE.SphereGeometry(.085, 14, 10), this.led, q.length), M = new THREE.Matrix4(); q.forEach((p, i) => im.setMatrixAt(i, M.makeTranslation(p[0], p[1], p[2]))); g.add(im); g.scale.set(1.0, 1.06, 1); g.visible = false; this.c.scene.add(g); return this.arch = g; }
+  // 磁石：棒・丸
+  magnet() { const g = new THREE.Group(), w = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .3, clearcoat: 1 }), r = new THREE.MeshPhysicalMaterial({ color: 0xe8506a, roughness: .3, clearcoat: 1 }); const bar = new THREE.Group(); this.add(rbox(1.7, .16, .30, .05, 4), r, 0, .08, 0, bar); this.add(rbox(1.7, .16, .30, .05, 4), w, 0, -.08, 0, bar); const dot = new THREE.Group(); this.add(new THREE.CylinderGeometry(.34, .34, .17, 48), r, 0, 0, .085, dot).rotation.x = Math.PI / 2; this.add(new THREE.CylinderGeometry(.34, .34, .17, 48), w, 0, 0, -.085, dot).rotation.x = Math.PI / 2; for (const q of [bar, dot]) this.add(lathe([[0, 0], [.05, 0], [.06, .1], [.05, 1.4], [.07, 1.55], [0, 1.62]], 30, 40), this.gold, 0, 0, q === bar ? .14 : .16, q).rotation.x = Math.PI / 2; g.add(bar, dot); g.visible = false; this.c.scene.add(g); g.bar = bar; g.dot = dot; return this.mg = g; }
+}

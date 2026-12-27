@@ -12,7 +12,8 @@ CATS = {"wonder": ("ふしぎ・現象", "linear-gradient(135deg,#eef2ff,#e0e7ff
         "health": ("健康・カラダ", "linear-gradient(135deg,#ecfdf5,#d1fae5)", "sims/bmi/"),
         "money": ("お金・時間", "linear-gradient(135deg,#fffbeb,#fef3c7)", "sims/subsc/"),
         "sports": ("スポーツ・運動", "linear-gradient(135deg,#f0fdf4,#dcfce7)", "sims/run-pace/"),
-        "study": ("学生・勉強", "linear-gradient(135deg,#eff6ff,#dbeafe)", "sims/pomodoro/")}
+        "study": ("学生・勉強", "linear-gradient(135deg,#eff6ff,#dbeafe)", "sims/pomodoro/"),
+        "beauty": ("美容・ファッション", "linear-gradient(135deg,#fff1f2,#fce7f3)", "sims/nail-matsu/")}
 # slug, cat, emoji, カードの題, カード説明, llms の説明, score, OGP の題（\n で改行）
 ITEMS = [
     ("fourier-ekaki", "play", "🌀", "回る円で絵を描く", "描いた線をたくさんの回る円に分けて、もう一度描きなおす。円の数を減らすと絵が丸くなります。", "一筆書きの線を離散フーリエ変換で回る円（エピサイクル）に分解し、円の数を変えながら同じ絵を描きなおす様子を見られるシミュレーター。", 75, "回る円で絵を描く\nフーリエ級数のお絵かき"),
@@ -147,13 +148,14 @@ ITEMS = [
     ('kami-hikouki-tobu', 'wonder', '🛩️', '紙飛行機になって飛ぶ 3D', '紙飛行機になって夕方の谷を飛ぶ3D。なぞって機首を上げ下げし、日なたの上昇気流で高く。折り方3つ、空は夕焼けから星空まで。', '自分が紙飛行機になって谷を飛ぶ3Dシミュレーター。うく力・空気のじゃま・重さを1秒に240回計算し、失速、上昇気流、山にあたって上がる風を体験できる。折り方3つ、目線の切りかえ、夕方から星空までの空。高さ・速さ・きょり・時間・今の風を表示。揚力・失速・上昇気流の3D図解3枚つき。折り方の数字と風の強さはページの設定（めやす）。', 78, '紙飛行機になって飛ぶ 3D'),
     ('zenin-fueoni', 'wonder', '🗾', '日本の全員で増え鬼したら 3D', '1人の鬼から始まって、赤い光が夜の日本じゅうに広がる。自分の県に来るのは何時間後？走る速さや逃げ方を変えて計算。世界83億人版と、150人が走るひろばつき。', '日本の約1億2297万人が全員で増え鬼をしたら、自分の所に鬼が来るのは何時間後かを計算する3Dシミュレーター。鬼が始まる県、自分のいる県、鬼の動き方（歩く・走る・自転車・電車や飛行機）、1人つかまえる時間、逃げ方を選ぶと、つかまるまでの時間、最後の1人までの時間、鬼の数のグラフが出る。世界の約83億人版と、150人を1人ずつ走らせるひろばもある。', 78, '日本の全員で増え鬼したら 3D'),
     ('tsuri-3d', 'wonder', '🎣', '釣りシミュレーター 3D', '朝もやの湖で、えさ付けから逃がすまで。ウキがしずんだら、あわせる。水の上と水の中を同時に見ながら、実在の6種類の魚と湖の主に会える3D。', '朝の湖のさんばしで、ウキ釣りの順番（えさ・投げる・待つ・あわせ・やりとり・すくう・逃がす）を体験する無料の3Dシミュレーター。糸の張りとさおの曲がりを力から計算し、引きすぎると糸が切れ、ゆるめすぎると針が外れる。オイカワ・ギンブナ・ウグイ・ニジマス・コイ・ナマズと、湖の主（大きなコイ）が、えさ・深さ・場所・時間に応じて来る。浮力・側線・釣りのきまりの解説と3D図解つき。', 78, '釣りシミュレーター 3D'),
+    ('nail-gradation', 'beauty', '💅', 'ネイリスト体験 3D グラデーションネイル', '色をえらんで、塗って、ぼかして、固める。ネイリストの手順を3Dで見たり、指でなぞって自分で塗ったりできます。猫の目やオーロラの仕上げも。', 'ネイリストになってグラデーションネイルを作る無料の3Dシミュレーター。12の色のセットか自分の色を選び、ぼかす幅、塗る回数、爪の形5種、つや・マット・オーロラ・マグネット・ラメの仕上げを変えられる。指でなぞって塗るモードと、ベースからトップまでの手順のアニメつき。ジェルの色のまざり方、磁石で並ぶ粒、うすい膜の色を式で計算。3D図解3枚と、家でするときの注意も。', 78, 'ネイリスト体験 3D\nグラデーションネイル'),
 ]
 
 def main():
     items = [it for it in ITEMS if os.path.isfile(os.path.join(ROOT, "sims", it[0], "index.html"))]
     print("対象:", [it[0] for it in items])
     html = rd("index.html"); llms = rd("llms.txt"); sm = rd("sitemap.xml"); sh = rd("api/share.js")
-    src = rd("scripts/gen_images.py").split("\nSIMS = [")[0]; ns = {"__file__": os.path.join(ROOT, "scripts", "gen_images.py")}; exec(src, ns)
+    ns = {}
     added = 0
     for slug, cat, emoji, title, desc, ldesc, score, ogt in items:
         catjp, grad, anchor = CATS[cat]; anchor = anchor or "sims/nenpi-gas/"
@@ -170,11 +172,13 @@ def main():
             m = re.search(r"### " + re.escape(catjp) + r"（(\d+)本）\n", llms); assert m, catjp
             llms = llms.replace(m.group(0), f"### {catjp}（{int(m.group(1)) + 1}本）\n- [{title}](https://shimulabo.com/sims/{slug}/): {ldesc}\n", 1)
         if f"/sims/{slug}/</loc>" not in sm:
-            sm = sm.replace("</urlset>", f"  <url><loc>https://shimulabo.com/sims/{slug}/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>\n</urlset>")
+            sm = sm.replace("</urlset>", f"  <url><loc>https://shimulabo.com/sims/{slug}/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>\n</urlset>")
         if f"'{slug}'" not in sh:
             a = "  'tensha-honyaku-genkaku',\n"; assert a in sh
             sh = sh.replace(a, a + f"  '{slug}',\n", 1)
-        if not os.path.isfile(os.path.join(ROOT, "ogp", slug + ".png")):
+        if not any(os.path.isfile(os.path.join(ROOT, "ogp", slug + e)) for e in (".png", ".jpg")):
+            if not ns:
+                src = rd("scripts/gen_images.py").split("\nSIMS = [")[0]; ns["__file__"] = os.path.join(ROOT, "scripts", "gen_images.py"); exec(src, ns)
             ns["make_ogp"](os.path.join(ROOT, "ogp", slug + ".png"), ogt, catjp)
     wr("index.html", html); wr("llms.txt", llms); wr("sitemap.xml", sm); wr("api/share.js", sh)
     print("トップに追加:", added, "本 →", re.search(r"<b>(\d+)</b>本 公開中", html).group(1), "本")
