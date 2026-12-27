@@ -1,0 +1,128 @@
+// 歯医者さん3D：場面・手順・操作
+import { Cine, THREE, V3, clamp, lerp, damp, ease, smooth, pass } from '../../assets/cine/core.js';
+import { Snd } from '../../assets/cine/sound.js';
+import { Stage } from './stage.js';
+import * as M from './mat.js';
+import { crownGeo, joinTeeth, SPEC } from './teeth.js';
+window.__err = []; addEventListener('error', e => window.__err.push(e.message)); addEventListener('unhandledrejection', e => { if (e.reason !== STOP) window.__err.push('p:' + (e.reason?.message || e.reason)); });
+const $ = s => document.querySelector(s), el = $('#view3d'), Q = new URLSearchParams(location.search), STOP = 'stop'; export const mob = matchMedia('(max-width:640px)').matches;
+export const c = window.c = new Cine(el, { fov: 27, near: .25, far: 90, look: 'studio', exposure: 1, bloom: .36, threshold: 1.5, ao: .8, aoR: .28, aoFar: 30, dof: .28, grain: .008, shadow: 2048, minDist: 1.6, maxDist: 24, minPh: -.10, maxPh: 1.35, wide: 1.5, squeeze: .30 });
+export const st = new Stage(c, mob), snd = new Snd($('#hsSnd')); snd.bed('water', { f: 4200, q: .4, v: 0, lfo: .6 }); snd.bed('hum', { f: 900, q: 9, v: 0, lfo: 2 });
+export const hooks = {}, S = { mode: 'home', step: '', s: 2, xr: 0, done: 0 }, U = M.U, lin = ease.lin; let H;
+
+// ── カメラ（w,h＝うつしたい広さ）
+const fit = (w, h) => { const k = Math.tan(c.cam.fov * Math.PI / 360); return Math.max(w / 2 / (k * c.cam.aspect), h / 2 / k); }, at = (...p) => st.toW(...p).toArray();
+export const VW = {
+  room: () => ({ tgt: [mob ? -.2 : -.1, .15, 1.9], dist: fit(mob ? 11.5 : 17.5, 11.2), th: .78, ph: .18 }), room2: () => ({ tgt: [.2, .2, .9], dist: fit(mob ? 7.6 : 10.5, 6.4), th: .52, ph: .25 }),
+  wide: () => ({ tgt: [0, mob ? 1.25 : 1.32, -1.9], dist: fit(6.6, 6.4), th: .02, ph: .13 }), smile: () => ({ tgt: [0, .74, -.9], dist: fit(6.5, 3.7), th: .16, ph: .05 }),
+  mon: () => { const n = V3(0, 0, 1).applyQuaternion(st.scr.getWorldQuaternion(new THREE.Quaternion())), p = st.scr.getWorldPosition(V3()); return { tgt: p.toArray(), dist: fit(mob ? 3.6 : 5.2, 3.4), th: Math.atan2(n.x, n.z) - .16, ph: Math.asin(clamp(n.y, -1, 1)) + .04 }; },
+  look: () => ({ tgt: at(-.15, .55, -.42), dist: fit(mob ? 3.7 : 5.4, 3.0), th: -.30, ph: .92 }), work: () => ({ tgt: at(-.12, .62, .02), dist: fit(mob ? 2.9 : 4.6, 2.55), th: 1.0, ph: .78 }), top: () => ({ tgt: at(0, .48, .04), dist: fit(mob ? 1.75 : 2.9, 1.72), th: .55, ph: .98 }), bite: () => ({ tgt: at(-.1, .85, .1), dist: fit(mob ? 3.2 : 4.8, 2.9), th: 1.15, ph: .16 }),
+  self: () => ({ tgt: at(mob ? .06 : -.05, mob ? .62 : .50, mob ? .02 : .06), dist: fit(mob ? 1.98 : 3.1, 1.95), th: .70, ph: .95 }), cut: () => ({ tgt: [-.02, mob ? -.62 : -.58, 0], dist: fit(mob ? 2.9 : 4.4, 3.35), th: .10, ph: .10 }), crown: () => ({ tgt: [0, .08, 0], dist: fit(mob ? 1.85 : 3.0, 1.75), th: .0, ph: .17 }), xr: () => ({ tgt: [-.02, mob ? -.40 : -.36, 0], dist: fit(mob ? 2.9 : 4.3, 2.75), th: 0, ph: .06 }),
+};
+let vk = 'room'; export const view = (k, o = {}) => { vk = k; c.view(VW[k](), { k: 2.2, ...o }); };
+new ResizeObserver(() => { clearTimeout(view.t); view.t = setTimeout(() => { if (!c.user) view(vk); }, 160); }).observe(el);
+
+// ── 手順の部品（途中で止められる）
+let tok = 0, live = [], mir = null; const chk = r => { if (r !== tok) throw STOP; };
+export function halt() { tok++; for (const s of live) s(); live = []; st.hide(); st.twinkle(0); c.fade = 0; pip(0); snd.vol('water', 0); snd.vol('hum', 0); tags(0); hooks.bar?.(0); hooks.step?.(-1); hooks.self?.(null); c.noDrag = false; c.canvas.style.touchAction = 'pan-y'; hold = null; mir = null; size(1); }
+const size = k => { for (const q of ['drill', 'polish', 'light', 'syringe']) st.K[q].scale.setScalar(k * (q === 'syringe' ? .62 : 1)); };
+const T = async (d, f, e = ease.io) => { const r = tok, s = c.tween(d, k => { if (r === tok) f(k); }, { e }); live.push(s); if (live.length > 60) live = live.slice(-30); await s.done; chk(r); }, W = d => T(d, () => { }), say = (a, b = '') => hooks.say?.(a, b);
+async function scene(k, f) { await T(.40, x => c.fade = x, ease.in); st.hide(); st.mood(k); f?.(); c.calm(3); await T(.05, () => { }); T(.55, x => c.fade = 1 - x, ease.out).catch(() => { }); }
+const clean = () => { U.uK.value.set(0, 1, 0, 0); U.uP.value.set(0, 0, 0, .5); U.uQ.value.set(0, 0, 0, 0); st.hm.visible = true; }, white = s => U.uK.value.w = smooth(.05, .45, s) * smooth(1.25, .75, s);
+export const setS = s => { S.s = s; H.setStage(s); white(s); tagS(); };
+// 器具：[x,y,z,向き,かたむき]
+const POSE = { probe: [.02, .50, 0, -1.3, .75], drill: [.02, .55, 0, -1.5, .02], polish: [.02, .60, 0, -1.5, .02], light: [.0, .85, 0, -1.5, 0], syringe: [.02, .42, 0, -1.25, .10], suction: [.35, .10, -1.35, -1.75, .30] }, cur = {};
+const put = (k, p) => { cur[k] = p; st.put(k, ...p); }, mixp = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
+const fly = (k, p = POSE[k], d = 1.1, from = [-2.6, 2.6, .4]) => { const a = [p[0] + from[0], p[1] + from[1], p[2] + from[2], p[3], p[4] + .25]; return T(d, q => put(k, mixp(a, p, q)), ease.out); }, away = (k, d = .8, to = [-2.8, 2.8, .4]) => { const a = cur[k] || POSE[k], b = [a[0] + to[0], a[1] + to[1], a[2] + to[2], a[3], a[4] + .25]; return T(d, q => { put(k, mixp(a, b, q)); if (q >= 1) st.K[k].visible = false; }, ease.in); };
+const mirIn = async (p, d = 1.2) => { await T(d, q => { mir = [lerp(p[0] - 2.6, p[0], q), lerp(p[1] + 2.4, p[1], q), lerp(p[2] - .6, p[2], q)]; }, ease.out); }, mirOut = async (d = .8) => { const p = mir; await T(d, q => { mir = [lerp(p[0], p[0] - 2.8, q), lerp(p[1], p[1] + 2.6, q), p[2]]; }, ease.in); mir = null; st.K.mirror.visible = false; };
+
+// ── 小窓（横から見た断面）
+const pm = M.pipMat(); let pk = 0; const pipEl = $('#hsPip'); export function pip(v) { pk = v; pipEl?.classList.toggle('on', !!v); }
+const d0 = c.draw.bind(c); c.draw = dt => { d0(dt); if (!pk || !H || c.lost) return; const b = pipEl.getBoundingClientRect(), a = c.canvas.getBoundingClientRect(), r = c.r, pr = r.getPixelRatio(), W0 = r.domElement.width / pr, sc = W0 / a.width, x = (b.left - a.left) * sc, w = b.width * sc, h = b.height * sc, y = (a.bottom - b.bottom) * sc; const u = pm.uniforms, as = w / h; u.uR.value.set(0, .235, .60 * Math.max(1, as * .86), .60 * Math.max(1, as * .86) / as); const old = r.autoClear; r.autoClear = false; r.setRenderTarget(null); r.setViewport(x, y, w, h); r.setScissor(x, y, w, h); r.setScissorTest(true); pass(r, pm, null); r.setScissorTest(false); r.setViewport(0, 0, W0, r.domElement.height / pr); r.autoClear = old; };
+const pipTool = (x, y, w = .05) => pm.uniforms.uTp.value.set(x, y, w, x == null ? 0 : 1);
+
+// ── 名札
+let LB = [], LX = {}, tagOn = false; const TAG = [['en', 'エナメル質', [.52, .50, .02]], ['pu', '神経（歯髄）', [0, -.05, .02]], ['de', '象牙質', [-.40, .20, .02]], ['gu', '歯ぐき', [.66, .02, .02]], ['bo', 'あごの骨', [0, -.92, .02]], ['ne', '血管と神経', [-.74, -1.52, .02]]];
+function tags(v) { if (!LB.length && v) LB = TAG.map(([k, t, p]) => LX[k] = c.label(t, V3(...p), { cls: 'hs-t', line: false })); LB.forEach(l => l.show(!!v)); tagOn = !!v; tagS(); }
+const tagS = () => { if (tagOn && LX.en) { LX.en.show(S.s < 3.3); LX.de.show(S.s < 3.6); } };
+
+// ── 治療を見る
+const STEPS = ['診る', 'レントゲン', 'けずる', 'つめる', 'かみ合わせ', 'みがく']; export { STEPS };
+const path = u => { const a = u * 46, r = (.03 + .20 * Math.pow(u, .6)) * (u > .02 ? 1 : u / .02); return [.02 + r * Math.cos(a), r * .84 * Math.sin(a)]; };
+async function autoDrill(sec, b0, b1) { snd.vol('water', .07); snd.vol('hum', .05); st.dL.intensity = st.k === 'block' ? .5 : 1.6; let tq = 0; await T(sec, k => { const n = 5; for (let i = 0; i < n; i++) { const u = Math.max(0, k - (n - 1 - i) * .0016), pass2 = u < .42 ? u / .42 : (u - .42) / .58, dk = u < .42 ? .55 : 1, [x, z] = path(pass2); const g = H.goal(x, z) * dk; if (g > .01) H.drill(x, z, H.h(x, z) - g, .046, (a, b) => H.goal(a, b) * dk + .004); if (i === n - 1) { const y = H.t(x, z); put('drill', [x, y - .004 + .002 * Math.sin(k * 900), z, -1.5, .02]); st.spray(.9, x, Math.max(y, .42) + .06, z, .32 * (1 - k)); pipTool(x, y, .046); } } if (++tq % 8 === 0) hooks.bar?.(lerp(b0, b1, k)); }, lin); U.uQ.value.x = 0; st.spray(0); snd.vol('water', 0); snd.vol('hum', 0); st.dL.intensity = 0; T(.8, k => U.uQ.value.x = k).catch(() => { }); }
+const fillTo = (a, b, sec) => { U.uK.value.y = 0; return T(sec, k => { const q = lerp(a, b, k), x = .02 + .13 * Math.cos(k * 15) * (1 - k * .3), z = .11 * Math.sin(k * 15) * (1 - k * .3); H.fill(q, 1 - .4 * k, .75); put('syringe', [x, Math.max(H.t(x, z) + .03, .10), z, -1.25, .10]); }, ease.io); };
+const cureT = sec => { snd.note(1320, { type: 'sine', dur: .18, v: .08 }); return T(sec, k => { st.blue(smooth(0, .08, k) * smooth(1, .94, k) * (.92 + .08 * Math.sin(k * 60)), 0, .5, 0); U.uK.value.y = smooth(.1, .95, k); }, lin).then(() => { st.blue(0); snd.note(1760, { type: 'sine', dur: .25, v: .08 }); }); };
+export async function auto() {
+  halt(); ++tok; S.mode = 'auto'; S.done = 0; c.user = 0; hooks.mode?.(); const bar = v => hooks.bar?.(v), stp = i => hooks.step?.(i);
+  try {
+    await T(.35, k => c.fade = k, ease.in); clean(); setS(2); st.mood('room'); view('room', { snap: true }); T(.6, k => c.fade = 1 - k, ease.out).catch(() => { }); say('診療室へ、ようこそ', 'いすを倒して、お口の上に明かりをつけます'); await W(.7); view('room2', { k: .75 }); T(1.4, k => st.lampK.color.copy(new THREE.Color('#fff3dc').multiplyScalar(lerp(1.2, 9, k)))).catch(() => { }); await W(3.6); bar(.05);
+    stp(0); say(''); await scene('arch', () => { st.open(0); view('wide', { snap: true }); }); say('あーん、と開けてもらう', '上と下、ぜんぶの歯をひと通り見ていきます'); await T(1.7, k => st.open(k)); await W(1.1); view('look', { k: 1.7 }); await W(.7); fly('probe', [.55, 1.25, .15, -1.3, .75], 1.3, [2.6, .7, 0]).catch(() => { }); await mirIn([.05, 1.06, -1.72]); bar(.12);
+    say('ミラーで、見えにくい所を映す', '下のおく歯に、茶色い穴がありました'); await T(1.1, k => put('probe', mixp([.55, 1.25, .15, -1.3, .75], [.03, .36, .0, -1.3, .75], k))); await T(1.8, k => put('probe', [.03 + .035 * Math.sin(k * 14), .36 + .02 * Math.sin(k * 23), .03 * Math.cos(k * 11), -1.3, .75])); await W(.8); away('probe', .8, [2.8, .9, 0]).catch(() => { }); await mirOut(); bar(.18);
+    stp(1); say(''); await scene('block', () => { view('xr', { snap: true }); }); say('レントゲンで、中を調べる', '目で見えないところは、影の写真で確かめます'); st.K.xray.visible = true; await T(1.5, k => { st.K.xray.position.set(lerp(-3.6, -.55, k), -.10, .75); }, ease.out); await T(1.6, k => { st.K.xray.position.x = lerp(-.55, .10, k); }); say('歯のまん中の、黒っぽい影がむし歯', '入り口は小さくても、中で広がっています'); await W(3.3); bar(.26); await T(1.1, k => { st.K.xray.position.x = lerp(.10, 3.9, k); }, ease.in); st.K.xray.visible = false; view('crown', { k: 1.6 }); say('中は、こうなっています', '白いエナメル質をこえて、黄色い象牙質まで進んでいます'); tags(1); LX.bo.show(false); LX.ne.show(false); await W(3.8); tags(0); bar(.32);
+    stp(2); say(''); await scene('arch', () => { st.open(1); view('work', { snap: true }); pip(1); pipTool(null); }); say('むし歯のところだけ、けずる', '痛みが出そうなときは、先に歯ぐきへ麻酔をします'); fly('suction').catch(() => { }); await fly('drill', [.02, .72, 0, -1.5, .02], 1.3); await W(.5); setTimeout(() => { if (S.mode === 'auto') say('水をかけながら、少しずつ', '茶色くやわらかいところが、なくなるまでけずります'); }, 3200); await autoDrill(8.5, .32, .52); pip(0); away('suction').catch(() => { }); await away('drill'); view('top', { k: 1.7 }); say('悪いところが、なくなった', '健康な歯は、できるだけ残します'); await W(2.7); bar(.56);
+    stp(3); say('白い樹脂をつめる', '歯とほぼ同じ色の「レジン」という材料です'); view('work', { k: 1.7 }); await fly('syringe', [.02, .55, 0, -1.25, .10]); await fillTo(.02, .52, 2.4); await away('syringe', .6); await fly('light', POSE.light, .9); say('青い光をあてて、固める', '特別な光があたると、やわらかい樹脂がかたくなります'); await cureT(2.6); bar(.66); await T(.5, k => put('light', mixp(POSE.light, [-.5, 1.5, 0, -1.5, .1], k))); await away('light', .5); say('もう一度、上まで重ねる', '分けて重ねると、中まで光がとどきます'); await fly('syringe', [.02, .62, 0, -1.25, .10], .8); await fillTo(.52, 1, 2.2); await away('syringe', .6); await fly('light', POSE.light, .8); await cureT(2.2); await away('light', .6); bar(.78);
+    stp(4); say('かみ合わせを、たしかめる', '色のつく紙をかむと、当たっている所に印がつきます'); view('bite', { k: 1.6 }); await T(1.2, k => put('paper', [lerp(-3.4, -.25, k), .92, .02, 0, 0]), ease.out); await T(.9, k => st.open(1 - k * .985)); snd.hit({ f: 700, q: 1, dur: .07, v: .25 }); await T(.35, k => st.open(.015 + .07 * Math.sin(k * Math.PI))); snd.hit({ f: 700, q: 1, dur: .07, v: .25 }); U.uP.value.x = 1; await W(.35); await T(1.0, k => st.open(.015 + .985 * k)); await T(.8, k => put('paper', [lerp(-.25, -3.6, k), .92 + .5 * k, .02, 0, 0]), ease.in); st.K.paper.visible = false; view('top', { k: 1.8 }); await W(2.1); bar(.88);
+    stp(5); say('高いところを直して、みがく', '表面がつるつるになるまで、仕上げます'); view('work', { k: 1.7 }); await fly('polish', [.02, .72, 0, -1.5, .02]); snd.vol('hum', .04); await T(3.6, k => { const [x, z] = path(.25 + .75 * k), y = H.h(x, z) + .015; put('polish', [x, y, z, -1.5, .02]); H.rough(x, z, .16, 0); U.uP.value.x = 1 - smooth(.15, .8, k); const q = 1 - k; if (k > .5) H.fill(1, 0, Math.max(0, .75 * q * .6)); }, lin); H.fill(1, 0, 0); H.full(); snd.vol('hum', 0); await away('polish'); bar(.95);
+    view('top', { k: 1.8 }); st.twinkle(1); snd.good(); say('できあがり！', 'どこをつめたか、もうわかりません'); await W(3.4); st.twinkle(0); await ending();
+  } catch (e) { if (e !== STOP) throw e; }
+}
+
+// 治療のあと：診療室にもどって、モニターを見る
+async function ending() { say(''); await scene('room', () => { st.lampK.color.copy(new THREE.Color('#fff3dc').multiplyScalar(3)); view('mon', { snap: true }); }); say('暗い影が、なくなった', 'つめた樹脂は、歯と同じように白くうつります'); await W(3.2); hooks.bar?.(1); view('room', { k: 1.0 }); say('おつかれさまでした', '毎日の歯みがきと、定期的な検診も大切です'); S.done = 1; await W(3.2); S.mode = 'room'; hooks.mode?.(); hooks.bar?.(0); hooks.step?.(-1); }
+
+// ── 自分で治す
+let hold = null, last = [.02, .0], prog = 0, tm = 0; const ray = new THREE.Ray();
+function local(e) { const r = c.ray(e).ray, inv = new THREE.Matrix4().copy(st.frame).invert(); ray.copy(r).applyMatrix4(inv); const o = ray.origin, d = ray.direction; if (d.y > -.05) return null; for (let y = .95; y > -.1; y -= .012) { const t = (y - o.y) / d.y, x = o.x + d.x * t, z = o.z + d.z * t; if (x * x + z * z < .42 && y <= H.t(x, z)) return [x, z, y]; } const t = (.55 - o.y) / d.y, x = o.x + d.x * t, z = o.z + d.z * t; return Math.hypot(x, z) < .8 ? [x, z, .55, 1] : null; }
+const SELF = { drill: ['むし歯を、なぞってけずろう', '茶色いところを指やマウスでなぞります。長くおすと深くなります'], fill1: ['穴の上をおして、つめよう', 'おしているあいだ、白い樹脂が出ます'], cure1: ['青い光をあてよう', '歯をおしているあいだ、光が出ます'], fill2: ['もう一度、上までつめよう', '分けて重ねると、中まで光がとどきます'], cure2: ['もう一度、青い光', 'これで、かたくなります'], polish: ['なぞって、みがこう', 'くもった白いところが、つるつるになります'], done: ['治りました！', ''] }, ORDER = Object.keys(SELF); export { ORDER };
+const TOOL = { drill: 'drill', fill1: 'syringe', fill2: 'syringe', cure1: 'light', cure2: 'light', polish: 'polish' };
+const step = async k => { S.step = k; prog = 0; hold = null; hooks.self?.({ step: k, p: 0 }); say(...SELF[k]); st.spray(0); st.blue(0); st.hide(); if (TOOL[k]) await fly(TOOL[k], hover(TOOL[k]), .8); };
+const hover = k => { const [x, z] = last, t = H.t(x, z); return k === 'light' ? [0, .92, 0, -1.5, 0] : [x, Math.max(t, k === 'drill' || k === 'syringe' ? .50 : .55) + .16, z, k === 'syringe' ? -1.25 : -1.5, k === 'syringe' ? .10 : .02]; };
+export async function self() {
+  halt(); ++tok; S.mode = 'self'; S.done = 0; c.user = 0; hooks.mode?.(); try { await T(.35, k => c.fade = k, ease.in); clean(); setS(2); st.mood('arch'); st.open(1); view('self', { snap: true }); pip(1); pipTool(null); last = [.02, 0]; T(.55, k => c.fade = 1 - k, ease.out).catch(() => { }); c.canvas.style.touchAction = 'none'; size(.80); await step('drill'); } catch (e) { if (e !== STOP) throw e; }
+}
+// 1つ先へ（おまかせ）
+export async function skip() {
+  if (S.mode !== 'self' || S.busy) return; S.busy = 1; hold = null; const k = S.step; try { if (k === 'drill') { say('おまかせで、けずります', ''); await autoDrill(3.2, 0, 0); await next(); } else if (k[0] === 'f') { const a = k === 'fill1' ? 0 : .52; await fillTo(a + prog * .5, a + .5, 1.2); if (k === 'fill2') H.fill(1, .6, .75); await next(); } else if (k[0] === 'c') { await fly('light', POSE.light, .3, [0, .1, 0]); await cureT(1.5); await next(); } else if (k === 'polish') { await T(1.4, q => { const [x, z] = path(.2 + .8 * q); put('polish', [x, H.h(x, z) + .015, z, -1.5, .02]); H.rough(x, z, .22, 0); }, lin); await next(); } } catch (e) { if (e !== STOP) throw e; } finally { S.busy = 0; }
+}
+async function next() { const i = ORDER.indexOf(S.step); if (S.step === 'drill') { T(.7, k => U.uQ.value.x = k).catch(() => { }); snd.good(); say('むし歯が、なくなりました', 'つぎは、穴をつめます'); st.spray(0); pipTool(null); await away('drill', .6); await W(.9); } else if (S.step[0] === 'c') { U.uK.value.y = 1; snd.good(); } else if (S.step === 'polish') { H.fill(1, 0, 0); H.full(); } else snd.tap(); await step(ORDER[i + 1]); if (S.step === 'done') { S.done = 1; pip(0); c.user = 0; view('top', { k: 1.6 }); st.twinkle(1); snd.good(); say('治りました！', 'つめたところが、もうわかりません'); hooks.mode?.(); } }
+c.canvas.addEventListener('pointerdown', e => { if (S.mode === 'self' && !S.busy && TOOL[S.step]) { const p = local(e); if (p) { hold = p; c.noDrag = true; last = [clamp(p[0], -.42, .42), clamp(p[1], -.40, .40)]; e.preventDefault(); } } if (S.xr && st.K.xray.visible) { const p = plane(e); if (p && Math.abs(p[0] - xf[0]) < 1.45 && Math.abs(p[1] - xf[1]) < 1.35) { drag = [p[0] - xf[0], p[1] - xf[1]]; c.noDrag = true; } } });
+addEventListener('pointermove', e => { if (S.mode === 'self' && !S.busy && TOOL[S.step] && (hold || e.pointerType === 'mouse') && (hold || e.target === c.canvas)) { const p = local(e); if (p) { last = [clamp(p[0], -.42, .42), clamp(p[1], -.40, .40)]; if (hold) hold = p; } } if (drag) { const p = plane(e); if (p) { xf[0] = clamp(p[0] - drag[0], -1.3, 1.2); xf[1] = clamp(p[1] - drag[1], -1.1, .25); } } if (c.held && !c.noDrag) c.user = 1; });
+const up = () => { hold = null; drag = null; c.noDrag = false; }; addEventListener('pointerup', up); addEventListener('pointercancel', up);
+let hp = [0, 0, 0, 0, 0]; function selfTick(dt) {
+  if (S.mode !== 'self' || S.busy || !TOOL[S.step] || !st.K[TOOL[S.step]].visible) return; const k = S.step, tl = TOOL[k], [x, z] = last, on = !!hold && !hold[3]; let p = hover(tl);
+  if (k === 'drill') { if (on) { const y = H.t(x, z), d = Math.min(dt, .05); H.drill(x, z, y - .36 * d - .006, .066, (a, b) => H.floor(a, b)); p = [x, H.t(x, z) - .004, z, -1.5, .02]; st.spray(1, x, Math.max(p[1], .40) + .06, z, .3); pipTool(x, p[1], .05); } else { st.spray(0); pipTool(null); } snd.vol('water', on ? .07 : 0); snd.vol('hum', on ? .05 : 0); st.dL.intensity = on ? 1.6 : .5; if ((tm += dt) > .16) { tm = 0; const L = H.left(), g = H.gap(); prog = 1 - L; hooks.self?.({ step: k, p: prog, gap: g, ok: on && H.goal(x, z) < .02 }); if (L < .10) { S.busy = 1; next().catch(e => { if (e !== STOP) throw e; }).finally(() => S.busy = 0); } } }
+  else if (tl === 'syringe') { if (on && x * x + z * z < .12) { prog = Math.min(1, prog + dt * .62); const a = k === 'fill1' ? .02 : .52; U.uK.value.y = 0; H.fill(a + prog * (k === 'fill1' ? .50 : .48), 1 - .4 * prog, .75); p = [x, Math.max(H.t(x, z) + .02, .1), z, -1.25, .10]; hooks.self?.({ step: k, p: prog }); if (prog >= 1) go(); } }
+  else if (tl === 'light') { const v = hold ? 1 : 0; if (v) { p = POSE.light; prog = Math.min(1, prog + dt * .5); U.uK.value.y = prog; hooks.self?.({ step: k, p: prog }); } st.blue(v * (.92 + .08 * Math.sin(c.t * 40)), 0, .5, 0); if (prog >= 1) { st.blue(0); go(); } }
+  else if (k === 'polish') { if (on) { H.rough(x, z, .15, 0); p = [x, H.h(x, z) + .012, z, -1.5, .02]; } snd.vol('hum', on ? .04 : 0); if ((tm += dt) > .15) { tm = 0; prog = clamp((H.shine() - .25) / .68); hooks.self?.({ step: k, p: prog }); if (prog >= .97) { snd.vol('hum', 0); go(); } } }
+  if (!st.K[tl].visible) return; const f = on || hold ? 1 : clamp(dt * 9); hp = cur[tl] ? mixp(cur[tl], p, f) : p; put(tl, hp);
+}
+const go = () => { S.busy = 1; next().catch(e => { if (e !== STOP) throw e; }).finally(() => S.busy = 0); };
+
+// ── むし歯の進み方
+let xf = [0, -.12], drag = null; const pv = V3(); const plane = e => { const r = c.ray(e).ray, t = (.75 - r.origin.z) / r.direction.z; if (t < 0) return null; pv.copy(r.origin).addScaledVector(r.direction, t); return [pv.x, pv.y]; };
+export const LV = ['CO', 'C1', 'C2', 'C3', 'C4'], lvOf = s => s < .75 ? 0 : s < 1.5 ? 1 : s < 2.5 ? 2 : s < 3.5 ? 3 : 4;
+export async function grow(s = S.s, keep) { if (S.mode !== 'grow') { halt(); ++tok; S.mode = 'grow'; c.user = 0; hooks.mode?.(); try { await T(.35, k => c.fade = k, ease.in); clean(); st.mood('block'); setS(s); view('cut', { snap: true }); tags(1); xray(S.xr); T(.55, k => c.fade = 1 - k, ease.out).catch(() => { }); say('むし歯の進み方', 'つまみを動かすと、中のようすが変わります'); } catch (e) { if (e !== STOP) throw e; } } else { if (S.fix) { tok++; for (const q of live) q(); live = []; st.hide(); st.twinkle(0); pipTool(null); c.fade = 0; xray(S.xr); } S.fix = 0; clean(); setS(s); hooks.mode?.(); } }
+export function xray(v) { S.xr = v; const g = st.K.xray; if (S.mode !== 'grow') { S.xr = 0; return; } g.visible = !!v; if (v) { xf = [0, -.12]; g.position.set(...xf, .75); c.user = 0; view('xr'); } tags(!v); hooks.mode?.(); }
+// この段階の治し方を見る
+export async function fix() {
+  if (S.mode !== 'grow' || S.fix === 1) return; const s = [.5, 1.05, 2, 3, 4][lvOf(S.s)], lv = lvOf(S.s); tok++; for (const q of live) q(); live = []; clean(); setS(s); S.fix = 1; hooks.mode?.(); tags(0); if (c.fade > 0) { const f0 = c.fade; T(.35, k => c.fade = f0 * (1 - k)).catch(() => { }); } const xr = S.xr; if (!xr) { c.user = 0; view(lv > 2 ? 'cut' : 'crown', { k: 1.8 }); }
+  try {
+    if (lv === 0) { say('けずらずに、もとにもどす', 'フッ化物をぬって、毎日みがきます'); await W(.6); await T(1.4, k => U.uP.value.z = k); await W(.6); await T(3.0, k => { U.uK.value.w = (1 - k) * smooth(.05, .45, s); }); st.twinkle(1); setS(0); U.uK.value.w = 0; await T(1.2, k => U.uP.value.z = 1 - k); }
+    else if (lv < 3) { say('悪いところをけずって、つめる', lv === 1 ? 'エナメル質の中だけ。小さくすみます' : '象牙質まで進んだところを、取りのぞきます'); await fly('drill', [.02, .72, 0, -1.5, .02], .9); await autoDrill(lv === 1 ? 2.6 : 4.2, 0, 0); await away('drill', .6); await fly('syringe', [.02, .6, 0, -1.25, .1], .7); await fillTo(.02, 1, 2.0); await away('syringe', .5); await fly('light', POSE.light, .7); await cureT(1.8); await away('light', .5); H.fill(1, 0, 0); H.full(); st.twinkle(1); }
+    else if (lv === 3) { say('根の中を、きれいにする', '細い道具で、傷んだ神経を取りのぞきます'); await fly('drill', [.02, .5, 0, -1.5, .02], .9); await autoDrill(3.4, 0, 0); await away('drill', .6); say('根の中を、すきまなくつめる', 'きれいにした根の中に、ゴムなどの材料を入れます'); await T(2.2, k => U.uK.value.z = k); await W(.8); say('土台を作って、かぶせる', '型をとって、歯の形のかぶせ物を作ります'); H.fill(1, 0, 0); H.full(); await W(.5); const D0 = H.D.slice(), ck = st.crown; H.prep(1); const D1 = H.D.slice(); H.set(D0, D0, H.B); await T(1.4, k => { for (let n = 0; n < D0.length; n++) { H.D[n] = lerp(D0[n], D1[n], k); H.F[n] = D0[n] * (1 - k) - .03 * k; } H.sync(); }); U.uK.value.x = 1; ck.visible = true; await T(1.5, k => { ck.position.y = lerp(1.7, 0, k); }, ease.io); H.full(); ck.visible = false; snd.good(); st.twinkle(1); }
+    else { say('残せないときは、抜くことが多い', '抜いたあとは、傷がなおるのを待ちます'); await W(1.2); await T(2.6, k => U.uQ.value.y = k, lin); st.hm.visible = false; await W(.8); say('なくした歯を、おぎなう', 'ブリッジ・入れ歯・インプラントなどの方法があります'); }
+    snd.good(); S.fix = 2; hooks.mode?.(); if (lv !== 4) say('治療のあと', ['長い時間をかけて、もとにもどせることがあります', '歯の形も、色も、もとどおり', 'つめ物と歯が、ぴったりくっついています', '自分の根を残して、またかめるようにします'][lv]); await W(3); st.twinkle(0);
+  } catch (e) { if (e !== STOP) throw e; }
+}
+
+// ── はじめの画面
+export function home() { halt(); S.mode = 'home'; S.xr = 0; S.fix = 0; c.user = 0; clean(); setS(2); st.mood('arch'); st.open(1); view('look', { snap: true }); mir = [.05, 1.06, -1.72]; put('probe', [.14, .52, .04, -1.3, .75]); hooks.mode?.(); }
+export function room() { halt(); S.mode = 'room'; c.user = 0; st.mood('room'); st.lampK.color.copy(new THREE.Color('#fff3dc').multiplyScalar(6)); view('room', { snap: true }); hooks.mode?.(); }
+export async function boot() {
+  const t0 = performance.now(), nx = () => new Promise(r => { let d = 0; const f = () => d++ || r(); requestAnimationFrame(f); setTimeout(f, 60); }); await nx(); for (const p of st.build()) { hooks.load?.(p); await nx(); } H = st.hero; window.__boot = performance.now() - t0;
+  st.scr.material = M.xrayMat(1); { const cg = joinTeeth([[crownGeo(SPEC.M1, 110, 90), new THREE.Matrix4(), 1, .37]]), py = cg.attributes.position, ix = cg.index.array, I2 = []; for (let i = 0; i < ix.length; i += 3) if (Math.max(py.getY(ix[i]), py.getY(ix[i + 1]), py.getY(ix[i + 2])) > .01) I2.push(ix[i], ix[i + 1], ix[i + 2]); cg.setIndex(I2); const g = st.crown = new THREE.Mesh(cg, M.toothMat(0, 1)); g.material.color.set('#f8f6f1'); g.visible = false; g.castShadow = true; st.tools.add(g); g.scale.setScalar(1.004); }
+  (c.pre ||= []).push((r, cam) => { if (mir) st.aim(...mir, undefined, cam.position); st.mirror(r, cam); }); c.on((dt, t) => { st.tick(dt, t); selfTick(dt); if (S.xr && st.K.xray.visible && S.mode === 'grow') st.K.xray.position.set(...xf, .75); });
+  c.on(() => { const v = c._fv ||= V3(); if (st.k === 'arch' && vk !== 'wide' && vk !== 'smile') v.copy(st.toW(0, .55, 0)); else v.copy(c.c0.tgt); c.focus = v; c.o.dof = st.k === 'block' ? 0 : st.k === 'room' ? .26 : vk === 'top' || vk === 'self' ? .12 : .22; }); home(); c.start();
+  if (Q.get('og')) el.classList.add('og');
+}
+window.P = { ending: async () => { halt(); ++tok; S.mode = 'auto'; H.setStage(2); for (let i = 0; i < 1; i++) { await autoDrill(.3, 0, 0); H.fill(1, 0, 0); H.full(); U.uK.value.y = 1; } await ending(); }, S, st, c, H: () => H, U, VW, view, auto, self, skip, grow, fix, xray, home, room, setS, halt, next, get mir() { return mir; } };

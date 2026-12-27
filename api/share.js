@@ -176,6 +176,7 @@ const ALLOW = new Set([
   'shibousan-yuuten',
   'pcr-hou',
   'tensha-honyaku-genkaku',
+  'haisha-san-3d',
   'panya-san',
   'nail-gradation',
   'tsuri-3d',
