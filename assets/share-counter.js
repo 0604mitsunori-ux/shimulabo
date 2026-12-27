@@ -94,6 +94,35 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   })();
 
+  /* ===== 計算・見積もりのページ：企業の方への1行の案内（2026-12-27） =====
+     出すのは下の一覧のページだけ（100ページ）。理科・子ども向け・防災・英語のページには出さない。
+     足す・外すときは一覧を直す。やめるときは、このかたまりを消す。 */
+  (function () {
+    const LIST = ('chintai-shoki menkyo-hiyou soshiki-hiyou seijinshiki sotsugyo-ryoko reform-hiyou shaken-hiyou baiku-hiyou dousei-hiyou omiyamairi biyou-iji ' +
+      'smartphone-sougaku juku-nenkan naraigoto-cost daigaku-4nen hitori-shoki camp-gear shikaku-cost suit-shakaijin water-server hoken-minaoshi ' +
+      'protein-nenkan yachin-tekisei hikkoshi-hiyou chintai-mochiie kagu-tsumitate mizu-setsuyaku jutaku-loan kuruma-iji furusato kotei-shisanzei loan-koujo ' +
+      'yokin-risoku juuminzei iryouhi-koujo nenmatsu-chousei fuyou-koujo kabu-zei seiho-koujo shutten kuchikomi-hakyu neage kaiten roudou-bunpai kaigi-cost ' +
+      'infure fire tenshoku yukyu tsukin shakaihoken-ryou jisa-shukkin churn-keisan kyakutanka-keisan funnel-cv kakaku-matsu follower-kachi tani-henkan ' +
+      'waribiki-keisan jikan-keisan hiritsu-keisan nenpi-gas kuruma-yosan kousoku-shita shaken-tsumitate drive-yosan tsukin-car kuruma-shogai jidoshahoken ' +
+      'teikidai shinkansen-car ryohi tabi-tsumitate gasolin-doko datsumo-sougaku fuku-shogai bmi kiso-taisha yubiwa-yosan juken-sougaku gakuhi juku-sougaku ' +
+      'shogakukin pet-hiyou pet-age food-ryou pet-yobou-hiyou kaigo-hiyou kaden-denki ml-gram cup-kanzan pasta-ryou dashi-wari nikuryo-ninzu suihan-denki ' +
+      'atsuryoku-jikan kaitou-jikan gohan-cal moji-jikan shinzoku-hani').split(' ');
+    const p = location.pathname.match(/^\/sims\/([a-z0-9-]+)\//);
+    if (!p || LIST.indexOf(p[1]) < 0) return;
+    const run = () => {
+      const main = document.querySelector('main');
+      if (!main || document.getElementById('skBand') || document.getElementById('kyBand') || document.querySelector('.breadcrumb a[href$="rika/"]')) return;
+      const a = document.createElement('a');
+      a.id = 'skBand';
+      a.href = '../../seisaku/#ryokin';
+      a.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 12px;min-height:44px;margin:20px 0 0;padding:8px 14px;border:1px solid var(--line,#e2ded4);border-radius:12px;background:var(--card,#fff);color:var(--ink-2,#555);font-size:13px;line-height:1.6;text-decoration:none;';
+      a.innerHTML = '<span>🏢 この道具を御社のサイトにも</span><b style="color:var(--teal-d,#0f766e);white-space:nowrap;">料金を見る →</b>';
+      main.appendChild(a);
+      a.addEventListener('click', () => { try { gtag('event', 'seisaku_band_click', { item_id: location.pathname }); } catch (e) {} });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  })();
+
   const me = document.currentScript && document.currentScript.src;
   const m = location.pathname.match(/\/sims\/([a-z0-9][a-z0-9-]*)\//);
   if (!me || !m) return;
