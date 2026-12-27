@@ -1,0 +1,31 @@
+// 歌声の計算（録音は使わない）。声帯の息の波 → 声道の管を行ったり来たりする音の波 → 唇から出る音。前に tract.js の中身をつなげて使う
+class Voice {
+  constructor(fs) { this.fs = fs; this.ph = 0; this.t = 0; this.L = 14.5; this.c = { f0: 220, amp: 0, asp: 0, fr: 0, fx: .9, p: VOW.a.slice(), kx: .6, kk: 0, vel: 0 }; this.g = JSON.parse(JSON.stringify(this.c)); this.vib = 0; this.len(this.L); this.no = [0, 0, 0, 0]; this.song = null; this.sp = 0; this.lf(1); this.out = 0; this.dc = 0; this.vt = 0; }
+  len(L) { this.L = L; const n = this.n = Math.max(24, Math.round(L * this.fs * 2 / 35000)); this.R = new Float32Array(n); this.Lw = new Float32Array(n); this.r = new Float32Array(n + 1); this.r0 = new Float32Array(n + 1); this.A = new Float32Array(n); this.a = new Float32Array(n + 1); this.b = new Float32Array(n + 1); const m = this.m = Math.round(10.5 * L / 17 * this.fs * 2 / 35000) + 4; this.nR = new Float32Array(m); this.nL = new Float32Array(m); this.nr = new Float32Array(m + 1); this.ns = Math.round(n * .5); this.NA = Array.from({ length: m }, (_, i) => { const u = i / m; return u < .15 ? .7 + u * 6 : u < .7 ? 2.4 - (u - .15) * 1.2 : 1.7 - (u - .7) * 3; }); for (let i = 1; i < m; i++) this.nr[i] = (this.NA[i - 1] - this.NA[i]) / (this.NA[i - 1] + this.NA[i]); this.w = null; this.shape(true); }
+  shape(snap) { const { n, c } = this; this.r0.set(this.r); for (let i = 0; i < n; i++) { const x = (i + .5) / n; let A = areaAt(c.p, x); if (c.kk > 0) { const d = (x - c.kx) / .035, k = c.kk * Math.max(0, 1 - d * d * .55); A = A * (1 - k) + .0004; } this.A[i] = A; } for (let i = 1; i < n; i++) this.r[i] = (this.A[i - 1] - this.A[i]) / (this.A[i - 1] + this.A[i]); const q = this.ns, v = Math.max(.0001, c.vel * .9), s = this.A[q] + this.A[q - 1] + v; this.w = [(2 * this.A[q - 1] - s) / s, (2 * this.A[q] - s) / s, (2 * v - s) / s]; if (snap) this.r0.set(this.r); }
+  // 声帯を通る息の波（LFモデル：Fant らの式）
+  lf(Rd) { Rd = Math.max(.5, Math.min(2.7, Rd)); const Ra = -.01 + .048 * Rd, Rk = .224 + .118 * Rd, Rg = Rk / 4 * (.5 + 1.2 * Rk) / (.11 * Rd - Ra * (.5 + 1.2 * Rk)), Tp = 1 / (2 * Rg), Te = Tp + Tp * Rk, e = 1 / Ra, s = Math.exp(-e * (1 - Te)), D = 1 - s, H = ((s - 1) / e + (1 - Te) * s) / D, up = (Te - Tp) / 2 - H, w = Math.PI / Tp, sn = Math.sin(w * Te), al = Math.log(-Math.PI * sn * up / (Tp * 2)) / (Tp / 2 - Te); this.W = { Te, e, s, D, w, al, E: -1 / (sn * Math.exp(al * Te)) }; }
+  src(p) { const W = this.W; return p > W.Te ? (-Math.exp(-W.e * (p - W.Te)) + W.s) / W.D : W.E * Math.exp(W.al * p) * Math.sin(W.w * p); }
+  ctl(dt) {
+    const c = this.c, g = this.g; if (this.song) { const S = this.song, u = this.sp * S.rate, i = Math.floor(u), K = S.ch; if (i >= S.n - 1) { this.song = null; g.amp = 0; g.asp = 0; g.fr = 0; g.kk = 0; g.vel = 0; } else { const k = u - i, D = S.d, a = i * K, v = j => D[a + j] + (D[a + K + j] - D[a + j]) * k; c.f0 = v(0); c.amp = v(1); c.asp = v(2); c.fr = v(3); c.fx = v(4); c.kx = v(5); c.kk = v(6); c.vel = v(7); for (let j = 0; j < 6; j++) c.p[j] = v(8 + j); g.f0 = c.f0; g.p = c.p.slice(); this.sp += dt; return; } }
+    const e = k => 1 - Math.exp(-dt * k); c.f0 *= Math.pow(g.f0 / c.f0, e(28)); c.amp += (g.amp - c.amp) * e(g.amp > c.amp ? 16 : 11); c.asp += (g.asp - c.asp) * e(20); c.fr += (g.fr - c.fr) * e(40); c.kk += (g.kk - c.kk) * e(60); c.vel += (g.vel - c.vel) * e(30); for (let j = 0; j < 6; j++) c.p[j] += (g.p[j] - c.p[j]) * e(14);
+  }
+  run(o) {
+    const N = o.length, fs = this.fs, dt = N / fs, c = this.c; this.ctl(dt); this.shape(false); const { n, m, R, Lw, a, b, nR, nL, nr, r, r0, no } = this, q = this.ns, w = this.w, loud = c.amp; this.lf(2 - 1.35 * Math.min(1, loud)); const fp = Math.max(2, Math.min(n - 2, Math.round(c.fx * n))); this.vt += dt; const gv = 5.4 * (1 + .75 * (1 - Math.min(1, c.p[3] / 3.2)) + c.vel * .9); const vk = this.vib * Math.min(1, loud * 3); 
+    for (let i = 0; i < N; i++) {
+      const T = this.t += 1 / fs, k0 = i / N, f = c.f0 * (1 + vk * .032 * Math.sin(T * 36.4) + .0025 * Math.sin(T * 11.3) + .002 * Math.sin(T * 27.1 + 1)); this.ph += f / fs; if (this.ph >= 1) this.ph -= 1; const nz = Math.random() * 2 - 1; no[0] += (nz - no[0]) * .55; no[1] += (no[0] - no[1]) * .08; const asp = (no[0] - no[1]) * (c.asp * .12 + loud * .005 * (1 - Math.cos(6.283 * this.ph))); const s = this.src(this.ph) * loud * .55 + asp; no[2] += (nz - no[2]) * .75; const hp = no[2] - no[3]; no[3] += (no[2] - no[3]) * .5; const fr = hp * c.fr * .042; let y = 0;
+      for (let h = 0; h < 2; h++) {
+        const k = k0 + h * .5 / N, rl = c.kk > .97 && c.kx > .93 ? -1 : -.86; a[0] = Lw[0] * .76 + s; b[n] = R[n - 1] * rl; for (let j = 1; j < n; j++) { const q0 = r0[j] + (r[j] - r0[j]) * k, d = q0 * (R[j - 1] + Lw[j]); a[j] = R[j - 1] - d; b[j] = Lw[j] + d; }
+        if (c.vel > .002) { const x = R[q - 1], y1 = Lw[q], z = nL[0]; b[q] = w[0] * x + (1 + w[0]) * (z + y1); a[q] = w[1] * y1 + (1 + w[1]) * (z + x); const n0 = w[2] * z + (1 + w[2]) * (y1 + x); let pv = n0; for (let j = 1; j < m; j++) { const d = nr[j] * (nR[j - 1] + nL[j]), nn = nR[j - 1] - d; this._b ||= new Float32Array(m + 1); this._b[j] = nL[j] + d; nR[j - 1] = pv * .994; pv = nn; } const el = nR[m - 1]; this._b[m] = el * -.86; nR[m - 1] = pv * .994; for (let j = 0; j < m; j++) nL[j] = this._b[j + 1] * .994; y += el * .8; }
+        if (c.fr > .001) { a[fp] += fr * .5; b[fp] += fr * .5; }
+        for (let j = 0; j < n; j++) { R[j] = a[j] * .9988; Lw[j] = b[j + 1] * .9988; } y += R[n - 1];
+      }
+      y *= .5; const e0 = y - .9 * (this.py || 0); this.py = y; const v = e0 - this.dc; this.dc += v * .004; o[i] = Math.tanh(v * gv) * .8;
+    }
+    if (!(Math.abs(o[N - 1]) < 9)) { R.fill(0); Lw.fill(0); nR.fill(0); nL.fill(0); o.fill(0); this.dc = 0; }
+  }
+}
+if (typeof registerProcessor !== 'undefined') registerProcessor('uta-voice', class extends AudioWorkletProcessor {
+  constructor() { super(); const v = this.v = new Voice(sampleRate); this.port.onmessage = e => { const m = e.data; if (m.len) v.len(m.len); if (m.vib != null) v.vib = m.vib; if (m.g) Object.assign(v.g, m.g); if (m.song) { v.song = m.song; v.sp = 0; } if (m.stop) { v.song = null; v.g.amp = 0; v.g.asp = 0; v.g.fr = 0; v.g.kk = 0; v.g.vel = 0; } }; }
+  process(i, o) { const c = o[0]; this.v.run(c[0]); for (let k = 1; k < c.length; k++) c[k].set(c[0]); return true; }
+});

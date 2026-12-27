@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/pk-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/pk-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/pk-3d.png">
+<title>PKの蹴り方 3D シミュレーター｜どこへけると止められない？｜シミュラボ</title>
+<meta name="description" content="サッカーのPKは、どこへ、どのくらいの速さでけると止められない？ 夜のスタジアムの3Dで、キーパーがとどく所・とどかない所を見くらべる無料シミュレーター。">
+<meta property="og:title" content="PKの蹴り方 3D｜どこなら止められない？">
+<meta property="og:description" content="ゴールまで0.5秒。キーパーの手がとどく所と、とどかない所を3Dで見てみよう。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
+<link rel="stylesheet" href="../../assets/cine/cine.css?v=1">
+<link rel="modulepreload" href="../../assets/three/three.module.js">
+<link rel="modulepreload" href="../../assets/cine/core.js">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/pk-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PKの蹴り方 3D", "url": "https://shimulabo.com/sims/pk-3d/", "description": "サッカーのPKは、どこへ、どのくらいの速さでけると止められない？ 夜のスタジアムの3Dで、キーパーがとどく所・とどかない所を見くらべる無料シミュレーター。", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "PKの蹴り方 3D", "item": "https://shimulabo.com/sims/pk-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "PKは、どこをねらうといちばん入りますか？", "acceptedAnswer": {"@type": "Answer", "text": "手がとどきにくいのは、上のすみです。ただし、わくの外へ外れやすくなります。ねらいに自信がない時は、低い横のすみがよいでしょう。まん中の高さは、いちばん止められています。"}}, {"@type": "Question", "name": "キーパーは、なぜける前に動くのですか？", "acceptedAnswer": {"@type": "Answer", "text": "見てから動くと間に合わないからです。横のすみまで約0.6秒かかり、ボールは約0.5秒で着きます。平均では、ける0.22秒前に動きだしていました。"}}, {"@type": "Question", "name": "思いきり強くけった方がいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "強いほど、キーパーの時間はへります。でも、ねらいが散らばって外れやすくなります。速さとねらいの、つり合いが大事です。"}}, {"@type": "Question", "name": "足の内側と、足の甲では、どちらがいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "足の内側は、ふれる所が広くてねらいやすいけり方です。足の甲は、速いボールをけりやすいけり方です。まずは、ねらった所へけれる方をえらびましょう。"}}, {"@type": "Question", "name": "キーパーは、線より前に出てもいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "けられる時に、少なくとも片方の足の一部が、ゴールの線にふれているか、線の上、または線より後ろになければいけません。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+
+<link rel="stylesheet" href="../../assets/cine/kit.css?v=ad5db2bb">
+<style>#pkMap{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation;border-radius:10px;background:linear-gradient(#dbe7f5,#eef4fb)}.pk-lg{font-size:.82rem;margin:8px 0 0}.pk-lg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:-1px}</style>
+
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>スポーツ<span>›</span><span class="cur">PKの蹴り方 3D</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">スポーツ</div>
+    <h1>PKの蹴り方 3D</h1>
+    <p class="kx-req"><b>💌 リクエストから生まれました</b><q>サッカーのピーケー蹴り方シミュレーター</q></p>
+    <p class="lead">ゴールまで11メートル。ボールは、たったの0.5秒でとどきます。キーパーは、どうやって止めるのでしょう。ねらう所と速さを変えて、時間をゆっくりにして見てみましょう。</p>
+  </div>
+
+  <section class="panel kx" style="--ac:#1d62b8;--a1:#3f9bf0;--a2:#1f56c8;--bg:linear-gradient(180deg,#0c1630,#1b3560 55%,#2f5a34);--pn:rgba(12,22,46,.64);--tn:#e8f0ff;--sb:#cfe0ff">
+    <div id="view3d" class="kx-st" role="img" aria-label="夜のスタジアムで、青いユニフォームの選手がボールをけり、黄色いキーパーが横へとぶ3D。ゴールのあみ、客席、電光板が見える。切りかえると、キーパーの手がとどく所が赤、とどかない所が青で表示される">
+      <div class="load">スタジアムのじゅんび中…</div>
+      <div id="kHud"><div><small>ボールの速さ</small><b>82</b><em>km/時</em></div><div><small>ゴールまで</small><b>0.52</b><em>秒</em></div><div><small>手がとどくまで</small><b>0.50</b><em>秒</em></div></div>
+      <div class="kx-ic"><button type="button" id="kShot" aria-label="写真を保存">📷</button><button type="button" id="kSnd" aria-label="音を出す・消す" aria-pressed="false">🔇</button></div>
+      <div id="kPop" aria-live="polite"></div>
+      <div id="kAct"><button type="button" class="kx-bt" id="kGo">⚽ ける！</button><button type="button" class="kx-bt" id="kMany">💯 100本ける</button><button type="button" class="kx-bt sub" id="kAuto">▶ 通しで見る</button></div>
+      <div id="kBar"></div>
+    </div>
+    <div class="kx-row"><div class="kx-gp" data-g="kind" role="group" aria-label="けり方"><small>けり方</small><button type="button" data-v="in">足の内側</button><button type="button" data-v="st">足の甲</button></div><div class="kx-gp" data-g="gk" role="group" aria-label="キーパー"><small>キーパー</small><button type="button" data-v="hit">読みが当たる</button><button type="button" data-v="miss">読みが外れる</button><button type="button" data-v="late">見てからとぶ</button></div></div><div class="kx-row"><div class="kx-gp" data-g="cam" role="group" aria-label="見る場所"><small>見る場所</small><button type="button" data-v="back">うしろ</button><button type="button" data-v="gk">キーパーの目</button><button type="button" data-v="dive">ゴール前</button><button type="button" data-v="side">よこ</button><button type="button" data-v="foot">足もと</button><button type="button" data-v="ball">ボールを追う</button></div></div><div class="kx-row"><div class="kx-gp" data-g="lay" role="group" aria-label="見え方"><small>見え方</small><button type="button" data-v="real">ふつう</button><button type="button" data-v="reach">とどく所を色で</button></div><div class="kx-gp" data-g="slow" role="group" aria-label="時間の速さ"><small>時間の速さ</small><button type="button" data-v="1">ふつう</button><button type="button" data-v="5">5分の1</button><button type="button" data-v="12">12分の1</button></div></div><div class="kx-sls"><div class="kx-sl" data-s="v"><p><span>ボールの速さ</span><output></output></p><input type="range" min="50" max="130" step="1" value="82" aria-label="ボールの速さ"></div><div class="kx-sl" data-s="x"><p><span>横（けるひとから見て）</span><output></output></p><input type="range" min="-370" max="370" step="5" value="260" aria-label="横（けるひとから見て）"></div><div class="kx-sl" data-s="y"><p><span>高さ</span><output></output></p><input type="range" min="15" max="260" step="5" value="40" aria-label="高さ"></div></div>
+    <div id="kLast"><b id="kT"></b><p id="kD"></p></div>
+    <div class="kx-ch"><h3>ねらう所（図をさわって、えらべます）</h3><p>オレンジはキーパーの手がとどく所、水色はとどかない所。けるひとから見た図です。</p><svg id="pkMap" viewBox="0 0 640 262" role="img" aria-label="ゴールの図。キーパーがとどく所と、とどかない所を色で分けている。さわるとねらう所を変えられる"></svg><p class="pk-lg"><i style="background:#12a150"></i>ゴール　<i style="background:#d8321f"></i>止められた　<i style="background:#6b7688"></i>外れた（100本けった時）</p></div><div class="kx-ch"><h3>速さを変えると？</h3><p>青い線が赤い線より下なら、ボールの方が先にゴールへ着きます。</p><div id="pkA" class="kx-pl"></div><p class="kx-lg"><span><i style="background:#2f74d0"></i>ボールがとどくまで</span><span><i style="background:#d8402b"></i>キーパーがとどくまで</span></p></div>
+    <div style="text-align:center;margin-top:18px;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+    <div class="actions"><button class="btn btn-x" id="shareBtn" type="button">𝕏 でシェア</button></div>
+  </section>
+
+  <p class="kx-note">時間と割合は研究の数字、その間をつなぐ計算と「100本」の結果は<b>めやす</b>です。</p>
+  <article class="article">
+
+    <h2>ボールは、0.5秒でゴールに着く</h2>
+    <p>プロのPK 88本を測った研究では、けってからゴールまで平均<b>0.525秒</b>でした（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7056909" target="_blank" rel="noopener">Higueras-Herbada 2020</a>）。きょりは11メートルです。</p>
+    <p>一方、キーパーは横のすみに手がとどくまで<b>約0.6秒</b>、上のすみなら<b>約1秒</b>かかります（<a href="https://www.sciencedaily.com/releases/2018/04/180423110222.htm" target="_blank" rel="noopener">van der Kamp 2018</a>）。見てからとんだのでは、間に合いません。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 ボールとキーパーの、時間の勝負</p><div class="fig3d-stage" role="img" aria-label="上から見た2本の道を、ボールとキーパーの手ぶくろが進む3D。けった瞬間の線から、ボールは0.52秒、キーパーは0.6秒または1.0秒の旗まで進む図"><div class="load">3Dの図を準備中…</div></div><figcaption>道の長さが時間です。白い線が、けった瞬間。線1本が0.1秒です。</figcaption></figure><!-- fig3d:end -->
+
+    <h2>だから、ける前に動く</h2>
+    <p>330本のPKを調べた研究では、キーパーは平均で、ける<b>0.22秒前</b>に動きだしていました（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6162804" target="_blank" rel="noopener">Hunter 2018</a>）。けるひとの体の向きや、ふみこむ足を見て、方向を読んでいるのです。</p>
+    <p>早く動けば、とどく所が広がります。でも、読みちがえると反対がわへとんでしまいます。「読みが外れる」をえらんで見てください。</p>
+
+    <h2>いちばん止められるのは、まん中の高さ</h2>
+    <p>ゴールを高さで3つに分けて、638本のPKをくらべた研究があります。</p>
+    <div class="kx-tw"><table class="kx-tb"><thead><tr><th>高さ</th><th>けられた割合</th><th>止められた割合</th></tr></thead><tbody>
+    <tr><td><b>高い</b></td><td>32.7%</td><td>9.1%</td></tr><tr><td><b>まん中</b></td><td>36.0%</td><td>33.5%</td></tr><tr><td><b>低い</b></td><td>31.3%</td><td>16.5%</td></tr></tbody></table></div>
+    <p>まん中の高さは、横にとんだキーパーの体と手が、ちょうど通る所です。低いボールは、体をたおすのに時間がかかります。高いボールは、そもそも手がとどきにくい所です。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 高さべつの、止められた割合</p><div class="fig3d-stage" role="img" aria-label="ゴールの低い所・まん中・高い所から、止められた割合の長さの箱が手前にとび出す3Dの図。まん中がいちばん長い"><div class="load">3Dの図を準備中…</div></div><figcaption>箱の長さが、止められた割合です。638本のPKの研究の数字を使いました。</figcaption></figure><!-- fig3d:end -->
+
+    <h2>強さと、ねらいのつり合い</h2>
+    <p>「100本ける」で、速さをいろいろ変えてみてください。遅いと止められ、速すぎると外れます。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-3"><p class="fig3d-t">🧊 同じ所を100本ねらうと</p><div class="fig3d-stage" role="img" aria-label="ゴールの右上をねらった100本のボールが飛んでいき、緑はゴール、赤は止められた、灰色は外れたと色分けされる3Dの図"><div class="load">3Dの図を準備中…</div></div><figcaption>ねらいは、金色の輪です。このページの計算（めやす）で出した散らばりです。</figcaption></figure><!-- fig3d:end -->
+    <p>コツは、<b>ねらった所へけれる、いちばん速い速さ</b>を見つけることです。練習では、まずゆっくりけって、ねらった所に10本中8本入ったら、少しずつ速くしていきましょう。</p>
+
+    <h2>けり方のポイント</h2>
+    <ul>
+      <li><b>ふみこむ足</b>は、ボールの横に置きます。つま先を、ねらう方へ向けます。</li>
+      <li><b>足の内側</b>でける時は、足首をしっかり固めて、押し出すようにけります。</li>
+      <li><b>足の甲</b>でける時は、つま先をのばして、ボールのまん中をけります。</li>
+      <li><b>体が後ろにたおれる</b>と、ボールは高く上がります。低くけりたい時は、体を少し前にかぶせます。</li>
+    </ul>
+
+    <h2>キーパーは、早い方がいい？ 待つ方がいい？</h2>
+    <p>キーパーが早く動いた時、PKが入った割合は68.7%。遅く動いた時は76.3%でした（<a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2021.645312/full" target="_blank" rel="noopener">Noël ほか 2021</a>）。早い方が止めやすかったのです。それでも、3本に2本は、遅く動いていました。</p>
+
+    <h2>このページで決めたこと（めやす）</h2>
+    <ul>
+      <li>キーパーが横のすみまで0.6秒、上のすみまで1.0秒という数字の間を、なめらかにつないで計算しました。</li>
+      <li>ボールは、空気におされて1メートルごとに約1%おそくなるとしました。まがる力は入れていません。</li>
+      <li>「100本ける」のねらいのばらつきと、手がとどいても止めそこなう割合は、上の表に近くなるように決めました。</li>
+      <li>足の内側は時速82km、足の甲は時速100kmからはじまります。つまみで変えられます。</li>
+    </ul>
+
+    <h2>よくある質問</h2>
+    <dl class="faq"><dt>PKは、どこをねらうといちばん入りますか？</dt><dd>手がとどきにくいのは、上のすみです。ただし、わくの外へ外れやすくなります。ねらいに自信がない時は、低い横のすみがよいでしょう。まん中の高さは、いちばん止められています。</dd><dt>キーパーは、なぜける前に動くのですか？</dt><dd>見てから動くと間に合わないからです。横のすみまで約0.6秒かかり、ボールは約0.5秒で着きます。平均では、ける0.22秒前に動きだしていました。</dd><dt>思いきり強くけった方がいいですか？</dt><dd>強いほど、キーパーの時間はへります。でも、ねらいが散らばって外れやすくなります。速さとねらいの、つり合いが大事です。</dd><dt>足の内側と、足の甲では、どちらがいいですか？</dt><dd>足の内側は、ふれる所が広くてねらいやすいけり方です。足の甲は、速いボールをけりやすいけり方です。まずは、ねらった所へけれる方をえらびましょう。</dd><dt>キーパーは、線より前に出てもいいですか？</dt><dd>けられる時に、少なくとも片方の足の一部が、ゴールの線にふれているか、線の上、または線より後ろになければいけません。</dd></dl>
+    <h2>参考にした資料</h2>
+    <ul class="seo-refs"><li>Higueras-Herbada ほか（2020）PKの高さ・時間・止められた割合 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7056909" target="_blank" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC7056909</a></li><li>Hunter ほか（2018）けり方と速さ、キーパーの動きだし <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6162804" target="_blank" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC6162804</a></li><li>van der Kamp ほか（2018）の紹介記事：キーパーがとどくまでの時間 <a href="https://www.sciencedaily.com/releases/2018/04/180423110222.htm" target="_blank" rel="noopener">https://www.sciencedaily.com/releases/2018/04/180423110222.htm</a></li><li>Noël ほか（2021）けるひととキーパーのかけひき <a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2021.645312/full" target="_blank" rel="noopener">https://www.frontiersin.org/articles/10.3389/fpsyg.2021.645312/full</a></li><li>国際サッカー評議会 競技規則 第14条 PK <a href="https://www.theifab.com/laws/latest/the-penalty-kick/" target="_blank" rel="noopener">https://www.theifab.com/laws/latest/the-penalty-kick/</a></li><li>同 第1条 ゴールの大きさ <a href="https://www.theifab.com/laws/latest/the-field-of-play/" target="_blank" rel="noopener">https://www.theifab.com/laws/latest/the-field-of-play/</a></li></ul>
+  </article>
+
+  <nav class="related" aria-label="related">
+    <h2>関連するシミュレーター</h2>
+    <div class="related-grid"><a class="related-card" href="../soccer-free-kick/"><span class="e">⚽</span><span>フリーキック</span></a><a class="related-card" href="../soccer-dribble-shoot/"><span class="e">🥅</span><span>ドリブルとシュート</span></a><a class="related-card" href="../parkour-3d/"><span class="e">🏃</span><span>パルクールの着地 3D</span></a><a class="related-card" href="../fencing-3d/"><span class="e">🤺</span><span>フェンシング 3D</span></a><a class="related-card" href="../doutai-shiryoku/"><span class="e">👀</span><span>動体視力</span></a><a class="related-card" href="../hone-kinniku/"><span class="e">🦴</span><span>骨と筋肉の動き</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュレーターも見てみたい？</h2>
+    <p>あなたの「これシミュレーションしてみたい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:8px;font-size:.85em"><!-- footer-links --><a href="../../about/">運営者情報</a>　<a href="../../privacy/">プライバシーポリシー</a>　<a href="../../terms/">利用規約</a>　<a href="../../contact/">お問い合わせ</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script type="module" src="ui.js?v=8e0143e6"></script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'pk-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=bb297b05').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
+</body>
+</html>

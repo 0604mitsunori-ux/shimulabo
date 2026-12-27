@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/fencing-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/fencing-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/fencing-3d.png">
+<title>フェンシング 3D｜0.3秒の攻撃をスローで見るシミュレーター｜シミュラボ</title>
+<meta name="description" content="フェンシングの攻撃を、20分の1の速さで見られる3D。間合いと反応の速さを変えて、受けられるか、相打ちになるかを計算でたしかめる無料シミュレーター。3つの剣の違いもわかります。">
+<meta property="og:title" content="フェンシング 3D｜0.3秒の攻撃をスローで見る">
+<meta property="og:description" content="剣がしなる、ランプがつく。速すぎて見えない勝負を、ゆっくり見てみよう。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
+<link rel="stylesheet" href="../../assets/cine/cine.css?v=1">
+<link rel="modulepreload" href="../../assets/three/three.module.js">
+<link rel="modulepreload" href="../../assets/cine/core.js">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/fencing-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "フェンシング 3D", "url": "https://shimulabo.com/sims/fencing-3d/", "description": "フェンシングの攻撃を、20分の1の速さで見られる3D。間合いと反応の速さを変えて、受けられるか、相打ちになるかを計算でたしかめる無料シミュレーター。3つの剣の違いもわかります。", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "フェンシング 3D", "item": "https://shimulabo.com/sims/fencing-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "フェンシングの剣は、痛くないのですか？", "acceptedAnswer": {"@type": "Answer", "text": "先はとがっていなくて、平らなボタンになっています。剣もよくしなるので、力がにげます。丈夫な服と面もつけるので、けがはしにくくなっています。"}}, {"@type": "Question", "name": "3つの種目は、何がちがうのですか？", "acceptedAnswer": {"@type": "Answer", "text": "点になる場所と、剣の使い方です。フルーレは胴だけ、エペは全身、サーブルはこしから上です。サーブルだけは、切る動きも使えます。"}}, {"@type": "Question", "name": "どうやって、点が入ったとわかるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "剣と服に電気の線がつながっていて、正しい場所にふれるとランプがつきます。速すぎて、人の目だけでは決められないからです。"}}, {"@type": "Question", "name": "両方のランプがついたら、どうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "エペは両方に1点が入ります。フルーレとサーブルは「攻撃権」のルールがあり、先に攻めていた方の点になります。どちらとも言えないときは、点が入りません。"}}, {"@type": "Question", "name": "剣の長さは、どのくらいですか？", "acceptedAnswer": {"@type": "Answer", "text": "フルーレとエペは全体で110cmまで、サーブルは105cmまでです。重さは、フルーレとサーブルが500g未満、エペが770g未満と決められています。"}}, {"@type": "Question", "name": "試合をする台の大きさは？", "acceptedAnswer": {"@type": "Answer", "text": "長さは14mです。細長い台で「ピスト」とよびます。横へ大きくにげられないので、前と後ろの動きが勝負になります。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+
+<link rel="stylesheet" href="../../assets/cine/kit.css?v=ad5db2bb">
+
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>スポーツ<span>›</span><span class="cur">フェンシング 3D</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">スポーツ</div>
+    <h1>フェンシング 3D</h1>
+    <p class="kx-req"><b>💌 リクエストから生まれました</b><q>フェンシング</q></p>
+    <p class="lead">フェンシングの攻撃は、動きだしから0.3秒ほどで終わります。速すぎて、目では追いきれません。時間をゆっくりにして、剣がしなって、ランプがつくまでを見てみましょう。</p>
+  </div>
+
+  <section class="panel kx" style="--ac:#2447a8;--a1:#ff7a5c;--a2:#3d63e8;--bg:linear-gradient(170deg,#060914,#101c40 60%,#1c1440);--pn:rgba(8,12,28,.66);--tn:#e8eefb;--sb:#cbd9fb">
+    <div id="view3d" class="kx-st" role="img" aria-label="青く光る台の上で、白い服と面をつけた2人のフェンシング選手が向かいあう3D。赤の選手がふみこみ、剣が弓のようにしなって、うしろの機械のランプが光る">
+      <div class="load">試合のじゅんび中…</div>
+      <div id="kHud"><div><small>剣の先の速さ</small><b>0</b><em>m/秒</em></div><div><small>動きだしから</small><b>0</b><em>ミリ秒</em></div><div><small>剣の重さ（上限）</small><b>500</b><em>g</em></div></div>
+      <div class="kx-ic"><button type="button" id="kShot" aria-label="写真を保存">📷</button><button type="button" id="kSnd" aria-label="音を出す・消す" aria-pressed="false">🔇</button></div>
+      <div id="kPop" aria-live="polite"></div>
+      <div id="kAct"><div class="kx-tg" data-g="w" role="group" aria-label="剣の種類"><button type="button" data-v="foil">フルーレ</button><button type="button" data-v="epee">エペ</button><button type="button" data-v="sabre">サーブル</button></div><button type="button" class="kx-bt" id="kGo">⚔️ 攻める！</button><button type="button" class="kx-bt sub" id="kAuto">▶ 通しで見る</button></div>
+      <div id="kBar"></div>
+    </div>
+    <div class="kx-row"><div class="kx-gp" data-g="act" role="group" aria-label="緑の人は"><small>緑の人は</small><button type="button" data-v="parry">剣で受ける</button><button type="button" data-v="back">下がる</button><button type="button" data-v="counter">突きかえす</button></div><div class="kx-gp" data-g="slow" role="group" aria-label="時間の速さ"><small>時間の速さ</small><button type="button" data-v="1">ふつう</button><button type="button" data-v="10">10分の1</button><button type="button" data-v="20">20分の1</button></div></div><div class="kx-row"><div class="kx-gp" data-g="cam" role="group" aria-label="見る場所"><small>見る場所</small><button type="button" data-v="side">よこ</button><button type="button" data-v="tip">剣の先</button><button type="button" data-v="front">赤のうしろ</button><button type="button" data-v="back">ピストのはし</button><button type="button" data-v="top">上</button></div><div class="kx-gp" data-g="area" role="group" aria-label="点になる場所"><small>点になる場所</small><button type="button" data-v="true">光らせる</button><button type="button" data-v="false">ふつう</button></div></div><div class="kx-sls"><div class="kx-sl" data-s="D"><p><span>2人の間合い</span><output></output></p><input type="range" min="185" max="260" step="1" value="225" aria-label="2人の間合い"></div><div class="kx-sl" data-s="r"><p><span>緑の反応の速さ</span><output></output></p><input type="range" min="120" max="500" step="10" value="280" aria-label="緑の反応の速さ"></div></div>
+    <div id="kLast"><b id="kT"></b><p id="kD"></p></div>
+    <div class="kx-ch"><h3>とどくまでの時間と、受けられる限界</h3><p>緑の丸が緑の線より下にあれば、剣で受けられます。</p><div id="fcCh" class="kx-pl"></div><p class="kx-lg"><span><i style="background:#e0452f"></i>剣の先がとどく時間</span><span><i style="background:#1f9d55"></i>受けるための、反応の限界</span></p></div>
+    <div style="text-align:center;margin-top:18px;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+    <div class="actions"><button class="btn btn-x" id="shareBtn" type="button">𝕏 でシェア</button></div>
+  </section>
+
+  <p class="kx-note">人の動きの速さや間合いは、しくみが見えるようにした<b>めやす</b>の計算です。剣の重さや、ランプがつく時間は、国際ルールの数字を使っています。</p>
+  <article class="article">
+
+    <h2>うでが先、足があと</h2>
+    <p>「攻める！」を押して、赤の選手を見てください。はじめに<b>うで</b>がのび、そのあとで前の足がふみこみます。この大きなふみこみを「<b>ファント</b>（ランジ）」とよびます。</p>
+    <p>研究をまとめた論文によると、上手な選手ほど、前の足が動く前に、うでをのばしはじめるそうです。ふみこみの長さも、上手な選手は平均1.17m、そうでない人は1.02mでした（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5302478" target="_blank" rel="noopener">フェンシングの動きの研究まとめ</a>）。</p>
+    <p>足から動くと、相手に「来る！」と気づかれてしまいます。うでを先に出せば、気づかれたときには、もう剣の先が近くにあります。</p>
+
+    <h2>剣の先の速さは、1秒に3〜4m</h2>
+    <p>4人の選手を測った研究では、フルーレの先が前へ進む速さは、いちばん速いときで1秒に<b>3.4〜3.9m</b>でした（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5302478" target="_blank" rel="noopener">同じ論文</a>）。自転車より少しおそいくらいです。</p>
+    <p>思ったよりおそいと感じませんか？ それでも受けるのがむずかしいのは、<b>近い</b>からです。相手までの残りは、1mもありません。0.3秒ほどでとどいてしまいます。</p>
+
+    <h2>受けられるかは、間合いで決まる</h2>
+    <p>人は、見てから体を動かしはじめるまでに時間がかかります。これが<b>反応の時間</b>です。そこから剣を横へ動かすのに、さらに0.1秒ほどいります。</p>
+    <p>上のグラフで、緑の丸が緑の線より下にあれば間に合います。間合いを少し遠くするだけで、線がぐっと上がります。強い選手が、いつも細かく前後に動いているのは、この間合いを取りあっているからです。</p>
+
+    <h2>剣がしなるのは、体を守るため</h2>
+    <p>剣は鉄でできていますが、かたい棒ではありません。フルーレの剣は、決められた方法で重りをかけたとき、<b>5.5〜9.5cm</b>曲がらなければいけない、というルールがあります（<a href="https://www.fencingireland.net/wp-content/uploads/Material-Rules-FI-Apr-2026.pdf" target="_blank" rel="noopener">国際フェンシング連盟の用具ルール</a>）。</p>
+    <p>突いたとき、剣は弓のようにしなります。力をかける時間が長くなり、相手の体にかかる力が小さくなります。曲がらない剣は、ルールで使えません。</p>
+
+    <h2>ランプがつくしくみ</h2>
+    <p>フルーレとエペの先には、小さなボタンがあります。フルーレは<b>500g</b>、エペは<b>750g</b>より強くおさないと反応しません。かすっただけでは、点にならないのです。</p>
+    <p>サーブルにはボタンがありません。剣そのものが、相手の金属の服や面にふれると、電気が流れてランプがつきます。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 剣の先の、小さなスイッチ</p><div class="fig3d-stage" role="img" aria-label="剣の先を大きくして、横から切って見た3D。金色のボタンをばねがおし出している。相手の服にあたるとボタンがひっこみ、赤い線を電気が通って、ランプが光る図"><div class="load">3Dの図を準備中…</div></div><figcaption>ボタンは、じっさいには数mmの大きさです。中のつくりは、わかりやすく簡単にしています。</figcaption></figure><!-- fig3d:end -->
+
+    <h2>「同時」は、何秒まで？</h2>
+    <p>2人の剣が、ほとんど同時にあたることがあります。先にふれた後、どこまで相手の剣を受けつけるかは、剣ごとに決まっています（<a href="https://www.fencingireland.net/wp-content/uploads/Material-Rules-FI-Apr-2026.pdf" target="_blank" rel="noopener">同じルール</a>）。</p>
+    <div class="kx-tw"><table class="kx-tb"><thead><tr><th>剣</th><th>受けつける時間</th><th>両方ついたら</th></tr></thead><tbody>
+    <tr><td><b>エペ</b></td><td>0.04秒より短い差</td><td>両方に1点</td></tr><tr><td><b>サーブル</b></td><td>0.17秒まで</td><td>攻撃権のある方</td></tr><tr><td><b>フルーレ</b></td><td>0.3秒まで</td><td>攻撃権のある方</td></tr></tbody></table></div>
+    <p>「エペ」と「突きかえす」をえらんで、反応を速くしてみてください。うまく合うと、両方のランプがつきます。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-3"><p class="fig3d-t">🧊 あとの剣を、受けつける時間</p><div class="fig3d-stage" role="img" aria-label="時間の長さを表す3本の色の棒がならぶ3D。青のエペは0.04秒でとても短く、オレンジのサーブルは0.17秒、赤のフルーレは0.3秒でいちばん長い。その時間の中にふれると、2つ目の緑のランプがつく図"><div class="load">3Dの図を準備中…</div></div><figcaption>時間の流れは、とてもゆっくりにしています。</figcaption></figure><!-- fig3d:end -->
+
+    <h2>攻撃権って、なに？</h2>
+    <p>フルーレとサーブルでは、先にうでをのばして攻めた人に「<b>攻撃権</b>」があります（<a href="https://www.pref.chiba.lg.jp/oripara/rule/fencing.html" target="_blank" rel="noopener">千葉県の競技紹介</a>）。相手は、まず剣で受けたり、よけたりしないといけません。受けると、こんどは自分に攻撃権がうつります。</p>
+    <p>エペには攻撃権がありません。先にふれた方に点が入ります。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 点になる場所は、剣で変わる</p><div class="fig3d-stage" role="img" aria-label="白い服と面をつけた選手が剣をかまえる3D。フルーレは胴、エペは全身、サーブルはこしから上がオレンジ色に光る図"><div class="load">3Dの図を準備中…</div></div><figcaption>オレンジに光っている所が、点になる場所です。</figcaption></figure><!-- fig3d:end -->
+
+    <h2>このページで決めたこと（めやす）</h2>
+    <ul>
+      <li>うでをのばす時間を0.19秒、ふみこむ時間を0.31秒と決めました。</li>
+      <li>剣で受ける動きは、動きはじめてから0.085秒で間に合う計算です。</li>
+      <li>ねらう場所は、いつも相手のむねです。エペの「突きかえす」だけは、相手の手をねらいます。サーブルは、頭のあたりを切ります。</li>
+      <li>エペの0.04〜0.05秒のあいだは、機械によってつく場合とつかない場合があります。ここでは0.045秒で分けました。</li>
+      <li>両方ついたときは、いつも赤に攻撃権がある、としています。</li>
+    </ul>
+
+    <h2>よくある質問</h2>
+    <dl class="faq"><dt>フェンシングの剣は、痛くないのですか？</dt><dd>先はとがっていなくて、平らなボタンになっています。剣もよくしなるので、力がにげます。丈夫な服と面もつけるので、けがはしにくくなっています。</dd><dt>3つの種目は、何がちがうのですか？</dt><dd>点になる場所と、剣の使い方です。フルーレは胴だけ、エペは全身、サーブルはこしから上です。サーブルだけは、切る動きも使えます。</dd><dt>どうやって、点が入ったとわかるのですか？</dt><dd>剣と服に電気の線がつながっていて、正しい場所にふれるとランプがつきます。速すぎて、人の目だけでは決められないからです。</dd><dt>両方のランプがついたら、どうなりますか？</dt><dd>エペは両方に1点が入ります。フルーレとサーブルは「攻撃権」のルールがあり、先に攻めていた方の点になります。どちらとも言えないときは、点が入りません。</dd><dt>剣の長さは、どのくらいですか？</dt><dd>フルーレとエペは全体で110cmまで、サーブルは105cmまでです。重さは、フルーレとサーブルが500g未満、エペが770g未満と決められています。</dd><dt>試合をする台の大きさは？</dt><dd>長さは14mです。細長い台で「ピスト」とよびます。横へ大きくにげられないので、前と後ろの動きが勝負になります。</dd></dl>
+    <h2>参考にした資料</h2>
+    <ul class="seo-refs"><li>国際フェンシング連盟 用具ルール（2026年4月版・アイルランド協会のページ）<a href="https://www.fencingireland.net/wp-content/uploads/Material-Rules-FI-Apr-2026.pdf" target="_blank" rel="noopener">https://www.fencingireland.net/wp-content/uploads/Material-Rules-FI-Apr-2026.pdf</a></li><li>Chenほか（2017）フェンシングの動きの研究まとめ <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5302478" target="_blank" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC5302478</a></li><li>千葉県 フェンシングのルール <a href="https://www.pref.chiba.lg.jp/oripara/rule/fencing.html" target="_blank" rel="noopener">https://www.pref.chiba.lg.jp/oripara/rule/fencing.html</a></li></ul>
+  </article>
+
+  <nav class="related" aria-label="related">
+    <h2>関連するシミュレーター</h2>
+    <div class="related-grid"><a class="related-card" href="../ude-zumo/"><span class="e">💪</span><span>腕相撲のしくみ 3D</span></a><a class="related-card" href="../soccer-free-kick/"><span class="e">⚽</span><span>フリーキック</span></a><a class="related-card" href="../basket-shoot/"><span class="e">🏀</span><span>バスケのシュート</span></a><a class="related-card" href="../hone-kinniku/"><span class="e">🦴</span><span>骨と筋肉の動き</span></a><a class="related-card" href="../court-ookisa-3d/"><span class="e">🏟️</span><span>コートの大きさ 3D</span></a><a class="related-card" href="../teko-tsuriai/"><span class="e">⚖️</span><span>てこのつりあい</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュレーターも見てみたい？</h2>
+    <p>あなたの「これシミュレーションしてみたい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:8px;font-size:.85em"><!-- footer-links --><a href="../../about/">運営者情報</a>　<a href="../../privacy/">プライバシーポリシー</a>　<a href="../../terms/">利用規約</a>　<a href="../../contact/">お問い合わせ</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script type="module" src="ui.js?v=f42f63cf"></script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'fencing-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=b9b8b3ab').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
+</body>
+</html>

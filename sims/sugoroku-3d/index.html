@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- seo-head -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <meta property="og:site_name" content="シミュラボ">
+    <meta property="og:url" content="https://shimulabo.com/sims/sugoroku-3d/">
+    <meta property="og:image" content="https://shimulabo.com/ogp/sugoroku-3d.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shimulabo.com/ogp/sugoroku-3d.png">
+<title>すごろく 3D｜何回ふればゴール？確率が見える盤｜シミュラボ</title>
+<meta name="description" content="富士山のてっぺんをめざす、立体のすごろく盤。何回かあとにどのマスにいるかを、光る柱で見られます。1000回ためして、止まりやすいマスや、ゴールまでの平均の回数も調べられる無料シミュレーター。">
+<meta property="og:title" content="すごろく 3D｜何回ふれば、ゴール？">
+<meta property="og:description" content="光る柱は「未来の柱」。何回かあとに、どのマスにいるかが見えます。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
+<link rel="stylesheet" href="../../assets/cine/cine.css?v=1">
+<link rel="modulepreload" href="../../assets/three/three.module.js">
+<link rel="modulepreload" href="../../assets/cine/core.js">
+    <!-- seo-internal -->
+    <link rel="canonical" href="https://shimulabo.com/sims/sugoroku-3d/">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="robots" content="index,follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "すごろく 3D", "url": "https://shimulabo.com/sims/sugoroku-3d/", "description": "富士山のてっぺんをめざす、立体のすごろく盤。何回かあとにどのマスにいるかを、光る柱で見られます。1000回ためして、止まりやすいマスや、ゴールまでの平均の回数も調べられる無料シミュレーター。", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://shimulabo.com/"}, {"@type": "ListItem", "position": 2, "name": "すごろく 3D", "item": "https://shimulabo.com/sims/sugoroku-3d/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "すごろくで、いちばん止まりやすいマスはどこですか？", "acceptedAnswer": {"@type": "Answer", "text": "イベントがなく、サイコロが1個なら、ふりだしから6マス目です。36%の人が止まります。その先のマスは、どこも29%くらいになります。"}}, {"@type": "Question", "name": "30マスのすごろくは、何回くらいでゴールできますか？", "acceptedAnswer": {"@type": "Answer", "text": "イベントなしで、こえてもゴールになる決まりなら、平均9回くらいです。「ふつう」のイベントを入れると10回、「ぴったりだけ」にすると16回くらいになります。"}}, {"@type": "Question", "name": "「ぴったりゴール」にすると、なぜ長くなるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "ゴールの近くでは、6つの目のうち1つしかゴールできないからです。残り6マス以内に来てから、平均で6回かかります。"}}, {"@type": "Question", "name": "先にふる人は、有利ですか？", "acceptedAnswer": {"@type": "Answer", "text": "少し有利です。イベントなしで2人なら、先にふる人が60%くらい勝ちます。イベントのマスをふやすと、差は小さくなります。"}}, {"@type": "Question", "name": "こまを好きなマスに置けますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。盤のマスを押すと、いまの番のこまを、そのマスに置けます。そこからの未来の柱も見られます。"}}]}</script>
+    <!-- ga4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R72MT9H7PT"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-R72MT9H7PT");</script>
+    <!-- adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4521532459480990"
+         crossorigin="anonymous"></script>
+
+<link rel="stylesheet" href="../../assets/cine/kit.css?v=ad5db2bb">
+
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3h6M10 3v5.2L5.4 16.4A2.4 2.4 0 0 0 7.5 20h9a2.4 2.4 0 0 0 2.1-3.6L14 8.2V3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.7 14.5h8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="10.3" cy="16.7" r="1" fill="#fff"/>
+          <circle cx="13.4" cy="17.4" r=".7" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="name">シミュ<b>ラボ</b></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../../">← 一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">ホーム</a><span>›</span>あそぶ・実験<span>›</span><span class="cur">すごろく 3D</span></nav>
+
+  <div class="sim-head">
+    <div class="cat">あそぶ・実験</div>
+    <h1>すごろく 3D</h1>
+    <p class="kx-req"><b>💌 リクエストから生まれました</b><q>すごろく</q></p>
+    <p class="lead">サイコロをふって、富士山のてっぺんへ。運まかせに見えるすごろくにも、はっきりした「くせ」があります。何回かあとにいる場所の確率を、光る柱で見てみましょう。</p>
+  </div>
+
+  <section class="panel kx" style="--ac:#b3261c;--a1:#e0523a;--a2:#b9241c;--bg:linear-gradient(180deg,#4a2415,#7a3f22 55%,#b98a4c);--pn:rgba(48,18,10,.70);--tn:#fff6e6;--sb:#ffe2b4">
+    <div id="view3d" class="kx-st" role="img" aria-label="お正月の部屋の台の上に置かれた、立体のすごろく盤の3D。富士山をのぼる30マスの道に、だるまやまねきねこのこまがあり、これから止まるマスの確率をあらわす光る柱が立っている">
+      <div class="load">すごろくの盤を じゅんび中…</div>
+      <div id="kHud"><div><small>いまの番</small><b>だるま</b><em></em></div><div><small>いまのマス</small><b>ふりだし</b><em></em></div><div><small>ゴールまで 平均あと</small><b>—</b><em>回</em></div></div>
+      <div class="kx-ic"><button type="button" id="kShot" aria-label="写真を保存">📷</button><button type="button" id="kSnd" aria-label="音を出す・消す" aria-pressed="false">🔇</button></div>
+      <div id="kPop" aria-live="polite"></div>
+      <div id="kAct"><button type="button" class="kx-bt" id="kGo">🎲 サイコロをふる</button><button type="button" class="kx-bt sub" id="kAuto">▶ 通しで見る</button></div>
+      <div id="kBar"></div>
+    </div>
+    <div class="kx-row"><button type="button" class="kx-bt sub" id="kRace">さいごまで 競争する</button><button type="button" class="kx-bt sub" id="kMany">1000回ためす</button><button type="button" class="kx-bt sub" id="kReset">ふりだしにもどす</button></div><div class="kx-sls"><div class="kx-sl" data-s="k"><p><span>未来の柱：何回あと？</span><output></output></p><input type="range" min="1" max="12" step="1" value="1" aria-label="未来の柱：何回あと？"></div><div class="kx-sl" data-s="n"><p><span>遊ぶ人</span><output></output></p><input type="range" min="1" max="4" step="1" value="2" aria-label="遊ぶ人"></div></div><div class="kx-row"><div class="kx-gp" data-g="ev" role="group" aria-label="イベントのマス"><small>イベントのマス</small><button type="button" data-v="none">なし</button><button type="button" data-v="std">ふつう</button><button type="button" data-v="hard">きびしい</button></div><div class="kx-gp" data-g="rule" role="group" aria-label="ゴールのきまり"><small>ゴールのきまり</small><button type="button" data-v="over">こえてもOK</button><button type="button" data-v="exact">ぴったりだけ</button></div></div><div class="kx-row"><div class="kx-gp" data-g="dice" role="group" aria-label="サイコロ"><small>サイコロ</small><button type="button" data-v="1">1個</button><button type="button" data-v="2">2個</button></div><div class="kx-gp" data-g="see" role="group" aria-label="光る柱"><small>光る柱</small><button type="button" data-v="1">未来の場所</button><button type="button" data-v="2">止まりやすさ</button><button type="button" data-v="0">かくす</button></div></div><div class="kx-row"><div class="kx-gp" data-g="cam" role="group" aria-label="見る場所"><small>見る場所</small><button type="button" data-v="board">ぜんぶ</button><button type="button" data-v="near">こまのそば</button><button type="button" data-v="dice">サイコロ</button><button type="button" data-v="goal">山のてっぺん</button><button type="button" data-v="top">真上</button></div></div>
+    <div id="kLast"><b id="kT"></b><p id="kD"></p></div>
+    <div class="kx-ch"><h3>ゴールまで、何回かかる？</h3><p><span id="sgAn">1ゲームの回数の、ちらばり方です。</span></p><div id="sgA" class="kx-pl"></div><p class="kx-lg"><span><i style="background:#d8471c"></i>計算</span><span><i style="background:#8f7bd8"></i>ためした結果</span></p></div><div class="kx-ch"><h3>どのマスに、止まりやすい？</h3><p>1ゲームの間に、そのマスで1度でも止まる割合です。色の帯は、イベントのマスです。</p><div id="sgB" class="kx-pl"></div><p class="kx-lg"><span><i style="background:#6a44d8"></i>止まる割合</span><span><i style="background:#3f9f6a"></i>すすむ</span><span><i style="background:#d8503c"></i>もどる</span><span><i style="background:#4f7fc8"></i>休み</span></p></div>
+    <div style="text-align:center;margin-top:18px;"><span id="shareCount" class="share-count" style="display:none"></span></div>
+    <div class="actions"><button class="btn btn-x" id="shareBtn" type="button">𝕏 でシェア</button></div>
+  </section>
+
+  <p class="kx-note">サイコロの目は、1回ごとに同じ確率でえらんでいます。お金をかける遊びをすすめるものではありません。</p>
+  <article class="article">
+
+    <h2>「6マス目」は、いちばん止まりやすい</h2>
+    <p>ふりだしから1マス目に止まるのは、最初に1が出た時だけです。6回に1回なので、17%ほどです。</p>
+    <p>6マス目はどうでしょう。「6」で1回、「1と5」や「2と4」で2回、もっと細かくきざんでも着きます。行き方がたくさんあるので、<b>36%の人が止まります</b>。</p>
+    <p>7マス目からは、1回では届きません。そのため割合はいちど下がり、遠くのマスはどれも29%くらいに落ちつきます。サイコロの目の平均が3.5なので、<b>3.5マスに1回</b>止まる、ということです。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-1"><p class="fig3d-t">🧊 6マス目が、いちばん高い</p><div class="fig3d-stage" role="img" aria-label="1から12までのマスの上に、止まる割合の柱が立つ3Dの図。だるまのこまが、いろいろな行き方で6マス目に着き、6マス目の柱がいちばん高い"><div class="load">3Dの図を準備中…</div></div><figcaption>イベントなし、サイコロ1個の場合の計算です。</figcaption></figure><!-- fig3d:end -->
+
+    <h2>未来は、広がって低くなる</h2>
+    <p>「未来の柱」のつまみを動かすと、何回かあとにいる場所の確率が見えます。1回あとなら6つのマスだけ。3回、5回とふやすと、柱は山の形に広がって、1本ずつは低くなります。</p>
+    <p>先のことほど、「ここにいる」とは言いにくくなります。でも、「だいたいこのあたり」なら言えます。</p>
+    <p>すごろくには、もう1つ大事な特ちょうがあります。つぎの動きは<b>いまのマスだけ</b>で決まり、どうやってそこまで来たかは関係ありません。こういうしくみは「マルコフ連鎖」とよばれます。へびとはしごの描かれた海外のすごろくも、この方法で計算されています（<a href="https://en.wikipedia.org/wiki/Snakes_and_ladders" target="_blank" rel="noopener">ウィキペディア：へびとはしご</a>）。</p>
+
+    <h2>「ぴったりゴール」は、なぜ終わらない？</h2>
+    <p>ゴールをこえてもよい決まりなら、残りが少ないほど早く終わります。残り1マスなら、かならず1回です。</p>
+    <p>「ぴったりだけ」の決まりでは、残り6マス以内のどこにいても、ゴールできる目は1つだけです。だから、<b>どこにいても平均6回</b>かかります。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-2"><p class="fig3d-t">🧊 ぴったりゴールの、待ち時間</p><div class="fig3d-stage" role="img" aria-label="24からゴールまでのマスとサイコロの6つの目。こえてもよい決まりではどの目でもゴールし、ぴったりの決まりでは1だけがゴールになる3Dの図"><div class="load">3Dの図を準備中…</div></div><figcaption>イベントなし、サイコロ1個の場合です。</figcaption></figure><!-- fig3d:end -->
+    <div class="kx-tw"><table class="kx-tb"><tr><th>イベント</th><th>こえてもOK</th><th>ぴったりだけ</th></tr>
+    <tr><td>なし</td><td>平均 9.1回</td><td>平均 13.3回</td></tr>
+    <tr><td>ふつう</td><td>平均 10.2回</td><td>平均 15.8回</td></tr>
+    <tr><td>きびしい（ふりだしにもどる）</td><td>平均 14.6回</td><td>平均 30.0回</td></tr></table></div>
+    <p>ゴールの2マス前に「ふりだしにもどる」を1つ置くだけで、平均の回数はぐっとふえます。</p>
+
+    <h2>先にふる人は、少し有利</h2>
+    <p>全員が同じ回数でゴールできるなら、先にふった人が先に着きます。イベントなしの2人なら、先の人が勝つ割合は60%です。</p>
+    <p>「もどる」や「休み」のマスがあると、運の動きが大きくなり、差は小さくなります。順番をじゃんけんで決めるのは、よい方法です。</p>
+<!-- fig3d:start --><figure class="fig3d" id="fig3d-3"><p class="fig3d-t">🧊 ふる順番と、勝つ割合</p><div class="fig3d-stage" role="img" aria-label="表彰台のような3本の柱にだるまのこまが乗り、1番目にふる人の柱がいちばん高い3Dの図"><div class="load">3Dの図を準備中…</div></div><figcaption>こえてもOK、サイコロ1個の計算です。③は「きびしい」のイベントの場合です。</figcaption></figure><!-- fig3d:end -->
+
+    <h2>すごろくの、長い歴史</h2>
+    <p>すごろくには、2つの種類があります。昔からあった「盤すごろく」と、紙の絵の上をすすむ「絵すごろく」です。盤すごろくは、飛鳥時代に中国から伝わったとされています（<a href="https://ja.wikipedia.org/wiki/%E3%81%99%E3%81%94%E3%82%8D%E3%81%8F" target="_blank" rel="noopener">ウィキペディア：すごろく</a>）。</p>
+    <p>いま、お正月に遊ぶのは絵すごろくのほうです。室町時代の後期の「浄土双六」が、いちばん古いものとされています。江戸時代には、旅の道をたどる「道中双六」などが広まりました。</p>
+    <p>東海道のすごろくでは、日本橋から京都をめざしました（<a href="https://en.wikipedia.org/wiki/Sugoroku" target="_blank" rel="noopener">ウィキペディア：Sugoroku（英語）</a>）。</p>
+
+    <h2>自分で作る時のコツ</h2>
+    <ul>
+      <li><b>6マス目に、楽しいイベントを置く。</b> いちばん多くの人が止まります。</li>
+      <li><b>早く終わらせたい時は「こえてもOK」にする。</b> 小さい子がいる時にも向いています。</li>
+      <li><b>「ふりだしにもどる」は、1つまで。</b> 置く場所がゴールに近いほど、長引きます。</li>
+      <li><b>「1回休み」と「もどる」をまぜる。</b> 先にふる人の有利が、小さくなります。</li>
+    </ul>
+
+    <h2>このページで決めたこと（めやす）</h2>
+    <ul>
+      <li>マスは30です。「ふつう」では、5で3つすすむ、11と23で1回休み、14で4つもどる、18で4つすすむ、26で5つもどります。</li>
+      <li>「きびしい」では、さらに28が「ふりだしにもどる」になります。</li>
+      <li>「ぴったりだけ」では、あまった目の分だけ、ゴールからもどります。もどった先のイベントも起こります。</li>
+      <li>1回休みも、1回と数えています。</li>
+      <li>確率は、すべての場合を数えて計算しました。2万回のためし算とも合うことを確かめています。</li>
+      <li>柱の高さは、いちばん高い柱に合わせて、見やすく直しています。</li>
+    </ul>
+
+    <h2>よくある質問</h2>
+    <dl class="faq"><dt>すごろくで、いちばん止まりやすいマスはどこですか？</dt><dd>イベントがなく、サイコロが1個なら、ふりだしから6マス目です。36%の人が止まります。その先のマスは、どこも29%くらいになります。</dd><dt>30マスのすごろくは、何回くらいでゴールできますか？</dt><dd>イベントなしで、こえてもゴールになる決まりなら、平均9回くらいです。「ふつう」のイベントを入れると10回、「ぴったりだけ」にすると16回くらいになります。</dd><dt>「ぴったりゴール」にすると、なぜ長くなるのですか？</dt><dd>ゴールの近くでは、6つの目のうち1つしかゴールできないからです。残り6マス以内に来てから、平均で6回かかります。</dd><dt>先にふる人は、有利ですか？</dt><dd>少し有利です。イベントなしで2人なら、先にふる人が60%くらい勝ちます。イベントのマスをふやすと、差は小さくなります。</dd><dt>こまを好きなマスに置けますか？</dt><dd>はい。盤のマスを押すと、いまの番のこまを、そのマスに置けます。そこからの未来の柱も見られます。</dd></dl>
+    <h2>参考にした資料</h2>
+    <ul class="seo-refs"><li>すごろく（歴史と種類） <a href="https://ja.wikipedia.org/wiki/%E3%81%99%E3%81%94%E3%82%8D%E3%81%8F" target="_blank" rel="noopener">https://ja.wikipedia.org/wiki/%E3%81%99%E3%81%94%E3%82%8D%E3%81%8F</a></li><li>Sugoroku（東海道の絵すごろく） <a href="https://en.wikipedia.org/wiki/Sugoroku" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Sugoroku</a></li><li>Snakes and ladders（マルコフ連鎖での計算） <a href="https://en.wikipedia.org/wiki/Snakes_and_ladders" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Snakes_and_ladders</a></li></ul>
+  </article>
+
+  <nav class="related" aria-label="related">
+    <h2>関連するシミュレーター</h2>
+    <div class="related-grid"><a class="related-card" href="../saikoro-2ko-3d/"><span class="e">🎲</span><span>サイコロ2個の確率</span></a><a class="related-card" href="../gurico-kaidan/"><span class="e">🪜</span><span>グリコの階段 3D</span></a><a class="related-card" href="../slot-kakuritsu/"><span class="e">🎰</span><span>スロットの確率</span></a><a class="related-card" href="../takarakuji/"><span class="e">🎫</span><span>宝くじ</span></a><a class="related-card" href="../fujisan-mieru/"><span class="e">🗻</span><span>富士山はどこから見える</span></a><a class="related-card" href="../otoshidama/"><span class="e">🧧</span><span>お年玉</span></a></div>
+  </nav>
+
+  <section class="req-banner">
+    <h2>💡 こんなシミュレーターも見てみたい？</h2>
+    <p>あなたの「これシミュレーションしてみたい」を送ってください。面白い案から実際に作って、できたらお知らせします。</p>
+    <a class="btn btn-primary" style="width:auto;display:inline-flex;padding:14px 30px;" href="../../request/">リクエストする →</a>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p><a href="../../">← シミュラボ トップへ戻る</a></p>
+    <p style="margin-top:8px;font-size:.85em"><!-- footer-links --><a href="../../about/">運営者情報</a>　<a href="../../privacy/">プライバシーポリシー</a>　<a href="../../terms/">利用規約</a>　<a href="../../contact/">お問い合わせ</a></p>
+    <p style="margin-top:10px;opacity:.7">© 2026 シミュラボ</p>
+  </div>
+</footer>
+
+<script type="module" src="ui.js?v=38af6bbc"></script>
+<script src="../../assets/share-counter.js?v=4"></script>
+<script>ShareCounter.initSim({ simId:'sugoroku-3d', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
+<script src="../../assets/lang-toggle.js?v=4"></script>
+<!-- fig3d-loader:start -->
+<script>(()=>{const el=[...document.querySelectorAll('.fig3d')];if(!el.length)return;let d=0;const go=()=>{if(d)return;d=1;import('./figs.js?v=86432aee').catch(e=>{console.error(e);el.forEach(x=>{const l=x.querySelector('.load');if(l)l.textContent='3Dの図を読み込めませんでした';});});};if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'500px'});el.forEach(x=>io.observe(x));}else go();})();</script>
+<!-- fig3d-loader:end -->
+</body>
+</html>

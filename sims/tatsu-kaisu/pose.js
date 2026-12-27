@@ -1,0 +1,9 @@
+// いすから立つ人の姿勢。e=おしりの上がり（0すわる〜1立つ）、th=上体のたおれ（ラジアン）。返り値は重さの真ん中 [前後, 高さ]
+import { clamp, lerp } from '../../assets/cine/core.js';
+import { handQ, Q } from '../../assets/cine/figure.js';
+import { K as KS, LS, LT, AN, HJ, com } from './sim.js';
+const sm = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+export function pose(F, R, S, e, th, t, o = {}) {
+  const P = F._p ||= {}, p = R.p, al = lerp(p.al, .1, sm(e)) + .1 * Math.sin(Math.PI * clamp(e * 1.4)) * (1 - e), hy = lerp(p.hy, HJ - .006, e), kx = Math.sin(al) * LS, ky = AN + Math.cos(al) * LS, hx = kx - Math.sqrt(Math.max(.0004, LT * LT - (hy - ky) ** 2)), pel = lerp(-.16 * (1 - e), 0, e) + th * .62, br = Math.sin(t * 1.8) * .006, of = .05 * KS; P.p = [0, hy + of * Math.cos(pel), hx + of * Math.sin(pel)]; P.hips = [pel, 0, 0]; P.spine = [th * .2 + .05 * (1 - e), 0, 0]; P.chest = [th * .16 + .04 * (1 - e) + br, 0, 0]; P.neck = [-th * .32, 0, 0]; P.head = [-th * .42 + (o.hd || 0), o.hy || 0, 0]; for (const [k, s] of [['fl', 1], ['fr', -1]]) P[k] = { t: [s * .105, AN, 0], pole: [s * .16, .1, 1], q: Q(0, s * .1, 0) };
+  const w = S.way, tk = sm((e - .12) / .7), lap = [.115, hy + .085 + (ky - hy) * .55, lerp(hx, kx, .62)], arm = [.29, S.seat / 100 + .25, p.hx + .1], side = [.25, .80 * KS + .02, .03], fwd = [.2, .98, hx + .5]; let A = w === 'hand' ? arm : lap; if (w === 'fast') A = A.map((v, i) => lerp(v, fwd[i], sm(th / .3) * (1 - tk))); const h = A.map((v, i) => lerp(v, side[i], tk)); for (const [k, s] of [['hl', 1], ['hr', -1]]) P[k] = { t: [h[0] * s, h[1], h[2]], pole: [s * .8, -.4, -.8], q: w === 'hand' && tk < .5 ? handQ(F.R, s, [-s * .05, -.35, 1], [0, -1, -.3]) : tk > .6 ? handQ(F.R, s, [s * .05, -1, .15], [-s, 0, .1]) : handQ(F.R, s, [-s * .15, -.25, 1], [0, -1, -.25]) }; F.pose(P); F.head?.look?.(0, o.ey || 0, Math.sin(t * .83) > .985 ? 0 : 1); return com({ hx, hy, kx, ky }, th);
+}
