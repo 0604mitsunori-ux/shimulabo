@@ -1,3 +1,4 @@
+import { share } from '../../assets/cine/share.js'; share();
 // 信号が無くなったら：ボタン・つまみ・グラフ
 import * as V from './view3d.js';
 import { clamp } from '../../assets/cine/core.js';

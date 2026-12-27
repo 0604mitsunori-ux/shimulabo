@@ -1,3 +1,4 @@
+import { share } from '../../assets/cine/share.js'; share();
 // うたう声のしくみ：鍵盤・母音・歌詞・音の成分のグラフ・マイク
 import * as V from './view3d.js';
 import { clamp } from '../../assets/cine/core.js';

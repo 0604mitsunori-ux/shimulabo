@@ -1,3 +1,4 @@
+import { share } from '../../assets/cine/share.js'; share();
 // 歯医者さん3D：ボタンと表示
 import * as V from './view3d.js';
 import { clamp } from '../../assets/cine/core.js';

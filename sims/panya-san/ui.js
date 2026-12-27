@@ -1,3 +1,4 @@
+import { share } from '../../assets/cine/share.js'; share();
 // パン屋さん：操作と、焼け方のグラフ
 import * as V from './view3d.js';
 import { clamp, lerp } from '../../assets/cine/core.js';
