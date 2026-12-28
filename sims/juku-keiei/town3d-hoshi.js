@@ -1,6 +1,6 @@
 // 塾の街：窓の灯り。kids＝街に住む子ども（10年でへっていく）／hoshi＝あなたの塾を出た子（教室から飛んできて、家の窓にともる）
 // 灯り1つ＝窓1つ。いまのカメラから、ほんとうに見える窓だけを選ぶので、画面に見える灯りの数が、渡された数と合う
-import { THREE, K, PI, clamp, lerp, smooth, hash, rng, HGrid } from './town3d-geo.js';
+import { THREE, K, PI, clamp, lerp, smooth, hash, rng, HGrid, all } from './town3d-geo.js';
 import { HX, HZ } from './town3d-plan.js';
 export const KN = 240, HMAX = 400;                 // いまの子ども＝240の灯り。卒業した子は400まで
 
@@ -17,10 +17,11 @@ export function windows(W) {
 // 玄関・ベランダ・庭木などにかくれる窓に、かくれぐあい（0〜1）をつける
 const RAY = (() => { const o = []; for (const [y, p] of [[-.38, .30], [-.38, .62], [-.80, .44], [.04, .44]]) o.push([Math.sin(y) * Math.cos(p), Math.sin(p), Math.cos(y) * Math.cos(p)]); return o; })();
 // near＝街の外の、庭つきの家（形の範囲と、壁の範囲）
-export function cover(L, g, near) {
+export function* cover(L, g, near) {
   const by = new Map(), T = new Map(), { P, I, M } = g, ok = w => w.nz * .92 - w.nx * .37 > .1; if (near) { const own = []; near.forEach((n, k) => { for (let i = n.w0; i < n.w1; i++) own[i] = k + 1; const a = []; for (let i = n.i0; i < n.i1; i += 3) a.push(i); T.set(k + 1, a); }); for (const w of L) { const k = own[w.wi]; if (!k || !ok(w)) continue; let a = by.get(k); if (!a) by.set(k, a = []); a.push(w); } }
   else { for (const w of L) if (w.id && ok(w)) { let a = by.get(w.id); if (!a) by.set(w.id, a = []); a.push(w); } for (let i = 0; i < g.ni; i += 3) { const id = M[I[i] * 4 + 2]; if (!by.has(id)) continue; let a = T.get(id); if (!a) T.set(id, a = []); a.push(i); } }
-  const Q = new Float64Array(9 * 900); for (const [id, ws] of by) {
+  yield; const Q = new Float64Array(9 * 900); for (const [id, ws] of by) {
+    yield;
     const ts = T.get(id) || []; for (const w of ws) { let n = 0; for (const i of ts) { const a = I[i] * 3, dx = P[a] - w.x, dy = P[a + 1] - w.y, dz = P[a + 2] - w.z; if (dx > 2.4 || dx < -2.4 || dz > 2.4 || dz < -2.4 || dy > 2.2 || dy < -1.4 || n >= 900) continue; let f = 0; for (let k = 0; k < 3; k++) { const v = I[i + k] * 3, X = P[v] - w.x, Y = P[v + 1] - w.y, Z = P[v + 2] - w.z, o = n * 9 + k * 3; Q[o] = X; Q[o + 1] = Y; Q[o + 2] = Z; if (X * w.nx + Z * w.nz > .035) f = 1; } n += f; }
       let hit = 0, all = 0; for (const s of [0, -.32, .32]) { const ox = w.nz * w.w * s, oz = -w.nx * w.w * s; for (const [a, b, c] of RAY) { all++; for (let i = 0; i < n; i++) { const o = i * 9, x0 = Q[o] - ox, y0 = Q[o + 1], z0 = Q[o + 2] - oz, ux = Q[o + 3] - Q[o], uy = Q[o + 4] - y0, uz = Q[o + 5] - Q[o + 2], vx = Q[o + 6] - Q[o], vy = Q[o + 7] - y0, vz = Q[o + 8] - Q[o + 2], px = b * vz - c * vy, py = c * vx - a * vz, pz = a * vy - b * vx, D = ux * px + uy * py + uz * pz; if (D < 1e-7 && D > -1e-7) continue; const u = -(x0 * px + y0 * py + z0 * pz) / D; if (u < 0 || u > 1) continue; const qx = -(y0 * uz - z0 * uy), qy = -(z0 * ux - x0 * uz), qz = -(x0 * uy - y0 * ux), v = (a * qx + b * qy + c * qz) / D; if (v < 0 || u + v > 1) continue; if ((vx * qx + vy * qy + vz * qz) / D > .04) { hit++; break; } } } } w.hid = hit / all; }
   }
@@ -33,8 +34,9 @@ export class Hoshi {
     const at = (k, n) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(N * n), n); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, a); return a; }; this.P = at('iP', 4); this.W = at('iW', 4); this.S = at('iS', 4); this.C = at('iC', 3); g.instanceCount = 0; g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 99); this.L = []; this.O = []; this.mode = ''; this.n = 0; this.cam = new THREE.PerspectiveCamera(30, 1, 1, 900);
   }
   // 街ができた時。B＝街の建物（壁の記録と形）、O＝街の外の家
-  build(B, O) {
-    const A = windows(B.walls), Z = windows(O.wl); cover(A, B.g); cover(Z, O.g, O.near); this.L = A.concat(Z); const G = this.G = new HGrid(46, 42, .32); for (const [x, z, w, d, h] of B.big) G.rect(x, z, w, d, 0, h); this.H = B.H; this.key = ''; this.mode = ''; this.n = 0; this.g.instanceCount = 0; B.walls = O.wl = null;
+  build(B, O) { all(this.buildG(B, O)); }
+  *buildG(B, O) {
+    const A = windows(B.walls); yield; const Z = windows(O.wl); yield; yield* cover(A, B.g); yield* cover(Z, O.g, O.near); yield; this.L = A.concat(Z); const G = this.G = new HGrid(46, 42, .32); for (const [x, z, w, d, h] of B.big) G.rect(x, z, w, d, 0, h); this.H = B.H; this.key = ''; this.mode = ''; this.n = 0; this.g.instanceCount = 0; B.walls = O.wl = null;
   }
   top(x, z) { return Math.abs(x) < HX && Math.abs(z) < HZ ? this.H.get(x, z) : this.G.get(x, z); }
   // カメラ q から見る時の、計算の道具（V＝画面への変換 X Y Z＝目の場所 seen＝手前の建物にかくれていないか）

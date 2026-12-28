@@ -115,6 +115,9 @@ export class Geo {
 // 球を三角に割ったもの（0＝20枚 1＝80枚 2＝320枚）
 export const ICO = (() => { const t = (1 + Math.sqrt(5)) / 2, nm = p => { const l = Math.hypot(...p); return p.map(v => v / l); }; let p = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]].map(nm), f = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]]; const o = [{ p, t: f }]; for (let k = 0; k < 2; k++) { p = [...p]; const M = new Map(), mid = (a, b) => { const q = a < b ? a * 1e4 + b : b * 1e4 + a; if (!M.has(q)) { M.set(q, p.length); p.push(nm([0, 1, 2].map(i => p[a][i] + p[b][i]))); } return M.get(q); }; f = f.flatMap(([a, b, c]) => { const d = mid(a, b), e = mid(b, c), g = mid(c, a); return [[a, d, g], [b, e, d], [c, g, e], [d, e, g]]; }); o.push({ p, t: f }); } return o; })();
 
+// 少しずつ進む仕事を、最後まで一気に進める（少しずつ進める時は、town3d.js の run）
+export const all = g => { let q; do q = g.next(); while (!q.done); return q.value; };
+
 // ---- 建物の高さの地図：すみの暗さと、夜の光のとどき方を調べる
 export class HGrid {
   constructor(HX, HZ, st = .16) { this.HX = HX; this.HZ = HZ; this.st = st; this.w = Math.ceil(HX * 2 / st); this.h = Math.ceil(HZ * 2 / st); this.H = new Float32Array(this.w * this.h); }
@@ -126,6 +129,7 @@ export class HGrid {
   vis(x, y, z, nx, ny, nz) { const up = ny > .5, dn = ny < -.5; if (dn) return .35; let s = 0, w = 0; for (const [a, b] of DIR) { const d = up ? 1 : a * nx + b * nz; if (d < .08) continue; let t = 0; for (const q of STP) { const h = (this.get(x + a * q + nx * .06, z + b * q + nz * .06) - y - .02) / q; if (h > t) t = h; } s += d * (1 - t / Math.sqrt(1 + t * t)); w += d; } return w ? s / w : 1; }
   // 街全体の明るさの絵（RGB＝夜の明かり、A＝空の見え方）
   see(ax, ay, az, bx, bz) { const n = 6; for (let i = 1; i < n; i++) { const k = i / n; if (this.get(lerp(ax, bx, k), lerp(az, bz, k)) > lerp(ay, .05, k)) return 0; } return 1; }
-  bake(geo) { const P = geo.P, N = geo.N, C = geo.C, M = geo.M; for (let i = 0; i < geo.nv; i++) { const j = i * 3, k = i * 4, m = M[k]; if (m === K.water) continue; const nx = N[k] / 127, ny = N[k + 1] / 127, nz = N[k + 2] / 127; C[k + 3] = C[k + 3] * (.10 + .90 * this.vis(P[j] + nx * .05, P[j + 1], P[j + 2] + nz * .05, nx, ny, nz)); } }
+  bake(geo) { all(this.bakeG(geo)); }
+  *bakeG(geo) { const P = geo.P, N = geo.N, C = geo.C, M = geo.M; for (let i = 0; i < geo.nv; i++) { if (i % 2500 === 2499) yield; const j = i * 3, k = i * 4, m = M[k]; if (m === K.water) continue; const nx = N[k] / 127, ny = N[k + 1] / 127, nz = N[k + 2] / 127; C[k + 3] = C[k + 3] * (.10 + .90 * this.vis(P[j] + nx * .05, P[j + 1], P[j + 2] + nz * .05, nx, ny, nz)); } }
 }
 const DIR = Array.from({ length: 8 }, (_, i) => [Math.cos((i + .5) / 8 * TAU), Math.sin((i + .5) / 8 * TAU)]), STP = [.22, .5, 1, 1.9, 3.4];

@@ -1,5 +1,5 @@
 // 塾の街：動く物。学校の門→家→塾→家と動く子ども（歩き・自転車の灯り）・車・バス・電車・えんぴつと灯りの看板・独立する先生と、灯りを持ってついて行く生徒の列
-import { THREE, Geo, K, PI, TAU, rng, clamp, lerp, smooth } from './town3d-geo.js';
+import { THREE, Geo, K, PI, TAU, rng, clamp, lerp, smooth, all } from './town3d-geo.js';
 import { HX, HZ, RAIL, WID, SID } from './town3d-plan.js';
 import { NS } from './town3d-gl.js';
 import { kan, mini, pin, orb, halo, phone } from './town3d-sign.js';
@@ -35,16 +35,18 @@ export class Life {
   meshes(M) { return [['P', M.people, { ord: 2, geo: this.pg }], ...Object.entries(this.G).map(([k, q]) => ['i' + k, M.inst, { ord: 1, geo: q[0], mir: k === 'kan' || k === 'kag' || k === 'train' || k === 'pin' }])]; }
 
   // ---- 街ができた時：道の点・家の前・車・電車
-  build() {
+  build() { all(this.buildG()); }
+  *buildG() {
     const v = this.v, pl = this.pl = v.pl, B = v.B, r = this.r = rng(pl.seed * 17 + 1); this.pt = pl.ed.map(e => { const o = []; for (let i = 0; i <= 8; i++) o.push(pl.on(e, i / 8)); return o; }); const near = (x, z) => { let b = 1e9, q = null; pl.ed.forEach((e, i) => { if (e.br) return; const P = this.pt[i]; for (let k = 0; k < 8; k++) { const [ax, az] = P[k], [bx, bz] = P[k + 1], dx = bx - ax, dz = bz - az, t = clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)), d = Math.hypot(ax + dx * t - x, az + dz * t - z); if (d < b) { b = d; q = { e: i, t: (k + t) / 8, x, z, d }; } } }); return q; }; this.near = near;
     this.homes = B.doors.map(d => near(d[0], d[1])).filter(q => q && q.d < 2.4); const st = near(B.stDoor[0], B.stDoor[2] + 1.6); for (let i = 0; i < 14; i++) this.homes.push({ ...st, x: B.stDoor[0] + (r() - .5) * 1.6, z: B.stDoor[2] }); if (!this.homes.length) this.homes.push(near(0, 0));
+    yield;
     // 帰る家（14か所）と、学校の門。子どもは 門→家→塾→家 と動く
     this.HM = pl.homes.map(h => ({ ...h, T: pl.tree(h.e, h.t) })); this.GT = Object.values(pl.gate).map(q => ({ ...q, n: { sho: .30, chu: .44, kou: .22, dai: .04 }[q.nm] })); this.shops(1);
     // 人
     this.A = []; const N = Math.round(this.max * lerp(.62, 1, pl.urban)); for (let i = 0; i < N; i++) { const a = this.person({}); this.spawn(a); this.A.push(a); }
     // 車
     this.C = []; const nc = Math.round((v.lite ? 18 : v.touch ? 28 : 40) * lerp(.55, 1.12, pl.urban)), R = pl.ed.filter(e => e.ty === 2 || e.ty === 3); for (let i = 0; i < nc; i++) { const e = R[r() * R.length | 0], q = r(), k = q < .46 ? 'car' : q < .78 ? 'van' : q < .92 ? 'truck' : 'bus'; this.C.push({ k, e: e.id, d: r() < .5 ? 1 : -1, t: r(), v: 0, col: k === 'bus' ? [0x2f8f6a, 0x3a6ab0][i & 1] : k === 'truck' ? [0x2f6fae, 0xd8583a, 0x3f8a5a, 0xe0a830][i & 3] : CARC[r() * CARC.length | 0], ln: r() < .5 ? 0 : 1, vm: lerp(1.9, 2.7, r()) * (k === 'bus' ? .8 : 1), len: k === 'bus' ? 1.95 : 1.12, id: i }); } this.C = this.C.filter((c, i) => c.k !== 'bus' || this.C.slice(0, i).filter(q => q.k === 'bus').length < 4);
-    const ub = pl.urban; this.nt = ub < .28 ? 2 : ub < .56 ? 3 : ub < .8 ? 4 : 6; this.tcol = ub < .28 ? 0xd9603a : ub < .56 ? 0x2f8f6a : ub < .8 ? 0x2f7fc0 : 0xe0662f; for (let i = 0; i < 150; i++) this.step(i * .28, .28); }
+    const ub = pl.urban; this.nt = ub < .28 ? 2 : ub < .56 ? 3 : ub < .8 ? 4 : 6; this.tcol = ub < .28 ? 0xd9603a : ub < .56 ? 0x2f8f6a : ub < .8 ? 0x2f7fc0 : 0xe0662f; for (let i = 0; i < 150; i++) { if (i % 4 === 0) yield; this.step(i * .28, .28); } }
   // kid：0 大人 1 小学生 2 中学生・高校生。bk＝自転車
   person(a) {
     const r = this.r, q = r(); a.kid = q < .24 ? 1 : q < .74 ? 2 : 0; a.old = !a.kid && r() < .14; a.sc = a.kid === 1 ? lerp(.47, .54, r()) : a.kid ? lerp(.58, .67, r()) : a.old ? .62 : lerp(.64, .70, r()); a.bk = a.kid && r() < (a.kid === 1 ? .38 : .60) ? 1 : 0; const uni = a.kid === 2 && r() < .66; a.top = uni ? SEI[r() * SEI.length | 0] : TOPC[r() * TOPC.length | 0]; a.pan = uni ? 0x2a3348 : PNT[r() * PNT.length | 0]; a.hair = a.old ? 0xc9c5be : HR[r() * 4 | 0]; a.bc = [0xc8452f, 0x3f86c8, 0xdfe6ee, 0x3f8a62, 0xe894ac, 0x5a6a8c, 0xe0a83a][r() * 7 | 0];

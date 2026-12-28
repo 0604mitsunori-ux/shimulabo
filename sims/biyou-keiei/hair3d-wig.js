@@ -2,7 +2,7 @@
 import { THREE, NOISE, DEPTHFS, sm as shader, blend, std } from './hair3d-gl.js';
 import { WIGVS, WIGFS } from './hair3d-wiggl.js';
 import { sin, cos, tan, min, max, abs, sqrt, PI, TAU, hypot, floor, round, exp, pow, atan2, cl, mix, sm, rng, lin, Mb, propMat, BRASS, GOLD, T3, curve, shearHalf, v3 } from './hair3d-props.js';
-import { Head, roots, comb, bind, weave, occl, strandTex, headSDF, BASE_Y, TW } from './hair3d-head.js';
+import { Head, all, roots, comb, bind, weave, occl, strandTex, headSDF, BASE_Y, TW } from './hair3d-head.js';
 import { SC } from './hair3d-scenes.js';
 export const K = 32;
 const V4 = (...a) => new THREE.Vector4(...a), C3 = (...a) => new THREE.Vector3(...a), nv = (x, y, z) => { const l = hypot(x, y, z); return V4(x / l, y / l, z / l, 0); };
@@ -10,6 +10,11 @@ const V4 = (...a) => new THREE.Vector4(...a), C3 = (...a) => new THREE.Vector3(.
 function envel(D, K, n) { const NA = 48, NE = 48, F = new Float32Array(NA * NE); for (let i = 0; i < n; i += 1) for (let k = 0; k < K; k += 1) { const o = (i * K + k) * 4, x = D[o], y = D[o + 1] - .25, z = D[o + 2] + .08, h = hypot(x, z), r = hypot(h, y), a = floor((atan2(x, -z) / TAU + 1) % 1 * NA) % NA, e = min(NE - 1, floor((atan2(y, h) / PI + .5) * NE)), q = e * NA + a; if (r > F[q]) F[q] = r; } let G = F; for (let t = 0; t < 2; t++) { const O = new Float32Array(NA * NE); for (let e = 0; e < NE; e++) for (let a = 0; a < NA; a++) { let s = 0, w = 0; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const v = G[cl(e + i, 0, NE - 1) * NA + (a + j + NA) % NA]; if (v > 0) { s += v; w++; } } O[e * NA + a] = w ? s / w : 0; } G = O; } for (let e = NE - 2; e >= 0; e--) for (let a = 0; a < NA; a++) if (!G[e * NA + a]) G[e * NA + a] = G[(e + 1) * NA + a];
   return (a, e) => { let u = ((a / TAU + 2) % 1) * NA - .5, v = cl((e / PI + .5) * NE - .5, 0, NE - 1.001); if (u < 0) u += NA; const i = floor(u), j = floor(v), f = u - i, g = v - j, P = (y, x) => G[y * NA + x % NA]; return mix(mix(P(j, i), P(j, i + 1), f), mix(P(j + 1, i), P(j + 1, i + 1), f), g); }; }
 let HD = null, RS = null;   // 頭の形は1回だけ作る
+const nap = () => new Promise(r => setTimeout(r, 12));
+/* 10ミリ秒ほど働いたら、画面へ返しながら進める */
+async function soft(g) { let t = performance.now(), q; while (!(q = g.next()).done) if (performance.now() - t > 9) { await nap(); t = performance.now(); } return q.value; }
+/* 頭の形を少しずつ作ってから、ウィッグを返す */
+export async function wig(v) { if (!HD) { const h = new Head(1); await soft(h.buildG()); HD ||= h; await nap(); } const w = new Wig(v); await nap(); return w; }
 
 export class Wig {
   constructor(v) {
@@ -41,9 +46,10 @@ export class Wig {
     const b = new Mb(); b.mat(BRASS, 1, .24); const Y = BASE_Y; b.at(T3(0, 0, -.235)); b.lathe([[.0, Y - .002], [.474, Y - .002], null, [.496, Y - .014], [.500, Y - .032], [.500, Y - .064], [.486, Y - .080], null, [.16, Y - .092]], 64); b.lathe([[.17, Y - .06], [.150, Y - .13], [.095, Y - .20], [.078, Y - .26], [.078, Y - .52], null, [.105, Y - .53], [.112, Y - .56], [.105, Y - .59], null, [.062, Y - .60], [.062, Y - 3.4]], 40); b.at(null); const st = new THREE.Mesh(b.build(), this.pm); st.castShadow = st.receiveShadow = true; this.grp.add(st);
   }
   /* 髪型：name ごとに1回だけ計算する。o.comb＝流し方、o.weave＝房とうねり、fn＝自分で形を作る時 */
-  shape(name, o = {}, fn) {
-    if (this.cache[name]) return this.cache[name]; const n = this.N; if (!RS || RS.n !== n) { const R = roots(this.H, n, 3), G = roots(this.H, 460, 8); const b = bind(R, G); RS = { n: R.length, R, G, b }; if (R.length < n) RS.n = n; }
-    const K = o.K || 32, { R, G, b } = RS, gs = comb(this.H, G, o.comb || {}), w = weave(R, gs, b, K, o.weave || {}); if (fn) fn(w, gs, R, b); const D0 = o.keep ? w.D.slice() : null, oc = occl(w.D, K, w.n, this.hw * 2 * (o.occ ?? 1)), P = this.H.geo.attributes.position.array, M = this.H.geo.attributes.normal.array, ao = new Float32Array(P.length / 3); for (let i = 0; i < ao.length; i++) ao[i] = oc(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], M[i * 3], M[i * 3 + 1], M[i * 3 + 2]); return this.cache[name] = { K, ao, env: envel(w.D, K, w.n), tex: strandTex(w.D, K), info: w.info, gs, D: D0, n: w.n, ex: w };
+  shape(name, o, fn) { return all(this.shapeG(name, o, fn)); }
+  *shapeG(name, o = {}, fn) {
+    if (this.cache[name]) return this.cache[name]; const n = this.N; if (!RS || RS.n !== n) { const R = roots(this.H, n, 3); yield; const G = roots(this.H, 460, 8); yield; const b = bind(R, G); yield; RS = { n: R.length, R, G, b }; if (R.length < n) RS.n = n; }
+    const K = o.K || 32, { R, G, b } = RS, gs = comb(this.H, G, o.comb || {}); yield; const w = weave(R, gs, b, K, o.weave || {}); yield; if (fn) fn(w, gs, R, b); yield; const D0 = o.keep ? w.D.slice() : null, oc = occl(w.D, K, w.n, this.hw * 2 * (o.occ ?? 1)); yield; const P = this.H.geo.attributes.position.array, M = this.H.geo.attributes.normal.array, ao = new Float32Array(P.length / 3); for (let i = 0; i < ao.length; i++) ao[i] = oc(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], M[i * 3], M[i * 3 + 1], M[i * 3 + 2]); yield; const env = envel(w.D, K, w.n); yield; const tex = strandTex(w.D, K); yield; return this.cache[name] = { K, ao, env, tex, info: w.info, gs, D: D0, n: w.n, ex: w };
   }
   /* 場面のはじめに、1本ずつの情報を入れる。q(i,info)→[切る位置,切れる時刻,区分け,順番] */
   attrs(sh, q) {
@@ -124,7 +130,7 @@ void main(){float h,rp,l;vec3 t,P=put(position,normal,aT.x,aT.y,h,t,rp,l);float 
   /* 髪型の計算（重いので、1つずつ休みながら。画面は前の場面のまま） */
   scn(k) { return (this.scs ||= {})[k] ||= Object.create(SC[k] || SC.cut); }
   pre(s) { const g = s.pre(this); let r; do r = g.next(); while (!r.done); return r.value; }
-  async prep(k) { const g = this.scn(k).pre(this); while (!g.next().done) await new Promise(r => setTimeout(r, 12)); }
+  async prep(k) { const g = this.scn(k).pre(this); await soft(g); }
   async show(k, o = {}, p) {
     const s = this.scn(k), key = k + '|' + JSON.stringify(o); this.auto = p === undefined; if (key !== this.key1) { this.key1 = key; this.k = k; this.o = o; this.sc = s; this.p = this.auto ? 0 : p; this.end = 0; for (const f of ['uF1', 'uC1', 'uF2', 'uC2', 'uS', 'uLt', 'uGr', 'uEc', 'uK3']) this.set(f, 0, 0, 0, 0); this.set('uF1', 0, .1, 0, 0); this.set('uF2', 0, .1, 0, 0); this.set('uCr', 1, 1, 1, 0); this.set('uK2', 1.1, 5, .4, .34); this.set('uW', this.hw); this.set('uG', 1.45, .26, .72, .165); this.bits.visible = false; for (const c of [...this.tools.children]) c.visible = false; this.segs(s.seg || 25); this.copies(s.copies || 1); this.nmax = s.nmax || 1; for (const c of this.grp.children) if (c.userData.tool) c.visible = false; this.hc.uSp.value = 1; this.hc.uFd.value = 0; this.skin.needsUpdate = false; s.init(this, o); this.oy = this.op = this.ov = 0; this.yaw = this.yr = s.yaw ? s.yaw(this.p) : 2.5; this.yv = 0; this.frm = null; } else if (this.auto) { this.p = 0; this.end = 0; }
     this.tp = this.auto ? 1 : p; if (!this.auto && (this.v.calm || !this.v.run)) this.p = p; if (this.auto && this.v.calm) { this.p = 1; } this.v._aria?.(s.aria || '');

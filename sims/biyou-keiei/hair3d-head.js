@@ -20,22 +20,26 @@ export function headSDF(x, y, z) {
   d = smin(d, cap(x, y, z * .97, 0, -.45, -.19, 0, -2.1, -.25, .455, .475), .20); return max(d, BASE_Y - y);
 }
 /* 距離の表（髪が頭にめりこまないように使う）と、表面の網目 */
+// 少しずつ進む仕事を、最後まで一気に進める
+export const all = g => { let q; do q = g.next(); while (!q.done); return q.value; };
 export class Head {
-  constructor() {
-    const h = this.h = .037, nx = this.nx = 29, ny = this.ny = 88, nz = this.nz = 66, O = this.O = [0, -1.96, -1.14], D = this.D = new Float32Array(nx * ny * nz); for (let k = 0, o = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) D[o++] = headSDF(i * h, O[1] + j * h, O[2] + k * h);
-    this.geo = this._mesh();
+  // late＝1 なら、あとで buildG を少しずつ進める
+  constructor(late) { if (!late) all(this.buildG()); }
+  *buildG() {
+    const h = this.h = .037, nx = this.nx = 29, ny = this.ny = 88, nz = this.nz = 66, O = this.O = [0, -1.96, -1.14], D = this.D = new Float32Array(nx * ny * nz); for (let k = 0, o = 0; k < nz; k++, k % 4 || (yield)) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) D[o++] = headSDF(i * h, O[1] + j * h, O[2] + k * h);
+    this.geo = yield* this._mesh();
   }
   d(x, y, z) { const h = this.h, { nx, ny, nz, O, D } = this; let u = abs(x) / h, v = (y - O[1]) / h, w = (z - O[2]) / h, e = 0; if (u > nx - 1.001) { e += (u - nx + 1.001) * h; u = nx - 1.001; } if (v < 0) { v = 0; } if (v > ny - 1.001) { e += (v - ny + 1.001) * h; v = ny - 1.001; } if (w < 0) { e -= w * h; w = 0; } if (w > nz - 1.001) { e += (w - nz + 1.001) * h; w = nz - 1.001; } const i = u | 0, j = v | 0, k = w | 0, a = u - i, b = v - j, c = w - k, o = (k * ny + j) * nx + i, p = o + nx, q = o + nx * ny, r = q + nx; const m = (s, t, f) => s + (t - s) * f; return m(m(m(D[o], D[o + 1], a), m(D[p], D[p + 1], a), b), m(m(D[q], D[q + 1], a), m(D[r], D[r + 1], a), b), c) + e; }
   g(x, y, z) { const e = .02, a = this.d(x + e, y, z) - this.d(x - e, y, z), b = this.d(x, y + e, z) - this.d(x, y - e, z), c = this.d(x, y, z + e) - this.d(x, y, z - e), l = hypot(a, b, c) || 1; return [a / l, b / l, c / l]; }
   // 真ん中から外へ進んで、頭の表面にあたる所
   hit(dx, dy, dz, c = [0, .30, -.10]) { let a = .2, b = 1.6; for (let i = 0; i < 18; i++) { const m = (a + b) / 2; this.d(c[0] + dx * m, c[1] + dy * m, c[2] + dz * m) < 0 ? a = m : b = m; } return [c[0] + dx * a, c[1] + dy * a, c[2] + dz * a]; }
-  _mesh() {
+  *_mesh() {
     const { nx, ny, nz, O, h, D } = this, NX = nx * 2 - 1, at = (i, j, k) => D[(k * ny + j) * nx + abs(i - nx + 1)], id = new Int32Array(NX * ny * nz).fill(-1), P = [], N = [], C = [], S = [], I = []; const g6 = (x, y, z) => { const e = .004, a = headSDF(x + e, y, z) - headSDF(x - e, y, z), b = headSDF(x, y + e, z) - headSDF(x, y - e, z), c = headSDF(x, y, z + e) - headSDF(x, y, z - e), l = hypot(a, b, c) || 1; return [a / l, b / l, c / l]; };
-    for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < NX - 1; i++) { let n = 0, sx = 0, sy = 0, sz = 0, neg = 0; const v = [at(i, j, k), at(i + 1, j, k), at(i, j + 1, k), at(i + 1, j + 1, k), at(i, j, k + 1), at(i + 1, j, k + 1), at(i, j + 1, k + 1), at(i + 1, j + 1, k + 1)]; for (const q of v) if (q < 0) neg++; if (!neg || neg === 8) continue; for (const [a, b] of ED) if ((v[a] < 0) !== (v[b] < 0)) { const t = v[a] / (v[a] - v[b]); sx += mix(a & 1, b & 1, t); sy += mix(a >> 1 & 1, b >> 1 & 1, t); sz += mix(a >> 2, b >> 2, t); n++; }
+    for (let k = 0; k < nz - 1; k++, k % 2 || (yield)) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < NX - 1; i++) { let n = 0, sx = 0, sy = 0, sz = 0, neg = 0; const v = [at(i, j, k), at(i + 1, j, k), at(i, j + 1, k), at(i + 1, j + 1, k), at(i, j, k + 1), at(i + 1, j, k + 1), at(i, j + 1, k + 1), at(i + 1, j + 1, k + 1)]; for (const q of v) if (q < 0) neg++; if (!neg || neg === 8) continue; for (const [a, b] of ED) if ((v[a] < 0) !== (v[b] < 0)) { const t = v[a] / (v[a] - v[b]); sx += mix(a & 1, b & 1, t); sy += mix(a >> 1 & 1, b >> 1 & 1, t); sz += mix(a >> 2, b >> 2, t); n++; }
       let x = (i - nx + 1 + sx / n) * h, y = O[1] + (j + sy / n) * h, z = O[2] + (k + sz / n) * h; for (let q = 0; q < 2; q++) { const g = g6(x, y, z), e = headSDF(x, y, z); x -= g[0] * e; y -= g[1] * e; z -= g[2] * e; } const g = g6(x, y, z); id[(k * ny + j) * NX + i] = P.length / 3; P.push(x, y, z); N.push(...g);
       // 作りものの肌・くちびる・まぶた
       const X = abs(x), lip = z > .82 ? sm(.004, -.010, min(el(X, y, z, .048, -.432, .848, .100, .037, .074), el(X, y, z, 0, -.512, .838, .114, .045, .078), el(X, y, z, 0, -.440, .858, .062, .032, .070))) : 0, lid = z > .6 ? sm(.05, -.004, el(X, y, z, .262, .045, .690, .165, .105, .155)) * sm(-.03, .05, y) : 0, ck = exp(-(((X - .37) / .17) ** 2 + ((y + .20) / .14) ** 2)) * (z > .3 ? 1 : 0); let c = [.70, .565, .475]; const mx = (a, b, t) => a.map((v, i) => mix(v, b[i], t)); c = mx(c, [.72, .42, .35], ck * .28); c = mx(c, [.42, .24, .26], lid * .42); c = mx(c, [.47, .135, .125], lip * .82); C.push(...c); S.push(scalp(x, y, z)); }
-    const Q = (a, b, c, d, f) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; f ? I.push(a, b, c, a, c, d) : I.push(a, c, b, a, d, c); }, X = (i, j, k) => id[(k * ny + j) * NX + i]; for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < NX - 1; i++) { const a = at(i, j, k) < 0; if (a !== at(i + 1, j, k) < 0) Q(X(i, j - 1, k - 1), X(i, j, k - 1), X(i, j, k), X(i, j - 1, k), a); if (a !== at(i, j + 1, k) < 0) Q(X(i - 1, j, k - 1), X(i - 1, j, k), X(i, j, k), X(i, j, k - 1), a); if (a !== at(i, j, k + 1) < 0) Q(X(i - 1, j - 1, k), X(i, j - 1, k), X(i, j, k), X(i - 1, j, k), a); }
+    const Q = (a, b, c, d, f) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; f ? I.push(a, b, c, a, c, d) : I.push(a, c, b, a, d, c); }, X = (i, j, k) => id[(k * ny + j) * NX + i]; for (let k = 1; k < nz - 1; k++, k % 8 || (yield)) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < NX - 1; i++) { const a = at(i, j, k) < 0; if (a !== at(i + 1, j, k) < 0) Q(X(i, j - 1, k - 1), X(i, j, k - 1), X(i, j, k), X(i, j - 1, k), a); if (a !== at(i, j + 1, k) < 0) Q(X(i - 1, j, k - 1), X(i - 1, j, k), X(i, j, k), X(i, j, k - 1), a); if (a !== at(i, j, k + 1) < 0) Q(X(i - 1, j - 1, k), X(i, j - 1, k), X(i, j, k), X(i - 1, j, k), a); }
     const G = new THREE.BufferGeometry(), A = (k, a, n) => G.setAttribute(k, new THREE.BufferAttribute(new Float32Array(a), n)); A('position', P, 3); A('normal', N, 3); A('color', C, 3); A('aSc', S, 1); G.setIndex(new THREE.BufferAttribute(new Uint32Array(I), 1)); return G;
   }
 }

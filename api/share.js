@@ -202,6 +202,8 @@ const ALLOW = new Set([
   'ryuseibin-shooting',
   'ma-simulation',
   'biyou-keiei',
+  'ryokan-keiei',
+  'gym-keiei',
   'juku-keiei',
   'shika-keiei',
   'tenpo-keiei',

@@ -23,7 +23,7 @@ async function load() {
 }
 const stills = () => { his.innerHTML = ST.map((_, i) => `<img data-i="${i}" alt="" decoding="async">`).join(''); };
 const near = i => { for (let d = 0; d < 170; d++) { if (fr[i - d]) return fr[i - d]; if (fr[i + d]) return fr[i + d]; } return null; };
-function draw(t) { const n = SQ[md], i = Math.round(t / LEN * (n - 1)); if (i === dn) return; const im = near(i); if (!im) return; const g = cv.getContext('2d'), a = cv.width, b = cv.height, k = Math.max(a / im.naturalWidth, b / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k; g.imageSmoothingQuality = 'high'; g.drawImage(im, (a - w) / 2, (b - h) / 2, w, h); dn = fr[i] ? i : -1; cv.style.opacity = 1; }
+function draw(t) { const n = SQ[md], i = Math.round(t / LEN * (n - 1)); if (i === dn) return; const im = near(i); if (!im) return; const g = cv.getContext('2d'), a = cv.width, b = cv.height, k = Math.max(a / im.naturalWidth, b / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k; g.drawImage(im, (a - w) / 2, (b - h) / 2, w, h); dn = fr[i] ? i : -1; cv.style.opacity = 1; }
 let vm = -1; function vital(m) { if (m === vm) return; vm = m; const s = D.story, c = s.cash[m]; [[Math.round(s.day[m]), '人'], [s.wait[m], '日'], [s.map[m], '位'], [neg(c), '万円']].forEach(([v, u], i) => { VS[i].innerHTML = `${v}<i>${u}</i>`; }); VS[0].classList.toggle('r', s.day[m] < 9); VS[3].classList.toggle('r', c < 0); spark(m); }
 /* カルテの下の、通帳の線 */
 const ks = $('#ks'); let kw = 0, kh = 0; function spark(m) {

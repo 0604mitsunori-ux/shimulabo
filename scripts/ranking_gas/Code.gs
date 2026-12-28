@@ -20,7 +20,7 @@ const SHEET = 'ランキング', HEAD = ['日時', '名前', '点', '難しさ',
 const MODES = { easy: 1, normal: 1, hard: 1 }, TOP = 50, MAX_ROWS = 20000;
 // 短くて、ふつうの名前にもふくまれる言葉（カスミ・ピエロ・サーカスなど）は、それだけのときに断る
 const NG1 = ['カス', 'クズ', 'くず', 'ブス', 'ぶす', 'デブ', 'エロ', 'えろ', 'ナチ'];
-const NG = ['死ね', 'しね', '殺す', 'ころす', 'バカ', 'ばか', '馬鹿', 'アホ', 'あほ', 'きもい', 'キモい', 'うんこ', 'ウンコ', 'うんち', 'ちんこ', 'チンコ', 'ちんちん', 'ちんぽ', 'まんこ', 'マンコ', 'おっぱい', 'セックス', 'せっくす', 'レイプ', 'ガイジ', 'がいじ', 'キチガイ', 'きちがい', '障害者', 'チョン', 'ヒトラー', '自殺', '爆破', 'fuck', 'shit', 'sex', 'penis', 'pussy', 'nigg', 'bitch', 'porn', 'http', 'www', 'com', '@'];
+const NG = ['死ね', 'しね', '殺す', 'ころす', 'バカ', 'ばか', '馬鹿', 'アホ', 'あほ', 'きもい', 'キモい', 'うんこ', 'ウンコ', 'うんち', 'ちんこ', 'チンコ', 'ちんちん', 'ちんぽ', 'まんこ', 'マンコ', 'おっぱい', 'セックス', 'せっくす', 'レイプ', 'ガイジ', 'がいじ', 'キチガイ', 'きちがい', '障害者', 'チョン', 'ヒトラー', '自殺', '爆破', 'fuck', 'shit', 'sex', 'penis', 'pussy', 'nigg', 'bitch', 'porn'];
 
 function setup() {
   const p = PropertiesService.getScriptProperties(), ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -37,7 +37,8 @@ const sign_ = s => Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Sign
 function name_(v) {
   const n = String(v == null ? '' : v).slice(0, 60).normalize('NFKC').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e<>"'`\\]/g, '').replace(/\s+/g, ' ').trim(), a = Array.from(n);
   if (!a.length || a.length > 10) return null;
-  if (/\d{4,}/.test(n) || /\d+[-ー]\d+/.test(n)) return null;
+  // 電話番号・番地・サイトの住所は断る（「2026」や笑いの「www」は通す）
+  if (/\d{6,}/.test(n) || /\d+[-ー]\d+/.test(n) || /https?:|www\.|\.(com|jp|net|org|io|co)\b|@/i.test(n)) return null;
   const low = n.toLowerCase().replace(/[\s・._\-ー~*]/g, '');
   return NG1.indexOf(low) >= 0 || NG.some(w => low.indexOf(w) >= 0) ? null : n;
 }

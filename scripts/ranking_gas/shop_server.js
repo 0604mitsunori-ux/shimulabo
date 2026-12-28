@@ -7,7 +7,12 @@ var TK_SHEET = '店舗経営', TK_HEAD = ['日時', '隠す', '店の名前', '�
 var TK_REAL = ['一蘭', '一風堂', '天下一品', '幸楽苑', '日高屋', '来来亭', '丸源', '山岡家', '町田商店', '二郎', 'スガキヤ', 'すがきや', '餃子の王将', '大阪王将', 'リンガーハット', '麺屋武蔵', '中本', '味千', '金久右衛門', '魁力屋', 'ばんから', '8番らーめん', 'くるまやラーメン', 'どさん子', '花月嵐', '一点張', '吉村家', '家系総本山', '資さん', '丸亀製麺', '吉野家', 'すき家', '松屋', 'なか卯', 'ココイチ', 'マクドナルド', 'マック', 'モスバーガー', 'サイゼリヤ', 'ガスト', 'バーミヤン', 'スシロー', 'くら寿司', 'はま寿司', 'かっぱ寿司', '鳥貴族', '山頭火', '六角家', '壱角家', '武蔵家', '蒙古タンメン', '博多風龍', '桂花', '第一旭', '新福菜館', 'すみれ', '純連', '喜多方ラーメン坂内', '坂内', '神座', '河童ラーメン', '横綱ラーメン', 'ラーメン横綱', 'とみ田', '飯田商店', '日清', 'マルちゃん', 'サッポロ一番'];
 function tkKeep_(c, k, j) { try { c.put(k, j, 60); } catch (e) {} }   // 控えは10万バイトまで。大きすぎるときは置かない
 function tkSha_(s) { return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)); }
-function tkReal_(n) { const t = n.replace(/[\s・._\-~*]/g, ''); return TK_REAL.some(w => t.indexOf(w) >= 0); }
+// ふつうの名前にもふくまれる短い名前（健二郎・小松屋・マックスなど）は、頭からその名前で始まるときだけ断る
+var TK_SOFT = ['二郎', '中本', '松屋', 'マック', 'ガスト', '丸源', '坂内', '日清', '桂花', '神座', '純連', 'すみれ'];
+function tkReal_(n, own) {
+  const t = n.replace(/[\s・._\-~*]/g, ''), s = t.replace(/^(家系|中華|元祖|本家|麺や|麺屋|麺処|らーめん|ラーメン|拉麺|つけ麺|中華そば|油そば|まぜそば|蒙古タンメン)+/, '');
+  return TK_REAL.some(w => TK_SOFT.indexOf(w) < 0 && t.indexOf(w) >= 0) || (s.indexOf('マックス') !== 0 && TK_SOFT.some(w => own ? t === w && w !== 'すみれ' : s.indexOf(w) === 0));
+}
 // たたんだ店の番付には、店の名前を出さない。店主の名前にも、店の名前のような字は使えない（実在の店が「つぶれた」と読まれないように）
 function tkShopish_(n) { return /ラーメン|らーめん|らあめん|らぁめん|ラーメソ|拉麺|麺|食堂|飯店|商店|本舗|軒|蕎麦|うどん|寿司|鮨|カフェ|そば$/.test(n) || /^.{2,}(屋|亭|店|堂|庵|楼|房|家)$/.test(n); }
 function tkSheet_(make) {
@@ -38,10 +43,11 @@ function tkPlace_(rows, me) {
   return { all: f(''), mon: f(tkMon_(me.at)), town: [t.filter(r => r[v] > me[v]).length + 1, t.length], long: me.end ? null : [c.filter(r => r.m > me.m).length + 1, c.length] };
 }
 // 店の名前は14文字まで（Code.gs の name_ は10文字まで）。きまりは同じ：10文字ずつずらして、全部が通るかを見る
+const tkUrl_ = n => /\d{6,}/.test(n) || /\d+[-ー]\d+/.test(n) || /https?:|www\.|\.(com|jp|net|org|io|co)\b|@/i.test(n);
 function tkName_(v) {
   const n = String(v == null ? '' : v).slice(0, 60).normalize('NFKC').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e<>"'`\\]/g, '').replace(/\s+/g, ' ').trim(), a = Array.from(n);
   if (!a.length || a.length > 14) return null; if (a.length <= 10) return name_(n);
-  const low = n.toLowerCase().replace(/[\s・._\-ー~*]/g, ''); if (/\d{4,}/.test(n) || /\d+[-ー]\d+/.test(n)) return null;
+  const low = n.toLowerCase().replace(/[\s・._\-ー~*]/g, ''); if (tkUrl_(n)) return null;
   return NG1.indexOf(low) >= 0 || NG.some(w => low.indexOf(w) >= 0) ? null : n;
 }
 function shopPost_(b) {
@@ -49,7 +55,7 @@ function shopPost_(b) {
   if (b.v !== TK1.ver) return { ok: false, k: 'ver', e: 'ゲームが新しくなっています。ページを読みこみ直してから、もう一度押してください' };
   const end = !!b.end, shop = tkName_(b.shop), own = b.own ? name_(b.own) : '';
   if (end && (!shop || tkReal_(shop))) return { ok: false, k: 'shop', e: 'その店の名前は、番付には使えません。べつの名前にしてください' };
-  if (own === null || (own && (tkReal_(own) || (!end && tkShopish_(own))))) return { ok: false, k: 'own', e: end || own === null || tkReal_(own) ? 'その店主の名前は、番付には使えません。べつの名前にしてください' : '店主の名前に、店の名前のような字は使えません' };
+  if (own === null || (own && (tkReal_(own, 1) || (!end && tkShopish_(own))))) return { ok: false, k: 'own', e: end || own === null || tkReal_(own, 1) ? 'その店主の名前は、番付には使えません。べつの名前にしてください' : '店主の名前に、店の名前のような字は使えません' };
   const r = b.row, i = b.ri, bad = d => ({ ok: false, k: 'log', d: d, e: 'この店の記録は、番付にのせられませんでした' });
   if (!Array.isArray(r) || !Number.isInteger(i) || i < 0 || i * 10 >= TK1_CITY.length || tkSha_(JSON.stringify(r)).slice(0, 10) !== TK1_CITY.substr(i * 10, 10)) return bad('city');
   const pf = TK1_PREF[Number(String(r[0]).slice(0, 2)) - 1], keep = JSON.stringify([b.cfg, b.log]), R = TK1.judge(b.cfg, r, pf, b.log); if (R.e) return bad(R.e + (R.a ? ':' + R.a : ''));

@@ -5,6 +5,9 @@ export const VER = '5c2372b2';   // ゲームの計算の版。scripts/ranking_g
 const debt = S => [S.loan, ...S.loans].reduce((a, l) => a + Math.max(0, l.b), 0) - Math.min(0, S.cash), ended = S => S.over.why === 'end';
 export const pack = S => ({ cfg: { seed: S.cfg.seed, loc: S.cfg.loc, size: S.cfg.size, level: S.cfg.level, menu: S.cfg.menu, who: S.cfg.who, loan: S.cfg.loan, price: S.cfg.price, ...(S.cfg.nv ? { nv: 1, name: S.cfg.name } : 0) }, log: S.log.map(([m, a]) => a[0] === 'ms' && a[2]?.v ? [m, [a[0], a[1], { ...a[2], v: [a[2].v.slot, a[2].v.epoch] }]] : [m, a]) });
 const dev = () => { try { let d = localStorage.getItem('tkdev'); if (!d) { d = [...crypto.getRandomValues(new Uint8Array(12))].map(x => x.toString(36).padStart(2, '0')).join(''); localStorage.setItem('tkdev', d); } return d; } catch (e) { return ''; } };
+// つぶれた店の番付では、店の名前に見えるあだ名は使えない（受け口と同じきまり）。送る前に、どの字のせいかを言う
+const LIKE = /ラーメン|らーめん|らあめん|らぁめん|拉麺|麺|食堂|飯店|商店|本舗|軒|蕎麦|うどん|寿司|鮨|カフェ|そば$/, LIKE2 = /^.{2,}(屋|亭|店|堂|庵|楼|房|家)$/;
+export const why = (S, own) => { const n = (own || '').normalize('NFKC').trim(); if (!n) return ''; if (/\d{6,}|\d+[-ー]\d+/.test(n)) return '長い数字は使えません。'; const m = ended(S) ? null : n.match(LIKE) || n.match(LIKE2); return m ? `「${m[1] || m[0]}」の字があると、本物の店がつぶれたように見えてしまうので、使えません。` : ''; };
 export async function submit(S, C, shop, own) {
   const ri = C.rows.findIndex(r => r[0] === S.cfg.code), end = ended(S), b = { a: 'shop', v: VER, shop, own, dev: dev(), ri, row: C.rows[ri], ...pack(S), end, m: S.m, y: Math.round(end ? yearSales(S) : debt(S)) }; if (Z.LOCAL && !Z.MOCK) b.dry = 1;   // 手元では、本物の番付に書かない
   let o; try { const c = new AbortController(), t = setTimeout(() => c.abort(), 45000), r = await fetch(Z.GAS, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(b), signal: c.signal }); clearTimeout(t); o = await r.json(); } catch (e) { return { ok: false, e: '送れませんでした。電波のよい所で、もう一度押してください' }; }
@@ -17,7 +20,7 @@ export function box(S, q = {}) {
   const end = ended(S), r = q.r; if (r) return done(S, r);
   return `<form class="bzf" id="bzf" autocomplete="off"><h2>${end ? '全国らーめん番付に、のせる' : '借金番付に、のせる'}</h2><p class="ex">${end ? '<span>10年つづいた店が、</span><span>10年目の売上の順でならびます。</span>' : '<span>つぶれた店は、残した借金の順。</span><span>店の名前は出ません。</span><span>出るのは、街と店主のあだ名だけです。</span>'}</p>
 ${end ? `<label>店の名前<input type="text" id="bz_shop" maxlength="14" value="${esc(q.shop ?? nm(S))}" required${q.k === 'shop' ? ' aria-invalid="true"' : ''}></label>` : ''}<label>店主のあだ名<input type="text" id="bz_own" maxlength="10" value="${esc(q.own ?? memo('tkown'))}" placeholder="なくてもよい"${q.k === 'own' ? ' aria-invalid="true"' : ''}></label>
-<p class="nt"><span>だれでも見られます。</span><span>本名や電話番号は、書かないでください。</span></p>${q.e ? `<p class="er" role="alert">${esc(q.e)}</p>` : ''}<div class="b2"><button class="go"${q.st ? ' disabled' : ''}>${q.st ? '番付を刷っています…' : '番付にのせる'}</button><button type="button" class="sub" data-a="bz|over">いまの番付を見る</button></div></form>`;
+<p class="nt"><span>だれでも見られます。</span><span>本名や電話番号は、書かないでください。</span></p>${q.e ? `<p class="er" role="alert">${esc(q.e)}</p>${q.k === 'own' ? '<p class="nt"><span>たとえば「はらぺこ大将」のように、店らしくないあだ名なら通ります。</span></p><div class="b2"><button type="button" class="go" data-a="bznone">あだ名なしで、のせる</button></div>' : ''}` : ''}<div class="b2"><button class="${q.k === 'own' ? 'sub' : 'go'}"${q.st ? ' disabled' : ''}>${q.st ? '番付を刷っています…' : q.k === 'own' ? '直したあだ名で、のせる' : '番付にのせる'}</button><button type="button" class="sub" data-a="bz|over">いまの番付を見る</button></div></form>`;
 }
 function done(S, r) {
   const end = ended(S), [a, n, on] = r.all, [ma, mn, mon] = r.mon, lg = r.long, B = r.board, pf = S.mk.pref, tw = r.town;

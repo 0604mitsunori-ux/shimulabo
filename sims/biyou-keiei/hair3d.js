@@ -26,11 +26,11 @@ export class HairView {
     if (!SCENES.includes(k)) k = 'cut'; if (!this.ok) return this; const auto = p === undefined || p === null; this.auto = auto; if (!auto) this.tp = cl(+p || 0); const same = k === this.nk && this.act; this.nk = k; this.o = o; this.bgOn = o.bg === 'none' ? 0 : 1; this.host.style.background = this.bgOn && !this.k ? 'radial-gradient(90% 80% at 50% 42%,#3a1c38,#140a14 85%)' : '';
     if (k === 'bundle' && o.cut != null || k !== 'bundle' && auto) this.done = new Promise(r => { this._dr?.(this); this._dr = r; });
     const nap = t => new Promise(r => setTimeout(r, t)), fade = async () => { if (!same && this.k && this.run && !this.calm && !this.lite) { this.out = 1; this._wake(); await nap(170); } };
-    const go = async () => { const w = k !== 'bundle'; if (w && !this.acts.w) this.acts.w = await (this.wp ||= import('./hair3d-wig.js').then(m => new m.Wig(this))); const a = w ? this.acts.w : this.acts.b ||= new Bundles(this), live = this.act === a; if (w) await a.prep(k); if (this.nk !== k) return; if (live) { await fade(); if (this.nk !== k) return; } if (!a.bk) { a.bk = this._backMesh(a.scene); } const list = this.o; if (k === 'bundle' && !this.auto && list.cut != null && a.cutA?.id === String(list.cut)) { a.seek(this.tp); } else if (k === 'bundle') { const was = this.act === a; if (!was && a.B.length && !list.list) a.set(null, {}); a.set(list.list ?? a.B.filter(b => !b.dead).map(b => ({ id: b.id, name: b.name, n: b.n, me: b.me, color: b.hex })), list); if (!this.auto && list.cut != null) a.seek(this.tp); } else await a.show(k, list, this.auto ? undefined : this.tp); if (this.nk !== k) return; if (!a.warm) { try { await this.rd.compileAsync(a.scene, a.cam); } catch { } a.warm = 1; } if (!live) await fade(); if (this.nk !== k) return; this.act = a; this.k = k; this.out = 0; this.hold = 900; this.mq = []; if (!same) this.fd = this.s.first ? 0 : .0; this._wake(1); };
+    const go = async () => { const w = k !== 'bundle'; if (w && !this.acts.w) this.acts.w = await (this.wp ||= import('./hair3d-wig.js').then(m => m.wig(this))); const a = w ? this.acts.w : this.acts.b ||= new Bundles(this), live = this.act === a; if (w) await a.prep(k); if (this.nk !== k) return; if (live) { await fade(); if (this.nk !== k) return; } if (!a.bk) { a.bk = this._backMesh(a.scene); } const list = this.o; if (k === 'bundle' && !this.auto && list.cut != null && a.cutA?.id === String(list.cut)) { a.seek(this.tp); } else if (k === 'bundle') { const was = this.act === a; if (!was && a.B.length && !list.list) a.set(null, {}); a.set(list.list ?? a.B.filter(b => !b.dead).map(b => ({ id: b.id, name: b.name, n: b.n, me: b.me, color: b.hex })), list); if (!this.auto && list.cut != null) a.seek(this.tp); } else await a.show(k, list, this.auto ? undefined : this.tp); if (this.nk !== k) return; if (!a.warm) { try { await this.rd.compileAsync(a.scene, a.cam); } catch { } if (w && this.nk === k) await this._pre(a); a.warm = 1; } if (!live) await fade(); if (this.nk !== k) return; this.act = a; this.k = k; this.out = 0; this.hold = 900; this.mq = []; if (!same) this.fd = this.s.first ? 0 : .0; this._wake(1); };
     this.pd = go().catch(e => { console.warn('髪の3D', e); this.out = 0; this._ready?.(this); }); return this;
   }
   /* 使いそうな場面を、ひまな時に先に計算しておく（省いてもよい） */
-  async warm(...ks) { if (!this.ok) return; for (const k of ks.flat()) if (k !== 'bundle') { this.acts.w ||= await (this.wp ||= import('./hair3d-wig.js').then(m => new m.Wig(this))); await this.acts.w.prep(k); } }
+  async warm(...ks) { if (!this.ok) return; for (const k of ks.flat()) if (k !== 'bundle') { this.acts.w ||= await (this.wp ||= import('./hair3d-wig.js').then(m => m.wig(this))); await this.acts.w.prep(k); } }
   safe(o = {}) { this.sf = { top: 0, bottom: 0, left: 0, right: 0, ...o }; for (const a of Object.values(this.acts || {})) a.resize?.(); this._wake(1); return this; }
   start() { this.run = true; if (this.ok) { this._size(); this._wake(1); } return this; }
   stop() { this.run = false; cancelAnimationFrame(this.rq); clearTimeout(this.tq); this.rq = this.tq = 0; return this; }
@@ -50,6 +50,12 @@ export class HairView {
   }
   _aria(t) { this.host.setAttribute('aria-label', t); }
   _snip(c) { this.onsnip?.(c); this.s.snip = performance.now(); }
+  /* はじめて出す場面は、部品を1つずつ試しに描いておく（まとめて描くと、その間だけ画面が止まる） */
+  async _pre(a) {
+    if (this.lite || !this.run) return; const r = this.rd, L = []; a.scene.traverse(o => { if (o.isMesh && o.visible) L.push(o); }); const all = r.shadowMap.autoUpdate; for (const sh of [0, 1]) for (const m of L) {
+      if (sh && !m.castShadow) continue; await new Promise(q => setTimeout(q, 14)); if (this.dead || !this.ok) return; const v = L.map(o => o.visible); for (const o of L) o.visible = o === m; r.shadowMap.autoUpdate = !!sh; r.setRenderTarget(this.post.hdr); r.render(a.scene, a.cam); L.forEach((o, i) => o.visible = v[i]); r.shadowMap.autoUpdate = all;
+    }
+  }
   _done() { this._dr?.(this); this._dr = null; this.onend?.(this.k); }
   /* 動きがある間だけ回す。GPUなし・動きを減らす設定では、変わった時だけ */
   get moving() { return this.lite || this.calm ? !!(this.act?.busy || this.fd < 1 || this.idle < .6) : true; }

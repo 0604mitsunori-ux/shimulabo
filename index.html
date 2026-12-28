@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="assets/style.css?v=4">
 <link rel="stylesheet" href="assets/top-fx.css?v=8">
 <link rel="stylesheet" href="assets/req-live.css?v=1">
+<link rel="stylesheet" href="assets/bj-top/top.css?v=895f3274">
 <link rel="stylesheet" href="assets/shika-top/top.css?v=28ae0479">
 <link rel="stylesheet" href="assets/tenpo-top/top.css?v=22c8a945">
 <link rel="stylesheet" href="assets/gakkyu-top/top.css?v=284ec0dc">
@@ -68,7 +69,7 @@
   <h1>その<span class="mark-accent">「なんとなく」</span>、<br><span class="grad">数字にすると面白い。</span></h1>
   <p class="lead">身近なギモンや世界のふしぎを、入力するだけで数字とアニメで体感。<br>眺めるだけで「なるほど」が手に入るシミュレーター集です。</p>
   <div class="meta-strip">
-    <span><b>834</b>本 公開中</span>
+    <span><b>836</b>本 公開中</span>
     <span class="sep ms-plays" hidden></span>
     <span class="ms-plays" hidden><b id="msTotal">-</b>回 遊ばれた</span>
     <span class="sep"></span>
@@ -103,6 +104,25 @@
     <div class="search-meta" id="searchMeta" hidden></div>
   </section>
 
+  <!-- bj-top:start -->
+  <div class="bjt" id="bjTop" data-on="b">
+    <section class="bjp bjb" aria-labelledby="bjTopB">
+      <picture><source media="(max-width:900px)" srcset="sims/biyou-keiei/film/w1-sp.webp?v=216b0514"><img src="sims/biyou-keiei/film/w1-pc.webp?v=2d22b25c" alt="夕方の通りにある美容室。アーチ形の窓の中で、美容師が髪を切っている" width="1120" height="632" loading="lazy" decoding="async"></picture><i class="bj-n" aria-hidden="true"></i><i class="bj-s" aria-hidden="true"></i><i class="bj-h" aria-hidden="true"></i>
+      <h2 id="bjTopB"><span>この美容室、</span><span>あと<b>3</b>ヶ月で</span><span>つぶれます。</span></h2>
+      <div class="bj-c" aria-hidden="true"><small><span>とまり木美容室</span><span>（前橋市）</span><em></em></small><p><b></b>人<span>が通う</span></p><svg></svg><strong><span>9年10か月で、</span><span>閉店。</span></strong></div>
+      <div class="bj-g"><p>美容室の経営シミュレーションゲーム</p><a class="bj-b" href="sims/biyou-keiei/">美容室を開く</a><a class="bj-m" href="biyou3kagetsu/">特設ページを見る</a></div>
+    </section>
+    <div class="bj-v"><button type="button" class="bj-q" aria-label="もう一方の店を見る"><span>どっちを</span><span>開く？</span></button><button type="button" class="bj-ps">とめる</button></div>
+    <section class="bjp bjj" aria-labelledby="bjTopJ">
+      <picture><source media="(max-width:900px)" srcset="sims/juku-keiei/film/w1-sp.webp?v=04205f1c"><img src="sims/juku-keiei/film/w1-pc.webp?v=1afc50b0" alt="夜の駅前。2階の学習塾の窓にだけ、灯りがついている" width="1120" height="632" loading="lazy" decoding="async"></picture><i class="bj-n" aria-hidden="true"></i><i class="bj-s" aria-hidden="true"></i>
+      <div class="bj-c" aria-hidden="true"><small><span>あしたの学習室</span><span>（福山市）</span><em></em></small><p>生徒 <b></b>人</p><svg></svg><strong><span>6年5か月で、</span><span>閉校。</span></strong></div>
+      <div class="bj-t"><p class="bj-th"><span>学習塾　経営</span><span>氏名<u>あなた</u></span></p>
+        <h2 id="bjTopJ"><span>この学習塾、</span><span>あと<b>3<svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="100" d="M88 22C70 6 34 8 18 34C2 62 14 100 48 110C84 118 112 92 110 58C108 30 84 10 54 12C44 13 36 16 30 20"/></svg></b>ヶ月で</span><span>つぶれます。</span></h2>
+        <div class="bj-g"><p>学習塾の経営シミュレーションゲーム</p><a class="bj-b" href="sims/juku-keiei/">学習塾を開く</a><a class="bj-m" href="juku3kagetsu/">特設ページを見る</a></div></div>
+    </section>
+  </div>
+  <script src="assets/bj-top/top.js?v=fb2f4a48" defer></script>
+  <!-- bj-top:end -->
   <!-- shika-top:start -->
   <div class="skt" id="shikaTop" role="region" aria-labelledby="shikaTopT">
     <div class="sk-f"><picture><source media="(max-width:900px)" srcset="sims/shika-keiei/film/w1-sp.webp?v=706fa8b2"><img src="sims/shika-keiei/film/w1-pc.webp?v=d9b5ed63" alt="夕方の通りにある歯医者。看板に明かりがつき、待合室に人がいる。となりは、もう閉まっている" width="1120" height="632" loading="lazy" decoding="async"></picture><div class="sk-n" aria-hidden="true"></div><div class="sk-sd" aria-hidden="true"></div></div>
@@ -783,6 +803,14 @@ if('IntersectionObserver' in window&&!still){el.classList.add('js');new Intersec
     <a class="sim-card" data-cat="play" href="sims/biyou-keiei/">
       <div class="thumb" style="background:linear-gradient(135deg,#e9d9e6,#b48bab)"><span class="emoji">💇</span></div>
       <div class="body"><div class="cat">あそぶ・実験</div><h3>この美容室、あと3ヶ月でつぶれます。美容室の経営シミュレーションゲーム</h3><p>美容室はコンビニの約5倍。日本の1,892の街から場所を選んで店を開き、美容師を育て、独立を見送り、まわりの美容室と競いながら10年生き残ります。</p><span class="go">触ってみる →</span></div>
+    </a>
+    <a class="sim-card" data-cat="play" href="sims/gym-keiei/">
+      <div class="thumb" style="background:linear-gradient(135deg,#c6f135,#17191c)"><span class="emoji">🏋️</span></div>
+      <div class="body"><div class="cat">あそぶ・実験</div><h3>このジム、あと3ヶ月でつぶれます。ジムの経営シミュレーションゲーム</h3><p>会員は312人。でも、今日来たのは41人。日本の1,892の街から場所を選んで、チェーンが手を引いたジムを引きつぎ、会費・働く人・マシン・集客をやりくりしながら10年つづけます。</p><span class="go">触ってみる →</span></div>
+    </a>
+    <a class="sim-card" data-cat="play" href="sims/ryokan-keiei/">
+      <div class="thumb" style="background:linear-gradient(135deg,#f3dcae,#8a4a2c)"><span class="emoji">♨️</span></div>
+      <div class="body"><div class="cat">あそぶ・実験</div><h3>この旅館、あと3ヶ月でつぶれます。旅館の経営シミュレーションゲーム</h3><p>満室なのに、お金が残らない。日本の1,892の街から場所を選んで旅館を引きつぎ、予約サイトの手数料、人手、料理、お湯をやりくりしながら10年つづけます。</p><span class="go">触ってみる →</span></div>
     </a>
     <a class="sim-card" data-cat="play" href="sims/juku-keiei/">
       <div class="thumb" style="background:linear-gradient(135deg,#dfe6f4,#6f8cc4)"><span class="emoji">✏️</span></div>
@@ -4745,6 +4773,8 @@ if('IntersectionObserver' in window&&!still){el.classList.add('js');new Intersec
     { href: 'sims/infure/index.html',             emoji: '📉', title: '物価2倍まで何年？',                 cat: 'お金・時間',     score: 50 },
     { href: 'sims/ma-simulation/', emoji: '🏙️', title: '買った会社、全員辞めました。M&Aで1兆円をめざす経営シミュレーションゲーム', cat: 'あそぶ・実験', score: 82 },
     { href: 'sims/biyou-keiei/', emoji: '💇', title: 'この美容室、あと3ヶ月でつぶれます。美容室の経営シミュレーションゲーム', cat: 'あそぶ・実験', score: 82 },
+    { href: 'sims/gym-keiei/', emoji: '🏋️', title: 'このジム、あと3ヶ月でつぶれます。ジムの経営シミュレーションゲーム', cat: 'あそぶ・実験', score: 82 },
+    { href: 'sims/ryokan-keiei/', emoji: '♨️', title: 'この旅館、あと3ヶ月でつぶれます。旅館の経営シミュレーションゲーム', cat: 'あそぶ・実験', score: 82 },
     { href: 'sims/juku-keiei/', emoji: '✏️', title: 'この学習塾、あと3ヶ月でつぶれます。学習塾の経営シミュレーションゲーム', cat: 'あそぶ・実験', score: 82 },
     { href: 'sims/shika-keiei/', emoji: '🦷', title: 'この歯医者、あと3ヶ月でつぶれます。歯科クリニックの経営シミュレーションゲーム', cat: 'あそぶ・実験', score: 82 },
     { href: 'sims/tenpo-keiei/', emoji: '🏮', title: 'この店、あと3ヶ月でつぶれます。ラーメン店の経営シミュレーションゲーム', cat: 'あそぶ・実験', score: 82 },
