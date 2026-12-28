@@ -1,0 +1,53 @@
+# -*- coding: utf-8 -*-
+"""チェス：平らな絵の盤を、3Dの盤・駒・書斎に作りなおし（ルール・コンピューターの読み・道場・問題・頭の中のグラフ・記事は元のまま）。 python3 scripts/renew_chess_game.py"""
+import io, os, re
+from _kit_page import ROOT, btn, group, tg
+from _renew3d import swap
+old = io.open(os.path.join(ROOT, "_analysis/simcheck/renew3d/chess-game.old.html"), encoding="utf-8").read(); js = max(re.findall(r"<script>(.*?)</script>", old, re.S), key=len)
+line = lambda a: next(l for l in js.split("\n") if l.startswith(a)); part = lambda a, b: js[js.index(a):js.index(b, js.index(a))]
+over = part_html = re.search(r'<div class="cg-pro" id="cgPro".*?(?=\n\s*</div>\s*</div>\s*<div>)', old, re.S).group(0)
+snd = re.search(r"\$\('bSnd'\)\.onclick = .*?SE\.knock\(\.8\); \};", js).group(0)
+swap(dict(slug="chess-game", script="renew_chess_game.py", id="cgK", wait="盤と駒をならべています",
+    theme=dict(ac="#7d3a12", a1="#e9b45a", a2="#b5651d", bg="linear-gradient(#5a4a3a,#2f3b33 45%,#17231d)", pn="rgba(34,20,12,.66)", tn="#fff6e6", sb="#f0d9b4"),
+    aria="書斎のつくえに置いた、3Dのチェス盤と32この駒。自分の駒をタップすると、動ける所が光る。矢印キーとEnterでも動かせる",
+    hud=[("いま", "1手目・白の番"), ("ようす", "ごかく")],
+    act=tg("cam", "カメラ", [("play", "ななめ上"), ("top", "真上"), ("seat", "すわって見る"), ("near", "すぐそば")]) + btn("kAuto", "▶ 通しで見る", True),
+    rows='<div class="kx-row">' + group("mat", "盤と駒の素材", [("wood", "🌳 木"), ("stone", "⚪ 大理石"), ("metal", "🔩 銀とブロンズ")]) + "</div>",
+    canvas=r'<canvas id="cgMain".*?(?=\n\s*</div>\s*</div>\s*<div>)',
+    cut=[("  // ---------- 音（はじめは消音） ----------", "  // ---------- Web Worker", "  // 音と絵は3Dの画面（view3d.js）が出す\n  const VW = g, box = $('view3d'), SE = new Proxy({}, { get: (_, k) => (...a) => VW.se && VW.se(k, ...a) }), FX = (...a) => VW.fx && VW.fx(...a);\n\n"),
+         ("  // ---------- 盤の見え方（遠近） ----------", "  const uvOf = s =>", "  // ---------- 盤の見え方（3Dの画面が受け持つ） ----------\n  let cv = null, flip = false; const pj = (u, v) => [u, v, 1], unpj = (x, y) => VW.uv(x, y), size = () => { };\n"),
+         ("  function hash(x, y) {", "  // ---------- 対局の状態 ----------", "\n"),
+         ("  function ring(u, v, c) {", "  // ---------- うごき ----------", "  const ring = (u, v, c) => FX('ring', u, v, c), burst = (s, c, n) => { const [u, v] = uvOf(s); FX('burst', u, v, c, RM ? Math.min(n, 6) : n); }, dust = (u, v, n) => FX('dust', u, v, n), pop = (m, s, c) => { const [u, v] = uvOf(E.mTo(m)); FX('pop', u, v, s, c); };\n\n"),
+         ("    const i = pcs.indexOf(c); if (i >= 0) pcs.splice(i, 1);", "  // ---------- えがく ----------", "    const i = pcs.indexOf(c); if (i >= 0) pcs.splice(i, 1); fly.push({ p: c.p, u0: c.u, v0: c.v, du: m.u1 - m.u0, dv: m.v1 - m.v0, k: G.taken.filter(t => t.p * c.p > 0).length - 1, t: 0, d: .74 + m.d * .06 }); burst(c.s, '#e8c890', 12); }\n\n"),
+         ("  // ---------- えがく ----------", "  // ---------- 入力 ----------", "  // ---------- えがく（下のグラフで使う小さな駒と、角の丸い箱） ----------\n" + line("  function spr(") + "\n" + line("  function rr(") + "\n" + line("  const attract = ") + "\n" + line("  const zz = ") + "\n  const hungNow = () => { if (!(danger && mode === 'cpu' && human() && !G.over && T > busy)) return []; if (G.hk !== G.mv.length) { G.hk = G.mv.length; G.hu = hung(G.B, me); } return G.hu; };\n\n"),
+         ("  function near(px, py, list, B) {", "  function select(s) {", "  const near = (px, py, list, B) => VW.near(px, py, list, B);\n"),
+         ("  function doFlip(v) {", "  function setMode(m) {", "  // 番ごとに盤をまわす：3Dでは、盤はそのままで、カメラが反対がわへまわる\n  function doFlip(v) { if (flip === v) return; flip = v; for (const p of pcs) { p.u = 8 - p.u; p.v = 8 - p.v; } busy = T + .9; }\n"),
+         ("  let need = 0, drawn = 0, drT = -1e9;", "  function loop(ts) {", "  let drawn = 0; const dirty = () => { };\n"),
+         ("  function flashMsg(s) {", "  $('shareBtn').add", ""),
+         ("    at(n) { const [u, v]", "load(f) {", "    at(n) { const p = VW.px(E.sq(n)); return [p[0] / p[2], p[1] / p[3]]; }, ")],
+    rep=[(snd, ""), ("else if (!human()) cpu(); else { const last", "else if (!human()) cpu(); else if (G.mv.length) { const last"), ("  function ui() { dirty();", "  function ui() { dirty(); if (mode === 'demo') return;"), ("const xy = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * Hh / r.height]; };", "const xy = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };"),
+         ("  cv.addEventListener('pointerdown', e => { if (e.button) return;", "  const bindIn = c => { cv = c;\n  cv.addEventListener('pointerdown', e => { if (e.button || VW.auto?.()) return;"),
+         ("else { sel = null; tg = []; } } else if (e.key === 'Escape') { sel = null; tg = []; } }); let kshow = 0;", "else { sel = null; tg = []; } } else if (e.key === 'Escape') { sel = null; tg = []; } }); }; let kshow = 0;"),
+         ("cv.addEventListener('keydown', e => { const d =", "cv.addEventListener('keydown', e => { if (VW.auto?.()) return; const d ="),
+         ("parts.push({ x: W / 2 + (Math.random() - .5) * W * .7,", "FX('conf', i, { x: 0,"),
+         ("mode === 'puzzle') return puzAfter(); if (mode === 'brain') return;", "mode === 'puzzle') return puzAfter(); if (mode === 'brain') return; if (mode === 'demo') return demoAfter();"),
+         ("if (vis && G) paint(ts); ", "if (thinkInfo) thinkInfo.t += dt; "), ("if (e.target === cv) vis =", "if (e.target === box) vis ="), ("io.observe(cv);", "io.observe(box);"),
+         ("  let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { size();", "  let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => {")],
+    at="  danger = lv <= 3; size(); Promise.all(imgs)", api="""  // 通しで見る：記録にさわらない、見本の対局
+  function demoAfter() { const B = G.B; if (E.isMate(B)) { const s = B.king(B.side), [u, v] = uvOf(s); fall = { p: pieceAt(s), th: .03, w: .6, dir: u > 4 ? -1 : 1, n: 0 }; spot = .001; banner = { s: 'チェックメイト！', t: 0, c: '#ffd666', d: 2.4 }; if (!RM) { cam.tk = 1.3; cam.tx = u; cam.ty = v; } SE.win(); burst(s, '#ffd666', 34); G.over = { t: '' }; } else if (B.inCheck()) checkFx(null); }
+  function demo(fen, drop) { if (mode !== 'demo') { wk.drop(); thinkInfo = null; if (mode === 'cpu' && G) G.tk = ++tok; $('cgOver').hidden = true; $('cgPro').hidden = true; } mode = 'demo'; G = newGame({ fen }); flip = false; banner = null; setPieces(G.B, !!drop); ui(); wake(); }
+  Object.assign(VW, { E, K, PUZ, DOJO, LABP, SV, LB, dj, uvOf, sqOf, human, attract, hungNow, zz, bindIn, setMode, demo, shareText, RM, move(u) { const m = E.find(G.B, u); if (m) play(m); return !!m; }, pick(n) { select(E.sq(n)); wake(); }, unpick() { sel = null; tg = []; }, redrop() { if (G && !G.mv.length && !sel && mode !== 'brain') { setPieces(G.B, true); busy = T + .5; } wake(); }, freeze(v) { if (v) lastT = 0; }, tick(n) { for (let i = 0; i < n; i++) step(1 / 60); } });
+  const RO = { mode: () => mode, G: () => G, lv: () => lv, me: () => me, T: () => T, busy: () => busy, pcs: () => pcs, fly: () => fly, sel: () => sel, tg: () => tg, arrows: () => arrows, view: () => cam, shake: () => shake, banner: () => banner, fall: () => fall, spot: () => spot, think: () => thinkInfo, flip: () => flip, hov: () => hov, kshow: () => kshow, drag: () => drag, pz: () => pz }; for (const k in RO) Object.defineProperty(VW, k, { get: RO[k] });""",
+    text=[('<div id="kBar"></div>', '<div id="kBar"></div>\n      <div id="cgBn" aria-hidden="true"></div><div id="cgTh" hidden></div>\n      ' + over), ('<button type="button" id="bSnd" aria-pressed="false">🔇 音なし</button>', ""),
+          ("コンピューターの強さの段と、点数のつけ方は、このページで決めた設定（めやす）です。</p>", "コンピューターの強さの段と、点数のつけ方は、このページで決めた設定（めやす）です。3Dの部屋・小物・駒の形や素材は、見た目のためのものです。</p>"),
+          ("<p>パソコンでは、盤をえらんでから、矢印キーとEnterでも動かせます。</p>", "<p>何もない所を横にすべらせると、見る向きが変わります。画面の下のボタンで、「真上」や「すわって見る」にも変えられます。パソコンでは、盤をえらんでから、矢印キーとEnterでも動かせます。</p>")],
+    css="""#cgMain{display:none}.cg-stage{background:none;box-shadow:none;border-radius:0;overflow:visible}.cg-stage .kx{padding-top:0!important}#view3d.kx-st{height:min(72vh,620px);border-radius:16px;overflow:hidden}#view3d canvas.cine-cv:focus-visible{outline:3px solid #ffd666;outline-offset:-4px}
+#view3d .cg-pro{z-index:7;border-radius:16px}#view3d .cg-over{z-index:5;max-width:520px;margin:0 auto;left:12px;right:12px;bottom:12px}#view3d .cg-over canvas{position:static}
+#cgBn{position:absolute;left:0;right:0;top:17%;z-index:4;text-align:center;font-weight:900;font-size:clamp(34px,7.4vw,66px);letter-spacing:.02em;pointer-events:none;opacity:0;text-shadow:0 0 5px rgba(28,10,4,.95),0 0 10px rgba(28,10,4,.8),0 5px 30px rgba(0,0,0,.7);-webkit-text-stroke:6px rgba(40,14,4,.85);paint-order:stroke fill}
+#cgTh{position:absolute;left:12px;top:74px;z-index:3;background:rgba(12,18,22,.8);color:#fff;font-size:13px;font-weight:800;border-radius:99px;padding:5px 13px 5px 11px;font-variant-numeric:tabular-nums}#cgTh i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffd666;margin-right:7px;animation:cgth .6s ease-in-out infinite alternate}@keyframes cgth{to{opacity:.25}}
+#view3d .cine-l.cg-p span{background:rgba(24,12,6,.82);color:#ffe08a;font-size:16px;font-weight:900;border-radius:99px;padding:4px 14px}#view3d .cine-l.cg-g span{background:rgba(12,64,44,.88);color:#dcffec;font-size:15px;font-weight:900;border-radius:99px;padding:5px 15px}
+#view3d #kAct{gap:8px}#view3d .kx-tg button{padding:4px 13px}.cg-stage .kx-row{margin-top:10px}#view3d[data-auto="1"] .cg-over{display:none}
+@media (min-width:900px){.cg-play{grid-template-columns:minmax(0,1fr)}.cg-play:not(.br)>div:last-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-content:start;align-items:start}.cg-play:not(.br)>div:last-child>#boxNow{grid-column:2;grid-row:1/span 6}#cgPlay:not(.br):has(#boxNow[hidden])>div:last-child{display:block}#boxNow .cg-h{margin-top:4px}.cg-play.br #view3d.kx-st{height:min(64vh,520px)}.cg-play.br .kx-ic{right:10px;top:104px;flex-direction:column}.cg-play.br .kx-tg button{padding:4px 9px;font-size:13px}}
+@media (max-width:640px){#view3d.kx-st{height:min(66vh,580px);border-radius:0;margin:0;width:100%}#view3d .cg-pro{border-radius:0}.cg-stage .kx-row{padding:0 10px}#view3d .kx-tg{order:2;width:100%}#view3d .kx-tg button{flex:1;padding:4px 2px;font-size:13px;min-height:44px}#view3d #kAuto{min-height:46px;font-size:14px}.cg-play.br #view3d.kx-st{height:min(56vh,440px)}#cgBn{top:19%}}
+@media (prefers-reduced-motion:reduce){#cgTh i{animation:none}}"""))
+p = os.path.join(ROOT, "sims/chess-game/index.html"); s = io.open(p, encoding="utf-8").read(); st = re.search(r"<style>(.*?)</style>", old, re.S).group(0); assert "cg-tabs" in s; print("元の見た目は残っている:", st[:40] in s)

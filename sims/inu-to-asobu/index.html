@@ -19,6 +19,10 @@
 <meta property="og:description" content="ボールをなげると、犬が走ってとってくる。おすわり・まて・おいでは、ほめるタイミングがだいじ。犬の見え方ものぞいてみよう。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
+<link rel="stylesheet" href="../../assets/cine/cine.css?v=1">
+<link rel="modulepreload" href="../../assets/three/three.module.js">
+<link rel="modulepreload" href="../../assets/cine/core.js">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/inu-to-asobu/">
     <meta property="og:locale" content="ja_JP">
@@ -108,6 +112,17 @@
 @media (max-width:640px){#smMain{aspect-ratio:1/1}.sm-grid{grid-template-columns:1fr}.sm-grid .btn{width:100%}.sm-sum b{font-size:17px}.sm-hud b{font-size:22px}.sm-ov button{font-size:12px;padding:8px 10px}.sm-cmd button{font-size:13px}.sm-lab{min-width:100%}}
 </style>
 
+<link rel="stylesheet" href="../../assets/cine/kit.css?v=ad5db2bb">
+<style>
+#dgK{margin:0 0 10px}#kAct .kx-bt small{display:block;margin:0;font-size:10.5px;opacity:.85;line-height:1.25}#kAct .kx-bt{line-height:1.25}#kAct .kx-bt.pr{background:#e8590c;color:#fff;border-color:#ffb27a}#view3d canvas{outline-offset:-3px}
+#dgMap{position:relative;height:26px;margin:8px 4px 2px;border-radius:8px;background:linear-gradient(#d7ecc6,#b7d79c);box-shadow:inset 0 0 0 1px rgba(60,90,40,.25)}#dgMap:before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:rgba(60,90,40,.45)}#dgMap i{position:absolute;top:12px;transform:translateX(-50%);font:700 9.5px/1 system-ui,sans-serif;color:#40592a}#dgMap b{position:absolute;top:10px;border-radius:50%;transform:translate(-50%,-50%);width:13px;height:13px;box-shadow:0 0 0 1.5px #3a2a12}#dgMap b.p{border-radius:3px;width:7px;height:15px;background:#2fa39a;box-shadow:none}#dgMap b.b{width:9px;height:9px;top:7px}
+.dg-v{margin:8px 0 0}.dg-v button{border:1.5px solid #c9d6b4;border-radius:999px;background:#fff;color:#33491f;font:inherit;font-weight:800;font-size:13px;padding:8px 18px;min-height:42px;cursor:pointer}.dg-v button.on{background:#f2c200;border-color:#d8a800;color:#33290a}
+.cine-l.dg-b span{background:rgba(255,255,255,.95);color:#3a2a12;font-weight:800;font-size:15px;border:0;border-radius:999px;padding:4px 13px}.cine-l.dg-b.warn span{color:#c0392b}
+.cine-l.dg-r span{background:none;border:0;box-shadow:none;padding:0;width:52px;height:52px;display:block;position:relative}.dg-r svg{width:52px;height:52px;transform:rotate(-90deg);display:block}.dg-r circle{fill:rgba(255,255,255,.55);stroke:#fff;stroke-width:5}.dg-r circle.a{fill:none;stroke:#e8590c;stroke-dasharray:100;stroke-dashoffset:100}.dg-r b{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:#3a2a12}
+.cine-l.dg-n span{background:rgba(40,30,10,.62);border:0;color:#ffe08a;padding:4px 10px 7px;border-radius:12px;display:block;width:126px;text-align:center}.dg-n b{display:block;font-size:13px}.dg-n i{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.9);margin-top:4px;overflow:hidden}.dg-n u{display:block;height:100%;background:#e0a400}.cine-l.dg-n span.ok{color:#b6ffbf}.cine-l.dg-n span.ok u{background:#2e9e44}
+.cine-l.dg-p,.cine-l.dg-p span,.cine-l.dg-b,.cine-l.dg-r,.cine-l.dg-n,.cine-l.dg-a{transition:none!important}.cine-l.dg-p span{background:none;border:0;box-shadow:none;padding:0;font-weight:900;font-size:19px;text-shadow:0 0 3px rgba(40,30,10,.95),0 1px 5px rgba(40,30,10,.85)}.cine-l.dg-a span{background:rgba(255,255,255,.94);border:0;color:#7a3d06;font-weight:800;font-size:13px}
+@media(max-width:700px){#kAct .kx-bt{padding-left:4px;padding-right:4px;flex:1 1 21%!important}#kAct #kAuto{flex:1 1 100%!important}#kPop{bottom:142px!important}}
+</style>
 </head>
 <body>
 
@@ -143,18 +158,14 @@
 
   <section class="panel" id="resultPanel">
     <h2 class="sm-h">① 公園でボールあそび</h2>
-    <div id="smWrap">
-      <canvas id="smMain" tabindex="0" aria-label="横から見た公園の絵。左に人、そのそばに犬がいます。右ななめ上へ指をすべらせてはなすと、ボールをなげられます。犬が走ってとってきます"></canvas>
-      <div class="sm-hud"><small id="smDL">とんだきょり</small><b id="smD">—</b><i id="smDS">ボールをなげてみよう</i></div>
-      <div class="sm-ov"><button type="button" id="smDog" aria-pressed="false">🐶 犬の見え方</button></div>
-    </div>
-    <div class="sm-cmd" role="group" aria-label="犬への声かけ">
-      <button type="button" id="cSit">おすわり<small>すわる</small></button>
-      <button type="button" id="cStay">まて<small>じっとする</small></button>
-      <button type="button" id="cCome">おいで<small>もどってくる</small></button>
-      <button type="button" id="cPraise" class="pr">えらい！<small>すぐほめる</small></button>
-    </div>
-    <p class="sm-note" id="smMsg" aria-live="polite">右ななめ上へ指をすべらせて、はなすと、ボールをなげられます。</p>
+    <div class="kx" style="--ac:#c2571a;--a1:#ffd43b;--a2:#ff8a1e;--bg:linear-gradient(#7cc4f4,#cfe8f7 55%,#7ba348);--pn:rgba(30,58,30,.64);--tn:#fff;--sb:#e2f5d6" id="dgK"><div id="view3d" class="kx-st" role="img" aria-label="公園の3D。毛なみのある犬と、ボールを持った子どもがいる。右ななめ上へすべらせてはなすとボールをなげられ、犬が走ってとってくる。耳・しっぽ・体の動きで、犬のきもちが分かる">
+      <div class="load">公園をじゅんびしています…</div>
+      <div id="kHud"><div><small>とんだきょり</small><b>—</b></div><div><small>はやさ・かくど</small><b>—</b></div></div>
+      <div class="kx-ic"><button type="button" id="kShot" aria-label="写真を保存">📷</button><button type="button" id="kSnd" aria-label="音を出す・消す" aria-pressed="false">🔇</button></div>
+      <div id="kPop" aria-live="polite"></div>
+      <div id="kAct"><button type="button" class="kx-bt" id="cSit"><span>おすわり</span><small>すわる</small></button><button type="button" class="kx-bt" id="cStay"><span>まて</span><small>じっとする</small></button><button type="button" class="kx-bt" id="cCome"><span>おいで</span><small>もどる</small></button><button type="button" class="kx-bt pr" id="cPraise"><span>えらい！</span><small>すぐほめる</small></button><button type="button" class="kx-bt sub" id="kAuto">▶ 通しで見る</button></div>
+      <div id="kBar"></div>
+    </div><div id="dgMap" aria-hidden="true"></div><div class="kx-gp" data-g="cam" role="group" aria-label="カメラ"><small>カメラ</small><button type="button" data-v="side">よこから</button><button type="button" data-v="dog">犬のそば</button><button type="button" data-v="eye">犬の目の高さ</button><button type="button" data-v="me">なげる人</button></div><div class="dg-v"><button type="button" id="smDog" aria-pressed="false">🐶 犬の見え方</button></div></div><p class="sm-note" id="smMsg" aria-live="polite">右ななめ上へ指をすべらせて、はなすと、ボールをなげられます。</p>
     <div class="sm-grid">
       <div class="sm-sl"><label for="sV"><span>💪 なげる強さ</span><b id="vV"></b></label><input type="range" id="sV" step="0.1"></div>
       <div class="sm-sl"><label for="sA"><span>📐 なげる角度</span><b id="vA"></b></label><input type="range" id="sA" step="1"></div>
@@ -166,7 +177,7 @@
       <button type="button" class="sw" data-ball="blue"><i style="background:#2f6fe0"></i>青</button>
       <button type="button" class="sw" data-ball="yellow"><i style="background:#f2c200"></i>黄</button>
     </div>
-    <p class="sm-hint">👆 絵の上で<b>右ななめ上へすべらせて、はなす</b>とボールをなげます（絵の上では、ページは動きません）。犬がそばにいるときにタップすると、なでられます。</p>
+    <p class="sm-hint">👆 絵の上で<b>右ななめ上へすべらせて、はなす</b>とボールをなげます（絵の上では、ページは動きません）。犬がそばにいるときにタップすると、なでられます。カメラを「犬のそば」にすると、すべらせて犬のまわりを回れます。</p>
 
     <h2 class="sm-h">② しぐさで読む、いまのきもち</h2>
     <div class="sm-mood" aria-live="off">
@@ -328,14 +339,14 @@
 
 <h2>このシミュレーターで単純にしていること（めやす）</h2>
 <ul>
-<li>公園を横から見た「平らな面」にしています。ボールも犬も、右と左にしか動きません。</li>
+<li>計算は、公園を横から見た「平らな面」でしています。ボールも犬も、右と左にしか動きません。3Dの絵のおくゆき（木・花・小道など）は、かざりです。</li>
 <li>ボールには、空気のていこうを入れていません。はね方・ころがり方は、設定です。絵のボールは、見やすいように大きめにかいています。</li>
 <li>犬の速さは、どの大きさの犬でも同じ設定です。本物は、犬種・大きさ・年れいでちがいます。</li>
 <li>「おぼえた度（％）」と「言うことを聞く確率」は、このページで作った点数です。本物の犬に、こういう数字があるわけではありません。</li>
 <li>ほめ方は「えらい！」のボタン1つだけです。本物のしつけでは、食べ物・おもちゃ・声・なでるなどを、犬に合わせて使い分けます。</li>
 <li>犬は、つかれません。のどもかわきません。本物の犬とあそぶときは、休けいと水を忘れずに。</li>
 <li>「犬の見え方」は、色だけを変えています。見えるこまかさ・明るさの感じ方・動く物の見え方のちがいは、入れていません。</li>
-<li>絵の犬は、特定の犬種を正しく写したものではありません。「柴犬ふう」などの名前は、組み合わせのめやすです。</li>
+<li>3Dの犬の毛なみ・足の運び・顔は、見た目のために作ったものです。足の動きを、本物の犬で測ったわけではありません。特定の犬種を正しく写したものでもありません。「柴犬ふう」などの名前は、組み合わせのめやすです。</li>
 </ul>
 
 <h2>まとめ：よく見て、すぐほめる</h2>
@@ -368,553 +379,8 @@
   </div>
 </footer>
 
-<script>
-(() => {
-  'use strict';
-  const K = {"SEED": 20261218, "G": 9.8, "H0": 1.0, "HX": 0.45, "VMIN": 3.0, "VMAX": 15.0, "V0": 9.5, "AMIN": 5, "AMAX": 80, "A0": 38, "E": 0.46, "FB": 0.72, "VSTOP": 0.9, "ROLL": 2.6, "FENCE": 33.0, "XMIN": -1.3, "BR": 0.11, "PREV": 0.55, "HOME": 1.7, "BODY": 0.85, "DV": 7.4, "DVR": 5.2, "COMEV": 0.85, "DACC": 9.0, "WV": 1.35, "REACT": 0.28, "MOUTH": 0.62, "PICK": 0.32, "CATCHH": 0.8, "IDLE": 8.0, "NSNIFF": 2, "L0": 0.1, "P0": 0.42, "GAIN": 0.16, "T1": 0.6, "T2": 3.0, "QMIN": 0.25, "LDONE": 0.9, "TSIT": 0.45, "SITHOLD": 6.0, "HS0": 2.5, "HS1": 4.5, "BR0": 0.3, "BR1": 0.4, "NEAR": 2.0, "DR": 0.36, "DG": 0.64, "VIEWDIV": 6.4, "PPMMIN": 50, "PPMMAX": 72}, S = {"OR_HUMAN": 396, "OR_DOG": 800, "OR_ELEPHANT": 1948, "OR_SPECIES": 13, "Y_OR": 2014, "HEAR_H_LO": 64, "HEAR_H_HI": 23000, "HEAR_D_LO": 67, "HEAR_D_HI": 45000, "CONE_DOG": 2, "CONE_HUMAN": 3, "CONE_S": 429, "CONE_L": 555, "N_DOGS_COLOR": 3, "Y_COLOR": 1989, "GREY_MS": 19, "WR100": 9.58, "WR_WIND": 0.9, "WR_YEAR": 2009, "LEARN_IMM": 60.0, "LEARN_DELAY": 25.0, "DELAY_S": 1, "CLUB_PRAISE": 0.62, "CLUB_FOOD": 0.98, "Y_LEARN": 2015}, HZ = [16, 64000];
-  const $ = id => document.getElementById(id);
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
-  const TAU = Math.PI * 2, RAD = Math.PI / 180;
-  const FONT = 'system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif';
-  function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  let R = rng(K.SEED);
 
-  // ---------- 計算（絵とは切りはなしてある） ----------
-  // なげたボールが、さいしょに地面に落ちる所までのきょり（m）。空気のていこうなし
-  function rangeOf(v, deg) { const a = deg * RAD, vx = v * Math.cos(a), vy = v * Math.sin(a); return vx * (vy + Math.sqrt(vy * vy + 2 * K.G * K.H0)) / K.G; }
-  // ほめるのが d 秒おくれたときの、上がり方の割合（0〜1）
-  function praiseQ(d) { if (!(d >= 0)) return 0; if (d <= K.T1) return 1; if (d <= K.T2) return 1 - (1 - K.QMIN) * (d - K.T1) / (K.T2 - K.T1); return 0; }
-  const gainOf = d => K.GAIN * praiseQ(d);
-  const obeyP = L => K.P0 + (1 - K.P0) * clamp(L, 0, 1);
-  const holdOf = L => K.HS0 + K.HS1 * clamp(L, 0, 1);
-  const hear = hz => ({ human: hz >= S.HEAR_H_LO && hz <= S.HEAR_H_HI, dog: hz >= S.HEAR_D_LO && hz <= S.HEAR_D_HI });
-  const dogRGB = (r, g, b) => { const y = Math.round(K.DR * r + K.DG * g); return [y, y, b]; };
-
-  // ---------- 色（犬の見え方のときは、ここで色を変える） ----------
-  let dogView = false; const cc = new Map(), sc = new Map();
-  const rgbOf = hex => { const n = parseInt(hex.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; };
-  function C(hex, a) { const key = hex + (dogView ? 'd' : 'n') + (a === undefined ? '' : a); let v = cc.get(key); if (v) return v; let c = rgbOf(hex); if (dogView) c = dogRGB(c[0], c[1], c[2]); v = a === undefined ? 'rgb(' + c.join(',') + ')' : 'rgba(' + c.join(',') + ',' + a + ')'; cc.set(key, v); return v; }
-  function shade(hex, f) { const key = hex + f; let v = sc.get(key); if (v) return v; v = '#' + rgbOf(hex).map(c => Math.round(f >= 0 ? c + (255 - c) * f : c * (1 + f)).toString(16).padStart(2, '0')).join(''); sc.set(key, v); return v; }
-  const lum = hex => { const c = rgbOf(hex); return (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11) / 255; };
-
-  // ---------- 犬の見た目 ----------
-  const SIZES = { s: 0.72, m: 1, l: 1.3 };
-  const COATS = [['ちゃ', '#c98a4b'], ['くろ', '#3d3733'], ['しろ', '#f4efe6'], ['クリーム', '#ecd3a0'], ['グレー', '#9aa0a6'], ['こげちゃ', '#6f4a33']];
-  const BALLS = { red: ['#e5484d', '赤'], blue: ['#2f6fe0', '青'], yellow: ['#f2c200', '黄'] };
-  const PRESET = { shiba: { size: 'm', ears: 'tachi', tail: 'maki', coat: '#c98a4b', pat: 'socks' }, retr: { size: 'l', ears: 'tare', tail: 'fusa', coat: '#ecd3a0', pat: 'none' }, dal: { size: 'l', ears: 'tare', tail: 'sugu', coat: '#f4efe6', pat: 'buchi' } };
-  const LOOK = Object.assign({}, PRESET.shiba);
-  const LABEL = { size: { s: '小さい', m: '中くらい', l: '大きい' }, ears: { tachi: '立ち耳', tare: 'たれ耳', han: '半立ち耳' }, tail: { maki: 'まき尾', sugu: 'まっすぐ', fusa: 'ふさふさ' }, pat: { none: 'なし', socks: '白いむねと足', buchi: 'ぶち' } };
-
-  // ---------- 世界 ----------
-  const G = { t: 0, ball: null, dog: null, act: null, lv: null, st: null, pops: [], parts: [], aim: null, demo: null, demoT: 0, ballCol: 'red', throwT: -9, lastFetchT: -9 };
-  function newDog() { return { x: K.HOME, v: 0, dir: -1, state: 'ready', st: 0, idle: 0, bowT: 0, ph: 0, wagPh: 0, tx: 0, sniffT: 0, sniffN: 0, done: false, stayOk: false, stayH: 0, breakAt: 0, staySit: false, pending: false, happyT: 0, blink: 0, pose: { sit: 0, bow: 0, crouch: 0, sniff: 0, run: 0, walk: 0, earS: 0.5, tailH: 0.5, wagA: 0.4, wagF: 2.5, mouth: 0.5, happy: 0, scared: 0, tilt: 0, headA: 0.2 }, head: [0, 0] }; }
-  function reset(seed) {
-    R = rng(seed || K.SEED); G.t = 0; G.act = null; G.pops.length = 0; G.parts.length = 0; G.aim = null; G.demoT = 0; G.throwT = -9; G.lastFetchT = -9;
-    G.ball = { state: 'hand', x: K.HX, y: K.H0, vx: 0, vy: 0, x0: 0, y0: 0, vy0: 0, t0: 0, t: 0, landed: false, land: null, spin: 0, caught: false };
-    G.dog = newDog(); G.lv = { sit: K.L0, stay: K.L0, come: K.L0 };
-    G.st = { fetch: 0, best: 0, nice: 0, praise: 0, good: 0, last: null, lastV: K.V0, lastA: K.A0, tries: { sit: 0, stay: 0, come: 0 }, lastGain: null, lastDelay: null, lastCmd: null, lastOk: null, flinch: 0, pet: 0 };
-  }
-  const U = () => K.BODY * SIZES[LOOK.size];
-  const CMD = { sit: 'おすわり', stay: 'まて', come: 'おいで' };
-  let msgText = '';
-  function msg(s) { msgText = s; const e = $('smMsg'); if (e) e.textContent = s; }
-  function pop(x, y, txt, col) { G.pops.push({ x, y, txt, col: col || '#ffffff', t: 0 }); if (G.pops.length > 8) G.pops.shift(); }
-  function burst(x, y, kind, n) { for (let i = 0; i < n; i++) G.parts.push({ x: x + (Math.random() - 0.5) * 0.5, y: y + Math.random() * 0.3, vx: (Math.random() - 0.5) * 1.6, vy: 1 + Math.random() * 1.4, t: 0, life: 0.9 + Math.random() * 0.5, kind }); if (G.parts.length > 60) G.parts.splice(0, G.parts.length - 60); }
-  const setState = (d, s) => { d.state = s; d.st = 0; d.done = false; };
-  const BUSY = { watch: 1, chase: 1, pick: 1, ret: 1, drop: 1 };
-
-  function throwBall(v, deg) {
-    const b = G.ball, d = G.dog; if (b.state !== 'hand') return false;
-    v = clamp(+v, K.VMIN, K.VMAX); deg = clamp(+deg, K.AMIN, K.AMAX); const a = deg * RAD;
-    b.state = 'fly'; b.x0 = b.x = K.HX; b.y0 = b.y = K.H0; b.vx = v * Math.cos(a); b.vy0 = b.vy = v * Math.sin(a); b.t0 = G.t; b.t = 0; b.landed = false; b.land = null; b.caught = false;
-    G.st.lastV = v; G.st.lastA = deg; G.st.last = null; G.throwT = G.t; G.aim = null; G.demoT = 0;
-    if (d.state === 'stay') { d.pending = true; msg(d.stayOk ? '「まて」のとちゅう。ボールを見ても、じっとがまんしています…' : 'ボールが気になって、そわそわしています…'); }
-    else if (d.state === 'stayDone') { d.pending = true; }
-    else { setState(d, 'watch'); msg('それっ！ 犬がボールを追いかけます。'); }
-    return true;
-  }
-  function wanderSpot() { const d = G.dog; let x = 3.2 + R() * 7.5; if (Math.abs(x - d.x) < 1.6) x += 2.4; return x; }
-  function leave(d) {
-    const b = G.ball; d.staySit = false;
-    if (d.pending || b.state === 'fly' || b.state === 'roll' || b.state === 'rest') { d.pending = false; setState(d, 'chase'); return; }
-    if (Math.abs(d.x - K.HOME) < 0.5) { d.dir = -1; d.idle = 0; setState(d, 'ready'); } else { d.sniffT = 3 + R() * 2.5; setState(d, 'sniff'); }
-  }
-  function moveTo(d, tx, vmax, dt) {
-    const dx = tx - d.x, ad = Math.abs(dx); if (ad < 0.05) { d.v = 0; return true; }
-    d.dir = dx > 0 ? 1 : -1; const want = Math.min(vmax, Math.sqrt(2 * K.DACC * ad) + 0.5);
-    d.v += clamp(want - d.v, -K.DACC * 2 * dt, K.DACC * dt); d.x += d.dir * Math.min(d.v * dt, ad); return false;
-  }
-  function command(c) {
-    const d = G.dog, st = G.st; if (!CMD[c]) return 'none';
-    pop(0.2, 1.75, CMD[c] + '！', '#fff7d6'); G.demoT = 0;
-    if (BUSY[d.state]) { msg('ボールにむちゅうで、聞こえていないみたい。もどってきてから、言ってみよう。'); return 'busy'; }
-    if (d.state === 'stay' || d.state === 'stayDone') { msg('いまは「まて」のとちゅうです。'); return 'busy'; }
-    if (d.state === 'flinch') { msg('びっくりしています。落ち着くまで、少し待とう。'); return 'busy'; }
-    if (c === 'come' && Math.abs(d.x - K.HOME) < K.NEAR) { msg('もう、そばにいるよ。犬がはなれた所にいるときに、「おいで」とよんでみよう。'); return 'near'; }
-    if (c === 'sit' && d.state === 'sit') { msg('もう、すわっているよ。できたら、すぐ「えらい！」でほめよう。'); return 'already'; }
-    st.tries[c]++; const ok = R() < obeyP(G.lv[c]); st.lastCmd = c; st.lastOk = ok; G.act = null;
-    if (c === 'sit') {
-      if (ok) { setState(d, 'sit'); msg('すわろうとしています。すわったら、すぐ「えらい！」'); }
-      else { setState(d, 'confused'); msg('「おすわり」の意味が、まだ分からないみたい。くり返して、できたときにすぐほめよう。'); }
-    } else if (c === 'stay') {
-      d.staySit = d.state === 'sit'; d.stayH = holdOf(G.lv.stay); d.stayOk = ok; d.breakAt = d.stayH * (K.BR0 + K.BR1 * R()); d.pending = false; setState(d, 'stay');
-      msg('「まて」。' + d.stayH.toFixed(1) + '秒、じっとできるかな？ 犬の上の輪が1しゅうしたら、すぐほめよう。');
-    } else {
-      if (ok) { setState(d, 'come'); msg('こっちへ走ってきます。そばに来たら、すぐ「えらい！」'); }
-      else { setState(d, 'confused'); msg('聞こえたけれど、においのほうが気になるみたい。来てくれたときに、すぐほめよう。'); }
-    }
-    return ok ? 'ok' : 'ng';
-  }
-  function praise() {
-    const d = G.dog, st = G.st; st.praise++; pop(0.2, 2.05, 'えらい！', '#ffe1cf'); G.demoT = 0;
-    if (G.act && G.t - G.act.t <= K.T2) {
-      const dl = G.t - G.act.t, c = G.act.cmd, g = gainOf(dl), was = G.lv[c]; G.lv[c] = Math.min(1, was + g); G.act = null; st.lastGain = g; st.lastDelay = dl;
-      if (dl <= K.T1) st.good++;
-      d.happyT = 1.3; burst(d.x, 0.9 * U() + 0.4, 'heart', dl <= K.T1 ? 7 : 3); pop(d.x, 1.5, '＋' + Math.round(g * 100) + '%', '#fff');
-      const done = G.lv[c] >= K.LDONE && was < K.LDONE;
-      msg((dl <= K.T1 ? 'ぴったり！ ' : 'すこしおそかったけど、つたわった。') + '「' + CMD[c] + '」のおぼえた度 ＋' + Math.round(g * 100) + '%（' + dl.toFixed(1) + '秒でほめた）' + (done ? '。「' + CMD[c] + '」を、おぼえた！' : ''));
-      if (done) burst(d.x, 1.2, 'star', 10);
-      if (d.state === 'stayDone') d.st = Math.max(d.st, K.T2 - 0.5);
-      return g;
-    }
-    if (G.t - G.lastFetchT < 2.5) { d.happyT = 1.2; burst(d.x, 0.9 * U() + 0.4, 'heart', 4); msg('ボールをとってきたことを、ほめられて、うれしそう。'); return 0; }
-    st.lastGain = 0; st.lastDelay = null; d.happyT = 0.5;
-    msg(BUSY[d.state] ? 'うれしそう。でも、いまは走るのにむちゅうです。' : 'ほめられてうれしそう。でも、何をほめられたのかは、分からなかったみたい。「できたすぐあと」にほめよう。');
-    return 0;
-  }
-  function touchDog() {
-    const d = G.dog, st = G.st;
-    if (BUSY[d.state] || d.state === 'come') { msg('走っているときは、さわれないよ。'); return 'busy'; }
-    if (d.state === 'sniff' || d.state === 'wander' || d.state === 'back' || d.state === 'confused') {
-      st.flinch++; setState(d, 'flinch');
-      msg('急にさわったので、びっくり。耳をたおして、しっぽを下げました。本物の犬にも、急にさわらないでね。'); return 'flinch';
-    }
-    if (d.state === 'flinch') { msg('まだ、びっくりしています。落ち着くまで待とう。'); return 'flinch'; }
-    if (d.state === 'stay') { msg('「まて」のとちゅう。いまは、そっと見守ろう。'); return 'busy'; }
-    st.pet++; d.happyT = 1.3; burst(d.x, 0.9 * U() + 0.4, 'heart', 3);
-    msg('こちらを見ているときに、ゆっくりなでたら、うれしそう。じっくりなでたいときは「犬なでシミュレーター」へ。'); return 'pet';
-  }
-
-  function step(dt) {
-    G.t += dt; const b = G.ball, d = G.dog; d.st += dt;
-    // ボール（1回ごとのはね上がりを、式でそのまま計算する）
-    if (b.state === 'fly') {
-      b.t += dt; let tau = G.t - b.t0, guard = 0;
-      while (guard++ < 6) {
-        const tl = (b.vy0 + Math.sqrt(b.vy0 * b.vy0 + 2 * K.G * b.y0)) / K.G;
-        if (tau < tl) break;
-        const lx = b.x0 + b.vx * tl, vyl = K.G * tl - b.vy0;
-        if (!b.landed) { b.landed = true; b.land = lx - K.HX; G.st.last = b.land; }
-        b.x0 = lx; b.y0 = 0; b.t0 += tl; tau -= tl; b.vx *= K.FB; b.vy0 = vyl * K.E;
-        if (b.vy0 < K.VSTOP) { b.state = 'roll'; b.x = lx + b.vx * tau; b.y = 0; b.vy = 0; break; }
-      }
-      if (b.state === 'fly') { b.x = b.x0 + b.vx * tau; b.y = Math.max(0, b.y0 + b.vy0 * tau - 0.5 * K.G * tau * tau); b.vy = b.vy0 - K.G * tau; }
-      if (b.x > K.FENCE) { b.x = K.FENCE; b.vx = -Math.abs(b.vx) * 0.4; if (b.state === 'fly') { b.x0 = b.x; b.y0 = b.y; b.vy0 = b.vy; b.t0 = G.t; } }
-      b.spin += b.vx * dt / K.BR;
-    } else if (b.state === 'roll') {
-      b.t += dt; const s = Math.sign(b.vx), nv = Math.abs(b.vx) - K.ROLL * dt; if (nv <= 0) { b.vx = 0; b.state = 'rest'; } else { b.vx = s * nv; b.x += b.vx * dt; b.spin += b.vx * dt / K.BR; }
-      if (b.x > K.FENCE) { b.x = K.FENCE; b.vx = -Math.abs(b.vx) * 0.4; }
-    } else if (b.state === 'rest') b.t += dt;
-    // 犬
-    const home = K.HOME, mo = K.MOUTH * U();
-    switch (d.state) {
-      case 'ready':
-        d.v = 0; d.dir = -1; if (G.aim) d.idle = 0; else d.idle += dt;
-        d.bowT -= dt; if (d.bowT < -2.6) d.bowT = 1.1;
-        if (b.state === 'hand' && d.idle > K.IDLE && G.demoT <= 0) { d.idle = 0; d.sniffN = 0; d.tx = wanderSpot(); setState(d, 'wander'); msg('犬が、より道をはじめました。地面のにおいが気になるみたい。「おいで」でよんでみよう。'); }
-        break;
-      case 'watch': d.dir = 1; d.v = 0; if (d.st >= K.REACT) setState(d, 'chase'); break;
-      case 'chase': {
-        if (b.state === 'hand' || b.state === 'mouth') { leave(d); break; }
-        const dx = b.x - d.x; if (Math.abs(dx) > 0.2) d.dir = dx > 0 ? 1 : -1;
-        const gap = Math.abs(dx) - mo, low = b.y < K.CATCHH;
-        if (gap < K.PICK && low && b.t > 0.2) {
-          const nice = b.state === 'fly' && !b.landed; if (nice) { G.st.nice++; b.land = b.x - K.HX; G.st.last = b.land; b.caught = true; pop(d.x, 1.7, 'ナイスキャッチ！', '#fff7d6'); burst(d.x, 1.2, 'star', 8); } else b.caught = false;
-          b.state = 'held'; d.v *= 0.4; setState(d, 'pick');
-        } else { d.v = Math.min(K.DV, d.v + K.DACC * dt); if (gap > 0.02) d.x += d.dir * Math.min(d.v * dt, gap + (low ? 0 : 0.3)); else d.v *= 0.85; }
-        break; }
-      case 'pick': d.v *= 0.8; if (d.st > 0.3) { b.state = 'mouth'; setState(d, 'ret'); } break;
-      case 'ret': if (moveTo(d, home, K.DVR, dt)) { d.dir = -1; setState(d, 'drop'); } break;
-      case 'drop':
-        d.dir = -1; d.v = 0;
-        if (d.st > 0.55) {
-          b.state = 'hand'; b.x = K.HX; b.y = K.H0; const st = G.st; st.fetch++; if (b.land !== null && b.land > st.best) st.best = b.land; G.lastFetchT = G.t; d.idle = 0; d.bowT = 0.9; setState(d, 'ready');
-          msg('とってきた！ ' + (b.caught ? '空中でキャッチした所まで ' : '落ちた所まで ') + (b.land === null ? '—' : b.land.toFixed(1) + 'm') + '。しっぽをふって、「もう1回！」とさそっています。');
-        }
-        break;
-      case 'sit': d.v = 0; if (!d.done && d.st >= K.TSIT) { d.done = true; G.act = { cmd: 'sit', t: G.t }; msg('すわった！ いま、すぐ「えらい！」'); } if (d.st > K.SITHOLD) leave(d); break;
-      case 'confused': d.v = 0; if (d.st > 1.4) leave(d); break;
-      case 'stay':
-        d.v = 0;
-        if (d.stayOk) { if (d.st >= d.stayH) { G.act = { cmd: 'stay', t: G.t }; setState(d, 'stayDone'); msg(d.stayH.toFixed(1) + '秒、がまんできた！ いま、すぐ「えらい！」'); } }
-        else if (d.st >= d.breakAt) { msg('がまんできずに、動いてしまいました。おぼえた度が上がると、長くがまんできるようになります。'); leave(d); }
-        break;
-      case 'stayDone': d.v = 0; if (d.st > K.T2 + 0.1) { if (d.pending) msg('よし！ ボールをとりに行きます。'); leave(d); } break;
-      case 'come': if (moveTo(d, home, K.DV * K.COMEV, dt)) { d.dir = -1; G.act = { cmd: 'come', t: G.t }; d.idle = -2; setState(d, 'ready'); msg('来た！ いま、すぐ「えらい！」'); } break;
-      case 'wander': if (moveTo(d, d.tx, K.WV, dt)) { d.sniffT = 3.5 + R() * 3; setState(d, 'sniff'); } break;
-      case 'sniff': d.v = 0; if (d.st > d.sniffT) { d.sniffN++; if (d.sniffN >= K.NSNIFF) setState(d, 'back'); else { d.tx = wanderSpot(); setState(d, 'wander'); } } break;
-      case 'back': if (moveTo(d, home, K.WV * 1.7, dt)) { d.dir = -1; d.idle = 0; setState(d, 'ready'); msg('じぶんで、もどってきました。'); } break;
-      case 'flinch': d.v = 0; if (d.st > 1.5) leave(d); break;
-    }
-    if (b.state === 'mouth' || b.state === 'held') { b.x = d.x + d.dir * mo; b.y = 0.5 * U(); }
-    if (G.act && G.t - G.act.t > K.T2) { G.act = null; if (d.state !== 'chase') msg('ほめるのが、間に合いませんでした。できたら、すぐほめよう（' + K.T2 + '秒まで）。'); }
-    d.happyT = Math.max(0, d.happyT - dt); G.demoT = Math.max(0, G.demoT - dt);
-    // ポーズを、なめらかに目標へ近づける
-    const sp = Math.abs(d.v); d.ph += dt * (sp > 2.6 ? 2.1 + sp * 0.14 : sp * 0.95); const T = poseTarget(d), p = d.pose, k = Math.min(1, dt * 9);
-    T.run = sp > 2.6 ? clamp((sp - 2) / (K.DV - 2), 0.35, 1) : 0; T.walk = sp > 0.1 && sp <= 2.6 ? 1 : 0;
-    for (const key in p) p[key] += ((T[key] === undefined ? 0 : T[key]) - p[key]) * k;
-    d.wagPh += dt * p.wagF; d.blink -= dt; if (d.blink < -0.13) d.blink = 2.5 + Math.random() * 3;
-    for (let i = G.pops.length - 1; i >= 0; i--) { G.pops[i].t += dt; if (G.pops[i].t > 1.5) G.pops.splice(i, 1); }
-    for (let i = G.parts.length - 1; i >= 0; i--) { const q = G.parts[i]; q.t += dt; q.x += q.vx * dt; q.y += q.vy * dt; q.vy -= 0.8 * dt; if (q.t > q.life) G.parts.splice(i, 1); }
-  }
-
-  const POSE = {
-    relax: { earS: 0, tailH: 0.12, wagA: 0.28, wagF: 1.5, mouth: 0.6, headA: 0.15 },
-    bow: { bow: 1, earS: 0.9, tailH: 0.9, wagA: 0.8, wagF: 3.6, mouth: 0.85, headA: 0.3 },
-    fear: { crouch: 1, earS: -1, tailH: -1, wagA: 0, wagF: 1, mouth: 0, scared: 1, headA: -0.15 },
-  };
-  function poseTarget(d) {
-    if (G.demoT > 0 && POSE[G.demo]) return Object.assign({}, POSE[G.demo]);
-    let T;
-    switch (d.state) {
-      case 'ready': T = { bow: d.bowT > 0 && !G.aim ? 1 : (G.aim ? 0.55 : 0), earS: 1, tailH: 0.8, wagA: G.aim ? 0.35 : 0.65, wagF: 3.3, mouth: G.aim ? 0.2 : 0.75, headA: 0.3 }; break;
-      case 'watch': T = { earS: 1, tailH: 0.6, wagA: 0.1, wagF: 3, mouth: 0, headA: 0.6 }; break;
-      case 'chase': T = { earS: -0.45, tailH: 0.15, wagA: 0.06, wagF: 3, mouth: 0.55, headA: 0.05 }; break;
-      case 'pick': T = { sniff: 0.9, earS: 0.6, tailH: 0.6, wagA: 0.4, wagF: 3, mouth: 0.6 }; break;
-      case 'ret': T = { earS: 0.3, tailH: 0.75, wagA: 0.5, wagF: 3.2, mouth: 0.25, headA: 0.2 }; break;
-      case 'drop': T = { sniff: 0.55, earS: 0.7, tailH: 0.85, wagA: 0.75, wagF: 3.6, mouth: 0.6 }; break;
-      case 'sit': T = { sit: 1, earS: 0.6, tailH: 0.05, wagA: 0.3, wagF: 2.2, mouth: 0.35, headA: 0.4 }; break;
-      case 'confused': T = { tilt: 1, earS: 0.85, tailH: 0.1, wagA: 0.08, wagF: 1.5, mouth: 0, headA: 0.25 }; break;
-      case 'stay': T = { sit: d.staySit ? 1 : 0, earS: 1, tailH: 0.1, wagA: d.pending ? 0.16 : 0.07, wagF: 6, mouth: 0, headA: 0.35 }; break;
-      case 'stayDone': T = { sit: d.staySit ? 1 : 0, earS: 0.9, tailH: 0.4, wagA: 0.45, wagF: 3, mouth: 0.5, headA: 0.4 }; break;
-      case 'come': T = { earS: 0.3, tailH: 0.55, wagA: 0.3, wagF: 3, mouth: 0.65, headA: 0.15 }; break;
-      case 'wander': case 'back': T = { earS: 0.2, tailH: 0.3, wagA: 0.22, wagF: 1.5, mouth: 0.25, headA: 0 }; break;
-      case 'sniff': T = { sniff: 1, earS: 0, tailH: 0.25, wagA: 0.25, wagF: 1.8, mouth: 0 }; break;
-      case 'flinch': T = Object.assign({}, POSE.fear); break;
-      default: T = {};
-    }
-    if (d.happyT > 0 && d.state !== 'flinch') { T.happy = 1; T.wagA = 0.95; T.wagF = 4.2; T.tailH = Math.max(T.tailH || 0, 0.8); T.mouth = 1; T.tilt = 0; }
-    return T;
-  }
-  const MOOD = {
-    ready: ['高く上げて、はやくふる', '前へ向けて、ぴんと立てる', '前を低くして、おしりを上げる（さそうポーズ）', 'わくわく。「あそぼう！」'],
-    watch: ['ぴたっと止まる', 'ボールのほうへ向ける', 'ボールのほうへ向きを変える', 'ボールに集中'],
-    chase: ['後ろへのばす', '風で後ろへなびく', '体をのばして走る', 'ボールにむちゅう'],
-    pick: ['上げてふる', '前へ向ける', '頭を下げて、くわえる', 'やった、つかまえた'],
-    ret: ['高く上げてふる', '自然な位置', 'きみのほうへまっすぐ走る', 'とくいげ。見て見て！'],
-    drop: ['大きくふる', '前へ向ける', 'きみの前で、頭を下げる', 'うれしい。もう1回！'],
-    sit: ['地面の上で、ゆっくりふる', 'きみのほうへ向ける', 'おしりを下ろして、きみを見上げる', '落ち着いて、きみに注目'],
-    confused: ['ほとんど動かない', 'ぴんと立てる', '首をかしげる', '「？」 まだ、意味が分からない'],
-    stay: ['こきざみに、ふるえる', '前へ向けたまま', '動かず、じっとする', 'がまん、がまん…'],
-    stayDone: ['ふりはじめる', '前へ向ける', 'じっとしたまま、きみを見る', 'できた！ ほめてほしい'],
-    come: ['上げてふる', '自然な位置', 'きみのほうへ走る', 'よばれて、うれしい'],
-    wander: ['自然な高さで、ゆっくりゆれる', '自然な位置', '力をぬいて歩く', 'リラックス。おさんぽ気分'],
-    back: ['自然な高さで、ゆっくりゆれる', '自然な位置', 'きみのほうへ歩く', 'そろそろ、もどろうかな'],
-    sniff: ['自然な高さで、ゆっくりゆれる', '自然な位置', '鼻を地面に近づける', 'においを調べるのにむちゅう'],
-    flinch: ['下げて、足の間に入れる', '後ろへたおす', '体を低くして、かたくなる', 'びっくり。こわい'],
-    d_relax: ['自然な高さで、ゆっくりゆれる', '自然な位置', '力がぬけて、やわらかい', 'リラックス'],
-    d_bow: ['高く上げて、はやくふる', '前へ向けて立てる', '前足をのばし、おしりを上げる', '「あそぼう！」のさそい'],
-    d_fear: ['下げて、足の間に入れる', '後ろへたおす', '体を低くして、かたくなる', 'こわい・きんちょう'],
-    happy: ['大きく、はやくふる', '力がぬけている', '体全体をくねらせる', 'ほめられて、うれしい！'],
-  };
-  function mood() { const d = G.dog; if (G.demoT > 0) return MOOD['d_' + G.demo]; if (d.happyT > 0 && d.state !== 'flinch') return MOOD.happy; return MOOD[d.state] || MOOD.ready; }
-
-  // ---------- 画面 ----------
-  const cv = $('smMain'), x = cv.getContext('2d');
-  let W = 640, Hh = 360, dpr = 1, ppm = 60, gy = 280, viewW = 10, running = true, visible = true, raf = 0, last = 0, uiAcc = 0;
-  const cam = { x: K.XMIN, y: 0 };
-  const DR = rng(11), deco = { trees: [], clouds: [], flowers: [], tufts: [], hills: [] };
-  for (let i = 0; i < 11; i++) deco.trees.push({ x: -3 + i * 4.3 + DR() * 2, s: 0.8 + DR() * 0.55, k: DR() < 0.4 ? 1 : 0 });
-  for (let i = 0; i < 6; i++) deco.clouds.push({ x: DR() * 14, y: 0.08 + DR() * 0.3, s: 0.7 + DR() * 0.7, v: 0.05 + DR() * 0.06 });
-  const FL = ['#e5484d', '#f2c200', '#2f6fe0', '#ffffff', '#e5484d', '#f08ab0'];
-  for (let i = 0; i < 46; i++) deco.flowers.push({ x: K.XMIN + DR() * (K.FENCE - K.XMIN + 2), d: DR(), c: FL[i % FL.length], s: 0.8 + DR() * 0.5 });
-  for (let i = 0; i < 70; i++) deco.tufts.push({ x: K.XMIN + DR() * (K.FENCE - K.XMIN + 3), d: DR(), s: 0.7 + DR() * 0.7 });
-  const sx = wx => (wx - cam.x) * ppm, sy = wy => gy - wy * ppm + cam.y;
-
-  function size() {
-    const r = cv.getBoundingClientRect(), w = Math.max(200, Math.round(r.width)), h = Math.max(160, Math.round(r.height));
-    dpr = Math.min(2, window.devicePixelRatio || 1);
-    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
-    W = w; Hh = h; ppm = clamp(w / K.VIEWDIV, K.PPMMIN, K.PPMMAX); viewW = w / ppm; gy = Math.round(h * 0.8);
-  }
-  function camera(dt) {
-    const b = G.ball, d = G.dog; let fx = K.XMIN, fy = 0;
-    if (b.state === 'fly' || b.state === 'roll' || b.state === 'rest') { fx = lerp(b.x, d.x, 0.25) - viewW * 0.5; if (b.state === 'fly') fy = Math.max(0, b.y * ppm - (gy - 70)); }
-    else if (b.state === 'mouth' || b.state === 'held') fx = d.x - viewW * 0.55;
-    else if (!G.aim && Math.abs(d.x - K.HOME) > viewW * 0.45) fx = d.x - viewW * 0.6;
-    fx = clamp(fx, K.XMIN, Math.max(K.XMIN, K.FENCE + 1.6 - viewW));
-    const k = dt === undefined ? 1 : Math.min(1, dt * 4.5); cam.x += (fx - cam.x) * k; cam.y += (fy - cam.y) * (dt === undefined ? 1 : Math.min(1, dt * 6));
-  }
-  const circ = (cx, cy, r) => { x.beginPath(); x.arc(cx, cy, r, 0, TAU); x.fill(); };
-  const seg = (x1, y1, x2, y2) => { x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke(); };
-
-  function drawScene() {
-    const t = G.t, cy = cam.y;
-    let g = x.createLinearGradient(0, 0, 0, gy); g.addColorStop(0, C('#7cc4f2')); g.addColorStop(1, C('#e3f5fc')); x.fillStyle = g; x.fillRect(0, 0, W, Hh);
-    // 太陽・雲
-    x.fillStyle = C('#ffe58a', 0.35); circ(W * 0.84, Hh * 0.15 + cy * 0.12, Hh * 0.13); x.fillStyle = C('#ffdc5e'); circ(W * 0.84, Hh * 0.15 + cy * 0.12, Hh * 0.075);
-    x.fillStyle = C('#ffffff', 0.92);
-    for (const c of deco.clouds) { const span = viewW + 6, px = ((c.x + t * c.v - cam.x * 0.15) % span + span) % span - 3, cx0 = px * ppm, cy0 = Hh * c.y + cy * 0.25, r = 13 * c.s * ppm / 60; circ(cx0, cy0, r); circ(cx0 + r * 1.1, cy0 + r * 0.2, r * 0.8); circ(cx0 - r * 1.1, cy0 + r * 0.25, r * 0.7); circ(cx0 + r * 0.3, cy0 - r * 0.55, r * 0.75); }
-    // 遠くのおか
-    const hy = gy + cy * 0.6;
-    x.fillStyle = C('#b5e0ae'); x.beginPath(); x.moveTo(0, Hh); for (let i = 0; i <= W + 8; i += 8) { const wx = i / ppm + cam.x * 0.3; x.lineTo(i, hy - ppm * (0.75 + 0.42 * Math.sin(wx * 0.42) + 0.2 * Math.sin(wx * 1.1 + 1))); } x.lineTo(W, Hh); x.fill();
-    // 木
-    for (const tr of deco.trees) {
-      const px = (tr.x - cam.x * 0.7) * ppm, by = gy + cy * 0.9 - ppm * 0.08, h = ppm * 1.55 * tr.s; if (px < -90 || px > W + 90) continue;
-      x.fillStyle = C('#8a5a3c'); x.fillRect(px - h * 0.07, by - h * 0.7, h * 0.14, h * 0.72);
-      x.fillStyle = C(tr.k ? '#3d9a5c' : '#4caf6a'); circ(px, by - h * 0.95, h * 0.42); circ(px - h * 0.3, by - h * 0.72, h * 0.32); circ(px + h * 0.3, by - h * 0.74, h * 0.33);
-      x.fillStyle = C(tr.k ? '#4fae6c' : '#67c27f'); circ(px - h * 0.1, by - h * 1.05, h * 0.2);
-      if (tr.k) { x.fillStyle = C('#e5484d'); circ(px - h * 0.2, by - h * 0.82, h * 0.045); circ(px + h * 0.18, by - h * 0.95, h * 0.045); circ(px + h * 0.05, by - h * 0.66, h * 0.045); }
-    }
-    // しばふ
-    const g0 = gy + cy - ppm * 0.16;
-    g = x.createLinearGradient(0, g0, 0, Hh + cy); g.addColorStop(0, C('#86cf68')); g.addColorStop(1, C('#5fae4b')); x.fillStyle = g; x.fillRect(0, g0, W, Hh - g0 + 2);
-    x.fillStyle = C('#99d97c', 0.6); x.fillRect(0, g0, W, 3);
-    x.strokeStyle = C('#4f9e42'); x.lineWidth = 1.4; x.lineCap = 'round';
-    for (const f of deco.tufts) { const px = sx(f.x); if (px < -10 || px > W + 10) continue; const py = g0 + 6 + f.d * (Hh - gy) * 0.95, h = 5 * f.s * ppm / 60; seg(px, py, px - h * 0.5, py - h); seg(px, py, px + h * 0.1, py - h * 1.2); seg(px, py, px + h * 0.6, py - h * 0.9); }
-    for (const f of deco.flowers) { const px = sx(f.x); if (px < -10 || px > W + 10) continue; const py = g0 + 8 + f.d * (Hh - gy) * 0.9, r = 2.6 * f.s * ppm / 60; x.strokeStyle = C('#3f8f3a'); x.lineWidth = 1.3; seg(px, py, px, py - r * 3); x.fillStyle = C(f.c); for (let i = 0; i < 5; i++) circ(px + Math.cos(i * TAU / 5) * r, py - r * 3 + Math.sin(i * TAU / 5) * r, r * 0.8); x.fillStyle = C('#f7d44a'); circ(px, py - r * 3, r * 0.55); }
-    // きょりのふだ
-    x.textAlign = 'center'; x.textBaseline = 'middle';
-    for (let m = 5; m < K.FENCE; m += 5) { const px = sx(K.HX + m); if (px < -30 || px > W + 30) continue; const py = gy + cy - ppm * 0.1, w = ppm * 0.56, h = ppm * 0.3; x.fillStyle = C('#9a6f45'); x.fillRect(px - 2, py - ppm * 0.6, 4, ppm * 0.6); x.fillStyle = C('#f5e6c8'); x.fillRect(px - w / 2, py - ppm * 0.6 - h, w, h); x.strokeStyle = C('#9a6f45'); x.lineWidth = 1.5; x.strokeRect(px - w / 2, py - ppm * 0.6 - h, w, h); x.fillStyle = C('#5b4326'); x.font = '800 ' + Math.round(ppm * 0.19) + 'px ' + FONT; x.fillText(m + 'm', px, py - ppm * 0.6 - h / 2 + 1); }
-    // さく
-    const fx = sx(K.FENCE + 0.25); if (fx < W + 60) { x.strokeStyle = C('#c9b58f'); x.lineWidth = ppm * 0.07; for (let i = 0; i < 5; i++) seg(fx + i * ppm * 0.3, gy + cy, fx + i * ppm * 0.3, gy + cy - ppm * 1.1); x.lineWidth = ppm * 0.06; seg(fx - 4, gy + cy - ppm * 0.4, fx + ppm * 1.3, gy + cy - ppm * 0.4); seg(fx - 4, gy + cy - ppm * 0.85, fx + ppm * 1.3, gy + cy - ppm * 0.85); }
-  }
-  function handPos() {
-    const a = G.aim, dt = G.t - G.throwT;
-    if (a) return [K.HX - 0.22 * a.pow * Math.cos(a.ang * RAD), K.H0 - 0.18 * a.pow * Math.sin(a.ang * RAD) + 0.05];
-    if (dt < 0.3) { const k = dt / 0.3, an = G.st.lastA * RAD; return [K.HX + 0.2 * Math.sin(k * Math.PI) * Math.cos(an), K.H0 + 0.25 * Math.sin(k * Math.PI) * Math.sin(an)]; }
-    return [K.HX, K.H0];
-  }
-  function drawPerson() {
-    const px = sx(0), py = gy + cam.y - ppm * 0.02, m = ppm, hp = handPos(), hx = sx(hp[0]), hyy = sy(hp[1]);
-    x.lineCap = 'round'; x.fillStyle = 'rgba(0,0,0,.15)'; x.beginPath(); x.ellipse(px, py + 2, m * 0.3, m * 0.06, 0, 0, TAU); x.fill();
-    x.strokeStyle = C('#3b5b8c'); x.lineWidth = m * 0.14; seg(px - m * 0.07, py - m * 0.58, px - m * 0.1, py - m * 0.07); seg(px + m * 0.07, py - m * 0.58, px + m * 0.1, py - m * 0.07);
-    x.strokeStyle = C('#f4f1ea'); x.lineWidth = m * 0.12; seg(px - m * 0.09, py - m * 0.03, px + m * 0.0, py - m * 0.03); seg(px + m * 0.1, py - m * 0.03, px + m * 0.2, py - m * 0.03);
-    x.strokeStyle = C('#2fa39a'); x.lineWidth = m * 0.32; seg(px, py - m * 0.66, px, py - m * 0.95);
-    x.strokeStyle = C('#f2c9a0'); x.lineWidth = m * 0.09; seg(px + m * 0.04, py - m * 1.0, hx, hyy);
-    x.fillStyle = C('#f2c9a0'); circ(px + m * 0.03, py - m * 1.27, m * 0.17);
-    x.fillStyle = C('#4a3a2e'); x.beginPath(); x.arc(px + m * 0.02, py - m * 1.3, m * 0.175, Math.PI * 0.95, Math.PI * 2.05); x.fill();
-    x.fillStyle = C('#2b2523'); circ(px + m * 0.12, py - m * 1.26, m * 0.02);
-  }
-  function drawBallAt(px, py, r, spin) {
-    const col = BALLS[G.ballCol][0];
-    x.fillStyle = C(col); circ(px, py, r); x.strokeStyle = C(shade(col, 0.55)); x.lineWidth = Math.max(1, r * 0.2); x.beginPath(); x.arc(px, py, r * 0.62, spin, spin + 1.9); x.stroke(); x.beginPath(); x.arc(px, py, r * 0.62, spin + Math.PI, spin + Math.PI + 1.9); x.stroke();
-    x.strokeStyle = C(shade(col, -0.3)); x.lineWidth = 1; x.beginPath(); x.arc(px, py, r, 0, TAU); x.stroke();
-  }
-  function drawBall() {
-    const b = G.ball, r = K.BR * ppm; if (b.state === 'mouth' || b.state === 'held') return;
-    if (b.state === 'hand') { const hp = handPos(); drawBallAt(sx(hp[0]), sy(hp[1]) - r * 0.5, r, 0); return; }
-    const px = sx(b.x), gyy = gy + cam.y + ppm * 0.05; x.fillStyle = 'rgba(0,0,0,' + (0.2 / (1 + b.y * 0.5)).toFixed(3) + ')'; x.beginPath(); x.ellipse(px, gyy, r * (1 + b.y * 0.12), r * 0.32, 0, 0, TAU); x.fill();
-    drawBallAt(px, sy(b.y) - r + ppm * 0.05, r, b.spin);
-  }
-  function ik(ax, ay, bx, by, l1, l2, s) {
-    let dx = bx - ax, dy = by - ay, dd = Math.hypot(dx, dy); const mx = l1 + l2 - 1e-3; if (dd > mx) { dx *= mx / dd; dy *= mx / dd; dd = mx; } if (dd < 1e-3) dd = 1e-3;
-    const a = Math.atan2(dy, dx), q = Math.acos(clamp((l1 * l1 + dd * dd - l2 * l2) / (2 * l1 * dd), -1, 1)) * s; return [ax + Math.cos(a + q) * l1, ay + Math.sin(a + q) * l1, ax + dx, ay + dy];
-  }
-  function drawDog() {
-    const d = G.dog, p = d.pose, L = LOOK, u = ppm * K.BODY * SIZES[L.size], px = sx(d.x), py = gy + cam.y + ppm * 0.07, t = G.t;
-    const coat = L.coat, dark = shade(coat, -0.2), far = shade(coat, -0.33), lite = shade(coat, 0.3), white = '#fbf8f1', socks = L.pat === 'socks';
-    const patch = lum(coat) > 0.55 ? '#4e3b30' : '#f6f1e7';
-    const run = p.run, ph = d.ph, bob = 0.045 * run * Math.sin(ph * TAU * 2) + 0.01 * Math.sin(t * 2.3);
-    const LEG = 0.6, B1 = 0.275, B2 = 0.275;
-    const hipX = -0.4 + 0.07 * p.sit, hipY = LEG * (1 - 0.6 * p.sit - 0.3 * p.crouch) + bob;
-    const shX = 0.38 - 0.04 * p.sit, shY = LEG * (1 - 0.52 * p.bow - 0.34 * p.crouch + 0.04 * p.sit) + bob * 0.7 + 0.03 * run * Math.sin(ph * TAU + 1);
-    x.fillStyle = 'rgba(0,0,0,.17)'; x.beginPath(); x.ellipse(px, py + 2, u * 0.66, u * 0.085, 0, 0, TAU); x.fill();
-    x.save(); x.translate(px, py); x.scale(d.dir * u, -u); x.lineCap = 'round'; x.lineJoin = 'round';
-    const As = 0.3 * run + 0.11 * p.walk, lift = 0.17 * run + 0.06 * p.walk;
-    const hindFoot = phs => { const th = (ph + phs) * TAU; return [lerp(hipX - 0.02 + As * Math.cos(th), hipX + 0.27, p.sit), lerp(Math.max(0, -Math.sin(th)) * lift, 0, p.sit)]; };
-    const frontFoot = phs => { const th = (ph + phs) * TAU; return [lerp(shX + 0.03 + As * Math.cos(th), shX + 0.33, p.bow), lerp(Math.max(0, -Math.sin(th)) * lift, 0, p.bow)]; };
-    const leg = (rx, ry, f, s, col, w) => { const j = ik(rx, ry, f[0], f[1] + 0.045, B1, B2, s); x.strokeStyle = C(col); x.lineWidth = w; x.beginPath(); x.moveTo(rx, ry); x.lineTo(j[0], j[1]); x.lineTo(j[2], j[3]); x.stroke(); const pc = socks ? white : col; if (socks) { x.strokeStyle = C(white); x.beginPath(); x.moveTo(lerp(j[0], j[2], 0.45), lerp(j[1], j[3], 0.45)); x.lineTo(j[2], j[3]); x.stroke(); } x.fillStyle = C(pc); x.beginPath(); x.ellipse(j[2] + 0.035, j[3] - 0.005, 0.075, 0.05, 0, 0, TAU); x.fill(); };
-    const gal = run > 0.2;
-    // むこうがわの足
-    leg(hipX + 0.03, hipY - 0.05, hindFoot(gal ? 0.56 : 0.5), 1, far, 0.105); leg(shX - 0.02, shY - 0.08, frontFoot(gal ? 0.1 : 0.0), -1, far, 0.1);
-    // しっぽ
-    { const sitT = p.sit; let ang = (p.tailH >= 0 ? 200 - 85 * p.tailH : 200 - 70 * p.tailH); ang = lerp(ang, 188, sitT * 0.8);
-      const nS = 6, type = L.tail, len = (type === 'fusa' ? 0.56 : type === 'maki' ? 0.46 : 0.52) / nS, w0 = type === 'fusa' ? 0.17 : type === 'maki' ? 0.105 : 0.085, w1 = type === 'fusa' ? 0.1 : type === 'maki' ? 0.075 : 0.04;
-      const curl = type === 'maki' ? -31 * clamp(p.tailH + 0.55, 0, 1) * (1 - sitT * 0.5) : (p.tailH < 0 ? 17 * -p.tailH : -5 * Math.max(0, p.tailH));
-      let tx = hipX - 0.17, ty = hipY + 0.09 - 0.1 * sitT, a = ang;
-      for (let i = 0; i < nS; i++) { a += curl + p.wagA * 34 * Math.sin(d.wagPh * TAU - i * 0.55) * (i + 1) / nS; const nx = tx + Math.cos(a * RAD) * len, ny = Math.max(0.03, ty + Math.sin(a * RAD) * len); x.strokeStyle = C(socks && i >= nS - 2 ? white : (type === 'fusa' && i > 0 ? lite : coat)); x.lineWidth = lerp(w0, w1, i / (nS - 1)); seg(tx, ty, nx, ny); tx = nx; ty = ny; } }
-    // 体
-    x.strokeStyle = C(coat); x.lineWidth = 0.4; seg(hipX, hipY, shX, shY); x.fillStyle = C(coat); circ(hipX - 0.01, hipY - 0.01 - 0.03 * p.sit, 0.215 + 0.03 * p.sit); circ(shX, shY, 0.228);
-    x.strokeStyle = C(lite); x.lineWidth = 0.13; seg(hipX + 0.1, hipY - 0.13, shX - 0.06, shY - 0.14);
-    if (L.pat === 'buchi') { x.fillStyle = C(patch); const sp = [[0.22, 0.07, 0.1], [0.52, -0.02, 0.075], [0.75, 0.08, 0.09], [0.4, 0.12, 0.05], [0.92, -0.06, 0.055], [0.06, -0.04, 0.06]]; for (const s of sp) { x.beginPath(); x.ellipse(lerp(hipX, shX, s[0]), lerp(hipY, shY, s[0]) + s[1], s[2] * 1.2, s[2], 0.3, 0, TAU); x.fill(); } }
-    if (socks) { x.fillStyle = C(white); x.beginPath(); x.ellipse(shX + 0.1, shY - 0.07, 0.11, 0.15, -0.4, 0, TAU); x.fill(); }
-    // てまえの足
-    leg(hipX + 0.03, hipY - 0.05, hindFoot(gal ? 0.46 : 0.0), 1, dark, 0.118); leg(shX - 0.02, shY - 0.08, frontFoot(gal ? 0.0 : 0.5), -1, dark, 0.11);
-    // 首・頭
-    const na = (52 - 26 * run - 86 * p.sniff + 10 * p.sit - 16 * p.bow - 44 * p.crouch + 9 * p.headA) * RAD, nx0 = shX + 0.07, ny0 = shY + 0.08, hx = nx0 + Math.cos(na) * 0.33, hy = Math.max(0.2, ny0 + Math.sin(na) * 0.33);
-    x.strokeStyle = C(coat); x.lineWidth = 0.215; seg(nx0, ny0, hx, hy);
-    x.strokeStyle = C('#1f9fa6'); x.lineWidth = 0.055; { const cx0 = lerp(nx0, hx, 0.42), cy0 = lerp(ny0, hy, 0.42), ox = -Math.sin(na) * 0.11, oy = Math.cos(na) * 0.11; seg(cx0 - ox, cy0 - oy, cx0 + ox, cy0 + oy); x.fillStyle = C('#f2c200'); circ(cx0 - ox * 1.05, cy0 - oy * 1.05, 0.03); }
-    d.head = [px + d.dir * u * hx, py - u * hy];
-    const ha = p.headA * 0.45 - p.sniff * 0.8 - p.crouch * 0.2 + p.bow * 0.15;
-    x.save(); x.translate(hx, hy); x.rotate(ha + p.tilt * 0.42 * (1 + 0.12 * Math.sin(t * 3)));
-    const ear = (col, off) => {
-      x.fillStyle = C(col); const es = p.earS;
-      if (L.ears === 'tare') { x.save(); x.translate(-0.05 + off, 0.115 + 0.02 * Math.max(0, es)); x.rotate((es >= 0 ? -0.3 * es : -0.5 * es) + 0.22 * run * Math.sin(ph * TAU * 2) - 0.5 * p.sniff); x.beginPath(); x.moveTo(-0.06, 0.02); x.quadraticCurveTo(0.09, 0.05, 0.06, -0.06); x.quadraticCurveTo(0.03, -0.27, -0.06, -0.26); x.quadraticCurveTo(-0.13, -0.2, -0.06, 0.02); x.fill(); x.restore(); }
-      else { x.save(); x.translate(-0.04 + off, 0.12); x.rotate(es >= 0 ? -0.2 * es : -1.25 * es); const h = L.ears === 'han' ? 0.17 : 0.25; x.beginPath(); x.moveTo(-0.085, 0); x.lineTo(0.075, 0.02); x.lineTo(0.01, h); x.closePath(); x.fill(); if (L.ears === 'han') { x.fillStyle = C(shade(col, -0.15)); x.beginPath(); x.moveTo(-0.03, h * 0.72); x.lineTo(0.045, h * 0.62); x.lineTo(0.11, h * 0.36); x.closePath(); x.fill(); } else { x.fillStyle = C(shade(col, 0.35)); x.beginPath(); x.moveTo(-0.035, 0.03); x.lineTo(0.035, 0.04); x.lineTo(0.008, h * 0.7); x.closePath(); x.fill(); } x.restore(); }
-    };
-    ear(far, 0.06);
-    x.fillStyle = C(coat); circ(0, 0, 0.172);
-    const muz = socks ? white : lite; x.strokeStyle = C(muz); x.lineWidth = 0.15; seg(0.11, -0.035, 0.29, -0.045);
-    const carry = G.ball.state === 'mouth' || G.ball.state === 'held';
-    if (p.mouth > 0.06 || carry) { const op = carry ? 0.55 : p.mouth; x.save(); x.translate(0.1, -0.095); x.rotate(-op * 0.5); if (op > 0.45 && !carry) { x.strokeStyle = C('#f08aa0'); x.lineWidth = 0.055; seg(0.07, 0.012, 0.165, -0.012 - 0.022 * Math.sin(t * 9)); } x.strokeStyle = C(shade(muz, -0.12)); x.lineWidth = 0.062; seg(0, 0, 0.165, 0); x.restore(); }
-    if (carry) { const r = K.BR * ppm / u; x.restore(); x.restore(); const bx = px + d.dir * u * (hx + Math.cos(ha) * 0.33 + Math.sin(ha) * 0.08), by = py - u * (hy + Math.sin(ha) * 0.33 - Math.cos(ha) * 0.1); drawBallAt(bx, by, r * u, 0); x.save(); x.translate(px, py); x.scale(d.dir * u, -u); x.lineCap = 'round'; x.save(); x.translate(hx, hy); x.rotate(ha + p.tilt * 0.42); }
-    x.fillStyle = C('#2b2523'); circ(0.372, -0.02, 0.044);
-    // 目
-    if (p.scared > 0.5) { x.fillStyle = C('#ffffff'); circ(0.075, 0.045, 0.05); x.fillStyle = C('#2b2523'); circ(0.088, 0.04, 0.027); }
-    else if (p.happy > 0.5 || d.blink < 0) { x.strokeStyle = C('#2b2523'); x.lineWidth = 0.024; x.beginPath(); x.arc(0.075, 0.03, 0.036, 0.12 * Math.PI, 0.88 * Math.PI); x.stroke(); }
-    else { x.fillStyle = C('#2b2523'); circ(0.075, 0.045, 0.032); x.fillStyle = C('#ffffff'); circ(0.086, 0.057, 0.011); }
-    ear(dark, 0);
-    x.restore(); x.restore();
-    // ふきだし・しるし
-    const hs = d.head, fs = Math.round(clamp(ppm * 0.26, 12, 18));
-    x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '800 ' + fs + 'px ' + FONT;
-    const bubble = (txt, col) => { const w = x.measureText(txt).width + 14, bx = clamp(hs[0], w / 2 + 4, W - w / 2 - 4), by = Math.max(fs, hs[1] - u * 0.5 - fs); x.fillStyle = 'rgba(255,255,255,.94)'; x.beginPath(); if (x.roundRect) x.roundRect(bx - w / 2, by - fs * 0.8, w, fs * 1.6, fs * 0.8); else x.rect(bx - w / 2, by - fs * 0.8, w, fs * 1.6); x.fill(); x.fillStyle = col || '#3a2a12'; x.fillText(txt, bx, by + 1); };
-    if (G.demoT > 0) bubble({ relax: 'リラックス', bow: 'あそぼう！', fear: 'こわい…' }[G.demo]);
-    else if (d.state === 'confused') bubble('？');
-    else if (d.state === 'sniff') bubble('クンクン');
-    else if (d.state === 'flinch') bubble('！', '#c0392b');
-    if (d.state === 'stay') { const r = fs * 0.95, cx0 = clamp(hs[0], r + 4, W - r - 4), cy0 = Math.max(r + 4, hs[1] - u * 0.5 - r); x.lineWidth = 5; x.strokeStyle = 'rgba(255,255,255,.85)'; x.beginPath(); x.arc(cx0, cy0, r, 0, TAU); x.stroke(); x.strokeStyle = '#e8590c'; x.beginPath(); x.arc(cx0, cy0, r, -Math.PI / 2, -Math.PI / 2 + TAU * clamp(d.st / d.stayH, 0, 1)); x.stroke(); x.fillStyle = '#3a2a12'; x.font = '800 ' + Math.round(fs * 0.7) + 'px ' + FONT; x.fillText('まて', cx0, cy0 + 1); }
-    if (G.act) { const el = G.t - G.act.t, k = clamp(1 - el / K.T2, 0, 1), w = Math.max(70, u * 1.5), bx = clamp(hs[0] - w / 2, 4, W - w - 4), by = Math.max(18, hs[1] - u * 0.5 - fs * 1.2); x.fillStyle = 'rgba(255,255,255,.9)'; x.fillRect(bx - 2, by - 2, w + 4, 12); x.fillStyle = el <= K.T1 ? '#2e9e44' : '#e0a400'; x.fillRect(bx, by, w * k, 8); x.fillStyle = '#fff'; x.strokeStyle = 'rgba(0,0,0,.55)'; x.lineWidth = 3; x.font = '800 ' + Math.round(fs * 0.8) + 'px ' + FONT; const s = el <= K.T1 ? 'いま、ほめどき！' : 'ほめどき（のこり）'; x.strokeText(s, bx + w / 2, by - fs * 0.6); x.fillText(s, bx + w / 2, by - fs * 0.6); }
-  }
-  function heart(px, py, s) { x.beginPath(); x.moveTo(px, py + s * 0.35); x.bezierCurveTo(px - s, py - s * 0.3, px - s * 0.45, py - s, px, py - s * 0.4); x.bezierCurveTo(px + s * 0.45, py - s, px + s, py - s * 0.3, px, py + s * 0.35); x.fill(); }
-  function star(px, py, s) { x.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? s * 0.45 : s, a = -Math.PI / 2 + i * Math.PI / 5; x.lineTo(px + Math.cos(a) * r, py + Math.sin(a) * r); } x.closePath(); x.fill(); }
-  function drawFx() {
-    for (const q of G.parts) { const k = 1 - q.t / q.life, px = sx(q.x), py = sy(q.y), s = ppm * 0.11 * (0.6 + k * 0.6); x.globalAlpha = clamp(k * 1.6, 0, 1); if (q.kind === 'heart') { x.fillStyle = C('#ff6b8b'); heart(px, py, s); } else { x.fillStyle = C('#ffd43b'); star(px, py, s * 1.1); } }
-    x.globalAlpha = 1; x.textAlign = 'center'; x.textBaseline = 'middle';
-    for (const o of G.pops) { const k = o.t / 1.5, fs = Math.round(clamp(ppm * 0.27, 13, 19)); x.font = '800 ' + fs + 'px ' + FONT; const w = x.measureText(o.txt).width, px = clamp(sx(o.x), w / 2 + 6, W - w / 2 - 6), py = Math.max(fs, sy(o.y) - k * 26); x.globalAlpha = clamp((1 - k) * 2.2, 0, 1); x.lineWidth = 4; x.strokeStyle = 'rgba(40,30,10,.75)'; x.strokeText(o.txt, px, py); x.fillStyle = o.col; x.fillText(o.txt, px, py); }
-    x.globalAlpha = 1;
-    // ねらい
-    const a = G.aim; if (a && G.ball.state === 'hand') {
-      const an = a.ang * RAD, v = a.v, vx = v * Math.cos(an), vy = v * Math.sin(an); x.fillStyle = 'rgba(255,255,255,.95)';
-      for (let i = 1; i <= 9; i++) { const tt = K.PREV * i / 9, wx = K.HX + vx * tt, wy = K.H0 + vy * tt - 0.5 * K.G * tt * tt; if (wy < 0) break; circ(sx(wx), sy(wy), 3.2 - i * 0.18); }
-      const hx0 = sx(K.HX), hy0 = sy(K.H0), ln = 26 + a.pow * 60, ex = hx0 + Math.cos(an) * ln, ey = hy0 - Math.sin(an) * ln; x.strokeStyle = '#e8590c'; x.lineWidth = 4; x.lineCap = 'round'; seg(hx0, hy0, ex, ey); x.fillStyle = '#e8590c'; x.beginPath(); x.moveTo(ex + Math.cos(an) * 9, ey - Math.sin(an) * 9); x.lineTo(ex + Math.cos(an + 2.4) * 8, ey - Math.sin(an + 2.4) * 8); x.lineTo(ex + Math.cos(an - 2.4) * 8, ey - Math.sin(an - 2.4) * 8); x.fill();
-      const s = v.toFixed(1) + ' m/秒・' + Math.round(a.ang) + '°'; x.font = '800 13px ' + FONT; x.lineWidth = 4; x.strokeStyle = 'rgba(255,255,255,.9)'; const tx = clamp(hx0 + 62, 70, W - 60), ty = Math.max(14, hy0 - ln - 6); x.strokeText(s, tx, ty); x.fillStyle = '#7a3d06'; x.fillText(s, tx, ty);
-    }
-    // 小さな地図
-    const mx0 = 14, mx1 = W - 14, my = Hh - 12, mp = wx => lerp(mx0, mx1, clamp((wx - K.XMIN) / (K.FENCE - K.XMIN), 0, 1));
-    x.fillStyle = 'rgba(255,255,255,.55)'; x.fillRect(mx0 - 6, my - 8, mx1 - mx0 + 12, 16); x.strokeStyle = 'rgba(40,60,40,.7)'; x.lineWidth = 2; seg(mx0, my, mx1, my);
-    x.font = '700 9px ' + FONT; x.fillStyle = 'rgba(40,60,40,.85)'; for (let m = 0; m <= 30; m += 10) { const px = mp(K.HX + m); x.fillRect(px - 0.5, my - 4, 1, 8); }
-    x.fillStyle = C('#2fa39a'); x.fillRect(mp(0) - 3, my - 6, 6, 12); x.fillStyle = C(LOOK.coat); x.strokeStyle = '#3a2a12'; x.lineWidth = 1.2; x.beginPath(); x.arc(mp(G.dog.x), my, 5, 0, TAU); x.fill(); x.stroke();
-    const b = G.ball; if (b.state !== 'hand') { x.fillStyle = C(BALLS[G.ballCol][0]); x.beginPath(); x.arc(mp(b.x), my - (b.state === 'fly' ? 3 : 0), 3.4, 0, TAU); x.fill(); x.stroke(); }
-    if (dogView) { x.font = '800 12px ' + FONT; x.textAlign = 'right'; x.lineWidth = 3; x.strokeStyle = 'rgba(0,0,0,.5)'; x.fillStyle = '#fff'; x.strokeText('犬の見え方（めやす）', W - 10, Hh - 30); x.fillText('犬の見え方（めやす）', W - 10, Hh - 30); }
-  }
-  function draw() {
-    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.globalAlpha = 1; drawScene(); drawPerson();
-    drawDog(); drawBall(); drawFx();
-  }
-
-  // ---------- 表示 ----------
-  const pct = v => Math.round(v * 100) + '%';
-  function ui() {
-    const st = G.st, b = G.ball, lv = G.lv;
-    const flying = b.state === 'fly' && !b.landed;
-    $('smDL').textContent = flying ? 'いまのきょり' : (b.caught && st.last !== null && b.state !== 'fly' ? 'キャッチした所' : 'とんだきょり');
-    $('smD').textContent = flying ? (b.x - K.HX).toFixed(1) + 'm' : (st.last === null ? '—' : st.last.toFixed(1) + 'm');
-    $('smDS').textContent = st.fetch || b.state !== 'hand' ? st.lastV.toFixed(1) + ' m/秒・' + Math.round(st.lastA) + '°でなげた' : 'ボールをなげてみよう';
-    $('rF').textContent = st.fetch + '回'; $('rFS').textContent = 'ナイスキャッチ ' + st.nice + '回'; $('rB').textContent = st.best > 0 ? st.best.toFixed(1) + 'm' : '—';
-    $('rP').textContent = st.praise + '回'; $('rPS').textContent = 'ぴったり ' + st.good + '回（' + K.T1 + '秒以内）';
-    let n = 0; for (const [c, id] of [['sit', 'Sit'], ['stay', 'Stay'], ['come', 'Come']]) { const v = lv[c]; if (v >= K.LDONE) n++; $('l' + id).style.width = pct(v); $('e' + id).textContent = pct(v) + (v >= K.LDONE ? ' おぼえた！' : ''); }
-    $('rL').textContent = n + '／3';
-    const m = mood(); $('mT').textContent = m[0]; $('mE').textContent = m[1]; $('mB').textContent = m[2]; $('mK').textContent = m[3];
-    $('smThrow').disabled = b.state !== 'hand';
-  }
-  function frame(ts) {
-    raf = 0; if (!running || !visible) return;
-    const real = Math.min(0.25, Math.max(0.001, (ts - last) / 1000)); last = ts; let left = Math.min(real, 1 / 20);
-    while (left > 1e-4) { const h = Math.min(left, 1 / 60); step(h); left -= h; }
-    camera(real); draw(); uiAcc += real; if (uiAcc > 0.15) { uiAcc = 0; ui(); }
-    raf = requestAnimationFrame(frame);
-  }
-  function start() { if (!raf && running && visible) { last = performance.now(); raf = requestAnimationFrame(frame); } }
-  document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) start(); });
-  if ('IntersectionObserver' in window) { let inView = true; new IntersectionObserver(es => { inView = es[0].isIntersecting; visible = inView && !document.hidden; if (visible) start(); }).observe(cv); }
-
-  // ---------- そうさ ----------
-  const pos = e => { const r = cv.getBoundingClientRect(); return [clamp(e.clientX - r.left, 0, r.width), clamp(e.clientY - r.top, 0, r.height)]; };
-  function aimFrom(dx, dy) { const len = Math.hypot(dx, dy), pow = clamp(len / (Math.min(W, Hh) * 0.6), 0, 1); return { pow, v: K.VMIN + (K.VMAX - K.VMIN) * pow, ang: clamp(Math.atan2(dy, Math.max(dx, 1e-3)) / RAD, K.AMIN, K.AMAX) }; }
-  let down = null;
-  cv.addEventListener('pointerdown', e => { const p = pos(e); down = { x: p[0], y: p[1], moved: false }; try { cv.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); });
-  cv.addEventListener('pointermove', e => {
-    if (!down) return; const p = pos(e), dx = p[0] - down.x, dy = down.y - p[1];
-    if (!down.moved && Math.hypot(dx, dy) > 9) down.moved = true;
-    if (down.moved && G.ball.state === 'hand') { G.aim = aimFrom(dx, dy); G.demoT = 0; }
-  });
-  function up(e, cancel) {
-    if (!down) return; const d0 = down; down = null; const a = G.aim; G.aim = null;
-    if (cancel) return;
-    if (d0.moved) {
-      if (G.ball.state !== 'hand') { msg('ボールがもどってきてから、なげよう。'); return; }
-      if (!a || a.pow < 0.06) { msg('もう少し長く、右ななめ上へすべらせてみよう。'); return; }
-      throwBall(a.v, a.ang); setSliders(a.v, a.ang); ui(); return;
-    }
-    const h = G.dog.head, u = ppm * K.BODY * SIZES[LOOK.size]; if (Math.hypot(d0.x - sx(G.dog.x), d0.y - (gy + cam.y - u * 0.45)) < u * 0.85 || Math.hypot(d0.x - h[0], d0.y - h[1]) < u * 0.5) { touchDog(); ui(); }
-    else if (G.ball.state === 'hand') msg('右ななめ上へ指をすべらせて、はなすと、ボールをなげられます。');
-  }
-  cv.addEventListener('pointerup', e => up(e, false)); cv.addEventListener('pointercancel', e => up(e, true));
-  cv.addEventListener('contextmenu', e => e.preventDefault());
-  cv.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('smThrow').click(); } });
-
-  const sV = $('sV'), sA = $('sA'); sV.min = K.VMIN; sV.max = K.VMAX; sA.min = K.AMIN; sA.max = K.AMAX;
-  function setSliders(v, a) { sV.value = v; sA.value = a; $('vV').textContent = (+v).toFixed(1) + ' m/秒'; $('vA').textContent = Math.round(a) + '°'; }
-  sV.addEventListener('input', () => setSliders(+sV.value, +sA.value)); sA.addEventListener('input', () => setSliders(+sV.value, +sA.value));
-  $('smThrow').addEventListener('click', () => { if (!throwBall(+sV.value, +sA.value)) msg('ボールがもどってきてから、なげよう。'); ui(); });
-  $('cSit').addEventListener('click', () => { command('sit'); ui(); }); $('cStay').addEventListener('click', () => { command('stay'); ui(); }); $('cCome').addEventListener('click', () => { command('come'); ui(); });
-  $('cPraise').addEventListener('click', () => { praise(); ui(); });
-  function setDogView(v) { dogView = !!v; for (const id of ['smDog', 'smDog2']) { const b = $(id); b.classList.toggle('on', dogView); b.setAttribute('aria-pressed', String(dogView)); } $('smDog').textContent = dogView ? '👀 人の見え方にもどす' : '🐶 犬の見え方'; $('smDog2').textContent = dogView ? '👀 人の見え方にもどす' : '🐶 犬の見え方にする';
-    msg(dogView ? '犬の見え方に近い色にしました。' + BALLS[G.ballCol][1] + 'いボールは、しばふの上で' + (G.ballCol === 'red' ? '見つけにくくなります。' : '見つけやすいままです。') + '（色の計算は、このページのめやす）' : '人の見え方にもどしました。'); if (!running) draw(); }
-  $('smDog').addEventListener('click', () => setDogView(!dogView));
-  $('smDog2').addEventListener('click', () => { setDogView(!dogView); if (dogView) $('smWrap').scrollIntoView({ block: 'center', behavior: 'smooth' }); });
-  function setBall(c) { if (!BALLS[c]) return; G.ballCol = c; document.querySelectorAll('[data-ball]').forEach(b => b.classList.toggle('on', b.dataset.ball === c)); }
-  document.querySelectorAll('[data-ball]').forEach(b => b.addEventListener('click', () => { setBall(b.dataset.ball); msg('ボールを' + BALLS[G.ballCol][1] + '色にしました。「犬の見え方」で、しばふの上での目立ち方をくらべてみよう。'); }));
-  document.querySelectorAll('[data-pose]').forEach(b => b.addEventListener('click', () => { const d = G.dog; if (BUSY[d.state] || d.state === 'come') { msg('走っているとちゅうです。もどってきてから、おしてみよう。'); return; } G.demo = b.dataset.pose; G.demoT = 3.2; d.idle = 0;
-    msg({ relax: 'リラックス：体の力がぬけて、やわらかい。しっぽは自然な高さでゆれ、口もとはゆるんでいます。', bow: 'あそぼう（プレイバウ）：前足をのばして胸を低くし、おしりを上げます。あそびにさそうときに、よく見られます。', fear: 'こわい・きんちょう：体を低くかたくして、耳を後ろへたおし、しっぽを足の間に入れます。こんなときは、さわりません。' }[G.demo]); ui(); }));
-  // 犬をつくる
-  const coatBox = $('smCoats'); for (const [nm, hex] of COATS) { const b = document.createElement('button'); b.type = 'button'; b.className = 'sw'; b.dataset.k = 'coat'; b.dataset.v = hex; b.innerHTML = '<i style="background:' + hex + '"></i>' + nm; coatBox.appendChild(b); }
-  function setLook(o) { for (const k in o) if (k in LOOK && (k === 'coat' ? COATS.some(c => c[1] === o[k]) : LABEL[k] && LABEL[k][o[k]])) LOOK[k] = o[k]; document.querySelectorAll('[data-k]').forEach(b => { const on = LOOK[b.dataset.k] === b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); if (!running) draw(); }
-  document.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => setLook({ [b.dataset.k]: b.dataset.v })));
-  const pick = a => a[Math.floor(Math.random() * a.length)];
-  document.querySelectorAll('[data-pre]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.pre; setLook(k === 'rand' ? { size: pick(['s', 'm', 'l']), ears: pick(['tachi', 'tare', 'han']), tail: pick(['maki', 'sugu', 'fusa']), coat: pick(COATS)[1], pat: pick(['none', 'socks', 'buchi']) } : PRESET[k]); msg('犬の見た目を変えました：' + lookText() + '。'); }));
-  const lookText = () => LABEL.size[LOOK.size] + '・' + LABEL.ears[LOOK.ears] + '・' + LABEL.tail[LOOK.tail] + '・' + COATS.find(c => c[1] === LOOK.coat)[0] + '色';
-  // 音の高さ
-  const hzOf = v => HZ[0] * Math.pow(HZ[1] / HZ[0], v / 1000), hzRound = hz => hz < 1000 ? Math.round(hz) : Math.round(hz / 100) * 100;
-  function hzUi() { const hz = hzRound(hzOf(+$('sHz').value)), h = hear(hz); $('vHz').textContent = hz.toLocaleString('ja-JP') + ' Hz'; const a = $('hH'), b = $('hD'); a.textContent = '人：' + (h.human ? '聞こえる' : '聞こえない'); a.className = h.human ? 'y' : ''; b.textContent = '犬：' + (h.dog ? '聞こえる' : '聞こえない'); b.className = h.dog ? 'y' : ''; return hz; }
-  $('sHz').addEventListener('input', hzUi);
-
-  // ---------- シェア ----------
-  const shareText = () => { const st = G.st, lv = G.lv; return '犬と' + st.fetch + '回ボールあそび' + (st.best > 0 ? '・いちばん遠くは' + st.best.toFixed(1) + 'm' : '') + '。おぼえた度：おすわり' + pct(lv.sit) + '・まて' + pct(lv.stay) + '・おいで' + pct(lv.come) + '（' + lookText() + 'の犬）｜犬とあそぼうシミュレーター'; };
-  function flashMsg(s) { const b = $('copyBtn'), o = b.textContent; b.textContent = s; setTimeout(() => b.textContent = o, 1600); }
-  $('shareBtn').addEventListener('click', () => { const u = location.origin + location.pathname; window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText() + '\n') + '&url=' + encodeURIComponent(u) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'); });
-  $('copyBtn').addEventListener('click', async () => { try { await navigator.clipboard.writeText(shareText() + '\n' + location.origin + location.pathname); flashMsg('コピーしました'); } catch (e) { flashMsg('コピーできませんでした'); } });
-
-  let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { size(); camera(); draw(); }, 120); });
-  reset(); size(); camera(); setSliders(K.V0, K.A0); setLook({}); setBall('red'); hzUi(); ui(); draw(); start();
-
-  // ---------- テスト用 ----------
-  const r4 = v => v === null || v === undefined ? null : +(+v).toFixed(4);
-  function runFor(sec) { const n = Math.round((sec || 0) * 60); for (let i = 0; i < n; i++) step(1 / 60); camera(); ui(); draw(); }
-  window.__t = {
-    K, S,
-    range: (v, deg) => r4(rangeOf(v, deg)), praiseQ: d => r4(praiseQ(d)), gain: d => r4(gainOf(d)), obeyP: L => r4(obeyP(L)), hold: L => r4(holdOf(L)),
-    hear: hz => hear(hz), dogRGB: (r, g, b) => dogRGB(r, g, b), color: hex => C(hex),
-    seed(s) { reset(s); setSliders(K.V0, K.A0); camera(); ui(); draw(); return this.s; },
-    pause(v) { running = !v; if (running) start(); return running; },
-    run(sec) { runFor(sec); return this.s; },
-    throw(v, deg) { const ok = throwBall(v === undefined ? K.V0 : v, deg === undefined ? K.A0 : deg); if (ok) setSliders(G.st.lastV, G.st.lastA); ui(); return ok ? r4(rangeOf(G.st.lastV, G.st.lastA)) : false; },
-    fetch(v, deg) { const r = this.throw(v, deg); let i = 0; while ((G.ball.state !== 'hand' || G.dog.state !== 'ready') && i++ < 3600) step(1 / 60); camera(); ui(); draw(); return { range: r, land: r4(G.ball.land), caught: !!G.ball.caught, sec: r4(i / 60), fetch: G.st.fetch }; },
-    cmd(c) { const r = command(c); ui(); return r; },
-    praise() { const g = praise(); ui(); return r4(g); },
-    train(c, delay, n) { const out = []; for (let k = 0; k < (n || 1); k++) { let i = 0; while (G.dog.state !== 'ready' && G.dog.state !== 'sniff' && i++ < 3600) step(1 / 60); if (c === 'come') { i = 0; G.dog.idle = K.IDLE + 1; while (G.dog.state !== 'sniff' && i++ < 3600) step(1 / 60); } const r = command(c); i = 0; while (!G.act && r === 'ok' && i++ < 1800) step(1 / 60); let g = 0; if (G.act) { runFor(delay || 0); g = praise(); } else runFor(2); out.push([r, r4(g), r4(G.lv[c])]); } ui(); draw(); return out; },
-    touch() { const r = touchDog(); ui(); return r; },
-    pose(nm) { G.demo = nm; G.demoT = 3.2; runFor(0.8); return mood(); },
-    set(o) { o = o || {}; setLook(o); if (o.ball) setBall(o.ball); if (o.dogView !== undefined) setDogView(o.dogView); if (o.lv) Object.assign(G.lv, o.lv); ui(); draw(); return this.s; },
-    hz(v) { $('sHz').value = v; return hzUi(); },
-    get s() { const d = G.dog, b = G.ball, st = G.st; return { t: r4(G.t), dog: { state: d.state, x: r4(d.x), v: r4(d.v), dir: d.dir, sit: r4(d.pose.sit), earS: r4(d.pose.earS), tailH: r4(d.pose.tailH), bow: r4(d.pose.bow) }, ball: { state: b.state, x: r4(b.x), y: r4(b.y), land: r4(b.land), caught: !!b.caught }, lv: { sit: r4(G.lv.sit), stay: r4(G.lv.stay), come: r4(G.lv.come) }, act: G.act ? { cmd: G.act.cmd, age: r4(G.t - G.act.t) } : null,
-      stats: { fetch: st.fetch, best: r4(st.best), nice: st.nice, praise: st.praise, good: st.good, last: r4(st.last), tries: Object.assign({}, st.tries), lastGain: r4(st.lastGain), lastDelay: r4(st.lastDelay), flinch: st.flinch, pet: st.pet },
-      look: Object.assign({}, LOOK), ballCol: G.ballCol, dogView, mood: mood(), cam: { x: r4(cam.x), y: r4(cam.y) }, w: W, h: Hh, ppm: r4(ppm), viewW: r4(viewW), running, hud: $('smD').textContent, msg: msgText, share: shareText() }; },
-  };
-})();
-</script>
+<script type="module" src="ui.js?v=dfaa11f8"></script>
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'inu-to-asobu', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
