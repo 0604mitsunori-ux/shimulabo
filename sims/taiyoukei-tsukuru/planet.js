@@ -1,15 +1,15 @@
 // 惑星・星・彗星・道すじ・宇宙の背景（表面のもようは、ぜんぶその場で計算してかく）
 import { THREE, V3, rng, lin } from '../../assets/cine/core.js';
 import { rockGeo } from '../../assets/cine/nature.js';
-let N3 = null; const n3 = () => { if (N3) return N3; const n = 64, d = new Uint8Array(n * n * n * 4), r = rng(77); for (let i = 0; i < d.length; i++) d[i] = r() * 256; const t = new THREE.Data3DTexture(d, n, n, n); t.format = THREE.RGBAFormat; t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping; t.unpackAlignment = 1; t.needsUpdate = true; return N3 = t; };
-const NG = `precision highp sampler3D;uniform sampler3D n3;
+let N3 = null; export const n3 = () => { if (N3) return N3; const n = 64, d = new Uint8Array(n * n * n * 4), r = rng(77); for (let i = 0; i < d.length; i++) d[i] = r() * 256; const t = new THREE.Data3DTexture(d, n, n, n); t.format = THREE.RGBAFormat; t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping; t.unpackAlignment = 1; t.needsUpdate = true; return N3 = t; };
+export const NG = `precision highp sampler3D;uniform sampler3D n3;
 vec4 N(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return texture(n3,(i+f+.5)/64.);}
 float fb(vec3 p){float a=.5,s=0.;for(int i=0;i<OC;i++){s+=a*N(p).x;p=p*2.03+vec3(17.1,3.7,9.2);a*=.5;}return s/(1.-a*2.+1e-4)*1.;}
 float rg(vec3 p){float a=.5,s=0.;for(int i=0;i<OC-1;i++){float v=1.-abs(N(p).y*2.-1.);s+=a*v*v;p=p*2.1+vec3(5.3,11.9,2.1);a*=.5;}return s;}
 vec3 hh(vec3 p){return texture(n3,(floor(p)+.5)/64.).xyz;}
 vec3 cr(vec3 p){vec3 i=floor(p),f=p-i;float h=0.,m=9.,r=0.;for(int k=0;k<8;k++){vec3 g=vec3(k&1,(k>>1)&1,k>>2)-step(f,vec3(.5));vec3 q=hh(i+g),c=g+.25+.5*q-f;float R=.12+.30*q.y*q.y,d=length(c)/R;if(d<1.6){float b=d<1.?-.85*(1.-d*d*d*d):0.;b+=.45*exp(-pow((d-1.)*5.,2.));if(d<.18)b+=.25*(1.-d/.18);h+=b*R*2.2;r=max(r,(1.-smoothstep(1.,1.6,d))*step(.75,q.z));}m=min(m,d);}return vec3(h,m,r);}
 `;
-const VSH = 'varying vec3 vP,vN,vW;void main(){vP=position;vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}';
+export const VSH = 'varying vec3 vP,vN,vW;void main(){vP=position;vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}';
 const RING = `float ring(float r){if(r<1.24||r>2.30)return 0.;float a=N(vec3(r*42.,3.5,7.5)).x*.55+N(vec3(r*110.,9.5,1.5)).y*.45;float d=smoothstep(1.24,1.30,r)*.22*step(r,1.52);d=max(d,smoothstep(1.515,1.54,r)*(1.-smoothstep(1.935,1.95,r))*(.72+.28*a));d=max(d,smoothstep(2.02,2.04,r)*(1.-smoothstep(2.24,2.27,r))*(.50+.22*a));d*=mix(.62,1.,a);d*=1.-.8*smoothstep(.008,.003,abs(r-2.185));return clamp(d,0.,1.);}`;
 export class Planet {
   constructor(scene, seed = 1, big = 1) {
