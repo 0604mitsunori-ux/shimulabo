@@ -1,0 +1,43 @@
+# -*- coding: utf-8 -*-
+"""地震のゆれシミュレーター：平らな絵を、正面のかべを外した3Dの部屋と、地面ごとゆれる街の模型に作りなおし（ゆれ・家具・建物の計算と記事は元のまま）。 python3 scripts/renew_jishin_yure_shindo.py"""
+import io, os, re
+from _kit_page import ROOT, btn, group
+from _renew3d import swap
+TH = dict(ac="#0f766e", a1="#2dd4bf", a2="#0f766e", bg="radial-gradient(circle at 50% 40%,#34435c 0,#1b2433 55%,#0c1119 100%)", pn="rgba(13,20,32,.66)", tn="#fff", sb="#bfe3ea")
+ST = ";".join(f"--{k}:{v}" for k, v in TH.items())
+slot = lambda m, a: f'<div class="kx cx-slot" data-m="{m}" style="{ST}" role="img" aria-label="{a}"></div>'
+OLD = io.open(os.path.join(ROOT, "_analysis", "simcheck", "renew3d", "jishin-yure-shindo.old.html"), encoding="utf-8").read()
+g1 = lambda p: re.search(p, OLD, re.S).group(0)
+WARN = g1(r'<div id="jyWarn">.*?</div></div>')
+CTRL = g1(r'    <div class="jy-ctrl">.*?\n    </div>\n')
+FIX = g1(r'<label class="jy-sw"><input type="checkbox" id="jyFix">.*?</label>'); CALM = g1(r'<label class="jy-sw"><input type="checkbox" id="jyCalm">.*?</label>')
+swap(dict(slug="jishin-yure-shindo", script="renew_jishin_yure_shindo.py", id="jy3", wait="部屋をじゅんびしています", theme=TH,
+    aria="正面のかべを外した3Dの部屋。震度に合わせて、つり下げ照明がゆれ、食器や本が落ち、家具が動いたりたおれたりする。人はテーブルの下にかくれる",
+    hud=[("震度", "5強"), ("落ちた食器・本", "0／14"), ("たおれた家具", "0／7")],
+    act=WARN + '<div class="jy-bt" data-on="main"><button type="button" class="kx-bt sub" id="jyReset">↩ もとの部屋</button><button type="button" class="kx-bt" id="jyPlay">▶ ゆらす</button></div>',
+    rows='<canvas id="jyStrip" aria-label="地震計の記録（加速度）"></canvas><div class="jy-rw">' + btn("kAuto", "▶ 通しで見る", True) + group("cam", "見る所", [("all", "部屋ぜんぶ"), ("cab", "食器だな"), ("shelf", "本だな"), ("under", "机の下から")]) + '</div>',
+    canvas=r'<div id="jyWrap">.*?</div></div>\s*</div>',
+    cut=[("  // ---------- 部屋の絵（メートル単位・上がプラス） ----------", "    // 下の地震計\n", """  const rc = $('jyStrip');
+  function drawRoom() {   // 3Dの画面のすぐ下の、細い地震計
+    const [W, H, c] = fit(rc), Gm = { small: W < 520, yEnd: -1 }, g = st.run || st.t > 0 ? ground(st.t) : { a: 0, x: 0 };
+"""),
+         ("    const sky = c.createLinearGradient(0, 0, 0, gy);", "    // 共振のグラフ", ""),
+         ],
+    rep=[("chH = Math.round(H * (small ? .34 : .36)), gy = H - chH - (small ? 46 : 44), X0 = bA / (bW * bW);", "chH = H;"), ("const VIS = { jyRoom: true,", "const VIS = { jyStrip: true,"), ("if (force || VIS.jyRoom) drawRoom();", "if (force || VIS.jyStrip) drawRoom();"),
+         ("    if (st.bPlay && VIS.jyBld) bStep(dt);", "    if (st.bPlay && (VIS.jyBld || g.see === 'bld')) bStep(dt);"),
+         ("it.st = 1; it.wx = p[0]; it.wy = p[1];", "it.st = 1; it.t0 = st.t; it.p0 = [p[0], p[1], h.th]; it.wx = p[0]; it.wy = p[1];"), ("    it.vr = (it.kind === 'tv'", "    it.v0 = it.vx;\n    it.vr = (it.kind === 'tv'"), ("if (it.kind === 'dish') it.broken = true;", "if (it.kind === 'dish') { it.broken = true; it.tb = st.t; }")],
+    at="  window.__t = {",
+    api="""  Object.defineProperties(g, Object.getOwnPropertyDescriptors({ st, SH, RW, RH, G, T_PRE, T_FULL, T_DEC, T_STOP, T_END, BS, get B() { return B; }, get FUR() { return FUR; }, get ORN() { return ORN; }, get ITEMS() { return ITEMS; }, get DUST() { return DUST; }, get SHARDS() { return SHARDS; }, get lamp() { return lamp; }, get pic() { return pic; }, get wire() { return wire; }, get cur() { return cur; }, get person() { return person; }, get glass() { return glass; }, get door() { return door; }, get tv() { return tv; }, get tvb() { return tvb; }, get GA() { return GA; }, get GW() { return GW; }, get bXg() { return bXg; }, get bA() { return bA; }, get bW() { return bW; }, ground, env, hostPt, itemLx, res, dangers, start, stop, reset, advance, bStep, setT, setBT, bGround, lpClass, TRf, fmtT, fmtCm, fmtGal, shareText, touch() { lastKey = lastB = ''; } }));""",
+    text=[(g1(r'<canvas id="jyBld".*?</canvas>'), slot("bld", "高さのちがう5つの建物がならぶ街の模型。地面のゆれの周期によって、ちがう建物が大きくゆれる") + '\n    ' + g1(r'<canvas id="jyBld".*?</canvas>').replace("高さのちがう5つの建物が、地面のゆれの周期によってちがうゆれ方をするようす", "建物のゆれやすい周期と、地面の何倍ゆれるかのグラフ")),
+          (CTRL, '    <div class="jy-ctrl">\n      ' + FIX + '\n      ' + CALM + '\n    </div>\n'),
+          ("<li>家具どうしがぶつかる動きや、", "<li>3Dの部屋は、家具の位置・かたむき・落ちる物・照明のゆれが計算の結果です。おくゆき方向の置き場所、落ちた本や食器の破片のちらばり方、部屋や家具の見た目は、しくみを伝えるための絵です。食器は8組、本は5列を、それぞれ1つと数えています。</li>\n<li>家具どうしがぶつかる動きや、")],
+    css="""#jy3{margin:0;position:relative}.cx-slot{position:relative;height:min(72vh,620px);padding:0!important;margin:0 0 8px;border-radius:18px;overflow:hidden;background:#1b2433}.cx-ph{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;display:block}
+.cx-slot>#view3d.kx-st:not(.og){position:absolute;inset:0;height:100%;width:100%;min-height:0;margin:0;box-shadow:none}#view3d .cine-cv:focus-visible{box-shadow:inset 0 0 0 3px #2dd4bf}
+#view3d .cine-zoom{display:none}#view3d .kx-ic{right:14px;top:14px}#view3d #kHud b{font-size:20px}#view3d #kHud div:first-child b.sh{display:inline-block;border-radius:8px;padding:0 10px}
+.jy-bt{display:flex;gap:10px;align-items:center}.jy-kk{position:absolute;left:12px;top:86px;z-index:4;background:rgba(13,20,32,.62);color:#dbeafe;font-size:12px;font-weight:700;padding:.25em .8em;border-radius:999px;pointer-events:none}.jy-kk[hidden]{display:none}#view3d .jy-bt .kx-bt{flex:0 0 auto}#kAct [hidden]{display:none!important}#jyWarn:not([hidden])+.jy-bt{display:none}#jyPlay{min-width:200px;font-size:16.5px;line-height:1.25}#jyReset{min-height:46px;font-size:13.5px;padding:4px 16px;white-space:nowrap}#view3d[data-auto="1"] #kAct{display:none}#view3d[data-auto="1"] #kPop{bottom:22px}
+#jyWarn{position:static;background:none;padding:0}#jyWarn div{background:rgba(255,255,255,.96);box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:480px;font-size:13.5px;padding:10px 16px 12px}#jyWarn b{display:inline;margin-right:8px}
+#jyStrip{display:block;width:100%;height:74px;border-radius:12px;background:#0f172a}#jyBld{aspect-ratio:16/5.4!important;background:#0f172a!important}
+.jy-rw{display:flex;gap:10px;align-items:center;margin:10px 0 8px;flex-wrap:wrap}.jy-rw .kx-bt{background:#fff;color:#0f766e;border:1.5px solid #5eead4;box-shadow:none;min-height:46px;font-size:14px;flex:0 0 auto}#jy3 .kx-gp button{min-height:46px}.jy-chips#jyShindo button{min-width:52px}
+.jy-say span{background:#fff!important;color:#0f172a!important;font-weight:900!important;font-size:14px!important;text-shadow:none!important;padding:.35em .9em!important;border-radius:14px!important}.jy-mk span{position:relative;display:block;width:28px;height:28px;padding:0!important;border-radius:50%!important;background:#e11d48!important;color:#fff!important;font-size:15px!important;font-weight:900!important;line-height:28px!important;text-align:center;text-shadow:none!important;box-shadow:0 0 0 4px rgba(225,29,72,.35),0 0 22px 6px rgba(225,29,72,.65)}.jy-mk.ok span{background:#16a34a!important;box-shadow:0 0 0 4px rgba(22,163,74,.35),0 0 22px 6px rgba(22,163,74,.65)}
+.jy-am span{font-size:12px!important}.jy-ra span{font-size:14.5px!important;font-weight:900!important;background:rgba(255,255,255,.94)!important;color:#0f172a!important;text-shadow:none!important;padding:.2em .7em!important;border-radius:999px!important}.jy-ra.hot span{background:#e11d48!important;color:#fff!important}.jy-nm span{font-size:12.5px!important;font-weight:800!important;background:rgba(10,16,28,.72)!important;line-height:1.35!important;text-align:center;padding:.3em .7em!important;border-radius:10px!important}.jy-nm i{display:block;font-style:normal;font-size:11px;color:#bfe3ea}
+@media (max-width:640px){.cx-slot{height:min(52vh,405px);margin-left:-14px;margin-right:-14px;border-radius:14px}#view3d #kHud{left:8px;top:8px;padding:5px 2px 6px;border-radius:13px}#view3d #kHud div{padding:0 9px;min-width:0}#view3d #kHud small{font-size:10.5px}#view3d #kHud b{font-size:14.5px}#view3d .kx-ic{right:8px;top:64px;flex-direction:column}#jyPlay{min-width:150px;min-height:50px;font-size:14.5px;padding:6px 12px}#jyReset{font-size:12.5px;padding:4px 12px}.jy-rw{gap:7px}.jy-rw .kx-bt{width:100%}#jy3 .kx-gp{width:100%;flex-wrap:nowrap;gap:5px}#jy3 .kx-gp small{display:none}#jy3 .kx-gp button{flex:1;padding:4px 2px;font-size:12.5px}#view3d #kPop{bottom:14px}#view3d #kPop b{font-size:16px}#view3d #kPop span{font-size:12.5px}#jyWarn div{max-width:340px;font-size:13px;padding:8px 10px 10px}#jyWarn button{padding:10px 13px;font-size:13.5px}#jyStrip{height:60px}#jyBld{aspect-ratio:16/10!important}.jy-ra span{font-size:12px!important}.jy-nm span{font-size:10.5px!important;padding:.25em .45em!important}.jy-nm i{font-size:10px}.jy-say span{font-size:12.5px!important}.jy-mk span{width:24px;height:24px;line-height:24px!important;font-size:13px!important}}"""))
