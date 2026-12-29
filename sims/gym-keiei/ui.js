@@ -62,7 +62,7 @@ const plates = () => P.TABS.map(([k, t, s]) => `<button role="tab" class="pl p_$
 /* ── 画面を出す ── */
 function draw(top) {
   const dk = $('#dk'), g = $('#g'), sc0 = g.dataset.scr; g.dataset.scr = U.scr; if (sc0 !== U.scr) safe(); g.dataset.tab = U.scr === 'game' ? U.tab : ''; notice(); clearTimeout(U.lt); U.lt = setTimeout(look, 30); $('#snd').textContent = sfx.on ? '音あり' : '音なし';
-  if (U.scr === 'title') { drawTitle(dk); return con(); } if (U.scr === 'setup') { drawSetup(dk, top); return con(); } if (U.scr === 'over') { drawOver(dk); return con(); }
+  if (U.scr === 'title') { drawTitle(dk); return con(); } if (U.scr === 'setup') { drawSetup(dk, top); return con(); } if (U.scr === 'over') { drawOver(dk); return con(); } U.rc = 0;
   $('#plate').innerHTML = `${dateOf(S.m)}<small>${S.m >= 12 ? `${Math.floor(S.m / 12) + 1}年目` : `${S.m + 1}か月目`}<em>・${esc(short(S.mk.name))}</em></small>`;
   if (!$('.hd', dk)) dk.innerHTML = `<nav class="plates pc" role="tablist" aria-label="ジムの仕事"></nav><div class="cb"><i class="clip" aria-hidden="true"></i><header class="hd"></header><div class="sbh"></div><div class="pg"></div></div>`;
   const ad = advise(S); badT = {}; for (const [k, , to] of ad) if (k === 'bad' || (k === 'good' && S.cand.length && to === 'hito')) badT[to] = 1;
@@ -109,15 +109,15 @@ function events() {
 
 /* ── ひと月を、すすめる ── */
 async function month(n) {
-  if (U.busy || !S || S.over) return; if (S.ev.some(e => !e.sel)) return events(); U.busy = 1; hurry = stopQ = 0; U.vend = U.fire = U.ys = null; $('#say').replaceChildren(); const from = S.cash, L = [], n0c = S.mem.length; let why = ''; sfx.play('start');
+  if (U.busy || !S || S.over) return; if (S.ev.some(e => !e.sel)) return events(); if (U.rc || $('#ov .yr,#ov .hei')) return nextCard(); U.busy = 1; hurry = stopQ = 0; U.vend = U.fire = U.ys = null; $('#say').replaceChildren(); const from = S.cash, L = [], n0c = S.mem.length; let why = ''; sfx.play('start');
   if (narrow()) scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); $('#g').classList.add('sweeping'); con();
   while (L.length < n) {
     const c0 = S.cash, R = G.step(S); if (!R) break; L.push(R); if (S.over || R.mo === 3) break;
     if (n > 1) { if (S.cash < 0 && c0 >= 0) { why = '通帳が0円を下回ったので、止まりました。'; break; } if (S.ev.length) { why = '出来事があったので、止まりました。'; break; } if (S.cand.length) { why = '働きたい人が来たので、止まりました。'; break; } if (R.gone.length) { why = '働く人がやめたので、止まりました。'; break; } if (S.own.hp < 25) { why = 'あなたの体力が少なくなったので、止まりました。'; break; } if (S.gym.brk > 1) { why = 'こわれたマシンがふえたので、止まりました。'; break; } }
   }
   U.from = from; save(); const f0 = factOf(L[0].m, null, U.seenF); if (f0) U.seenF[f0.k] = 1; $('#hg').classList.add('off'); safe();
-  await play(S, L, { stage, sfx, fact: f0, fast: () => U.fast, calm: calm(), hurry: () => hurry, stop: () => stopQ, tap: () => { hurry = 0; }, X: X3(), gymState, barState, notes: notes(L, why), n0: n0c, from, first: S.hist.length <= 3, narrow: narrow() });
-  U.busy = 0; U.rc = 1; U.lk = performance.now(); $('#g').classList.remove('sweeping'); $('#hg').classList.remove('off'); hgKey = ''; notice(); con(); after(L);
+  try { await play(S, L, { stage, sfx, fact: f0, fast: () => U.fast, calm: calm(), hurry: () => hurry, stop: () => stopQ, tap: () => { hurry = 0; }, X: X3(), gymState, barState, notes: notes(L, why), n0: n0c, from, first: S.hist.length <= 3, narrow: narrow() }); } catch (e) { console.error(e); }
+  U.busy = 0; U.rc = 1; U.lk = performance.now(); $('#g').classList.remove('sweeping'); $('#hg').classList.remove('off'); hgKey = ''; notice(); con(); after(L); if (!$('.mrc')) nextCard();
 }
 /* 今月のこと */
 function notes(L, why) {
@@ -180,7 +180,7 @@ const A = {
   set(k, v) { const s = U.set; s[k] = v; if (k === 'loc') mkSet(s); draw(); if (k !== 'who') sfx.play('pin'); }, keep(k) { const s = U.set, i = s.keep.indexOf(k); if (i >= 0) s.keep = s.keep.filter(x => x !== k); else s.keep = [...s.keep, k].slice(-2); sfx.play(i >= 0 ? 'tap' : 'plate'); draw(); },
   back() { const s = U.set; if (s.step) { s.step--; draw(1); } else { U.scr = 'title'; $('#dk').innerHTML = ''; draw(1); } }, fwd() { const s = U.set; if (s.step === 4 && NU.nameNg(s.mk, s.name || s.autoName).length) return; if (s.step === 1 && !s.row) return; if (s.step === 3 && s.keep.length < 2) return say('引きつぐ物は、2つ。', 'r'); s.step++; draw(1); sfx.play('paper'); }, step2(i) { const s = U.set; if (+i < 2 || s.row) { s.step = +i; draw(1); } },
   open0() { sfx.play('start'); start(SU.setupCfg(U.set)); }, again() { const c = S.cfg, nm = G.nm(S); U.set = newSet(); U.wi = null; Object.assign(U.set, { row: rowOf(c.code), loc: c.loc, size: c.size, who: c.who, keep: [...(c.keep || ['meibo', 'sensei'])], name: nm, step: 2 }); U.scr = 'setup'; S = null; hgKey = ''; $('#dk').innerHTML = ''; mkSet(U.set); draw(1); scrollTo(0, 0); },
-  tab(k) { closeDlg(); U.tab = k; reset(); if (k !== 'machi') U.riv = null; sfx.play('plate'); draw('tab'); }, sub(k) { U.sub[U.tab] = k; reset(); draw('tab'); }, go(t, k, sel) { closeDlg(); U.tab = t; if (typeof k === 'string' && k) U.sub[t] = k; reset(); const at = typeof sel === 'string' && sel[0] === '@'; const ms = typeof sel === 'string' && !at && t === 'net' && !!D.MEAS[sel]; if (ms) U.open = sel; draw('tab'); if (at) { const q = `.pg [data-a="${sel.slice(1)}"]`; goTo(q, 'center'); setTimeout(() => $(q)?.classList.add('look'), 420); } else if (ms) goTo('.ms.op', 'start'); else if (typeof sel === 'string') goTo('#' + sel, 'start'); }, judge() { ov(P.judgeDlg(S, judgeNow())); },
+  tab(k) { if (U.rc) { U.tab = k; return nextCard(); } closeDlg(); U.tab = k; reset(); if (k !== 'machi') U.riv = null; sfx.play('plate'); draw('tab'); }, sub(k) { if (U.rc) return nextCard(); U.sub[U.tab] = k; reset(); draw('tab'); }, go(t, k, sel) { closeDlg(); U.tab = t; if (typeof k === 'string' && k) U.sub[t] = k; reset(); if (U.rc) return nextCard(); const at = typeof sel === 'string' && sel[0] === '@'; const ms = typeof sel === 'string' && !at && t === 'net' && !!D.MEAS[sel]; if (ms) U.open = sel; draw('tab'); if (at) { const q = `.pg [data-a="${sel.slice(1)}"]`; goTo(q, 'center'); setTimeout(() => $(q)?.classList.add('look'), 420); } else if (ms) goTo('.ms.op', 'start'); else if (typeof sel === 'string') goTo('#' + sel, 'start'); }, judge() { ov(P.judgeDlg(S, judgeNow())); },
   /* 「もし、今日ぜんいん来たら」 */
   zenin() { gymState(X3(), { flags: { zenin: true } }); show('gym', 'all'); sfx.play('steps'); ov(P.zeninDlg(S, G.zenin(S))); }, ys(k) { U.ys = U.ys === k ? null : k; draw(); if (U.ys) goTo('#ysb'); },
   open(k) { if (U.tab !== 'net' || U.sub.net !== 'shikake') return A.go('net', 'shikake', k); U.open = U.open === k ? null : k; U.vend = null; U.redo = 0; draw(); }, redo() { U.redo = 1; draw(); }, fast() { U.fast = U.fast ? 0 : 1; const b = $('[data-a="fast"]'); if (b) b.setAttribute('aria-pressed', !!U.fast); if (U.fast) hurry = 1; },
