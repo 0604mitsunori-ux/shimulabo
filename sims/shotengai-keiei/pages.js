@@ -1,0 +1,35 @@
+// 回覧板の紙：頭（ハンコの表と、足あと）・見出しの紙・「いま」のページ
+import * as D from './data.js'; import * as G from './engine.js'; import { esc, n0, man, pct, cl, sec, h3, seg, subs, PT, HAN, FT, ftc, LB, adr, kn, sei, ymN, dateOf, mixBar, walkChart, lineChart, spark, ownerFace, lotFace, RED, SKY } from './u.js';
+import { limit, meeting, advise, running, ftL } from './advise.js'; import { flowNow, nmOf } from './scene.js'; import { visitPage, tunaPage } from './visit.js'; import { factCard, whyFact } from './u2.js'; import { yaruPage } from './plan.js'; import { kyoTehon } from './tehon.js'; import { miruPage } from './net-ui.js'; import { kanePage } from './money.js'; import { souPage } from './vote.js';
+export const TABS = [['ima', 'いま'], ['tuna', 'つなぐ'], ['yaru', 'やること'], ['miru', '見つけてもらう'], ['kane', '通帳'], ['sou', '総会']];
+/* 見出しの紙につく、小さな印 */
+export function badges(S) { const q = limit(S), b = {}; if (S.cands.length) b.tuna = S.cands.length; if (q.w === 'cash' && q.n <= 6 || S.cash < 0) b.kane = '！'; if (q.M.pass && q.M.mon <= 4) b.sou = '！'; if (S.roof.st === 'old' && S.roof.wear > 82) b.kane = '！'; return b; }
+/* ハンコの表：通りの40か所。味方になると、押される */
+export function stamps(S, nw = {}) { return `<div class="inb" role="img" aria-label="味方 ${G.allies(S).length}人">${S.lots.map(l => { const own = l.me || l.home, al = l.p && l.tr >= 60 && !own, t = l.p ? `${adr(l.id)} ${esc(l.p.n)}さん（${kn(l.k)}）|${own ? 'あなた' : '信頼 ' + Math.round(l.tr)}` : `${adr(l.id)}|${l.st === 'gone' ? '空き地' : l.st === 'hiro' ? '広場' : l.st === 'ie' ? '家' : '―'}`; return `<button class="cl${l.st === 'open' ? ' o' : ''}${l.p ? '' : ' z'}" data-a="lot|${l.id}" data-tip="${t}" tabindex="-1">${own ? '<i class="ji">自</i>' : al ? HAN(sei(l.p), nw[l.id] ? 'pon' : '') : l.p ? `<i class="lv" style="--w:${cl(l.tr / 60 * 100, 4, 96)}%"></i>` : ''}</button>`; }).join('')}</div>`; }
+export function header(S, U) {
+  const mx = Math.max(S.ft, U.ft0 || S.ft), al = G.allies(S).length;
+  return `<div class="kr0"><span class="kr" aria-hidden="true">回覧</span><div class="kn0"><b>${esc(nmOf(S))}</b><small>味方 <strong>${al}</strong>人。60をこえると、ハンコを押してくれます</small></div><div class="ftb"><small>今月、歩ける</small>${FT(S.ft, mx)}<b>${ftL(S.ft)}</b></div></div>${stamps(S, U.nh)}`;
+}
+export function page(S, U) {
+  if (U.id != null) return `<p class="bk"><button class="lk" data-a="lot|x">← 回覧板にもどる</button></p>${visitPage(S, U)}`;
+  return { ima, tuna: tunaPage, yaru: yaruPage, miru: miruPage, kane: kanePage, sou: souPage }[U.tab](S, U);
+}
+/* 総会の票の帯 */
+export function voteBar(M, o = {}) { const t = Math.max(1, M.all), w = n => `flex:${n / t}`; return `<div class="vb${o.c ? ' ' + o.c : ''}"><div class="vbr" role="img" aria-label="解散に賛成${M.yes}人、まよっている${M.may}人、つづけたい${M.no}人。決まるのは${M.need}人から">${M.yes ? `<i class="y" style="${w(M.yes)}">${M.yes}</i>` : ''}${M.may ? `<i class="m" style="${w(M.may)}">${M.may}</i>` : ''}${M.no ? `<i class="n" style="${w(M.no)}">${M.no}</i>` : ''}<u style="left:${M.need / t * 100}%"><s>3分の2</s></u></div><ul class="lg"><li><i class="y"></i>解散でいい <b>${M.yes}人</b></li><li><i class="m"></i>まよっている <b>${M.may}人</b></li><li><i class="n"></i>つづけたい <b>${M.no}人</b></li></ul></div>`; }
+const GO = { kane: ['kane'], sou: ['sou'], lot: null, ima: ['ima'], tuna: ['tuna'], yaru: ['yaru'], miru: ['miru'] };
+const adv1 = ([c, t, to, s]) => `<li><button class="ad ${c}" data-a="${to === 'lot' ? `lot|${s}` : `go|${GO[to]?.[0] || to}|${s || ''}`}"><span>${esc(t)}</span><i aria-hidden="true">→</i></button></li>`;
+/* いちばん引き返す所 */
+export function turnAt(W) { const a = W.turn.map(Math.abs); let b = 0; for (let i = 1; i < 20; i++) if (a[i] > a[b]) b = i; return { x: b, n: a[b], all: a.reduce((p, q) => p + q, 0) }; }
+function ima(S, U) {
+  const M = meeting(S), A = advise(S), R = running(S), W = flowNow(S), H = S.hist, L = S.last, t = turnAt(W), Q = G.soroi(S), hp = S.own.hp, num = (n, v, u, k, c, a) => `<button class="nm1" data-a="${a}"><small>${n}</small><b>${v}<i>${u}</i></b>${H.length > 1 ? spark(H.map(h => h[k]), { c }) : ''}</button>`; let h = '';
+  if (M.mon <= 13) h += `<section class="sc kai${M.pass ? ' ng' : ''}"><h2><span>${G.month(M.m)}月の総会</span><small>${M.mon <= 1 ? '今月の夜です' : `あと${M.mon}か月`}</small></h2><p class="mt0">議案は1つ。<b>「この組合を、解散する」</b></p>${voteBar(M)}<p>${M.pass ? `いま手をあげると、<b class="r">${M.now}人が賛成</b>。${M.need}人に、とどくので、解散が決まります。` : `いま手をあげると、賛成は${M.now}人。${M.risk ? `でも、<b class="r">まよっている${M.may}人しだい</b>で、${M.need}人に、とどくことがあります。` : `${M.need}人に、とどきません。`}`}</p><button class="sub" data-a="tab|sou">1人ずつ、見る</button></section>`;
+  h += sec('今月、気をつけること', A.length ? `<ul class="advs">${A.map(adv1).join('')}</ul>` : '<p>しずかな月です。閉まった店を訪ねるのに、いい時です。</p>', '', 'adv');
+  if (R.length) h += sec('進んでいること', `<ul class="rns">${R.map(([n, t, id]) => `<li><i>あと${n}か月</i>${id != null ? `<button class="lk" data-a="lot|${id}">${esc(t)}</button>` : `<span>${esc(t)}</span>`}</li>`).join('')}</ul>`, '', '', `${R.length}つ`);
+  h += `<section class="sc"><h2><span>通りの、いま</span></h2><div class="nms">${num('開いている店', G.openN(S), '軒', 'open', RED, 'go|ima|walk')}${num('1日に歩く人', n0(L ? L.walk : W.tot), '人', 'walk', SKY, 'go|ima|walk')}${num('味方', G.allies(S).length, '人', 'al', RED, 'go|sou|')}${num('通りの空気', Math.round(S.air), '／100', 'air', '#2e8b57', 'go|yaru|gyoji')}</div></section>`;
+  h += sec('だれが、どこまで歩いているか', `${mixBar(W.mix)}${walkChart(W.sum)}<p>いちばん多く引き返すのは、<b>${adr(t.x).replace(/ 北/, ' ')}</b>のあたり。${t.n >= 1 ? `1日に、およそ${n0(t.n)}人。` : ''}閉まった店がつづくと、人は「ここまでかな」と思って、もどります。</p>`, '', 'walk');
+  h += sec('店の、ならび', `<ul class="soro">${Q.map(q => `<li class="${q.on ? 'on' : ''}"><b>${q.n}</b><small>${q.s}</small><span class="dt" role="img" aria-label="${q.need}軒のうち${Math.min(q.now, q.need)}軒">${Array.from({ length: q.need }, (_, i) => `<i class="${i < q.now ? 'o' : ''}"></i>`).join('')}</span></li>`).join('')}</ul><p class="nt">そろうと、その人たちが、もっと来ます。店は、1軒では生きられません。</p>${(f => f ? factCard(f) : '')(whyFact('mise', S.m))}`, '', 'soro', `${Q.filter(q => q.on).length}／${Q.length}`);
+  if (H.length > 2) h += sec('はじめの日からの、店の数', lineChart(H.map(x => ({ m: x.m, v: x.open })), { u: '軒', c: RED, t: '開いている店の数', hi: 30 }));
+  h += `<section class="sc me0" id="me"><h2><span>あなた</span></h2><div class="who"><span class="fcw">${PT(ownerFace(S))}</span><div><b>${esc(S.me.n)}<small>（${S.me.a + Math.floor((S.m + 3) / 12)}歳）</small></b><span class="chn">${D.WHO[S.cfg.who].n}・理事長${S.m >= 12 ? Math.floor(S.m / 12) + 1 + '年目' : ''}</span><span class="hpb" role="img" aria-label="体力${Math.round(hp)}"><i class="${hp < 30 ? 'r' : ''}" style="width:${cl(hp, 2, 100)}%"></i></span><small>体力 ${Math.round(hp)}・書類 ${Math.round(S.own.doc * 100)}・ネット ${Math.round(S.own.web * 100)}</small></div></div><button class="do" data-a="rest"${S.ft < 3 || S.flags.rest === S.m ? ' disabled' : ''}><span class="t"><b>少し、休む</b><small>${S.flags.rest === S.m ? '今月は、もう休んだ' : '体力が、20もどる。3回つづけて倒れると、つづけられない'}</small></span><span class="c">${ftc(3)}</span></button></section>`;
+  const f = whyFact('ima', S.m); return h + kyoTehon(S) + (f ? factCard(f) : '');
+}
+export { limit, h3, seg, subs, LB, man, pct, ymN, dateOf, lotFace };

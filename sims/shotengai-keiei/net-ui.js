@@ -1,0 +1,33 @@
+// 見つけてもらう：8つの道・コンサルタント長澤（PR）・まわりの店と、お金の行き先
+import * as D from './data.js'; import * as G from './engine.js'; import { esc, n0, yen, man, pct, cl, sec, subs, ftc, sei, PT, WC, short } from './u.js'; import { factCard, whyFact } from './u2.js'; import { shareOf, nmOf } from './scene.js'; import { L2B } from './plan.js'; import { NZ } from './setup.js';
+export function miruPage(S, U) { const k = U.sub.miru; return subs('sub', k, [['michi', '見つけてもらう道'], ['mawari', 'まわりの店']]) + { michi, mawari }[k](S, U); }
+const W6 = { kin: 'お年寄り', kazo: '家族', hatara: '働く人', gaku: '学生', kanko: '観光', yoru: '夜の人' };
+/* だれに効くか：上から3つ */
+const who = M => Object.entries(M.ws).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([w]) => `<i style="background:${WC[w]}"></i>${W6[w]}`).join(' ') + (M.cand > .1 ? ' <i class="k"></i>借りたい人' : '');
+const MODE = ['', '自分で', '若い店主に', 'ほかの会社に', 'トリニアスに'];
+function ms1(S, U, id) {
+  const M = D.MS[id], p = S.pol.ms[id], md = p?.mode || 0, lv = S.lv[id], T = D.TR.ms[id], inc = S.pol.ms.llmo?.mode === 4 && D.TR.ms.llmo.inc[id] && md !== 4, op = U.ms === id, N = G.netMan(S), V = op ? G.vendorOf(S, id) : null, up = G.infl(S.m, .015), fee = G.msFee(S, id), v = p?.v;
+  const st = md === 3 ? `${esc(v.n)}に、まかせている` : md === 4 ? 'トリニアスに、まかせている' : md === 2 ? `${S.lots[p.who]?.p ? esc(sei(S.lots[p.who].p)) + 'さん' : '若い店主'}が、やっている` : md === 1 ? 'あなたが、やっている' : inc ? 'LLMO primeの中に、入っている' : 'だれも、やっていない';
+  return `<article class="ms1${op ? ' op' : ''}${md ? ' on' : ''}" id="ms_${id}"><button class="mh1" data-a="ms0|${id}" aria-expanded="${op}">${L2B(id)}<span class="t"><b>${M.n}</b><small>${M.s}</small><em>${who(M)}</em></span><span class="lvw"><i style="--w:${cl(lv, 1, 100)}%"></i><b>${Math.round(lv)}</b></span></button><p class="st">${md === 4 ? '<i class="prl">PR</i>' : ''}${st}${fee ? `・月${yen(fee)}` : ''}</p>${op ? `<div class="mo">${md ? `<button class="mo1" data-a="ms|${id}|0"><b>やめる</b><small>${p.lock > S.m ? `契約が、あと${p.lock - S.m}か月。のこりの${man((p.lock - S.m) * v.fee)}をはらう` : '少しずつ、わすれられていく'}</small></button>` : ''}
+${md === 1 ? '' : `<button class="mo1" data-a="ms|${id}|1"${S.ft < M.ft ? ' disabled' : ''}><b>自分で、やる</b><small>お金は${M.y ? '月' + yen(M.y * up) : 'かからない'}。ネットの力 ${Math.round(S.own.web * 100)}</small><span class="c">${M.ft ? `毎月${ftc(M.ft)}` : ''}</span></button>`}${md === 2 ? '' : `<button class="mo1" data-a="ms|${id}|2"${N ? '' : ' disabled'}><b>${N ? `${esc(sei(N.p))}さんに、たのむ` : '若い店主に、たのむ'}</b><small>${N ? `「${esc(N.nm)}」。ネットの力 ${Math.round(N.web * 100)}` : 'ネットにくわしくて、信頼55から上の人が、まだいない'}</small></button>`}
+${M.pro && md !== 3 ? `<button class="mo1" data-a="ms|${id}|3"><b>「${esc(V.n)}」に、たのむ</b><small>月${yen((V.fee + M.y) * up)}${V.lock > 1 ? '・6か月の契約' : ''}。腕は、${V.sg < .5 ? '会ってみた感じでは、' : ''}${V.q + (V.sg - .5) * .5 > .62 ? 'よさそう' : V.q + (V.sg - .5) * .5 > .4 ? 'ふつう' : 'よく分からない'}</small></button>` : ''}${T && md !== 4 ? `<button class="mo1 tr" data-a="ms|${id}|4"><b>${T.p}<i class="prl">PR</i></b><small>${T.d}月${yen((T.fee + M.y) * up)}${T.set && S.lv.hp < 1 && !p?.set ? `・はじめに${man(T.set * (S.flags.digi > S.m ? .5 : 1))}` : ''}</small><ul>${T.kk.map(x => `<li>${x}</li>`).join('')}</ul></button>` : ''}</div>` : ''}</article>`;
+}
+/* 長澤さんのひとこと */
+export function nzSay(S) {
+  const on = Object.entries(S.pol.ms).filter(([, p]) => p.mode === 4).map(([k]) => k), L = S.lv, ok = S.lots.filter(l => l.st === 'ok').length;
+  if (S.cash < 0) return [4, ['いまは、広告より通帳です。', '会費と電気代を、先に見ましょう。広めるのは、そのあとで間に合います。']]; if (!on.length && L.meo < 30) return [0, ['まず、地図からです。', `「${S.mk.short} 商店街」とさがした人に、いまは、開いている店が見えていません。時間と写真を入れるところから、始めましょう。`]];
+  if (ok && L.hp < 20) return [3, [`「貸してもいい」場所が、${ok}か所ありますね。`, '空き店の一らんを、ホームページに出しましょう。借りたい人は、夜中に、スマホで調べています。']]; if (L.llmo < 25 && S.m > 8) return [1, ['このごろは、AIに聞いて決める人がふえました。', '「この近くで、昔ながらの商店街は？」と聞かれた時、名前が出るかどうか。店の情報が、そろっているほど出やすくなります。']];
+  if (L.sns < 25 && S.mk.loc !== 'juta') return [5, ['コロッケが揚がる音は、強いですよ。', '店の人の手もとを、15秒。かざらない動画のほうが、とどきます。']]; if (on.length) return [2, ['いい調子です。', '来た人が「また来たい」と思うかどうかは、通りの力です。わたしは、入口まで連れてきます。']]; return [1, ['見つけてもらえると、来る人がふえます。', 'でも、開いている店がないと、がっかりさせてしまいます。両方いっしょに、進めましょう。']];
+}
+function michi(S, U) {
+  const z = nzSay(S), n = Object.values(S.pol.ms).filter(p => p.mode).length; return NZ(z[0], z[1], `<p class="lnk"><a href="${D.TR.site}" target="_blank" rel="noopener">株式会社トリニアスのサイト</a></p>`) + sec('見つけてもらう道', `<p class="nt">この通りを知らない人に、知ってもらう道です。やめると、少しずつ、わすれられていきます。</p><div class="mss">${Object.keys(D.MS).map(id => ms1(S, U, id)).join('')}</div>`, '', '', `${n}つ、進んでいる`) + (f => f ? factCard(f) : '')(whyFact('michi', S.m)) + `<p class="nt">トリニアスは、実在する会社です（PR）。効き方は、このゲームの設定で、成果を約束するものではありません。ほかの会社の名前は、架空です。</p>`;
+}
+/* まわりの店と、お金の行き先 */
+const RK = { mall: '大きなモール', sup: 'スーパー', drug: 'ドラッグストア', conbi: 'コンビニ', road: '道ぞいの大きな店', tonari: 'となりの商店街', net: 'ネットの買い物' }, SC = { tori: '#d8432b', mall: '#2a78a8', sup: '#2e8b57', drug: '#c98f00', conbi: '#6b4bb0', net: '#5d5a50' };
+/* 道のり（ゲームの設定） */
+const KMR = { conbi: .45, drug: .9, sup: 1.1, road: 2.6, tonari: 1.9, mall: 5 }, mOf = r => Math.round(r.d * (KMR[r.kind] || 1) * 20) * 50;
+export function shareBar(S, c = '') { const s = shareOf(S), t = [['tori', nmOf(S)], ['mall', 'モールと大きな店'], ['sup', 'スーパー'], ['drug', 'ドラッグストア'], ['conbi', 'コンビニ'], ['net', 'ネット']]; return `<div class="mix sh1 ${c}" role="img" aria-label="${t.map(([k, n]) => n + pct(s[k])).join('、')}">${t.map(([k, n]) => `<i style="flex:${s[k]};background:${SC[k]}" data-tip="${esc(n)}|100円のうち ${(s[k] * 100).toFixed(s[k] < .1 ? 1 : 0)}円"></i>`).join('')}</div><ul class="lg">${t.map(([k, n]) => `<li><i style="background:${SC[k]}"></i>${esc(n)} <b>${(s[k] * 100).toFixed(s[k] < .1 ? 1 : 0)}円</b></li>`).join('')}</ul>`; }
+function mawari(S) {
+  const L = S.rv.filter(r => r.st !== 'gone'), G0 = S.rv.filter(r => r.st === 'gone'); return sec('近所の人が、買い物に使う100円の行き先', `${shareBar(S)}<p class="nt">歩いて10分くらいの所に住む人たちの、ふだんの買い物。ゲームの計算です。</p>`) + sec('まわりの店', `<ul class="rvs">${L.sort((a, b) => mOf(a) - mOf(b)).map(r => `<li><span class="rvp" style="background-image:url(img/ri_${{ mall: 0, sup: 1, drug: 2, conbi: 3, road: 4, tonari: 5 }[r.kind] ?? 1}.webp)"></span><div><b>${esc(r.n)}</b><small>${RK[r.kind] || ''}・${mOf(r) >= 1000 ? (mOf(r) / 1000).toFixed(1) + 'km' : n0(mOf(r)) + 'm'}</small></div><span class="lvw"><i style="--w:${cl(r.pow * 60, 6, 100)}%"></i><small>${r.pow > 1.25 ? 'とても強い' : r.pow > .9 ? '強い' : r.pow > .55 ? 'ふつう' : '弱ってきた'}</small></span></li>`).join('')}</ul><p class="nt">店の名前と道のりは、ゲームの設定です。</p>${G0.length ? `<p class="nt">閉まった店：${G0.map(r => esc(r.n)).join('、')}。買い物にこまる人が、ふえています。</p>` : ''}`, '', '', `${L.length}か所`) + (f => f ? factCard(f) : '')(whyFact('mawari', S.m));
+}
+export { MODE, short };

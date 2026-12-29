@@ -1,0 +1,9 @@
+// 総会：だれが、どう思っているか。票読みのページ
+import * as D from './data.js'; import * as G from './engine.js'; import { esc, n0, sec, PT, sei, kn, adr, lotFace } from './u.js'; import { meeting } from './advise.js'; import { voteBar } from './pages.js'; import { factCard, whyFact } from './u2.js'; import { why1 } from './koe.js';
+/* その人の、気持ちのひとこと（計算の中身から） */
+export function souPage(S, U) {
+  const M = meeting(S), Vs = G.voters(S).map(l => ({ l, u: G.voteU(S, l) })).sort((a, b) => b.u - a.u), used = new Set(), W = new Map([...Vs].sort((a, b) => a.l.id - b.l.id).map(x => [x.l.id, why1(S, x.l, x.u, used)])), g = (f, t, c, s) => { const L = Vs.filter(x => f(x.u)); return `<section class="sc vt ${c}"><h2><span>${t}</span><small>${L.length}人</small></h2>${s ? `<p class="nt">${s}</p>` : ''}<div class="vts">${L.map(({ l, u }) => `<button data-a="lot|${l.id}"${S.vm?.[l.id] === M.m ? ' class="dn"' : ''}>${PT(lotFace(S, l))}<span><b>${esc(sei(l.p))}さん<small>${kn(l.k)}・${adr(l.id)}</small></b><small>${esc(W.get(l.id))}</small></span></button>`).join('') || '<p class="nt">いません。</p>'}</div></section>`; };
+  return sec(`${G.month(M.m)}月の総会`, `<p>${M.mon <= 1 ? '今月の夜に' : `あと${M.mon}か月で`}、組合の1年に1回の総会があります。議案は、毎年1つ出ます。<b>「この組合を、解散する」</b>。</p>${voteBar(M)}<p>${M.pass ? `いま手をあげると、<b class="r">賛成${M.now}人</b>。${M.need}人から上なので、決まってしまいます。` : `いま手をあげると、賛成は${M.now}人。${M.risk ? `でも、<b class="r">まよっている${M.may}人しだい</b>で、${M.need}人に、とどくことがあります。` : `${M.need}人に、とどきません。`}`}</p><p class="nt">投票するのは、組合に入っている${n0(M.all)}人。理事長のあなたは、手をあげません。解散が決まるのは、3分の2の人が賛成した時です。まよっている人は、その日の空気で、どちらかに手をあげます。</p>`, '', 'sou0')
+    + g(u => u > .16, '解散でいい、と思っている', 'y', '総会の2か月前から、「1票」のお願いに行けます。その前でも、話を聞くと、少しずつ変わります。') + g(u => u >= -.16 && u <= .16, 'まよっている', 'm') + g(u => u < -.16, 'つづけたい', 'n') + (f => f ? factCard(f) : '')(whyFact('soukai', S.m));
+}
+export { D };

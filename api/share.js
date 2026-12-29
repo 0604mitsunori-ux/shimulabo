@@ -203,6 +203,7 @@ const ALLOW = new Set([
   'ma-simulation',
   'biyou-keiei',
   'ryokan-keiei',
+  'shotengai-keiei',
   'gym-keiei',
   'juku-keiei',
   'shika-keiei',
