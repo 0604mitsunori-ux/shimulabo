@@ -1,0 +1,40 @@
+// 家の火事 3D：家の人と、消火器を使う大人（けがをする絵にはしない）。動きは、歩く・中ごし・はう・手をふる・電話・ねる
+import { THREE, V3, clamp, lerp, damp } from '../../assets/cine/core.js';
+import { person, Q, handQ } from '../../assets/cine/figure.js';
+import { rbox, tube } from '../../assets/cine/mats.js';
+import { hearth, PI, TAU } from './fx.js';
+const F0 = (s, x, y, z, q, p) => ({ t: [s * x, y, z], pole: p || [s * .12, 0, 1], q: q || Q(0, 0, 0) }), A0 = (s, x, y, z, p) => ({ t: [s * x, y, z], pole: p || [s * .35, -.2, -1] });
+export const mx = (a, b, k) => typeof a === 'number' ? a + (b - a) * k : Array.isArray(a) ? a.map((q, i) => mx(q, b[i], k)) : Object.fromEntries(Object.keys(a).map(n => [n, mx(a[n], b[n], k)]));
+const sc = (P, S) => { const o = { ...P, p: P.p.map(q => q * S) }; for (const n of ['hl', 'hr', 'fl', 'fr']) o[n] = { ...P[n], t: P[n].t.map(q => q * S) }; return o; };
+const Z = [0, 0, 0], g2 = (a, s) => Math.exp(-a * a / (s * s));
+const smile = h => { const p = h.children.filter(o => o.isMesh)[0].geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); if (z < .02) continue; const s = Math.sign(x), a = Math.abs(x), k = g2(a - .026, .0095) * g2(y - .047, .008), c = g2(a - .036, .014) * g2(y - .068, .014), m = g2(a, .012) * g2(y - .046, .010); p.setXYZ(i, x + s * (.0026 * k + .0022 * c), y + .0040 * k + .0010 * c - .0008 * m, z + .0040 * c); } p.needsUpdate = true; h.children.filter(o => o.isMesh)[0].geometry.computeVertexNormals(); for (const o of h.children) if (!o.isMesh) o.scale.multiplyScalar(.95); h.brow?.(.25); };
+// ph=足の進みぐあい（0〜1で左右1歩ずつ） m=動いている強さ
+export const PO = {
+  walk(ph, m = 1) { const a = ph * TAU, f = (s, o) => { const c = Math.cos(a + o), u = Math.max(0, Math.sin(a + o)); return F0(s, .10, .085 + u * .13 * m, .30 * c * m + .02, Q((u * .35 - Math.max(0, -c) * .25) * m, 0, 0)); }; return { p: [0, .955 - .03 * m + .018 * Math.cos(a * 2) * m, 0], hips: [.05 * m, .10 * Math.cos(a) * m, 0], spine: [.04 * m, -.08 * Math.cos(a) * m, 0], chest: [.03 * m, -.10 * Math.cos(a) * m, 0], neck: [-.02, 0, 0], head: [-.05 * m, 0, 0], hl: A0(1, .26, .86 + .05 * m, .05 - .26 * Math.cos(a) * m), hr: A0(-1, .26, .86 + .05 * m, .05 + .26 * Math.cos(a) * m), fl: f(1, 0), fr: f(-1, PI) }; },
+  low(ph, m = 1) { const a = ph * TAU, f = (s, o) => { const c = Math.cos(a + o), u = Math.max(0, Math.sin(a + o)); return F0(s, .12, .085 + u * .09 * m, .24 * c * m + .04, Q(u * .3 * m, 0, 0)); }; return { p: [0, .66 + .015 * Math.cos(a * 2) * m, -.16], hips: [.70, .06 * Math.cos(a) * m, 0], spine: [.20, 0, 0], chest: [.14, 0, 0], neck: [-.35, 0, 0], head: [-.48, 0, 0], hl: A0(1, .26, .56, .40 - .12 * Math.cos(a) * m, [.7, .2, -.8]), hr: A0(-1, .10, .98, .50, [-1, -.5, -.2]), fl: f(1, 0), fr: f(-1, PI) }; },
+  crawl(ph, m = 1) { const a = ph * TAU, h = (s, o) => { const c = Math.cos(a + o), u = Math.max(0, Math.sin(a + o)); return { t: [s * .19, .045 + u * .08 * m, .36 + .13 * c * m], pole: [s * .8, .1, -.6], q: handQ(PO.R, s, [s * .12, -.12, 1], [0, -1, -.1]) }; }, f = (s, o) => { const c = Math.cos(a + o), u = Math.max(0, Math.sin(a + o)); return F0(s, .12, .07 + u * .03 * m, -.70 + .12 * c * m, Q(1.35, 0, 0), [s * .1, -1, .7]); }; return { p: [0, .415, -.26], hips: [1.47, .07 * Math.cos(a) * m, 0], spine: [.05, 0, 0], chest: [.04, 0, 0], neck: [-.44, 0, 0], head: [-.66, 0, 0], hl: h(1, PI), hr: h(-1, 0), fl: f(1, 0), fr: f(-1, PI) }; },
+  sleep: { p: [0, .955, 0], hips: Z, spine: Z, chest: Z, neck: [.10, 0, 0], head: [.06, .12, 0], hl: A0(1, .23, .84, .0), hr: A0(-1, .23, .84, .0), fl: F0(1, .10, .085, .01), fr: F0(-1, .10, .085, .01) },
+  wave(t) { const w = Math.sin(t * 5) * .13; return { p: [0, .955, 0], hips: Z, spine: [-.03, 0, 0], chest: [-.06, 0, 0], neck: [-.03, 0, 0], head: [-.10, 0, 0], hl: A0(1, .42 + w, 1.90, .12, [1, -.4, -.2]), hr: A0(-1, .42 - w, 1.90, .12, [-1, -.4, -.2]), fl: F0(1, .13, .085, .02), fr: F0(-1, .13, .085, .02) }; },
+  phone(t) { return { p: [0, .955, 0], hips: Z, spine: Z, chest: [0, Math.sin(t * .7) * .04, 0], neck: [.03, 0, 0], head: [.03 + Math.sin(t * 1.7) * .02, .10, .06], hl: { ...A0(1, .16, 1.10, .24, [1, -.6, -.4]) }, hr: { ...A0(-1, .125, 1.555, .07, [-.8, -1, .3]), q: handQ(PO.R, -1, [.25, .9, .2], [1, -.1, .1]) }, fl: F0(1, .12, .085, .03, Q(0, .15, 0)), fr: F0(-1, .12, .085, -.02, Q(0, -.2, 0)) }; },
+  ext(t) { const w = Math.sin(t * 3.2) * .05; return { p: [0, .915, -.02], hips: [.05, -.22, 0], spine: [.07, .05, 0], chest: [.09, .1, 0], neck: [0, .08, 0], head: [.10, .05, 0], hl: A0(1, .20, .80, .20, [1, -.2, -.6]), hr: A0(-1, .08 + w, .98, .50, [-1, -.4, -.3]), fl: F0(1, .14, .085, .24), fr: F0(-1, .15, .085, -.10, Q(.05, -.4, 0)) }; },
+  stop(t) { return { p: [0, .955, 0], hips: Z, spine: [-.03, 0, 0], chest: [-.04, 0, 0], neck: [0, 0, 0], head: [.02, Math.sin(t * 1.8) * .22, 0], hl: A0(1, .24, .90, .06), hr: { ...A0(-1, .20, 1.36, .46, [-1, -.6, 0]), q: handQ(PO.R, -1, [0, 1, .15], [0, -.1, 1]) }, fl: F0(1, .12, .085, .02), fr: F0(-1, .12, .085, .02) }; },
+};
+export class Human {
+  constructor(o = {}) {
+    const F = this.F = person({ h: 1.62, build: .32, skin: 0xe8b694, headScale: 1.18, res: o.res || .0135, hair: { style: 'short', color: o.hair ?? 0x2a1c14 }, wear: [{ part: 'long', color: o.top ?? 0x2fa39a, drape: .6 }, { part: 'pants', color: o.pants ?? 0x2b8a86 }], shoe: o.shoe || { color: 0xe9e2d2, sole: 0xc9b99a, accent: 0xc9a27a }, grips: o.grips || ['relax', 'relax'], like: o.like }); PO.R ||= F.R; smile(F.head); this.root = F.root; this.S = F.S; this.ph = 0; this.mv = 0; this.x = NaN; this.pz = null;
+    let i = 0; F.root.traverse(m => { if (m.isMesh && m.material && !m.material.userData.kj && !m.material.isMeshBasicMaterial && !m.material.isShaderMaterial) { m.material.userData.kj = 1; hearth(m.material, 'h' + (i++), 0); } });
+  }
+  pose(P) { this.pz = P; this.F.pose(sc(P, this.S)); }
+  // 目標の姿勢に、なめらかに近づける
+  to(P, k) { this.pose(this.pz ? mx(this.pz, P, k) : P); }
+  // 口もとの場所（根もとから）
+  mouth(v = V3()) { const q = this.F.wq.head; return v.set(0, .055, .115).applyQuaternion(q).multiplyScalar(this.S).add(this.F.world('head')); }
+}
+export function extinguisher(M) {
+  const G = new THREE.Group(), red = M.lac.clone(); red.vertexColors = false; red.color.set(0xd4231c); red.onBeforeCompile = M.lac.onBeforeCompile; red.customProgramCacheKey = () => M.lac.customProgramCacheKey() + 'r'; const ad = (g, m, x, y, z) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = true; G.add(o); return o; }, st = new THREE.MeshStandardMaterial({ color: 0x30343a, roughness: .4 }), al = new THREE.MeshStandardMaterial({ color: 0xcfd4d8, roughness: .3, metalness: .9 });
+  ad(rbox(.13, .36, .13, .06, 5), red, 0, 0, 0); ad(new THREE.CylinderGeometry(.022, .03, .05, 14), al, 0, .20, 0); ad(rbox(.03, .02, .13, .008), st, 0, .235, .03); ad(rbox(.03, .02, .13, .008), st, 0, .265, .03).rotation.x = -.2; ad(rbox(.10, .11, .005, .002), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .6 }), 0, .02, .066);
+  return G;
+}
+export const phoneMesh = () => { const g = new THREE.Group(), a = new THREE.Mesh(rbox(.07, .145, .010, .004, 2), new THREE.MeshPhysicalMaterial({ color: 0x20242b, roughness: .25, clearcoat: 1 })), b = new THREE.Mesh(new THREE.PlaneGeometry(.06, .13), new THREE.MeshBasicMaterial({ color: 0x9fd0ff, toneMapped: false })); b.position.z = .0056; g.add(a, b); return g; };
+export const hose = () => { const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ color: 0x3a3f47, roughness: .5 })); m.frustumCulled = false; m.castShadow = true; const nz = new THREE.Mesh(new THREE.CylinderGeometry(.030, .013, .16, 16), new THREE.MeshStandardMaterial({ color: 0x24282e, roughness: .45 })); nz.castShadow = true; m.add(nz); m.aim = (b, d) => { nz.position.copy(b).addScaledVector(d, .06); nz.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); }; m.set = (a, b) => { m.geometry.dispose(); const c = a.clone().lerp(b, .5); c.y -= .10; m.geometry = tube([a.toArray(), c.toArray(), b.toArray()], .014, { seg: 14, rad: 7 }); }; return m; };
+export { clamp, lerp, damp };

@@ -19,6 +19,10 @@
 <meta property="og:description" content="出火場所をえらぶと、炎が広がり、煙が天井にたまって階段を上がっていく。ドアを閉めると？ 警報器があると？ 燃焼の3要素と、にげ方もたしかめよう。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
+<link rel="stylesheet" href="../../assets/three/fig3d.css?v=1">
+<link rel="stylesheet" href="../../assets/cine/cine.css?v=1">
+<link rel="modulepreload" href="../../assets/three/three.module.js">
+<link rel="modulepreload" href="../../assets/cine/core.js">
     <!-- seo-internal -->
     <link rel="canonical" href="https://shimulabo.com/sims/kaji-moehirogari/">
     <meta property="og:locale" content="ja_JP">
@@ -106,6 +110,16 @@
 @media (max-width:640px){#kjHouse{aspect-ratio:5/4}#kjTri{aspect-ratio:4/5}#kjEsc{aspect-ratio:2/1}.kj-sum b{font-size:15px}.kj-ctrl .btn{padding:11px 14px}.kj-chips button{padding:8px 10px}.kj-bar{grid-template-columns:1em minmax(5em,7.5em) 1fr auto;gap:6px;font-size:12.5px}.kj-bar .v small{display:block;margin:0}.kj-sw{padding:8px 11px;font-size:13px}}
 </style>
 
+<link rel="stylesheet" href="../../assets/cine/kit.css?v=ad5db2bb">
+<style>
+#kj3{margin:0;padding:0!important}.cx-slot{position:relative;height:min(72vh,620px);padding:0!important;margin:0;border-radius:16px;overflow:hidden;background:#0a1020}#kj3 .cx-slot{border-radius:0}.cx-slot[data-m=tri]{height:min(62vh,480px)}.cx-slot[data-m=esc]{height:min(62vh,500px)}.cx-ph{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;display:block}
+.cx-slot>#view3d.kx-st:not(.og){position:absolute;inset:0;height:100%;width:100%;min-height:0;margin:0;box-shadow:none;border-radius:0}#view3d .cine-cv:focus-visible{box-shadow:inset 0 0 0 3px #fb923c}#view3d .cine-zoom{display:none}#view3d .kx-ic{right:14px;top:14px}#view3d #kHud b{font-size:19px}
+.kj-tl{padding:26px 22px 12px;background:#0b1220;color:#cbd5e1}.kj-tb{position:relative;height:10px;border-radius:6px;background:#334155}.kj-tb>i{position:absolute;left:0;top:0;height:100%;border-radius:6px;background:linear-gradient(90deg,#fbbf24,#f97316)}#tlG{background:#4ade80;height:5px;top:auto;bottom:-3px;border-radius:3px}#tlG[hidden]{display:none}#tlM i{position:absolute;top:-4px;width:2px;height:18px;background:#fff;margin-left:-1px}#tlM b{position:absolute;left:50%;bottom:17px;transform:translateX(-50%);font-size:15px;line-height:1;font-style:normal}#tlM i[data-u="1"] b{margin-left:9px}.kj-tt{position:relative;height:18px;margin-top:8px;font-size:11.5px;font-weight:700;color:#94a3b8}.kj-tt span{position:absolute;transform:translateX(-50%);white-space:nowrap}#tlS{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;font-weight:700;line-height:1.6;min-height:1.6em}#tlS b{color:#fff}#tlS .g{color:#86efac}
+.kj-vw{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.kj-vw[hidden]{display:none}#view3d[data-auto="1"] .kj-vw{visibility:hidden}#view3d[data-auto="1"] #kPop{bottom:14px}
+.kj-l span{text-align:center;width:max-content;display:block;white-space:pre-line;line-height:1.35;background:rgba(10,14,26,.74)!important;color:#fff;font-weight:800;font-size:12.5px;border-radius:12px;padding:.28em .75em}.kj-l[data-k=o] span{box-shadow:inset 0 -3px 0 #e2e8f0}.kj-l[data-k=w] span{box-shadow:inset 0 -3px 0 #facc15}.kj-l[data-k=d] span{box-shadow:inset 0 -3px 0 #f87171}.kj-l[data-k=f] span{background:rgba(153,27,27,.88)!important}.kj-l.say span{background:rgba(255,255,255,.96)!important;color:#1e293b;font-size:14px}.kj-l.say[data-k=sleep] span{background:none!important;color:#dbe7ff;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-shadow:0 1px 5px #000}.kj-l.nb span{background:rgba(15,118,110,.95)!important}.kj-l.al span{background:rgba(200,24,24,.92)!important;font-size:13px}.kj-l.air span{color:#a5e0ff;font-size:12px}.kj-l.big span{font-size:15px;border-radius:99px;padding:.3em .95em}.kj-l.fu span{background:#9a4a12!important}.kj-l.ox span{background:#0e6f8c!important}.kj-l.he span{background:#c42a1a!important}.kj-l.big[data-k=x] span{opacity:.75}.kj-l.pl span{background:rgba(255,255,255,.86)!important;color:#334155;font-size:12px}.kj-l.ex span{background:#15803d!important}.kj-l.yl span{background:rgba(253,214,60,.96)!important;color:#422006}.kj-l.fc span{background:rgba(15,118,110,.94)!important}.kj-l.fc[data-k=x] span{background:rgba(185,28,28,.94)!important}
+@media (min-width:641px){#view3d[data-mode=house] #kAct{max-width:calc(100% - 28px)}}
+#view3d #kPop{text-wrap:balance;word-break:auto-phrase}@media (max-width:640px){#tlS{min-height:5.6em;align-content:flex-start}#view3d #kHud[data-lg="1"] div{padding:0 6px}#view3d #kHud[data-lg="1"] b{font-size:12.5px;letter-spacing:-.02em}.cx-slot{height:min(51vh,396px)}.cx-slot[data-m=tri]{height:min(54vh,390px)}.cx-slot[data-m=esc]{height:min(56vh,410px)}#view3d[data-mode=house][data-vh=all] .kj-l span{font-size:9.5px;padding:.16em .4em;border-radius:8px;line-height:1.25}#view3d[data-mode=house] .kj-vw .kx-tg{padding:3px}#view3d[data-mode=house] .kj-vw{gap:5px}#view3d[data-mode=house] .kj-vw button{min-height:36px}#view3d #kHud{left:8px;top:8px;padding:5px 2px 6px;border-radius:13px;max-width:calc(100% - 16px)}#view3d #kHud div{padding:0 8px;min-width:0}#view3d #kHud small{font-size:10.5px}#view3d #kHud b{font-size:14px}#view3d .kx-ic{right:8px;top:66px;flex-direction:column}.kj-vw{width:100%}.kj-vw .kx-tg{margin:0 auto;width:auto}.kj-l span{font-size:11px;padding:.22em .55em}.kj-l.say span{font-size:12.5px}.kj-l.big span{font-size:13px}.kj-tl{padding:24px 16px 10px}.kj-tt .o{display:none}#tlS{font-size:12px}#view3d #kPop{bottom:14px}#view3d #kPop b{font-size:15.5px}#view3d #kPop span{font-size:12.5px}}
+</style>
 </head>
 <body>
 
@@ -141,7 +155,15 @@
   <section class="panel" id="resultPanel">
     <h2 class="kj-h">① 出火場所をえらんで、火と煙の広がりを見る</h2>
     <div id="kjWrap">
-      <canvas id="kjHouse" aria-label="2階建ての家を横から見た絵。出火場所から炎が広がり、煙が天井にたまって下がり、階段を上がっていくようす"></canvas>
+      <div class="kx" style="--ac:#c2410c;--a1:#fb923c;--a2:#c2410c;--bg:radial-gradient(circle at 50% 40%,#1b2744,#05080f 78%);--pn:rgba(10,14,26,.70);--tn:#fff1e4;--sb:#ffd7b0" id="kj3"><div id="view3d" class="kx-st" role="img" aria-label="前のかべをはずした2階建ての家の3D。出火場所から炎が広がり、煙が天井にたまって下がり、階段を上がっていくようす">
+      <div class="load">家をじゅんびしています…</div>
+      <div id="kHud"><div><small>出火から</small><b>0秒</b></div><div><small>火の強さ</small><b>0kW</b></div><div><small>いまのようす</small><b>―</b></div></div>
+      <div class="kx-ic"><button type="button" id="kShot" aria-label="写真を保存">📷</button><button type="button" id="kSnd" aria-label="音を出す・消す" aria-pressed="false">🔇</button></div>
+      <div id="kPop" aria-live="polite"></div>
+      <div id="kAct"><div class="kj-vw" data-on="house" hidden><div class="kx-tg" data-g="vh" role="group" aria-label="見る所"><button type="button" data-v="all">家ぜんたい</button><button type="button" data-v="fire">火元</button><button type="button" data-v="stair">階段</button><button type="button" data-v="bed">寝室</button></div><div class="kx-tg" data-g="sm" role="group" aria-label="煙の見せ方"><button type="button" data-v="real">煙：そのまま</button><button type="button" data-v="thin">うすく</button></div></div><div class="kj-vw" data-on="esc" hidden><div class="kx-tg" data-g="ve" role="group" aria-label="見る所"><button type="button" data-v="side">横から</button><button type="button" data-v="eye">人の目線</button></div></div></div>
+      <div id="kBar"></div>
+    </div></div>
+      <div class="kj-tl"><div class="kj-tb"><i id="tlN"></i><i id="tlG" hidden></i><div id="tlM"></div></div><div class="kj-tt" aria-hidden="true"><span style="left:0%">0分</span><span style="left:10%" class="o">1分</span><span style="left:20%">2分</span><span style="left:30%" class="o">3分</span><span style="left:40%">4分</span><span style="left:50%" class="o">5分</span><span style="left:60%">6分</span><span style="left:70%" class="o">7分</span><span style="left:80%">8分</span><span style="left:90%" class="o">9分</span><span style="left:100%">10分</span></div><p id="tlS"></p></div>
     </div>
     <div class="kj-chips" id="kjOrigin" role="group" aria-label="出火場所"><span class="kj-lab">出火場所</span>
       <button type="button" data-o="konro">🍳 こんろ</button><button type="button" data-o="stove">🔥 ストーブ</button><button type="button" data-o="outlet">🔌 コンセント</button><button type="button" data-o="tabako">🚬 たばこ</button>
@@ -149,6 +171,7 @@
     <div class="kj-ctrl">
       <button class="btn btn-primary" id="kjPlay" type="button">▶ はじめる</button>
       <button class="btn btn-ghost" id="kjReset" type="button">↩ はじめにもどす</button>
+      <button class="btn btn-ghost" id="kAuto" type="button">▶ 全部を通しで見る</button>
       <button class="btn" id="kjExt" type="button" disabled>🧯 大人が消火器で消す</button>
     </div>
     <div class="kj-ctrl">
@@ -172,10 +195,10 @@
     <div class="kj-meters" id="kjMeters" aria-label="部屋ごとの天井付近の温度と煙の層"></div>
     <p class="kj-note" id="kjNote"></p>
     <ul id="kjLog" aria-live="polite"></ul>
-    <p class="kj-src">「煙の下」は、床から煙の層の下のはしまでの高さです。温度は、天井付近（煙の層）の温度です。学習用のモデルで、<b>実際の火事は条件で大きく変わります</b>。画面の人は記号の絵です。消火器を使うのは大人です。</p>
+    <p class="kj-src">「煙の下」は、床から煙の層の下のはしまでの高さです。温度は、天井付近（煙の層）の温度です。学習用のモデルで、<b>実際の火事は条件で大きく変わります</b>。画面の人は、説明のための絵です。消火器を使うのは大人です。3Dの炎・煙の形や色、部屋の奥行きと家具はイメージで、炎の高さ・煙の下の高さ・温度・時間は、このページの計算に合わせて動きます。「煙：うすく」は、中のようすを見るための見せ方です。</p>
 
     <h2 class="kj-h">② 燃焼の3要素：1つ取りのぞくと、火は消える</h2>
-    <canvas id="kjTri" aria-label="ろうそくの火と、燃える物・酸素・熱の三角形。1つを取りのぞくと火が消えるようす"></canvas>
+    <div class="kx cx-slot" data-m="tri" style="--ac:#c2410c;--a1:#fb923c;--a2:#c2410c;--bg:radial-gradient(circle at 50% 40%,#1b2744,#05080f 78%);--pn:rgba(10,14,26,.70);--tn:#fff1e4;--sb:#ffd7b0" role="img" aria-label="ろうそくの火と、燃える物・酸素・熱の3本のぼうでできた三角形。1つを取りのぞくと火が消えるようす"></div>
     <div class="kj-chips" id="kjTriB" role="group" aria-label="取りのぞくもの"><span class="kj-lab">取りのぞく</span>
       <button type="button" data-k="fuel">🕯 燃える物（しんをつまむ）</button><button type="button" data-k="o2">🫙 酸素（びんをかぶせる）</button><button type="button" data-k="heat">💧 熱（水でひやす）</button><button type="button" data-k="none">🔥 火をつけ直す</button>
     </div>
@@ -183,7 +206,7 @@
     <p class="kj-src">物が燃え続けるには「燃える物」「酸素」「熱」の3つが必要で、1つでも欠けると燃え続けられません（燃焼の3要素）。小学6年の理科「燃焼の仕組み」では、びんの中でろうそくを燃やすと酸素がへることを学びます。この実験は絵で見るためのものです。本物の火を使う実験は、必ず先生や大人といっしょにしてください。</p>
 
     <h2 class="kj-h">③ 煙の中をにげる：姿勢と道をえらぶ</h2>
-    <canvas id="kjEsc" aria-label="煙がたまったろうかを、えらんだ姿勢で進むようす"></canvas>
+    <div class="kx cx-slot" data-m="esc" style="--ac:#c2410c;--a1:#fb923c;--a2:#c2410c;--bg:radial-gradient(circle at 50% 40%,#1b2744,#05080f 78%);--pn:rgba(10,14,26,.70);--tn:#fff1e4;--sb:#ffd7b0" role="img" aria-label="煙がたまった2階のろうかから、階段とげんかんを通って外へ、えらんだ姿勢で進むようす"></div>
     <div class="kj-slider">
       <label for="kjEz"><span>🌫 煙の下の高さ（床から）</span><b id="kjEzV"></b></label>
       <input type="range" id="kjEz" min="20" max="220" step="5" value="110" aria-label="床から煙の層の下までの高さ">
@@ -199,7 +222,7 @@
     </div>
     <div class="kj-ctrl"><button class="btn btn-primary" id="kjEgo" type="button">▶ この方法でにげてみる</button></div>
     <p class="kj-note" id="kjEscOut" aria-live="polite"></p>
-    <p class="kj-src">見える距離は「煙のこさ（減光係数）×見える距離≒2」（神忠久）で計算。顔の高さ（立つ1.3m・中ごし0.9m・はう0.4m）、進む速さ、道のり11mは設定（めやす）です。煙の中では、目やのどが痛くなり、落ち着いて考えることもむずかしくなります。</p>
+    <p class="kj-src">見える距離は「煙のこさ（減光係数）×見える距離≒2」（神忠久）で計算。顔の高さ（立つ1.3m・中ごし0.9m・はう0.4m）、進む速さ、道のり11mは設定（めやす）です。「人の目線」では、えらんだ煙のこさ（減光係数）のとおりに、遠くの物が見えにくくなります。煙の中では、目やのどが痛くなり、落ち着いて考えることもむずかしくなります。</p>
     <div class="kj-steps">
       <div><span class="e">📣</span><b>知らせる</b><span>大きな声で「火事だー！」。安全な場所から119番。</span></div>
       <div><span class="e">🧎</span><b>姿勢を低く</b><span>煙を吸わないように、口と鼻をおおって低く進む。</span></div>
@@ -359,669 +382,8 @@
   </div>
 </footer>
 
-<script>
-(() => {
-  const $ = id => document.getElementById(id);
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const sm = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
-  function rng(s) { s = s >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-  const R = Math.random;
 
-
-  // ---------- 火と煙のモデル（部屋ごとに「上の熱い煙の層」と「下の空気」に分けるゾーンモデル） ----------
-  const G = 9.8, TA = 293, RHO = 1.2, CP = 1.05;
-  const HC = 2.4, HD = 2.0, WD = 0.8, F2 = 2.6, HT = 5.0;            // 天井高・ドアの高さ・ドアのはば・2階の床の高さ・階段室の高さ（m・設定）
-  const WINW = 1.65, WINH = 1.1, WINTOP = 1.9;                        // 窓（設定）
-  const LEAK = 0.02;                                                  // しめたドアのすきま＝開いたドアの2%（設定）
-  const VENT_D = WD * HD * Math.sqrt(HD), VENT_W = WINW * WINH * Math.sqrt(WINH), VENT_MIN = 0.25 * VENT_D;
-  const TG = [600, 300, 150, 75], TGN = ['ゆっくり', 'ふつう', '速い', 'とても速い'];   // 1,055kWになるまでの秒数（NFPA 92B・Klote 1997）
-  const KRC = 0.18, HK_MIN = 0.0107;                                  // 石こうボードの kρc と、熱がしみ通ったあとの値（NBSIR 83-2712）
-  const T_FO = 600;                                                   // フラッシュオーバーのめやす：上の層が600℃（NIST）
-  const HRRPUA = 500, O2_HI = 16, O2_LO = 12;                         // 設定
-  const DET = 0.10, WAKE_Z = 0.8, CRAWL = 0.5, EXT_GO = 20, ESC_WAIT = 5, ESC_T = 25, SPREAD_T = 30, T_END = 600;   // 設定
-  const ORIGINS = {
-    konro: { n: 'こんろ', room: 'K', base: 0.9, shift: 1, t0: 0, x: 0.9 },
-    stove: { n: 'ストーブ', room: 'L', base: 0.35, shift: 0, t0: 0, x: 6.03 },
-    outlet: { n: 'コンセント', room: 'L', base: 0.25, shift: 0, t0: 40, x: 7.9 },
-    tabako: { n: 'たばこ', room: 'L', base: 0.45, shift: 0, t0: 150, x: 5.3 },
-  };
-  const ZONES = { K: { n: '台所', A: 9.72, P: 12.6, f: 0, H: HC }, L: { n: '居間', A: 12.96, P: 15.0, f: 0, H: HC }, H: { n: '階段・2階ろうか', A: 4.84, P: 8.8, f: 0, H: HT }, B: { n: '寝室', A: 12.96, P: 15.0, f: F2, H: HC } };
-  const DOORS = [{ a: 'K', b: 'L', top: HD }, { a: 'L', b: 'H', top: HD }, { a: 'B', b: 'H', top: F2 + HD }];
-  const o2f = y => Math.max(0, Math.min(1, (y - O2_LO) / (O2_HI - O2_LO)));
-
-  function makeFire(cfg0) {
-    const cfg = { origin: cfg0.origin, door: !!cfg0.door, window: !!cfg0.window, alarm: !!cfg0.alarm, fuel: cfg0.fuel | 0 };
-    const og = ORIGINS[cfg.origin] || ORIGINS.stove;
-    const S = { t: 0, cfg, og, z: {}, fires: {}, ev: { arrive: {}, alarmAt: null, alarmRoom: null, noticeAt: null, flameCeilAt: null, flashAt: null, flash2At: null, stairSmokeAt: null, stairBlockedAt: null, extAt: null, escStart: null, escapedAt: null, shelterAt: null, weakAt: null }, ext: false, hrr: 0, peak: 0 };
-    for (const k in ZONES) S.z[k] = { M: 0, T: TA, o2: 20.9, burn: 0 };
-    for (const d of DOORS) { d.m = 0; d.src = d.a; }
-    const cls = Math.max(0, Math.min(3, cfg.fuel + og.shift));
-    S.cls = cls;
-    S.fires[og.room] = { t0: og.t0, tg: TG[cls], base: og.base, Q: 0, Qd: 0, flame: 0, fo: null, f: 1 };
-    const zAbs = k => { const Z = ZONES[k], s = S.z[k]; return Z.f + Z.H - (s.M * s.T / 353) / Z.A; };
-    const depth = k => (S.z[k].M * S.z[k].T / 353) / ZONES[k].A;
-    const clear = k => k === 'H' ? Math.max(0, Math.min(HC, zAbs('H') - F2)) : Math.max(0, ZONES[k].H - depth(k));
-    const doorOpen = d => !cfg.door;
-    function vents(k) {      // 部屋 k の開口の A√H の合計（開いている分）
-      let v = 0;
-      for (const d of DOORS) if (d.a === k || d.b === k) v += VENT_D * (doorOpen(d) ? 1 : LEAK);
-      if (cfg.window && k === og.room) v += VENT_W;
-      return v;
-    }
-    function step(dt) {
-      const t = S.t; let total = 0;
-      // 1) 火（部屋ごと）
-      for (const k in S.fires) {
-        const F = S.fires[k], Z = ZONES[k], s = S.z[k], tf = t - F.t0;
-        let Qd;
-        if (S.ext) { Qd = F.Q * Math.exp(-dt / 1.5); if (Qd < 0.5) Qd = 0; }
-        else if (tf < 0) Qd = 3;                                        // くすぶり（設定：3kW）
-        else { Qd = Math.max(3, 1055 * (tf / F.tg) * (tf / F.tg)); if (F.fo != null) Qd += (t - F.fo) / 15 * 4000; }
-        const v = vents(k), Qs = 1500 * v, Mroom = RHO * Z.A * Z.H;
-        let Q;
-        if (S.ext) Q = Qd;
-        else if (Qd > Qs) { const E = (Qd - Qs) * o2f(s.o2); Q = Qs + E; s.o2 = Math.max(0, s.o2 - 20.9 * E / 3000 / Mroom * dt); }
-        else { Q = Qd; s.o2 = Math.min(20.9, s.o2 + (20.9 - s.o2) * ((Qs - Qd) / 3000) / Mroom * dt); }
-        F.Qd = Qd; F.Q = Q; F.f = Qd > 0 ? Q / Qd : 1; total += Q;
-        if (!S.ext && F.fo == null && tf > 0 && F.f < 0.5 && S.ev.weakAt == null && k === og.room) S.ev.weakAt = t;
-        // 炎の高さ（Heskestad の式）
-        const D = Math.sqrt(4 * Q / (Math.PI * HRRPUA));
-        F.flame = Q > 5 ? Math.max(0.08, 0.235 * Math.pow(Q, 0.4) - 1.02 * D) : (Q > 0.5 ? 0.05 : 0);
-        if (k === og.room && !S.ext && S.ev.flameCeilAt == null && F.base + F.flame >= HC) S.ev.flameCeilAt = t;
-        // 上の層の温度（McCaffrey・Quintiere・Harkleroad の式）
-        const hk = Math.max(Math.sqrt(KRC / Math.max(tf, 10)), HK_MIN), AT = 2 * Z.A + Z.P * Z.H;
-        const dT = Math.min(980, 6.85 * Math.cbrt(Q * Q / (Math.max(v, VENT_MIN) * hk * AT)));
-        s.T += (TA + dT - s.T) * Math.min(1, dt / 8);
-        // 煙のわき出し（プルームがまきこむ空気：NFPA 92B の式）
-        const zc = Math.max(0.1, zAbs(k) - Z.f - F.base), Qc = 0.7 * Q;
-        if (Q > 0.5) s.M += (0.071 * Math.cbrt(Qc) * Math.pow(zc, 5 / 3) + 0.0018 * Qc) * dt;
-        if (F.fo == null && !S.ext && s.T - 273 >= T_FO) { F.fo = t; if (k === og.room) S.ev.flashAt = t; else if (S.ev.flash2At == null) S.ev.flash2At = t; }
-        s.burn = Math.max(s.burn, F.fo != null ? 1 : Math.min(0.95, Q / 1500));
-      }
-      S.hrr = total; S.peak = Math.max(S.peak, total);
-      // 2) フラッシュオーバーした部屋から、開いたドアごしにとなりへ燃えうつる
-      for (const d of DOORS) {
-        if (!doorOpen(d)) continue;
-        for (const [a, b] of [[d.a, d.b], [d.b, d.a]]) {
-          const F = S.fires[a];
-          if (F && F.fo != null && !S.fires[b] && b !== 'H' && t - F.fo >= SPREAD_T && !S.ext) S.fires[b] = { t0: t, tg: TG[3], base: 0.3, Q: 0, Qd: 0, flame: 0, fo: null, f: 1 };
-        }
-      }
-      // 3) ドアの上の方から、となりへ流れる煙
-      for (const d of DOORS) {
-        d.m = 0;
-        const da = Math.max(0, d.top - zAbs(d.a)), db = Math.max(0, d.top - zAbs(d.b));
-        if (da === db) continue;
-        const src = da > db ? d.a : d.b, dst = da > db ? d.b : d.a, dd = Math.abs(da - db), s = S.z[src], r = S.z[dst];
-        if (s.T <= TA + 0.5) continue;
-        let m = (2 / 3) * 0.7 * WD * (353 / s.T) * Math.sqrt(2 * G * (s.T - TA) / TA) * Math.pow(dd, 1.5) * (doorOpen(d) ? 1 : LEAK) * dt;
-        m = Math.min(m, s.M * 0.5, (353 / s.T) * ZONES[src].A * dd * 0.5);
-        if (m <= 0) continue;
-        s.M -= m; d.m = m / dt; d.src = src;
-        if (!S.fires[dst]) r.T = (r.M * r.T + m * s.T) / (r.M + m);
-        r.M += m;
-      }
-      // 4) 開いた窓から外へ出る煙
-      if (cfg.window) {
-        const k = og.room, s = S.z[k], dd = Math.max(0, WINTOP - (zAbs(k) - ZONES[k].f));
-        if (dd > 0 && s.T > TA + 0.5) s.M -= Math.min(s.M * 0.5, (2 / 3) * 0.7 * WINW * (353 / s.T) * Math.sqrt(2 * G * (s.T - TA) / TA) * Math.pow(dd, 1.5) * dt);
-      }
-      // 5) 火のない部屋の煙は、かべや天井にひやされる。部屋の高さより厚くはならない
-      for (const k in ZONES) {
-        const Z = ZONES[k], s = S.z[k];
-        if (!S.fires[k] && s.M > 0) s.T -= (s.T - TA) * Math.min(0.5, 0.012 * (Z.A + Z.P * depth(k)) / (CP * Math.max(s.M, 0.3)) * dt);
-        if (S.ext && S.fires[k]) s.T -= (s.T - TA) * Math.min(0.5, dt / 60);
-        const Mmax = (353 / s.T) * Z.A * (Z.H - 0.02); if (s.M > Mmax) s.M = Mmax;
-        if (S.ev.arrive[k] == null && depth(k) >= DET) S.ev.arrive[k] = t;
-      }
-      // 6) できごと
-      const ev = S.ev;
-      if (ev.stairSmokeAt == null && depth('H') >= DET) ev.stairSmokeAt = t;
-      if (ev.stairBlockedAt == null && zAbs('H') <= F2 + CRAWL) ev.stairBlockedAt = t;
-      if (cfg.alarm && ev.alarmAt == null) for (const k of ['K', 'H', 'B']) if (depth(k) >= DET) { ev.alarmAt = t; ev.alarmRoom = k; break; }
-      if (ev.noticeAt == null) { if (cfg.alarm ? ev.alarmAt != null : clear('B') <= WAKE_Z) ev.noticeAt = t; }
-      if (ev.noticeAt != null && ev.escStart == null && ev.shelterAt == null && t >= ev.noticeAt + ESC_WAIT) { if (clear('H') > CRAWL) ev.escStart = t; else ev.shelterAt = t; }
-      if (ev.escStart != null && ev.escapedAt == null && t >= ev.escStart + ESC_T) ev.escapedAt = t;
-      S.t = t + dt;
-    }
-    function extWindow() { const ev = S.ev; if (ev.noticeAt == null) return null; const a = ev.noticeAt + EXT_GO, b = ev.extAt != null ? ev.extAt : ev.flameCeilAt; if (b != null && a >= b) return null; return [a, b]; }
-    function tryExt() {
-      const ev = S.ev;
-      if (S.ext) return 'done';
-      if (ev.noticeAt == null) return 'unnoticed';
-      if (S.t < ev.noticeAt + EXT_GO) return 'coming';
-      if (ev.flameCeilAt != null) return 'toolate';
-      S.ext = true; ev.extAt = S.t; return 'ok';
-    }
-    return { S, step, zAbs, depth, clear, vents, extWindow, tryExt, cls };
-  }
-
-
-  // ---------- 状態 ----------
-  const MQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  const st = { origin: 'stove', door: false, window: false, alarm: true, fuel: 1, speed: 10, run: false, done: false, calm: !!(MQ && MQ.matches) };
-  let sim = makeFire(st), TT = 0, lastKey = '', msg = '';
-  const DT = 0.25;
-  let P = [];                                  // 炎・煙・火の粉のつぶ（絵のためのもの）
-  const fmtT = s => { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60), r = s % 60; return m ? `${m}分${r ? r + '秒' : ''}` : `${r}秒`; };
-  const fmtKW = q => q < 10 ? q.toFixed(1) + 'kW' : q < 1000 ? Math.round(q) + 'kW' : (q / 1000).toFixed(1) + 'MW';
-  const ROOMX = { K: [0, 3.6], L: [3.6, 8.4], H: [8.4, 10.6], B: [3.6, 8.4] };
-
-  function res() {
-    const S = sim.S, e = S.ev, og = S.og, F = S.fires[og.room], r1 = v => v == null ? null : Math.round(v * 10) / 10, o = {}, tp = {}, ar = {};
-    for (const k in ZONES) { o[k] = r1(sim.clear(k)); tp[k] = Math.round(S.z[k].T - 273); ar[k] = r1(e.arrive[k]); }
-    const w = sim.extWindow();
-    return { t: r1(S.t), origin: st.origin, room: og.room, door: st.door ? 'closed' : 'open', window: st.window ? 'open' : 'closed', alarm: st.alarm, fuel: st.fuel, growth: TGN[S.cls], growthTime: TG[S.cls],
-      hrr: Math.round(S.hrr), peakHrr: Math.round(S.peak), o2: r1(S.z[og.room].o2), flameTop: r1(Math.min(HC, F.base + F.flame)), smokeLayer: o, temp: tp, smokeArrive: ar,
-      flashover: e.flashAt != null, flashoverAt: r1(e.flashAt), spreadFlashoverAt: r1(e.flash2At), alarmAt: r1(e.alarmAt), alarmRoom: e.alarmRoom, noticeAt: r1(e.noticeAt), flameCeilAt: r1(e.flameCeilAt),
-      extWindow: w ? [r1(w[0]), r1(w[1])] : null, stairSmokeAt: r1(e.stairSmokeAt), stairBlockedAt: r1(e.stairBlockedAt), weakAt: r1(e.weakAt), escapedAt: r1(e.escapedAt), shelterAt: r1(e.shelterAt),
-      extinguished: S.ext, extAt: r1(e.extAt), phase: phase(), done: st.done };
-  }
-  function phase() {
-    const S = sim.S, F = S.fires[S.og.room], e = S.ev;
-    if (S.ext) return '消火した';
-    if (S.t <= 0) return 'まだ火は出ていない';
-    if (e.flashAt != null) return 'フラッシュオーバー';
-    if (S.t < F.t0) return 'くすぶっている';
-    if (F.f < 0.5) return '空気が足りず弱まっている';
-    if (e.flameCeilAt != null) return '炎が天井にとどいた';
-    return '火が育っている';
-  }
-  function advance(sec) {
-    const n = Math.max(1, Math.round(sec / DT));
-    for (let i = 0; i < n && sim.S.t < T_END; i++) sim.step(DT);
-    if (sim.S.t >= T_END - 1e-6 && !st.done) { st.done = true; st.run = false; }
-  }
-  function reset() { sim = makeFire(st); P = []; st.run = false; st.done = false; msg = ''; lastKey = ''; pers = { u: 0, mode: 'sleep' }; extFx = 0; }
-
-  // ---------- キャンバス ----------
-  function fit(c) {
-    const w = c.clientWidth || 600, h = c.clientHeight || 300, d = Math.min(2, window.devicePixelRatio || 1);
-    const pw = Math.round(w * d), ph = Math.round(h * d);
-    if (c.width !== pw || c.height !== ph) { c.width = pw; c.height = ph; }
-    const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); return [w, h, x];
-  }
-  const FONT = 'system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif';
-  function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
-  function pill(c, W, Hh, text, x, y, align, col, size, bg) {
-    size = size || 12; c.font = `700 ${size}px ${FONT}`; c.textBaseline = 'middle';
-    const tw = c.measureText(text).width, w = tw + 12, hh = size + 8;
-    const x0 = clamp(align === 'c' ? x - w / 2 : align === 'r' ? x - w : x, 2, Math.max(2, W - w - 2)), y0 = clamp(y - hh / 2, 2, Hh - hh - 2);
-    c.fillStyle = bg || 'rgba(15,23,42,.8)'; rr(c, x0, y0, w, hh, hh / 2); c.fill();
-    c.fillStyle = col || '#f8fafc'; c.textAlign = 'left'; c.fillText(text, x0 + 6, y0 + hh / 2 + .5);
-    return { x: x0, y: y0, w, h: hh };
-  }
-  const tempCol = T => { const k = clamp((T - 20) / 780, 0, 1); return k < .33 ? `rgb(${Math.round(lerp(56, 250, k / .33))},${Math.round(lerp(189, 204, k / .33))},${Math.round(lerp(248, 21, k / .33))})` : k < .66 ? `rgb(${Math.round(lerp(250, 249, (k - .33) / .33))},${Math.round(lerp(204, 115, (k - .33) / .33))},22)` : `rgb(${Math.round(lerp(249, 185, (k - .66) / .34))},${Math.round(lerp(115, 28, (k - .66) / .34))},28)`; };
-
-  // ---------- ① 家の絵 ----------
-  const hc = $('kjHouse');
-  let pers = { u: 0, mode: 'sleep' }, extFx = 0;
-  const STARS = (() => { const r = rng(11), a = []; for (let i = 0; i < 46; i++) a.push([r(), r() * .5, .5 + r()]); return a; })();
-  const PATH = [[6.9, F2], [8.15, F2], [8.9, F2], [10.2, 0], [10.9, 0], [11.25, 0]];
-  function pathPt(u) { const n = PATH.length - 1, f = clamp(u, 0, 1) * n, i = Math.min(n - 1, Math.floor(f)), k = f - i; return [lerp(PATH[i][0], PATH[i + 1][0], k), lerp(PATH[i][1], PATH[i + 1][1], k)]; }
-  function geom(W, H) {
-    const small = W < 520, top = small ? 30 : 36, bot = small ? 44 : 50;
-    const s = Math.min((W - 4) / 12.1, (H - top - bot) / 6.7), ox = (W - 12.1 * s) / 2 + .55 * s, gy = top + 6.45 * s + Math.max(0, (H - top - bot - 6.7 * s) / 2);
-    return { s, ox, gy, top, bot, small };
-  }
-  function emit(real) {
-    if (!st.run && !extFx) return;
-    const S = sim.S, lim = st.calm ? 70 : (hc.clientWidth < 520 ? 240 : 420), dens = st.calm ? .25 : 1;
-    for (const k in S.fires) {
-      const F = S.fires[k], Q = F.Q; if (Q < .5) continue;
-      const [x0, x1] = ROOMX[k], fo = F.fo != null, org = k === S.og.room, cx = org ? S.og.x : (x0 + x1) / 2;
-      const D = Math.sqrt(4 * Q / (Math.PI * HRRPUA)), wd = fo ? (x1 - x0) * .94 : clamp(D * 1.3, .12, (x1 - x0) * .8), cc = clamp(cx, x0 + wd / 2 + .05, x1 - wd / 2 - .05);
-      const fh = fo ? HC - .1 : Math.min(F.flame, HC - F.base + .25), rate = (fo ? 150 : Q < 5 ? 3 : 16 + 46 * Math.sqrt(Q / 300)) * dens;
-      let n = rate * real; n = Math.floor(n) + (R() < n % 1 ? 1 : 0);
-      for (let i = 0; i < n && P.length < lim; i++) {
-        const life = .45 + R() * .5, by = fo ? R() * .5 : F.base;
-        P.push({ k: 'f', x: cc + (R() - .5) * wd, y: by, vx: (R() - .5) * .5, vy: Math.max(.25, fh) / life * (.55 + R() * .6), a: 0, life, r: clamp(.1 + .3 * Math.sqrt(Q / 900), .08, .42) * (.7 + R() * .6), top: ZONES[k].f + HC - .04, x0, x1 });
-      }
-      if (F.base + F.flame >= HC - .15 || fo) {            // 天井をはう炎
-        let m = (fo ? 40 : 14) * dens * real; m = Math.floor(m) + (R() < m % 1 ? 1 : 0);
-        for (let i = 0; i < m && P.length < lim; i++) P.push({ k: 'f', x: cc + (R() - .5) * wd, y: HC - .12 - R() * .2, vx: (R() < .5 ? -1 : 1) * (.6 + R() * 1.2), vy: .05, a: 0, life: .5 + R() * .4, r: .16 + R() * .14, top: HC - .04, x0, x1 });
-      }
-      if (Q > 120 && R() < (st.calm ? .02 : .12) * real * 60 / 6) P.push({ k: 's', x: cc + (R() - .5) * wd, y: F.base + R() * .6, vx: (R() - .5) * 2.2, vy: 1 + R() * 2.2, a: 0, life: .8 + R() * .7, r: .02, top: HC - .02, x0, x1 });
-      const sr = (Q < 5 ? 5 : 9) * dens * real; let ns = Math.floor(sr) + (R() < sr % 1 ? 1 : 0);        // 立ちのぼる煙
-      const zl = sim.zAbs(k) - ZONES[k].f;
-      for (let i = 0; i < ns && P.length < lim; i++) P.push({ k: 'm', x: cc + (R() - .5) * wd * .7, y: F.base + Math.min(fh, 1.2) * R(), vx: (R() - .5) * .3, vy: .9 + R() * .9, a: 0, life: 1.6 + R(), r: .14 + R() * .16, top: Math.max(zl, .3) + .1, x0, x1, g: .5 });
-    }
-    // ドアの上からとなりへ流れ出る煙・階段を上がる煙
-    for (const d of DOORS) {
-      if (!(d.m > .002)) continue;
-      const wx = d.a === 'K' ? 3.6 : 8.4, dir = (d.src === 'K' || (d.src === 'L' && d.a === 'L') || (d.src === 'B')) ? 1 : -1, yb = (d.b === 'H' && d.a === 'B') ? F2 : 0;
-      const rate = clamp(d.m * 40, .6, 9) * dens * real * (st.door ? .5 : 1); let n = Math.floor(rate) + (R() < rate % 1 ? 1 : 0);
-      const dst = d.src === d.a ? d.b : d.a;
-      for (let i = 0; i < n && P.length < lim; i++) {
-        const up = dst === 'H';
-        P.push({ k: 'm', x: wx + dir * .05, y: yb + HD - .05 - R() * (st.door ? .04 : .3), vx: dir * (.5 + R() * .5), vy: up ? 1.8 + R() * 1.6 : .25, a: 0, life: up ? 2 + R() : 1.4 + R(), r: .14 + R() * .14, top: up ? HT - .1 : yb + HC - .08, x0: ROOMX[dst][0], x1: ROOMX[dst][1], g: .6 });
-      }
-    }
-    if (extFx > 0) { const og = S.og; for (let i = 0; i < (st.calm ? 1 : 4) && P.length < lim + 40; i++) P.push({ k: 'e', x: og.x + 1.0, y: 1.05, vx: -(2.2 + R() * 1.4), vy: (R() - .6) * 1.6, a: 0, life: .5 + R() * .3, r: .09 + R() * .1, top: HC, x0: ROOMX[og.room][0], x1: ROOMX[og.room][1] }); }
-  }
-  function moveP(real) {
-    for (const p of P) {
-      p.a += real; p.x += p.vx * real; p.y += p.vy * real;
-      if (p.k === 's') p.vy -= 3.2 * real;
-      if (p.k === 'f' && !st.calm) p.vx += (R() - .5) * 2.4 * real;
-      if (p.y > p.top) { p.y = p.top; p.vy = 0; if (p.k === 'm') p.vx += (R() - .5) * .4; else if (p.k === 'f') p.vx = (p.vx || (R() - .5)) * 1.02; }
-      if (p.x < p.x0 + .08) { p.x = p.x0 + .08; p.vx = Math.abs(p.vx) * .5; } else if (p.x > p.x1 - .08) { p.x = p.x1 - .08; p.vx = -Math.abs(p.vx) * .5; }
-    }
-    if (P.length) P = P.filter(p => p.a < p.life);
-  }
-  function person(c, x, y, s, pose, col) {       // 記号の人。pose 0=立つ 1=低い姿勢 2=ねている 3=手をふる
-    c.save(); c.translate(x, y); c.lineCap = 'round'; c.lineJoin = 'round';
-    const u = s * .11; c.strokeStyle = col || '#0f766e'; c.fillStyle = '#fde0c2'; c.lineWidth = Math.max(2, u * .9);
-    if (pose === 2) { c.beginPath(); c.arc(0, -u * 1.2, u * 1.25, 0, 6.3); c.fill(); c.restore(); return; }
-    if (pose === 1) {
-      c.beginPath(); c.moveTo(-u * 4, -u * 3.2); c.lineTo(u * 1.2, -u * 4.2); c.stroke();                    // 体
-      c.beginPath(); c.moveTo(-u * 4, -u * 3.2); c.lineTo(-u * 3.2, 0); c.moveTo(-u * 2.2, -u * 3.5); c.lineTo(-u * 4.8, -u * .2); c.moveTo(u * 1.2, -u * 4.2); c.lineTo(u * 1.8, 0); c.stroke();
-      c.beginPath(); c.arc(u * 2.9, -u * 4.9, u * 1.5, 0, 6.3); c.fill(); c.strokeStyle = '#e2e8f0'; c.lineWidth = Math.max(1.5, u * .7); c.beginPath(); c.moveTo(u * 3.4, -u * 4.4); c.lineTo(u * 4.4, -u * 4.6); c.stroke();
-    } else {
-      c.beginPath(); c.moveTo(0, -u * 8.2); c.lineTo(0, -u * 3.6); c.lineTo(-u * 1.6, 0); c.moveTo(0, -u * 3.6); c.lineTo(u * 1.6, 0); c.stroke();
-      c.beginPath(); c.moveTo(0, -u * 7.2); c.lineTo(-u * 2.2, pose === 3 ? -u * 10.4 : -u * 4.8); c.moveTo(0, -u * 7.2); c.lineTo(u * 2.2, pose === 3 ? -u * 10.4 : -u * 4.8); c.stroke();
-      c.beginPath(); c.arc(0, -u * 9.9, u * 1.6, 0, 6.3); c.fill();
-    }
-    c.restore();
-  }
-  function drawHouse() {
-    const [W, H, c] = fit(hc), Gm = geom(W, H), s = Gm.s, S = sim.S, e = S.ev, og = S.og;
-    const X = x => Gm.ox + x * s, Y = y => Gm.gy - y * s, fs = Gm.small ? 10 : 11.5;
-    // 夜の空
-    const sky = c.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#0b1220'); sky.addColorStop(1, '#1e293b'); c.fillStyle = sky; c.fillRect(0, 0, W, H);
-    for (const q of STARS) { c.fillStyle = `rgba(226,232,240,${.35 + .3 * Math.sin(TT * .6 + q[0] * 30) * (st.calm ? 0 : 1)})`; c.fillRect(q[0] * W, Gm.top + q[1] * H * .6, q[2], q[2]); }
-    c.fillStyle = '#fef9c3'; c.beginPath(); c.arc(X(1.2), Y(5.5), .32 * s, 0, 6.3); c.fill(); c.fillStyle = '#0d1525'; c.beginPath(); c.arc(X(1.34), Y(5.6), .28 * s, 0, 6.3); c.fill();
-    c.fillStyle = '#14532d'; c.fillRect(0, Y(0), W, H - Y(0)); c.fillStyle = '#166534'; c.fillRect(0, Y(0), W, 3);
-    const clipRooms = () => { c.beginPath(); for (const k in ZONES) { const [x0, x1] = ROOMX[k], Z = ZONES[k]; c.rect(X(x0), Y(Z.f + Z.H), (x1 - x0) * s, Z.H * s); } c.clip(); };
-    // 屋根
-    c.fillStyle = '#7c2d12'; c.beginPath(); c.moveTo(X(3.3), Y(5.0)); c.lineTo(X(7.1), Y(6.25)); c.lineTo(X(10.9), Y(5.0)); c.closePath(); c.fill();
-    c.fillStyle = '#9a3412'; c.fillRect(X(-.15), Y(2.6), 3.75 * s, .2 * s + 1);
-    c.strokeStyle = '#94a3b8'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(1.9), Y(2.6)); c.lineTo(X(1.9), Y(3.5)); c.lineTo(X(3.6), Y(3.5)); c.stroke(); for (let i = 1; i < 5; i++) { c.beginPath(); c.moveTo(X(1.9 + i * .34), Y(2.6)); c.lineTo(X(1.9 + i * .34), Y(3.5)); c.stroke(); }
-    // 部屋のかべ紙
-    const bg = { K: '#fef3c7', L: '#fdebd3', H: '#e7e5e4', B: '#dbeafe' };
-    const rect = (k, f) => { const [x0, x1] = ROOMX[k], Z = ZONES[k]; f(X(x0), Y(Z.f + Z.H), (x1 - x0) * s, Z.H * s); };
-    for (const k in ZONES) { c.fillStyle = bg[k]; rect(k, (x, y, w, h) => c.fillRect(x, y, w, h)); }
-    c.fillStyle = '#d6d3d1'; c.fillRect(X(8.4), Y(F2), .75 * s, .2 * s);                                   // 2階のおどり場
-    // 窓
-    const wins = { K: [1.2, 2.3], L: [4.3, 5.5], B: [4.2, 5.4] };
-    for (const k in wins) {
-      const [a, b] = wins[k], f = ZONES[k].f, open = st.window && k === og.room, lit = S.fires[k] ? clamp(S.fires[k].Q / 600, 0, 1) : 0;
-      c.fillStyle = '#64748b'; c.fillRect(X(a) - 2, Y(f + 1.9) - 2, (b - a) * s + 4, 1.0 * s + 4);
-      c.fillStyle = lit > 0 ? `rgb(${Math.round(lerp(30, 250, lit))},${Math.round(lerp(41, 140, lit))},${Math.round(lerp(80, 40, lit))})` : '#1e2a4a'; c.fillRect(X(a), Y(f + 1.9), (b - a) * s, 1.0 * s);
-      c.strokeStyle = '#94a3b8'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(open ? a + (b - a) * .22 : (a + b) / 2), Y(f + 1.9)); c.lineTo(X(open ? a + (b - a) * .22 : (a + b) / 2), Y(f + .9)); c.stroke();
-      if (open) { c.fillStyle = '#7dd3fc'; c.font = `800 ${fs}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; const ph = st.calm ? 0 : (TT * .8) % 1; c.globalAlpha = .9; c.fillText('空気 →', X((a + b) / 2 + .1 + ph * .12), Y(f + 1.4)); c.globalAlpha = 1; }
-    }
-    // 家具（燃えると黒くなる）
-    const burn = k => S.z[k].burn || 0, bx = (col, k) => { c.fillStyle = col; };
-    // 台所
-    c.fillStyle = '#e5e7eb'; c.fillRect(X(.25), Y(.85), 2.0 * s, .85 * s); c.fillStyle = '#9ca3af'; c.fillRect(X(.25), Y(.9), 2.0 * s, .06 * s);
-    c.fillStyle = '#374151'; c.fillRect(X(.62), Y(.93), .56 * s, .05 * s); c.fillStyle = '#6b7280'; rr(c, X(.68), Y(1.12), .44 * s, .19 * s, 3); c.fill(); c.fillRect(X(1.1), Y(1.07), .22 * s, .035 * s);
-    c.fillStyle = '#94a3b8'; c.beginPath(); c.moveTo(X(.5), Y(1.95)); c.lineTo(X(1.3), Y(1.95)); c.lineTo(X(1.5), Y(1.75)); c.lineTo(X(.3), Y(1.75)); c.closePath(); c.fill(); c.fillRect(X(.75), Y(2.4), .3 * s, .45 * s);
-    c.fillStyle = '#f1f5f9'; rr(c, X(2.6), Y(1.75), .72 * s, 1.75 * s, 3); c.fill(); c.strokeStyle = '#cbd5e1'; c.lineWidth = 1; c.strokeRect(X(2.6), Y(1.75), .72 * s, .6 * s);
-    // 居間
-    c.fillStyle = '#60a5fa'; rr(c, X(3.95), Y(.5), 1.5 * s, .5 * s, 4); c.fill(); c.fillStyle = '#3b82f6'; rr(c, X(3.95), Y(.95), .28 * s, .95 * s, 4); c.fill(); c.fillStyle = '#93c5fd'; rr(c, X(4.25), Y(.62), 1.15 * s, .16 * s, 3); c.fill();
-    c.fillStyle = '#a16207'; c.fillRect(X(5.5), Y(.45), .3 * s, .04 * s); c.fillRect(X(5.63), Y(.45), .04 * s, .45 * s); c.fillStyle = '#e5e7eb'; c.beginPath(); c.ellipse(X(5.65), Y(.47), .09 * s, .03 * s, 0, 0, 6.3); c.fill();
-    c.fillStyle = '#d1d5db'; rr(c, X(5.78), Y(.55), .5 * s, .55 * s, 3); c.fill(); c.fillStyle = '#f97316'; c.fillRect(X(5.84), Y(.42), .38 * s, .2 * s); c.fillStyle = '#6b7280'; c.fillRect(X(5.78), Y(.6), .5 * s, .05 * s);
-    c.strokeStyle = '#94a3b8'; c.lineWidth = 1; c.beginPath(); c.moveTo(X(5.5), Y(1.72)); c.lineTo(X(6.7), Y(1.72)); c.stroke();
-    [['#fca5a5', 5.6], ['#86efac', 5.95], ['#fde68a', 6.3]].forEach(([col, x], i) => { c.fillStyle = col; c.fillRect(X(x), Y(1.72), .26 * s, (.42 + i * .06) * s); });
-    c.fillStyle = '#44403c'; c.fillRect(X(7.15), Y(.45), 1.1 * s, .45 * s); c.fillStyle = '#111827'; rr(c, X(7.25), Y(1.2), .9 * s, .7 * s, 2); c.fill(); c.fillStyle = '#1d4ed8'; c.fillRect(X(7.3), Y(1.15), .8 * s, .58 * s);
-    c.fillStyle = '#f8fafc'; c.fillRect(X(7.82), Y(.34), .16 * s, .18 * s); c.fillStyle = '#334155'; c.fillRect(X(7.86), Y(.3), .03 * s, .05 * s); c.fillRect(X(7.92), Y(.3), .03 * s, .05 * s);
-    c.fillStyle = '#fda4af'; c.fillRect(X(4.18), Y(1.98), .18 * s, 1.15 * s); c.fillRect(X(5.44), Y(1.98), .18 * s, 1.15 * s);
-    // 寝室
-    c.fillStyle = '#a8a29e'; rr(c, X(3.85), Y(F2 + 1.8), 1.0 * s, 1.8 * s, 3); c.fill(); c.strokeStyle = '#78716c'; c.beginPath(); c.moveTo(X(4.35), Y(F2 + 1.8)); c.lineTo(X(4.35), Y(F2)); c.stroke();
-    c.fillStyle = '#92400e'; c.fillRect(X(5.6), Y(F2 + .32), 2.2 * s, .32 * s); c.fillRect(X(7.72), Y(F2 + .8), .1 * s, .8 * s);
-    c.fillStyle = '#f8fafc'; rr(c, X(7.2), Y(F2 + .5), .48 * s, .16 * s, 4); c.fill(); c.fillStyle = '#818cf8'; rr(c, X(5.65), Y(F2 + .55), 1.6 * s, .25 * s, 5); c.fill();
-    // 階段・げんかん
-    c.fillStyle = '#a8a29e'; for (let i = 0; i < 8; i++) c.fillRect(X(10.3 - i * .165 - .165), Y((i + 1) * F2 / 8), .2 * s + 1, (i + 1) * F2 / 8 * s);
-    c.fillStyle = '#78350f'; c.fillRect(X(10.28), Y(.42), .25 * s, .42 * s);
-    // 火の部屋は黒くこげる・フラッシュオーバーは部屋全体が明るくなる（ゆっくり変わる）
-    for (const k in S.fires) {
-      const F = S.fires[k], b = burn(k);
-      c.fillStyle = `rgba(28,18,12,${.5 * b})`; rect(k, (x, y, w, h) => c.fillRect(x, y, w, h));
-      const [x0, x1] = ROOMX[k], cx = k === og.room ? og.x : (x0 + x1) / 2, gl = clamp(Math.sqrt(F.Q / 1500), 0, 1);
-      if (gl > .01) { const g = c.createRadialGradient(X(cx), Y(F.base + .3), 2, X(cx), Y(F.base + .3), (1 + 3.4 * gl) * s); g.addColorStop(0, `rgba(255,170,60,${.5 * gl + .12})`); g.addColorStop(1, 'rgba(255,120,30,0)'); c.save(); c.beginPath(); rect(k, (x, y, w, h) => c.rect(x, y, w, h)); c.clip(); c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore(); }
-      if (F.fo != null) { const a = sm((S.t - F.fo) / 10); c.fillStyle = `rgba(255,110,20,${.42 * a})`; rect(k, (x, y, w, h) => c.fillRect(x, y, w, h)); }
-    }
-    // ねている人・にげる人
-    if (pers.mode === 'sleep') { person(c, X(7.42), Y(F2 + .6), s, 2); if (!st.calm || true) { c.fillStyle = 'rgba(30,41,59,.75)'; c.font = `800 ${fs}px ${FONT}`; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('Zzz', X(7.5), Y(F2 + 1.05)); } }
-    // くすぶり・小さな火の赤い点
-    { const F = S.fires[og.room]; if (!S.ext && S.t > 0 && F.Q < 6) { c.fillStyle = `rgba(239,68,68,${.75 + .2 * Math.sin(TT * 2)})`; c.beginPath(); c.arc(X(og.x), Y(og.base + .03), Math.max(2.2, .05 * s), 0, 6.3); c.fill(); } }
-    // 煙の層
-    for (const k in ZONES) {
-      const Z = ZONES[k], [x0, x1] = ROOMX[k], d = sim.depth(k); if (d < .01) continue;
-      const Tc = S.z[k].T - 273, yt = Y(Z.f + Z.H), yb = Y(Z.f + Z.H - d), dk = clamp(.42 + d * .22 + Tc / 900, 0, .93);
-      const g = c.createLinearGradient(0, yt, 0, yb + 6); const fd = clamp(1 - Math.min(.22 * s, (yb - yt) * .5) / (yb - yt + 6), 0, .98); g.addColorStop(0, `rgba(24,22,24,${dk})`); g.addColorStop(fd, `rgba(46,44,50,${dk * .94})`); g.addColorStop(1, `rgba(70,68,76,${dk * .25})`);
-      c.fillStyle = g; c.beginPath(); c.moveTo(X(x0), yt); c.lineTo(X(x1), yt); c.lineTo(X(x1), yb);
-      const n = 14; for (let i = n; i >= 0; i--) { const xx = x0 + (x1 - x0) * i / n; c.lineTo(X(xx), yb + (st.calm ? 0 : Math.sin(TT * 1.3 + xx * 2.1 + Z.f) * .045 * s)); }
-      c.closePath(); c.fill();
-      if (Tc > 300) { c.fillStyle = `rgba(255,110,30,${clamp((Tc - 300) / 700, 0, 1) * .3})`; c.fillRect(X(x0), yt, (x1 - x0) * s, Math.max(2, yb - yt)); }
-    }
-    c.save(); clipRooms();
-    for (const p of P) if (p.k === 'm') { const f = p.a / p.life; c.fillStyle = `rgba(60,58,66,${.3 * Math.sin(Math.PI * Math.min(1, f * 1.1))})`; c.beginPath(); c.arc(X(p.x), Y(p.y), p.r * s * (1 + f * .9), 0, 6.3); c.fill(); }
-    c.restore();
-    // 炎・火の粉（つぶ）
-    c.save(); clipRooms(); c.globalCompositeOperation = 'lighter';
-    for (const p of P) {
-      if (p.k === 'f') { const f = p.a / p.life, r = p.r * s * (1 - .55 * f); c.fillStyle = f < .25 ? `rgba(255,214,120,${.36 * (1 - f)})` : f < .6 ? `rgba(255,130,30,${.34 * (1 - f)})` : `rgba(215,55,20,${.3 * (1 - f)})`; c.beginPath(); c.arc(X(p.x), Y(p.y), Math.max(1.2, r), 0, 6.3); c.fill(); }
-      else if (p.k === 's') { c.fillStyle = `rgba(255,220,120,${1 - p.a / p.life})`; c.fillRect(X(p.x), Y(p.y), 1.8, 1.8); }
-    }
-    c.restore();
-    c.save(); clipRooms();
-    for (const p of P) if (p.k === 'e') { c.fillStyle = `rgba(253,242,248,${.7 * (1 - p.a / p.life)})`; c.beginPath(); c.arc(X(p.x), Y(p.y), p.r * s * (1 + p.a), 0, 6.3); c.fill(); }
-    c.restore();
-    // かべ・床・ドア
-    c.fillStyle = '#57534e';
-    const wall = (x, y0, y1) => c.fillRect(X(x) - .06 * s, Y(y1), .12 * s, (y1 - y0) * s);
-    wall(0, 0, HC); wall(10.6, HD, HT); wall(3.6, HD, HC); wall(8.4, HD, HC); wall(3.6, F2, HT); wall(8.4, F2 + HD, HT);
-    c.fillRect(X(-.06), Y(HC + .2), 8.46 * s + .12 * s, .2 * s); c.fillRect(X(-.06), Y(0) , 10.72 * s, .08 * s); c.fillRect(X(3.54), Y(HT + .1), 7.12 * s, .1 * s);
-    const door = (x, y0, closed, sw) => { if (closed) { c.fillStyle = '#b45309'; c.fillRect(X(x) - .05 * s, Y(y0 + HD), .1 * s, HD * s); c.fillStyle = '#fde68a'; c.beginPath(); c.arc(X(x), Y(y0 + 1), Math.max(1.6, .035 * s), 0, 6.3); c.fill(); } else { c.fillStyle = 'rgba(180,83,9,.85)'; c.beginPath(); c.moveTo(X(x), Y(y0 + HD)); c.lineTo(X(x + sw * .5), Y(y0 + HD - .06)); c.lineTo(X(x + sw * .5), Y(y0 + .05)); c.lineTo(X(x), Y(y0)); c.closePath(); c.fill(); } };
-    const bedClosed = st.door || pers.mode === 'shelter';
-    door(3.6, 0, st.door, -1); door(8.4, 0, st.door, -1); door(8.4, F2, bedClosed, -1);
-    c.fillStyle = '#7c2d12'; c.fillRect(X(10.6) - .05 * s, Y(HD), .1 * s, HD * s); c.fillStyle = '#fde68a'; c.beginPath(); c.arc(X(10.6), Y(1), Math.max(1.6, .035 * s), 0, 6.3); c.fill();
-    // 天井の温度の色・部屋の名前とメーター
-    for (const k in ZONES) {
-      const Z = ZONES[k], [x0, x1] = ROOMX[k], Tc = S.z[k].T - 273, d = sim.depth(k);
-      c.fillStyle = d > .01 ? tempCol(Tc) : '#64748b'; c.fillRect(X(x0) + .08 * s, Y(Z.f + Z.H) - 1, (x1 - x0) * s - .16 * s, 3);
-      const cl = sim.clear(k), nm = k === 'H' ? (Gm.small ? '階段' : '階段・ろうか') : Z.n, yy = k === 'H' ? Y(F2 + 1.45) : Y(Z.f + .95);
-      const fo = S.fires[k] && S.fires[k].fo != null;
-      const t1 = d > .01 ? `${nm} ${Math.round(Tc)}℃` : nm, p = pill(c, W, H, t1, X((x0 + x1) / 2), yy - (fs + 9), 'c', '#fff', fs, fo ? 'rgba(153,27,27,.92)' : 'rgba(15,23,42,.72)');
-      if (d > .01) pill(c, W, H, fo ? '部屋全体が燃えている' : `煙の下 ${cl.toFixed(1)}m`, X((x0 + x1) / 2), yy + 2, 'c', '#0f172a', fs, cl <= CRAWL ? 'rgba(254,202,202,.95)' : cl < 1.5 ? 'rgba(254,240,138,.95)' : 'rgba(255,255,255,.92)');
-    }
-    // 警報器
-    if (st.alarm) for (const [k, ax, ay] of [['K', 1.9, HC], ['H', 9.6, HT], ['B', 6.3, HT]]) {
-      const on = e.alarmAt != null && !S.ext && sim.depth(k) >= DET;
-      c.fillStyle = on ? '#fecaca' : '#f8fafc'; c.strokeStyle = '#475569'; c.lineWidth = 1; c.beginPath(); c.ellipse(X(ax), Y(ay) + .06 * s, .16 * s, .06 * s, 0, 0, 6.3); c.fill(); c.stroke();
-      c.fillStyle = on ? '#dc2626' : '#22c55e'; c.beginPath(); c.arc(X(ax), Y(ay) + .06 * s, Math.max(1.3, .025 * s), 0, 6.3); c.fill();
-      if (on) { if (!st.calm) for (let i = 0; i < 2; i++) { const ph = ((TT * .7 + i * .5) % 1); c.strokeStyle = `rgba(248,113,113,${.6 * (1 - ph)})`; c.lineWidth = 1.5; c.beginPath(); c.arc(X(ax), Y(ay) + .06 * s, (.2 + ph * .5) * s, .15 * Math.PI, .85 * Math.PI); c.stroke(); } if (k === e.alarmRoom) pill(c, W, H, Gm.small ? 'ピーッ 火事です' : 'ピーッ ピーッ 火事です', X(ax), Y(ay) - .3 * s, 'c', '#7f1d1d', fs, 'rgba(254,226,226,.96)'); }
-    }
-    // 人
-    if (pers.mode !== 'sleep') {
-      let px, py, pose = 0, say = '';
-      if (pers.mode === 'wake') { px = 6.9; py = F2; say = '火事だー！'; }
-      else if (pers.mode === 'esc') { [px, py] = pathPt(pers.u); pose = sim.clear('H') < 1.5 && pers.u < .82 ? 1 : 0; say = pers.u < .3 ? '火事だー！' : ''; }
-      else if (pers.mode === 'out') { px = 11.25; py = 0; say = '外から119番'; }
-      else { px = 2.75; py = 2.8; pose = 3; say = Gm.small ? '助けて！119番' : 'ドアを閉めた。助けて！ 119番'; }
-      person(c, X(px), Y(py), s, pose);
-      if (say) pill(c, W, H, say, X(px), Y(py) - (pose === 1 ? .75 : 1.35) * s, 'c', '#0f172a', fs, 'rgba(255,255,255,.96)');
-      if (pers.mode === 'out') pill(c, W, H, 'もどらない', X(px), Y(py) - 1.35 * s - (fs + 11), 'c', '#fff', fs, 'rgba(15,118,110,.95)');
-    }
-    if (extFx > 0) { person(c, X(og.x + 1.15), Y(0), s, 0, '#1d4ed8'); c.fillStyle = '#dc2626'; rr(c, X(og.x + .98), Y(1.15), .12 * s, .34 * s, 2); c.fill(); }
-    // 上の表示
-    c.fillStyle = 'rgba(11,18,32,.88)'; c.fillRect(0, 0, W, Gm.top - 4);
-    const p1 = pill(c, W, H, '⏱ ' + fmtT(S.t), 5, Gm.top / 2 - 2, 'l', '#0f172a', fs + 2, '#fde68a');
-    const p2 = pill(c, W, H, '🔥 ' + fmtKW(S.hrr), p1.x + p1.w + 5, Gm.top / 2 - 2, 'l', '#fff', fs + 1, S.hrr > 1000 ? 'rgba(185,28,28,.95)' : 'rgba(194,65,12,.95)');
-    pill(c, W, H, st.run || S.t > 0 ? phase() : '▶ をおすと、' + og.n + 'から火が出ます', p2.x + p2.w + 5, Gm.top / 2 - 2, 'l', '#f8fafc', fs + 1, 'rgba(51,65,85,.9)');
-    // 下の時間の線
-    const y0 = H - Gm.bot + 6, tx0 = 10, tw = W - 20, xt = t => tx0 + t / T_END * tw;
-    c.fillStyle = 'rgba(11,18,32,.9)'; c.fillRect(0, H - Gm.bot, W, Gm.bot);
-    c.fillStyle = '#334155'; rr(c, tx0, y0 + 10, tw, 7, 3.5); c.fill();
-    const w = sim.extWindow(); if (w && !S.ext) { c.fillStyle = 'rgba(74,222,128,.85)'; const b = w[1] == null ? Math.max(w[0], S.t) : w[1]; if (b > w[0]) c.fillRect(xt(w[0]), y0 + 10, xt(Math.min(b, T_END)) - xt(w[0]), 7); }
-    c.fillStyle = '#f97316'; rr(c, tx0, y0 + 10, Math.max(2, xt(S.t) - tx0), 7, 3.5); c.fill();
-    if (w && !S.ext) { c.fillStyle = 'rgba(74,222,128,.9)'; const b = w[1] == null ? Math.max(w[0], S.t) : w[1]; if (b > w[0]) c.fillRect(xt(w[0]), y0 + 15, xt(Math.min(b, T_END)) - xt(w[0]), 2); }
-    c.font = `700 ${Gm.small ? 9 : 10.5}px ${FONT}`; c.textBaseline = 'top'; c.textAlign = 'center'; c.fillStyle = '#94a3b8';
-    for (let m = 0; m <= 10; m += Gm.small ? 2 : 1) { c.fillRect(xt(m * 60) - .5, y0 + 18, 1, 4); c.fillText(m + '分', clamp(xt(m * 60), 12, W - 14), y0 + 23); }
-    const marks = [[e.noticeAt, '🔔', '#fde68a'], [e.flameCeilAt, '🔺', '#fb923c'], [e.stairBlockedAt, '🚫', '#fca5a5'], [e.flashAt, '💥', '#f87171'], [e.extAt, '🧯', '#86efac']];
-    c.textBaseline = 'bottom'; c.font = `${Gm.small ? 11 : 13}px ${FONT}`;
-    for (const [t, ic, col] of marks) if (t != null) { c.fillStyle = col; c.fillRect(xt(t) - 1, y0 + 7, 2, 12); c.fillText(ic, clamp(xt(t), 9, W - 9), y0 + 9); }
-  }
-
-  // ---------- 文字 ----------
-  const MET = ['K', 'L', 'H', 'B'];
-  $('kjMeters').innerHTML = MET.map(k => `<div class="kj-m"><h3><span>${k === 'H' ? '階段・2階ろうか' : ZONES[k].n}</span><em id="ms${k}">安全</em></h3><div class="row"><span>🌡 天井</span><div class="bar t"><i id="mt${k}"></i></div><b id="mT${k}"></b></div><div class="row"><span>🌫 煙の下</span><div class="bar s"><i id="mz${k}"></i></div><b id="mZ${k}"></b></div></div>`).join('');
-  function logItems() {
-    const S = sim.S, e = S.ev, og = S.og, L = [], add = (t, cls, s) => { if (t != null) L.push({ t, cls, s }); };
-    add(e.arrive[og.room], '', `${ZONES[og.room].n}の天井に煙がたまり始めた。`);
-    if (st.alarm) add(e.alarmAt, 'good', `${e.alarmRoom === 'K' ? '台所' : e.alarmRoom === 'H' ? '階段の上' : '寝室'}の警報器が鳴って、火事に気づいた。`);
-    else add(e.noticeAt, 'bad', '寝室に煙がたまって、やっと目がさめた（警報器なし）。');
-    add(e.stairSmokeAt, '', '階段に煙が入り、2階へ上がり始めた。');
-    add(e.weakAt, 'good', '部屋を閉めきっているので、酸素が足りなくなって火が弱まった（ドアを開けると急に燃え上がるので、開けない）。');
-    add(e.flameCeilAt, 'bad', '炎が天井にとどいた。初期消火はここまで。消火はあきらめて、すぐにげる。');
-    add(e.stairBlockedAt, 'bad', '2階のろうかの煙が、はう高さ（50cm）まで下がった。階段は使えない。');
-    add(e.escapedAt, 'good', '階段から外へ出た。外から119番。中にはもどらない。');
-    add(e.shelterAt, '', '階段は煙でいっぱい。寝室のドアを閉めて、ベランダで助けを待つ（119番）。');
-    add(e.extAt, 'good', '大人が消火器で火を消した（炎が天井にとどく前）。');
-    add(e.flashAt, 'bad', `フラッシュオーバー。${ZONES[og.room].n}全体が一気に燃え上がった（天井付近が600℃）。`);
-    add(e.flash2At, 'bad', 'となりの部屋にも燃えうつって、そこでもフラッシュオーバーが起きた。');
-    return L.sort((a, b) => a.t - b.t);
-  }
-  function updateText() {
-    const S = sim.S, e = S.ev, og = S.og, r = res();
-    const key = [Math.floor(S.t * 2), st.run, st.done, st.origin, st.door, st.window, st.alarm, st.fuel, st.speed, msg, S.ext].join('|');
-    if (key === lastKey) return; lastKey = key;
-    $('rT').textContent = fmtT(S.t); $('rTs').textContent = st.done ? `${T_END / 60}分でおわり` : phase();
-    $('rQ').textContent = fmtKW(S.hrr); $('rQs').textContent = `育ち方「${TGN[S.cls]}」・火元の酸素 ${r.o2.toFixed(1)}%`;
-    $('rN').textContent = e.noticeAt != null ? fmtT(e.noticeAt) : (S.t > 0 ? 'まだ気づいていない' : '―'); $('rNs').textContent = st.alarm ? '警報器あり' : '警報器なし（煙で目がさめるまで）';
-    $('rF').textContent = e.flashAt != null ? fmtT(e.flashAt) : (S.ext ? '起きなかった（消火）' : st.done ? `${T_END / 60}分では起きなかった` : 'まだ'); $('rFs').textContent = e.flashAt != null ? '部屋全体が一気に燃えた' : '天井付近が600℃で発生（めやす）';
-    for (const k of MET) {
-      const Tc = S.z[k].T - 273, cl = sim.clear(k), d = sim.depth(k), fo = S.fires[k] && S.fires[k].fo != null;
-      $('mt' + k).style.width = clamp(Tc / 1000 * 100, 2, 100) + '%'; $('mT' + k).textContent = Math.round(Tc) + '℃';
-      $('mz' + k).style.width = clamp((1 - cl / HC) * 100, 0, 100) + '%'; $('mZ' + k).textContent = d < .01 ? '煙なし' : cl.toFixed(1) + 'm';
-      const em = $('ms' + k); em.className = fo ? 'f' : cl <= CRAWL || Tc > 150 ? 'd' : d >= DET ? 'w' : ''; em.textContent = fo ? '全体が燃えている' : cl <= CRAWL ? '通れない' : Tc > 150 ? '熱くて危険' : d >= DET ? (cl < 1.5 ? '低い姿勢で' : '煙あり') : '煙なし';
-    }
-    const w = sim.extWindow();
-    let note = msg || '';
-    if (!note) {
-      if (S.t <= 0) note = `出火場所は「${og.n}」（${ZONES[og.room].n}）。火の育ち方は「${TGN[S.cls]}」（1,055kWになるまで${TG[S.cls]}秒）です。条件をえらんで「▶ はじめる」をおしましょう。`;
-      else if (S.ext) note = `消火できました。気づいたのが${fmtT(e.noticeAt)}、消したのが${fmtT(e.extAt)}。火が小さいうちに気づけたからです。「警報器あり」をはずすと、どうなるでしょう。`;
-      else if (w && S.t >= w[0] && e.flameCeilAt == null) note = '🧯 いまなら、大人が消火器で消せます（炎が天井にとどく前）。子どもは大きな声で知らせて、にげます。';
-      else if (st.done) note = (e.flashAt != null ? `フラッシュオーバーは${fmtT(e.flashAt)}でした。` : 'この条件では、10分の間にフラッシュオーバーは起きませんでした。') + (e.noticeAt == null ? '家の人は、10分たっても火事に気づいていません。「🔔 警報器あり」にして、くらべてみましょう。' : e.escapedAt != null ? `気づいたのは${fmtT(e.noticeAt)}。階段が使えるうちに外へ出られました。` : e.shelterAt != null ? `気づいたのは${fmtT(e.noticeAt)}で、もう階段は煙でいっぱいでした。「🔔 警報器あり」や「🚪 ドアを閉める」でくらべてみましょう。` : '') ;
-      else note = e.noticeAt == null ? '家の人は、まだ火事に気づいていません。煙は、炎より先に広がっていきます。' : e.flashAt != null ? '部屋全体が燃えています。消防隊でなければ消せません。' : '火は、時間がたつほど急に大きくなります（時間が2倍で、強さは4倍）。';
-    }
-    $('kjNote').textContent = note;
-    $('kjLog').innerHTML = logItems().map(l => `<li class="${l.cls}"><i>${fmtT(l.t)}</i><span>${l.s}</span></li>`).join('');
-    $('kjPlay').textContent = st.run ? '⏸ 止める' : st.done || S.ext ? '▶ もう一度' : S.t > 0 ? '▶ つづける' : '▶ はじめる';
-    const xb = $('kjExt'), can = st.run && !S.ext && w && S.t >= w[0] && e.flameCeilAt == null;
-    xb.disabled = !can; xb.textContent = S.ext ? '🧯 消火できた' : e.flameCeilAt != null ? '🧯 もう消せない（炎が天井に）' : can ? '🧯 大人が消火器で消す（いま！）' : '🧯 大人が消火器で消す';
-    document.querySelectorAll('#kjOrigin button').forEach(b => b.classList.toggle('on', b.dataset.o === st.origin));
-    document.querySelectorAll('#kjFuel button').forEach(b => b.classList.toggle('on', +b.dataset.f === st.fuel));
-    document.querySelectorAll('#kjSpd button').forEach(b => b.classList.toggle('on', +b.dataset.s === st.speed));
-    $('kjEnd').innerHTML = '🚒 <b>煙は炎より先に来て、天井から下がり、階段を上がります。</b>火の強さは時間の2乗で大きくなるので、早く気づくことがいちばん大切です。<b>住宅用火災警報器で早く気づく → 大きな声で知らせる → 姿勢を低くしてにげる → 燃えている部屋のドアを閉める → 外に出たらもどらない → 安全な場所から119番</b>。今日、自分の家の警報器がどこについているか、家の人とたしかめてみましょう。';
-  }
-  function personStep() {
-    const S = sim.S, e = S.ev;
-    if (e.escapedAt != null) { pers.mode = 'out'; pers.u = 1; }
-    else if (e.escStart != null) { pers.mode = 'esc'; pers.u = clamp((S.t - e.escStart) / ESC_T, 0, 1); }
-    else if (e.shelterAt != null) pers.mode = 'shelter';
-    else if (e.noticeAt != null) pers.mode = 'wake';
-    else pers.mode = 'sleep';
-  }
-
-  // ---------- ② 燃焼の3要素 ----------
-  const tc = $('kjTri');
-  const tri = { k: 'none', t: 0, flame: 1, o2: 21, drops: [] };
-  const TRI_TXT = {
-    none: 'ろうそくが燃えています。「燃える物（ろう）」「酸素（空気）」「熱（炎の熱）」の3つがそろっているからです。1つ取りのぞいてみましょう。',
-    fuel: '【燃える物を取る】しんをピンセットでつまむと、とけたろうがしんを上がれなくなり、火は消えます。ガスの元せんを閉める、燃える物を火から遠ざけるのも同じ考えです。',
-    o2: '【酸素を取る】びんをかぶせると、中の酸素がへって（約21%→約17%）、火は消えます。なべにふたをする、消火器の粉やあわでおおうのも同じ考えです。火事の部屋のドアを閉めるのも、空気をへらします。',
-    heat: '【熱を取る】水をかけると、熱がうばわれて温度が下がり、火は消えます。消防隊が水をかけるのは、このためです。ただし、油の火に水をかけてはいけません（炎が爆発的に広がる）。',
-  };
-  function triStep(dt) {
-    tri.t += dt;
-    if (tri.k === 'none') { tri.flame = Math.min(1, tri.flame + dt * 1.5); tri.o2 = Math.min(21, tri.o2 + dt * 4); }
-    else if (tri.k === 'fuel') tri.flame = Math.max(0, tri.flame - dt / 1.6);
-    else if (tri.k === 'o2') { if (tri.t > .8) { tri.o2 = Math.max(17, tri.o2 - dt * 1.0); tri.flame = clamp((tri.o2 - 17) / 3.2, 0, 1); } }
-    else if (tri.k === 'heat') { if (tri.t > .5) tri.flame = Math.max(0, tri.flame - dt / .9); if (tri.t < 1.6 && !st.calm) for (let i = 0; i < 2; i++) tri.drops.push({ x: R(), a: 0 }); }
-    for (const d of tri.drops) d.a += dt * 2.2; tri.drops = tri.drops.filter(d => d.a < 1);
-  }
-  function drawTri() {
-    const [W, H, c] = fit(tc), small = W < 520, cw = small ? W : W * .46, ch = small ? H * .52 : H;
-    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H);
-    // ろうそく
-    const cx = cw / 2, by = ch * .86, u = Math.min(cw, ch) / 10;
-    c.fillStyle = '#cbd5e1'; c.beginPath(); c.ellipse(cx, by, u * 2.6, u * .35, 0, 0, 6.3); c.fill();
-    c.fillStyle = '#fef3c7'; rr(c, cx - u * .55, by - u * 3.6, u * 1.1, u * 3.6, 4); c.fill(); c.strokeStyle = '#eab308'; c.lineWidth = 1; c.stroke();
-    c.strokeStyle = '#1f2937'; c.lineWidth = 2; c.beginPath(); c.moveTo(cx, by - u * 3.6); c.lineTo(cx, by - u * 4.1); c.stroke();
-    const fl = tri.flame, fy = by - u * 4.1, fhh = u * 2.1 * fl * (st.calm ? 1 : 1 + .05 * Math.sin(TT * 9)), fw = u * .62 * Math.sqrt(fl);
-    if (fl > .02) {
-      const g = c.createRadialGradient(cx, fy - fhh * .4, 1, cx, fy - fhh * .4, u * 3.2 * fl); g.addColorStop(0, 'rgba(253,224,71,.35)'); g.addColorStop(1, 'rgba(253,224,71,0)'); c.fillStyle = g; c.fillRect(0, 0, cw, ch);
-      const sway = st.calm ? 0 : Math.sin(TT * 3.1) * u * .08;
-      c.fillStyle = '#f97316'; c.beginPath(); c.moveTo(cx - fw, fy - fhh * .15); c.quadraticCurveTo(cx - fw * 1.1, fy - fhh * .6, cx + sway, fy - fhh); c.quadraticCurveTo(cx + fw * 1.1, fy - fhh * .6, cx + fw, fy - fhh * .15); c.quadraticCurveTo(cx, fy + fhh * .12, cx - fw, fy - fhh * .15); c.fill();
-      c.fillStyle = '#fde047'; c.beginPath(); c.ellipse(cx, fy - fhh * .32, fw * .55, fhh * .34, 0, 0, 6.3); c.fill();
-    } else if (tri.k !== 'none') { c.strokeStyle = 'rgba(100,116,139,.6)'; c.lineWidth = 2; c.beginPath(); for (let i = 0; i < 16; i++) { const yy = fy - i * u * .16, xx = cx + Math.sin(i * .7 + (st.calm ? 0 : TT * 2)) * u * .14; i ? c.lineTo(xx, yy) : c.moveTo(xx, yy); } c.stroke(); }
-    if (tri.k === 'fuel') { const k = sm(tri.t / .6); c.strokeStyle = '#475569'; c.lineWidth = 3; c.beginPath(); c.moveTo(cx + u * 3.2, fy - u * 1.4); c.lineTo(cx + lerp(u * 1.2, u * .12, k), fy + u * .22); c.moveTo(cx + u * 3.2, fy - u * .5); c.lineTo(cx + lerp(u * 1.2, u * .12, k), fy + u * .34); c.stroke(); }
-    if (tri.k === 'o2') {
-      const k = sm(tri.t / .8), jy = lerp(-u * 3, 0, k); c.strokeStyle = 'rgba(14,116,144,.85)'; c.lineWidth = 2.5; c.fillStyle = 'rgba(186,230,253,.28)';
-      c.beginPath(); c.moveTo(cx - u * 2.1, by + jy); c.lineTo(cx - u * 2.1, by - u * 6.6 + jy); c.quadraticCurveTo(cx, by - u * 7.6 + jy, cx + u * 2.1, by - u * 6.6 + jy); c.lineTo(cx + u * 2.1, by + jy); c.fill(); c.stroke();
-      pill(c, W, H, `びんの中の酸素 約${tri.o2.toFixed(1)}%`, cx, by - u * 8.2, 'c', '#fff', small ? 11 : 12.5, 'rgba(14,116,144,.92)');
-    }
-    if (tri.k === 'heat') { c.fillStyle = '#38bdf8'; for (const d of tri.drops) { c.beginPath(); c.arc(cx + lerp(u * 3.4, (d.x - .5) * u, d.a), lerp(fy - u * 2.6, fy - u * .2, d.a * d.a), 2.4, 0, 6.3); c.fill(); } c.fillStyle = '#0ea5e9'; rr(c, cx + u * 3.2, fy - u * 3.4, u * 1.0, u * 1.6, 4); c.fill(); c.fillRect(cx + u * 2.8, fy - u * 3.1, u * .5, u * .3); }
-    // 三角形
-    const ox = small ? 0 : cw, oy = small ? ch : 0, tw = W - ox, th = H - oy, mx = ox + tw / 2, r = Math.min(tw * .4, th * .42), my = oy + th * .56;
-    const A = [mx, my - r], B = [mx - r * .95, my + r * .62], C = [mx + r * .95, my + r * .62];
-    const sides = [['fuel', A, B, '燃える物', '#b45309'], ['o2', A, C, '酸素', '#0e7490'], ['heat', B, C, '熱', '#dc2626']];
-    for (const [k, p, q, name, col] of sides) {
-      const off = tri.k === k, kk = off ? sm(tri.t / .8) : 0, nx = (p[1] - q[1]), ny = (q[0] - p[0]), nl = Math.hypot(nx, ny), sg = ((p[0] + q[0]) / 2 - mx) * nx + ((p[1] + q[1]) / 2 - my) * ny > 0 ? 1 : -1;
-      const dx = nx / nl * sg * kk * r * .22, dy = ny / nl * sg * kk * r * .22;
-      c.strokeStyle = col; c.globalAlpha = off ? lerp(1, .3, kk) : 1; c.lineWidth = small ? 9 : 12; c.lineCap = 'round'; if (off) c.setLineDash([10, 10]);
-      c.beginPath(); c.moveTo(p[0] + dx, p[1] + dy); c.lineTo(q[0] + dx, q[1] + dy); c.stroke(); c.setLineDash([]);
-      const lx = (p[0] + q[0]) / 2 + nx / nl * sg * (small ? 20 : 26) + dx, ly = (p[1] + q[1]) / 2 + ny / nl * sg * (small ? 14 : 20) + dy;
-      c.globalAlpha = 1; pill(c, W, H, (off ? '✕ ' : '') + name, lx, ly, 'c', '#fff', small ? 12 : 14, col);
-    }
-    c.font = `${Math.round(r * .5)}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.globalAlpha = clamp(tri.flame, .12, 1); c.fillText('🔥', mx, my + r * .12); c.globalAlpha = 1;
-    pill(c, W, H, tri.flame > .05 ? '3つそろうと、燃え続ける' : '1つ欠けると、火は消える', mx, oy + (small ? 14 : 20), 'c', '#0f172a', small ? 11.5 : 13, 'rgba(226,232,240,.95)');
-  }
-
-  // ---------- ③ にげる ----------
-  const ec = $('kjEsc');
-  const FACE = [1.3, 0.9, 0.4], SPD = [1.0, 0.6, 0.3], PNAME = ['立って歩く', '中ごしで進む', 'はって進む'], ROUTE_LEN = 11, SMOKE_SLOW = 0.3;
-  const es = { z: 1.1, cs: 0.5, p: 0, r: 'stairs', run: false, x: 0, t: 0, out: null };
-  function escCalc() {
-    const face = FACE[es.p], inSmoke = face > es.z, vis = inSmoke ? 2 / es.cs : null, v = SPD[es.p] * (inSmoke ? SMOKE_SLOW : 1), blocked = es.z < FACE[2];
-    return { face, inSmoke, visibility: vis, speed: v, blocked, time: ROUTE_LEN / v };
-  }
-  function escVerdict() {
-    const k = escCalc();
-    if (es.r === 'back') return { ok: false, s: '✕ もどりません。福岡市消防局は「外に出たら、絶対に中に戻らない！」とよびかけています。令和7年の住宅火災では、中にもどって（出火後再進入）亡くなった人が21人いました（消防庁）。大事な物より、命が大事です。' };
-    if (es.r === 'veranda') return { ok: true, s: k.blocked ? '○ 正しい判断です。煙の下が40cmより低く、はっても煙を吸ってしまいます。部屋のドアを閉めて煙を入れないようにし、窓やベランダなど外の空気が吸える所で、大きな声と119番で助けをよびます（東京消防庁）。' : '△ 安全な方法ですが、いまは煙の下に通れる高さがあります。階段が使えるうちは、低い姿勢で階段から外へ出るのが基本です。階段が煙でいっぱいのときは、この方法をえらびます。' };
-    if (k.blocked) return { ok: false, s: '✕ 煙の下が40cmより低く、はっても顔が煙の中に入ります。この階段は使えません。ドアを閉めて、窓・ベランダで助けを待つ方法をえらびましょう。' };
-    if (k.inSmoke) return { ok: false, s: `✕ 「${PNAME[es.p]}」だと、顔（床から${k.face}m）が煙の中に入ります。見える距離は約${k.visibility < 10 ? k.visibility.toFixed(1) : Math.round(k.visibility)}m。煙を吸うと、動けなくなるおそれがあります。もっと姿勢を低くしましょう。` };
-    return { ok: true, s: `○ 「${PNAME[es.p]}」なら、顔（床から${k.face}m）は煙の下です。${ROUTE_LEN}mの道のりを約${Math.round(k.time)}秒で外へ出られます（進む速さ 毎秒${k.speed}m・設定）。口と鼻をハンカチや服でおおって進み、外に出たら119番。` + (es.p === 0 && es.z < 1.8 ? ' ただし、煙はすぐ下がってきます。低い姿勢のほうが安全です。' : '') };
-  }
-  function drawEsc() {
-    const [W, H, c] = fit(ec), small = W < 520, s = Math.min((W - 16) / 12.6, (H - 40) / 3.0), ox = (W - 12.6 * s) / 2 + .8 * s, gy = H - 22;
-    const X = x => ox + x * s, Y = y => gy - y * s, k = escCalc();
-    c.fillStyle = '#f1f5f9'; c.fillRect(0, 0, W, H);
-    c.fillStyle = '#e7e5e4'; c.fillRect(X(-.6), Y(2.4), 12.2 * s, 2.4 * s); c.fillStyle = '#a8a29e'; c.fillRect(X(-.6), Y(0), 12.2 * s, 5); c.fillRect(X(-.6), Y(2.4) - 5, 12.2 * s, 5);
-    c.fillStyle = '#b45309'; c.fillRect(X(-.45), Y(2.0), .12 * s, 2.0 * s);                                         // 部屋のドア
-    c.fillStyle = '#78716c'; for (let i = 0; i < 5; i++) c.fillRect(X(4 + i * .8), Y(.9 - i * .18), .8 * s, (.9 - i * .18) * s);      // 階段（下り）のしるし
-    c.fillStyle = '#16a34a'; rr(c, X(10.75), Y(2.0), .7 * s, 2.0 * s, 3); c.fill(); c.fillStyle = '#dcfce7'; c.font = `800 ${small ? 10 : 12}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('出口', X(11.1), Y(1.2));
-    c.fillStyle = '#475569'; c.font = `700 ${small ? 9.5 : 11}px ${FONT}`; c.textBaseline = 'top'; c.fillText('2階のろうか', X(1.8), gy + 6); c.fillText('階段', X(6), gy + 6); c.fillText('げんかん', X(9.4), gy + 6);
-    for (let i = 0; i < 3; i++) { c.strokeStyle = 'rgba(100,116,139,.5)'; c.setLineDash([4, 4]); c.lineWidth = 1; c.beginPath(); c.moveTo(X(-.6), Y(FACE[i])); c.lineTo(X(-.2), Y(FACE[i])); c.stroke(); c.setLineDash([]); }
-    // 人
-    const px = es.r === 'veranda' && es.run ? Math.max(-.3, -es.x) : es.x;
-    person(c, X(px), Y(0), s * (es.p === 0 ? 1.18 : 1.05), es.p === 0 ? 0 : 1, k.inSmoke ? '#b91c1c' : '#0f766e');
-    c.fillStyle = k.inSmoke ? '#b91c1c' : '#0f766e'; c.beginPath(); c.arc(X(px + (es.p ? .35 : 0)), Y(k.face), 3.5, 0, 6.3); c.fill();
-    // 煙の層
-    const dk = es.cs >= 2 ? .9 : es.cs >= .5 ? .74 : .45, yb = Y(es.z);
-    const g = c.createLinearGradient(0, Y(2.4), 0, yb + 5); g.addColorStop(0, `rgba(30,28,30,${dk})`); g.addColorStop(.8, `rgba(60,58,64,${dk * .92})`); g.addColorStop(1, `rgba(70,68,76,${dk * .2})`);
-    c.fillStyle = g; c.beginPath(); c.moveTo(X(-.6), Y(2.4)); c.lineTo(X(11.6), Y(2.4)); c.lineTo(X(11.6), yb); for (let i = 24; i >= 0; i--) { const xx = -.6 + 12.2 * i / 24; c.lineTo(X(xx), yb + (st.calm ? 0 : Math.sin(TT * 1.2 + xx * 1.7) * .04 * s)); } c.closePath(); c.fill();
-    if (k.inSmoke) {      // 見える距離より先は、かすんで見えない
-      const x1 = X(px + k.visibility); if (x1 < X(11.6)) { const fg = c.createLinearGradient(x1 - .6 * s, 0, x1 + .4 * s, 0); fg.addColorStop(0, 'rgba(60,58,64,0)'); fg.addColorStop(1, 'rgba(60,58,64,.93)'); c.fillStyle = fg; c.fillRect(x1 - .6 * s, Y(2.4), X(11.6) - x1 + .6 * s, 2.4 * s); }
-      c.strokeStyle = '#fde047'; c.lineWidth = 2; c.beginPath(); c.moveTo(X(px), Y(k.face)); c.lineTo(Math.min(x1, X(11.5)), Y(k.face)); c.stroke();
-      pill(c, W, H, `見える距離 約${k.visibility < 10 ? k.visibility.toFixed(1) : Math.round(k.visibility)}m`, Math.min((X(px) + Math.min(x1, X(11.5))) / 2, W - 60), Y(k.face) - 12, 'c', '#422006', small ? 10 : 11.5, 'rgba(253,224,71,.95)');
-    }
-    pill(c, W, H, `煙の下 ${es.z.toFixed(2)}m`, X(11.5), yb + 10, 'r', '#fff', small ? 10 : 11.5, 'rgba(51,65,85,.9)');
-    pill(c, W, H, `${PNAME[es.p]}：顔の高さ ${k.face}m → ${k.inSmoke ? '煙の中' : '煙の下'}`, 6, 13, 'l', '#fff', small ? 10.5 : 12, k.inSmoke ? 'rgba(185,28,28,.94)' : 'rgba(15,118,110,.94)');
-    if (es.run || es.t > 0) pill(c, W, H, `⏱ ${es.t.toFixed(0)}秒`, W - 6, 13, 'r', '#0f172a', small ? 10.5 : 12, '#fde68a');
-  }
-  function escStep(dt) {
-    if (!es.run) return;
-    const k = escCalc(), v = es.r === 'stairs' ? k.speed : .8, goal = es.r === 'stairs' ? (k.blocked || k.inSmoke ? Math.min(ROUTE_LEN, k.inSmoke ? 2.5 : 0) : ROUTE_LEN) : .3;
-    const sp = st.calm ? 1 : 3;                 // 絵は3倍速
-    es.x = Math.min(goal, es.x + v * dt * sp); es.t += dt * sp;
-    if (es.x >= goal - 1e-6) { es.run = false; if (es.r === 'stairs' && goal === ROUTE_LEN) es.t = k.time; $('kjEscOut').textContent = escVerdict().s; }
-  }
-  function escUI() {
-    $('kjEzV').textContent = es.z.toFixed(2) + 'm';
-    document.querySelectorAll('#kjEc button').forEach(b => b.classList.toggle('on', +b.dataset.c === es.cs));
-    document.querySelectorAll('#kjEp button').forEach(b => b.classList.toggle('on', +b.dataset.p === es.p));
-    document.querySelectorAll('#kjEr button').forEach(b => b.classList.toggle('on', b.dataset.r === es.r));
-    const k = escCalc();
-    $('kjEscOut').textContent = `いまの設定：${PNAME[es.p]}（顔の高さ ${k.face}m）は、${k.inSmoke ? `煙の中。見える距離は約${k.visibility < 10 ? k.visibility.toFixed(1) : Math.round(k.visibility)}m。` : '煙の下。'}「▶ この方法でにげてみる」をおして、たしかめましょう。`;
-  }
-  function escReset() { es.run = false; es.x = 0; es.t = 0; escUI(); }
-  function escGo() { es.x = 0; es.t = 0; if (es.r === 'back') { es.run = false; $('kjEscOut').textContent = escVerdict().s; return; } es.run = true; $('kjEscOut').textContent = 'にげています…'; }
-
-  // ---------- 動き ----------
-  const VIS = { kjHouse: true, kjTri: true, kjEsc: true };
-  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es2 => es2.forEach(x => VIS[x.target.id] = x.isIntersecting), { rootMargin: '80px' }); Object.keys(VIS).forEach(id => io.observe($(id))); }
-  function drawAll(force) { personStep(); if (force || VIS.kjHouse) drawHouse(); if (force || VIS.kjTri) drawTri(); if (force || VIS.kjEsc) drawEsc(); updateText(); }
-  let tPrev = performance.now();
-  function loop(now) {
-    const dt = Math.min(.05, (now - tPrev) / 1000); tPrev = now; TT += dt;
-    if (st.run) { advance(dt * st.speed); if (sim.S.ext && sim.S.hrr < 1) { st.run = false; st.done = true; } }
-    if (extFx > 0) extFx = Math.max(0, extFx - dt);
-    if (VIS.kjHouse) { emit(dt); moveP(dt); } else if (P.length) P = [];
-    triStep(dt); escStep(dt);
-    drawAll(false); requestAnimationFrame(loop);
-  }
-
-  // ---------- 操作 ----------
-  function play() { if (st.done || sim.S.ext) reset(); st.run = true; msg = ''; lastKey = ''; }
-  function ext() {
-    const r = sim.tryExt();
-    msg = r === 'ok' ? '' : r === 'unnoticed' ? 'まだ火事に気づいていないので、消火できません。' : r === 'coming' ? '大人が消火器を取りに行っています（気づいてから20秒・設定）。' : r === 'toolate' ? '炎が天井にとどきました。消火はあきらめて、すぐにげます。' : '';
-    if (r === 'ok') extFx = 3; lastKey = ''; return r;
-  }
-  $('kjPlay').addEventListener('click', () => { if (st.run) { st.run = false; lastKey = ''; } else play(); });
-  $('kjReset').addEventListener('click', reset);
-  $('kjExt').addEventListener('click', ext);
-  $('kjOrigin').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.origin = b.dataset.o; reset(); } });
-  $('kjFuel').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.fuel = +b.dataset.f; reset(); } });
-  $('kjSpd').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.speed = +b.dataset.s; lastKey = ''; } });
-  $('kjDoor').addEventListener('change', e => { st.door = e.target.checked; reset(); });
-  $('kjWin').addEventListener('change', e => { st.window = e.target.checked; reset(); });
-  $('kjAlarm').addEventListener('change', e => { st.alarm = e.target.checked; reset(); });
-  $('kjCalm').addEventListener('change', e => { st.calm = e.target.checked; });
-  if (MQ && MQ.addEventListener) MQ.addEventListener('change', e => { if (e.matches) { st.calm = true; $('kjCalm').checked = true; } });
-  $('kjTriB').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tri.k = b.dataset.k; tri.t = 0; tri.drops = []; if (tri.k !== 'none' && tri.flame < .5) { tri.flame = 1; tri.o2 = 21; } $('kjTriNote').textContent = TRI_TXT[tri.k]; document.querySelectorAll('#kjTriB button').forEach(x => x.classList.toggle('on', x === b)); });
-  $('kjEz').addEventListener('input', e => { es.z = +e.target.value / 100; escReset(); });
-  $('kjEc').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { es.cs = +b.dataset.c; escReset(); } });
-  $('kjEp').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { es.p = +b.dataset.p; escReset(); } });
-  $('kjEr').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { es.r = b.dataset.r; escReset(); } });
-  $('kjEgo').addEventListener('click', escGo);
-
-  // ---------- シェア ----------
-  function shareText() {
-    const S = sim.S, e = S.ev, og = S.og;
-    if (S.t <= 0) return '🏠🔥 家の中で、火と煙はどう広がる？ 煙は炎より先に来て、階段を上がる。ドアを閉めると？ 警報器があると？ 家の火事シミュレーターでたしかめよう。';
-    const cond = `${og.n}から出火・ドア${st.door ? '閉' : '開'}・警報器${st.alarm ? 'あり' : 'なし'}`;
-    if (S.ext) return `🏠🧯 ${cond}でためしたら、${fmtT(e.noticeAt)}で気づいて、${fmtT(e.extAt)}で大人が消火できた。早く気づくのが大事。`;
-    return `🏠🔥 ${cond}でためしたら、気づいたのは${e.noticeAt != null ? fmtT(e.noticeAt) : '10分たっても気づかず'}、フラッシュオーバーは${e.flashAt != null ? fmtT(e.flashAt) : '起きなかった'}。ドアや警報器でどう変わる？`;
-  }
-  function flashMsg(s) { const b = $('copyBtn'), o = b.textContent; b.textContent = s; setTimeout(() => b.textContent = o, 1600); }
-  $('shareBtn').addEventListener('click', () => { const u = location.origin + location.pathname; window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText() + '\n') + '&url=' + encodeURIComponent(u) + '&hashtags=' + encodeURIComponent('シミュラボ'), '_blank', 'noopener'); });
-  $('copyBtn').addEventListener('click', async () => { try { await navigator.clipboard.writeText(shareText() + '\n' + location.origin + location.pathname); flashMsg('コピーしました'); } catch (e) { flashMsg('コピーできませんでした'); } });
-
-  // ---------- はじめる ----------
-  $('kjCalm').checked = st.calm; $('kjTriNote').textContent = TRI_TXT.none; document.querySelector('#kjTriB button[data-k="none"]').classList.add('on');
-  escUI(); drawAll(true);
-  requestAnimationFrame(loop);
-  const bool = (v, t) => v === true || v === t || v === 1;
-  window.__t = {
-    res, escCalc, escVerdict,
-    set(o) {
-      o = o || {};
-      if (o.origin != null && ORIGINS[o.origin]) st.origin = o.origin;
-      if (o.door != null) { st.door = bool(o.door, 'closed'); $('kjDoor').checked = st.door; }
-      if (o.window != null) { st.window = bool(o.window, 'open'); $('kjWin').checked = st.window; }
-      if (o.alarm != null) { st.alarm = !!o.alarm; $('kjAlarm').checked = st.alarm; }
-      if (o.fuel != null) st.fuel = typeof o.fuel === 'string' ? Math.max(0, ['low', 'mid', 'high'].indexOf(o.fuel)) : clamp(o.fuel | 0, 0, 2);
-      if (o.speed != null) st.speed = +o.speed;
-      if (o.calm != null) { st.calm = !!o.calm; $('kjCalm').checked = st.calm; }
-      if (o.tri != null) { tri.k = o.tri; tri.t = 0; $('kjTriNote').textContent = TRI_TXT[tri.k]; }
-      if (o.esc) { Object.assign(es, o.esc); $('kjEz').value = Math.round(es.z * 100); escReset(); }
-      reset(); drawAll(true);
-    },
-    run(sec, extAt) { reset(); const end = sec == null ? T_END : +sec; if (extAt != null) { advance(+extAt); ext(); } advance(Math.max(0, end - sim.S.t)); lastKey = ''; drawAll(true); return res(); },
-    step(sec) { advance(+sec || 1); lastKey = ''; drawAll(true); return res(); },
-    ext() { const r = ext(); drawAll(true); return r; },
-    play() { play(); }, triRun(k, sec) { tri.k = k; tri.t = 0; tri.flame = 1; tri.o2 = 21; for (let i = 0; i < (sec || 8) * 20; i++) triStep(.05); drawAll(true); return { removed: k, flame: +tri.flame.toFixed(2), o2: +tri.o2.toFixed(1) }; },
-    get s() { return { origin: st.origin, door: st.door ? 'closed' : 'open', window: st.window ? 'open' : 'closed', alarm: st.alarm, fuel: st.fuel, speed: st.speed, calm: st.calm, run: st.run, done: st.done, t: sim.S.t, particles: P.length, person: pers.mode, share: shareText(), note: $('kjNote').textContent, log: logItems(), res: res(), esc: Object.assign({}, es, escCalc()) }; },
-  };
-})();
-</script>
+<script type="module" src="ui.js?v=958e699e"></script>
 <script src="../../assets/share-counter.js?v=4"></script>
 <script>ShareCounter.initSim({ simId:'kaji-moehirogari', badgeEl:document.getElementById('shareCount'), shareBtnIds:['shareBtn'] });</script>
 <script src="../../assets/lang-toggle.js?v=4"></script>
