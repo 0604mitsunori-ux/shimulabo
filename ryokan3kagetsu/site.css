@@ -83,7 +83,7 @@ h1 span,h2 span,h3 span,p span,small span,button span{display:inline-block}h1,h2
 @media(min-width:900px) and (max-height:900px){.zt.w5 .ld{display:none}.zt.w5 h2{font-size:clamp(28px,3vw,44px)}}
 @media(max-width:899px){br.pc{display:none}}
 @media(max-width:899px){.kg{transition:opacity .4s,top .45s var(--ea)}.kg.up{top:-150px}}
-.ftl{grid-template-columns:repeat(5,1fr)}@media(max-width:899px){.ftl{grid-template-columns:1fr 1fr}.ftl li:first-child{grid-column:1/-1}}
+.ftl{grid-template-columns:repeat(3,1fr);gap:26px 22px;max-width:1180px}@media(max-width:899px){.ftl{grid-template-columns:1fr 1fr;gap:16px}.ftl li:nth-child(-n+2){grid-column:1/-1}}
 @media(min-width:900px) and (max-height:840px){.c-cho .in{padding-top:44px;padding-bottom:60px}.c-cho h2{font-size:clamp(33px,4.2vw,58px)}.c-cho .bk{margin-top:22px}.c-cho .ops button{padding-block:8px;min-height:44px}.c-cho .pg{padding-block:22px}}
 figcaption span,.ftl b span,.pr small span{display:inline-block}
 .c-cho{overflow:clip}p,small,summary,figcaption,dd,h2,h3{text-wrap:pretty}p,small,summary,figcaption,dd{word-break:auto-phrase}
