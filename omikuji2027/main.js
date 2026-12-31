@@ -43,7 +43,7 @@ function build(own = true) {
 <h3><span>二</span>月ごとの運</h3><div class="gr"><svg viewBox="0 0 360 124" role="img" aria-label="1月から12月の運の高さ。いちばん高いのは${o.best}月、いちばん低いのは${o.worst}月"><path class="bs" d="M18 96H342M18 55H342"/><path class="ar" d="${path}L341.4 104L18 104Z"/><path class="wv" pathLength="1" d="${path}"/>${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i + 1 === o.best || i + 1 === o.worst ? 5.2 : 3}" class="${i + 1 === o.best ? 'b' : i + 1 === o.worst ? 'w' : ''}"/><text x="${p[0]}" y="119">${i + 1}</text>`).join('')}</svg><p><b class="b">いちばんよい月 ${o.best}月</b><b class="w">いちばん静かにする月 ${o.worst}月</b></p></div>
 <ol class="ms">${o.months.map(m => `<li class="t${m.t}"><b>${'一 二 三 四 五 六 七 八 九 十 十一 十二'.split(' ')[m.m - 1]}月</b><em style="--v:${m.v}"></em>${LN(m.s)}</li>`).join('')}</ol>
 <h3><span>三</span>事がら</h3><dl class="ct">${o.cats.map(c => `<div><dt>${c.k}</dt><dd>${LN(c.a)}<p>${esc(c.b)}</p></dd></div>`).join('')}</dl>
-<h3><span>四</span>2027年の、日取りと持ち物</h3><div class="dy"><div class="ok"><b>動く日</b><strong>${L.day.s}</strong>${L.day.h ? `<small>${L.day.h}</small>` : ''}<p>${esc(L.act)}</p></div><div class="ng"><b>静かにする日</b><strong>${L.bad.s}</strong>${L.bad.h ? `<small>${L.bad.h}</small>` : ''}<p>${esc(L.warn)}</p></div></div>
+<h3><span>四</span>日取りと、持ち物</h3><div class="dy"><div class="ok"><b>動く日</b><strong>${L.day.s}</strong>${L.day.h ? `<small>${L.day.h}</small>` : ''}<p>${esc(L.act)}</p></div><div class="ng"><b>静かにする日</b><strong>${L.bad.s}</strong>${L.bad.h ? `<small>${L.bad.h}</small>` : ''}<p>${esc(L.warn)}</p></div></div>
 <ul class="lk"><li><b>色</b><i style="background:${L.color[1]}"></i>${L.color[0]}</li><li><b>数</b>${L.num}</li><li><b>食べ物</b>${esc(L.food)}</li><li><b>方角</b>${esc(L.dir)}</li><li><b>持ち物</b>${esc(L.item)}</li><li><b>口ぐせ</b>${esc(L.word)}</li></ul>
 <h3><span>五</span>${o.g > 1 ? '厄の落とし方' : '運の使い方'}</h3><p class="us">${esc(o.use)}</p>
 <div class="hs"><img src="hitsuji.svg" alt="" width="84" height="84"><p>${esc(o.sheep)}</p></div>
@@ -82,7 +82,7 @@ $('#snd').onclick = e => { mute = !mute; e.currentTarget.setAttribute('aria-pres
 $('#down').onclick = () => scrollTo({ top: kami.getBoundingClientRect().top + scrollY - 70, behavior: still ? 'auto' : 'smooth' });
 
 /* ── はじまり ── */
-let skip = null; const vis = () => { if (!S) return; const r = $('#wrapS').getBoundingClientRect(), seen = r.bottom > 20 && !document.hidden; seen ? S.start() : S.stop(); S.lazy = st === 'paper' && scrollY > innerHeight * .75; }; addEventListener('scroll', vis, { passive: true }); document.addEventListener('visibilitychange', vis);
+let skip = null; const vis = () => { if (!S) return; const r = $('#wrapS').getBoundingClientRect(), seen = r.bottom > 20 && !document.hidden; seen ? S.start() : S.stop(); S.lazy = st === 'paper' && scrollY > innerHeight * .75; hl.classList.toggle('bk', st === 'paper' && kami.getBoundingClientRect().top < 215); }; addEventListener('scroll', vis, { passive: true }); document.addEventListener('visibilitychange', vis);
 (async () => {
   const shared = +Q.get('n') >= 1 && +Q.get('n') <= N ? Math.floor(+Q.get('n')) : 0;
   try { const { create } = await import('./scene.js'); S = await create(cv, { mobile, still, on }); S.tick = place; S.count(mem.t); } catch (e) { S = null; document.documentElement.classList.add('no3d'); }
