@@ -31,7 +31,7 @@ async function draw(n) {
   if (S) { await S.eject(n); await show(true); } else { build(); openKami(); }
 }
 async function show(own) { const p = S.reveal(cur.ri); setTimeout(() => { document.body.dataset.r = cur.g; }, 300); await p; hl.innerHTML = `<small>2027年は、</small>${esc(cur.head)}`; hl.classList.add('on'); say(cur.sheep, 6500); if (cur.ri === 6) S.sheep('fall'); build(own); await sleep(still ? 300 : 2500); openKami(); }
-const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l7 4V6l-7 4H4zM17.5 9a4 4 0 0 1 0 6M20 6.5a7.6 7.6 0 0 1 0 11"/></svg>';
+const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 10 14M20.5 3.5l-6.6 17.2L10 14 3.3 10.1z"/></svg>';
 const LN = (t, cls = '') => `<button type="button" class="ln ${cls}" data-l="${esc(t)}"><span>${esc(t)}</span><i>${ICON}</i></button>`;
 function build(own = true) {
   const o = cur, L = o.lucky, pts = o.months.map((m, i) => [18 + i * 29.4, 96 - m.v * .82]), path = pts.map((p, i) => i ? `C${(pts[i - 1][0] + p[0]) / 2} ${pts[i - 1][1]},${(pts[i - 1][0] + p[0]) / 2} ${p[1]},${p[0]} ${p[1]}` : `M${p[0]} ${p[1]}`).join('');
@@ -54,7 +54,7 @@ function build(own = true) {
 function openKami() { kami.hidden = false; st = 'paper'; requestAnimationFrame(() => { kami.classList.add('open'); const y = kami.getBoundingClientRect().top + scrollY - innerHeight * (mobile ? .62 : .58); scrollTo({ top: y, behavior: still ? 'auto' : 'smooth' }); }); on('paper'); $('#down').classList.add('on'); }
 async function close() { kami.classList.remove('open'); scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); await sleep(still ? 50 : 620); kami.hidden = true; hl.classList.remove('on'); $('#down').classList.remove('on'); bub.classList.remove('on'); delete document.body.dataset.r; }
 async function again() { if (st !== 'paper') return; st = 'move'; if (S) S.lazy = false; await close(); if (S) await S.reset(true); ready(); }
-async function tie() { if (st !== 'paper') return; st = 'move'; if (S) S.lazy = false; mem.t++; save(); ga('omikuji_tie', { rank: cur.rank }); await close(); if (S) { const p = S.tie(); say(cur.g > 1 ? 'よし。置いてけ。' : '欲がないな。', 2600); await p; await S.reset(); } ready(); say(`おまえの紙、これで${mem.t}枚。`, 3400); }
+async function tie() { if (st !== 'paper') return; st = 'move'; document.body.classList.add('busy'); if (S) S.lazy = false; mem.t++; save(); ga('omikuji_tie', { rank: cur.rank }); await close(); if (S) { const p = S.tie(); say(cur.g > 1 ? 'よし。置いてけ。' : '欲がないな。', 2600); await p; document.body.classList.remove('busy'); await S.reset(); } document.body.classList.remove('busy'); ready(); say(`おまえの紙、これで${mem.t}枚。`, 3400); }
 function ready() { st = 'ready'; setG(0); hud.classList.add('on'); idle(); }
 
 /* ── 1行を送る ── */
