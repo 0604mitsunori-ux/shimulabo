@@ -13,7 +13,7 @@ export async function create(cv, { mobile, still, on }) {
   ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.25; ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap;
   const sc = new T.Scene(); sc.fog = new T.FogExp2(0x1a2148, .03); const cam = new T.PerspectiveCamera(42, 1, .1, 220);
   const add = (g, m, x = 0, y = 0, z = 0, p = sc) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); p.add(o); return o; };
-  let time = 0, storm = 0, gold = 0, flash = 0, shakeA = 0, wind = 0, out_ = 1, port = false, dead = false, slow = false;
+  let time = 0, storm = 0, gold = 0, flash = 0, shakeA = 0, wind = 0, out_ = 1, port = false, dead = false, slow = 0;
   const U = { t: { value: 0 }, storm: { value: 0 }, gold: { value: 0 }, flash: { value: 0 } };
 
   /* 空 */
@@ -150,7 +150,7 @@ gl_FragColor=vec4(c,1.);
   const CP = { p: new T.Vector3(0, 9, 12), l: new T.Vector3(0, 11, -24) }, V = (a, b) => ({ p: new T.Vector3(...a), l: new T.Vector3(...b) });
   const POSE = { get sky() { return V([0, 3.4, 10], [0, 12, -26]); }, get table() { return port ? V([0, 2.35, 6.7], [0, 1.62, 0]) : V([0, 1.98, 5.9], [0, 1.36, 0]); }, get up() { return port ? V([0, 1.7, 6.6], [0, 2.2, -1]) : V([0, 1.55, 5.7], [0, 2.1, -1]); }, get far() { return port ? V([0, 2.6, 8.2], [0, 2.4, -4]) : V([0, 2.4, 7.4], [0, 2.4, -5]); }, get rack() { return port ? V([2.1, 1.8, 2.2], [3.35, 1.3, -2.3]) : V([1.6, 1.8, 1.6], [3.4, 1.3, -2.4]); } };
   let pose = 'sky'; function go(name, d = 1.4, e = ease) { pose = name; const a = CP.p.clone(), b = CP.l.clone(), q = POSE[name]; return tw(d, k => { k = e(k); CP.p.lerpVectors(a, q.p, k); CP.l.lerpVectors(b, q.l, k); }); }
-  function size() { const w = cv.clientWidth || innerWidth, h = cv.clientHeight || innerHeight, pr = Math.min(devicePixelRatio || 1, mobile ? 1.6 : 1.75) * (slow ? .7 : 1); port = w < h; ren.setPixelRatio(pr); ren.setSize(w, h, false); cam.aspect = w / h; cam.fov = port ? 50 : 42; cam.updateProjectionMatrix(); SU.k.value = pr * h / 900; FW.forEach(f => { f.o.material.uniforms.k.value = pr * h / 900; }); kjS = Math.min(1, port ? w / h * 1.44 : 1); SP.x = port ? -.9 : -1.28; SP.z = port ? 1.22 : 1.1; SP.s = port ? .68 : .82; if (!TW.length) { const q = POSE[pose]; CP.p.copy(q.p); CP.l.copy(q.l); } }
+  function size() { const w = cv.clientWidth || innerWidth, h = cv.clientHeight || innerHeight, pr = Math.min(devicePixelRatio || 1, mobile ? 1.6 : 1.75) * [1, .7, .42][slow]; port = w < h; ren.setPixelRatio(pr); ren.setSize(w, h, false); cam.aspect = w / h; cam.fov = port ? 50 : 42; cam.updateProjectionMatrix(); SU.k.value = pr * h / 900; FW.forEach(f => { f.o.material.uniforms.k.value = pr * h / 900; }); kjS = Math.min(1, port ? w / h * 1.44 : 1); SP.x = port ? -.9 : -1.28; SP.z = port ? 1.22 : 1.1; SP.s = port ? .68 : .82; if (!TW.length) { const q = POSE[pose]; CP.p.copy(q.p); CP.l.copy(q.l); } }
 
   /* 毎コマ */
   let raf = 0, last = 0, skip = 0, slowN = 0; const hv = new T.Vector3();
@@ -160,7 +160,7 @@ gl_FragColor=vec4(c,1.);
     shide.forEach((s, i) => { s.rotation.x = Math.sin(time * 1.5 + i) * .1 + wind * .3; s.rotation.y = Math.sin(time * 1.1 + i * 2) * .24; s.rotation.z = wind * .9; });
     lamps(dt); sheepStep(dt); petals(dt); works(dt); if (halo.visible) halo.material.rotation += dt * .1; shakeA *= Math.exp(-dt * 5); const q = shakeA; cam.position.set(CP.p.x + Math.sin(time * .35) * .1 + R(-q, q), CP.p.y + Math.sin(time * .5) * .05 + R(-q, q), CP.p.z); cam.lookAt(CP.l.x + R(-q, q) * .5, CP.l.y + R(-q, q) * .5, CP.l.z); cam.rotation.z += R(-q, q) * .06;
   }
-  function frame(now) { raf = 0; if (dead) return; raf = requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000 || .016); if (api.lazy && now - last < 46) return; last = now; if (!api.lazy) { if (dt > .034) slowN++; else slowN = Math.max(0, slowN - 1); if (slowN > 50 && !slow) { slow = true; ren.shadowMap.enabled = false; size(); } } step(dt); ren.render(sc, cam); api.tick?.(); }
+  function frame(now) { raf = 0; if (dead) return; raf = requestAnimationFrame(frame); let dt = Math.min(.4, (now - last) / 1000 || .016); if (api.lazy && now - last < 46) return; last = now; if (!api.lazy) { slowN = Math.max(0, slowN + (dt > .034 ? (dt > .09 ? 4 : 1) : -1)); if (slowN > 50 && slow < 2) { slow++; slowN = 0; ren.shadowMap.enabled = false; size(); } } for (; dt > .001; dt -= .05) step(Math.min(.05, dt)); ren.render(sc, cam); api.tick?.(); }
 
   const api = {
     lazy: false, tick: null, get port() { return port; },
