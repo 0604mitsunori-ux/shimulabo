@@ -27,7 +27,7 @@ const pick = () => { try { const a = new Uint32Array(1), L = Math.floor(42949672
 const setG = v => { charge = Math.max(0, Math.min(1, v)); gauge.style.setProperty('--g', charge); };
 let saidAt = 0; function shake(dx, dy, p = 1) { if (st !== 'ready') return; S?.shake(dx, dy, p); setG(charge + (Math.abs(dx) + Math.abs(dy)) * .055 * p); if (Date.now() - saidAt > 1500 && charge > .15) { saidAt = Date.now(); say(SHK[Math.floor(Math.random() * SHK.length)], 1400); } if (charge >= 1) draw(pick()); }
 async function draw(n) {
-  if (st !== 'ready') return; st = 'draw'; clearInterval(idleT); hud.classList.remove('on'); cur = make(n); mem.c++; mem.r[cur.rank] = (mem.r[cur.rank] || 0) + 1; save(); ga('omikuji_draw', { rank: cur.rank, nth: mem.c }); say('お。', 1200);
+  if (st !== 'ready') return; st = 'draw'; document.body.classList.add('busy'); clearInterval(idleT); hud.classList.remove('on'); cur = make(n); mem.c++; mem.r[cur.rank] = (mem.r[cur.rank] || 0) + 1; save(); ga('omikuji_draw', { rank: cur.rank, nth: mem.c }); say('お。', 1200);
   if (S) { await S.eject(n); await show(true); } else { build(); openKami(); }
 }
 async function show(own) { const p = S.reveal(cur.ri); setTimeout(() => { document.body.dataset.r = cur.g; }, 300); await p; hl.innerHTML = `<small>2027年は、</small>${esc(cur.head)}`; hl.classList.add('on'); say(cur.sheep, 6500); if (cur.ri === 6) S.sheep('fall'); build(own); await sleep(still ? 300 : 2500); openKami(); }
@@ -55,7 +55,7 @@ function openKami() { kami.hidden = false; st = 'paper'; requestAnimationFrame((
 async function close() { kami.classList.remove('open'); scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); await sleep(still ? 50 : 620); kami.hidden = true; hl.classList.remove('on'); $('#down').classList.remove('on'); bub.classList.remove('on'); delete document.body.dataset.r; }
 async function again() { if (st !== 'paper') return; st = 'move'; if (S) S.lazy = false; await close(); if (S) await S.reset(true); ready(); }
 async function tie() { if (st !== 'paper') return; st = 'move'; document.body.classList.add('busy'); if (S) S.lazy = false; mem.t++; save(); ga('omikuji_tie', { rank: cur.rank }); await close(); if (S) { const p = S.tie(); say(cur.g > 1 ? 'よし。置いてけ。' : '欲がないな。', 2600); await p; document.body.classList.remove('busy'); await S.reset(); } document.body.classList.remove('busy'); ready(); say(`おまえの紙、これで${mem.t}枚。`, 3400); }
-function ready() { st = 'ready'; setG(0); hud.classList.add('on'); idle(); }
+function ready() { st = 'ready'; document.body.classList.remove('busy'); setG(0); hud.classList.add('on'); idle(); }
 
 /* ── 1行を送る ── */
 const dlg = $('#dlg'), card = $('#card'), URL_ = () => `https://shimulabo.com/omikuji2027/?n=${cur.n}`, TXT = () => `【2027年おみくじ】第${cur.n}番「${cur.rank}」\n${line === cur.head ? '2027年は、' : ''}${line}\n`;
